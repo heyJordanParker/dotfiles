@@ -37,7 +37,7 @@ def root(tmp_path, monkeypatch):
     monkeypatch.setenv("CLAUDE_DATA_ROOT", str(data_root))
     monkeypatch.setenv("CLAUDE_PROJECTS_ROOT", str(projects_root))
     for var in ("AGENT_SESSION_ID", "CODEX_THREAD_ID", "CLAUDE_CODE_SESSION_ID",
-                "CLAUDE_CONFIG_DIR"):
+                "CLAUDE_CONFIG_DIR", "CMOD_TASK"):
         monkeypatch.delenv(var, raising=False)
     return data_root
 
@@ -143,6 +143,15 @@ def test_session_start_rewrites_a_mode_nobody_typed(root, tmp_path, clock, monke
     st = _read(_state(root, "m4"))
     assert st["mode"] == "orchestrate"
     assert st["mode_typed"] is False
+
+
+def test_a_session_cmod_starts_builds_in_the_executing_state(root, clock, monkeypatch):
+    monkeypatch.setenv("CMOD_TASK", '{"session":"launcher","title":"Lane"}')
+    rc = _fire({"hook_event_name": "SessionStart", "session_id": "c1", "source": "startup",
+                "transcript_path": "/p/c1.jsonl"}, monkeypatch)
+    assert rc == 0
+    st = _read(_state(root, "c1"))
+    assert (st["mode"], st["mode_typed"], st["state"]) == ("build", True, "execute")
 
 
 # ---------------------------------------------------------------------------

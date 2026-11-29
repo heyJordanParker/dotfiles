@@ -20,8 +20,10 @@ import io
 import sys
 
 from lib.event import field, read_event
-from lib.session_mode import declared_mode
+from lib.session_mode import declared_mode, is_launched_by_cmod
 from lib.session_state import cmd_prompt, cmd_start, load_state, merge_state
+
+LAUNCH_SOURCES = ("startup", "resume")
 
 BINDING = {
     "events": {
@@ -51,7 +53,9 @@ def main():
         session_id = field(event, "session_id", "")
         if session_id:
             cmd_start([session_id, "--transcript-path", field(event, "transcript_path", "")])
-            if load_state(session_id).get("mode_typed") is not True:
+            if is_launched_by_cmod() and field(event, "source", "") in LAUNCH_SOURCES:
+                merge_state(session_id, {"mode": "build", "mode_typed": True, "state": "execute"})
+            elif load_state(session_id).get("mode_typed") is not True:
                 merge_state(session_id, {"mode": declared_mode(event), "mode_typed": False})
         return 0
 

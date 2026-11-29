@@ -1,5 +1,7 @@
 """Resolve the running event's mode and stage."""
 
+import os
+
 from lib import agent_definition
 from lib.event import agent_name, field, owner_session
 from lib.session_state import load_state
@@ -37,6 +39,10 @@ def is_dispatched(event):
     teammate, carries `agent_type` without it and stays his.
     """
     return bool(field(event, "agent_id", ""))
+
+
+def is_launched_by_cmod():
+    return bool(os.environ.get("CMOD_TASK"))
 
 
 def resolve(event, session_id=None):
