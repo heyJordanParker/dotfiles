@@ -21,12 +21,12 @@ The terminal wraps long lines and breaks things placed side by side. Flow every 
 Never: Mermaid, which the terminal shows as source, two boxes on one row, or labels in a column beside their values.
 
 ### Draw data that is a table as one table
-Numbers the Architect compares across rows, such as counts per repository, are one table in a `text` block. Keep every row on one line under 100 columns, and draw everything else as a tree or prose.
+Numbers the Architect compares across rows, such as counts per repository, are one table in a code block with no language. Keep every row on one line under 100 columns, and draw everything else as a tree or prose.
 Never: a table for information that is not rows of numbers, or one table after another.
 
 ## 2. Draw Public APIs and Module shape as an annotated file tree
 
-One tree serves one file or many. List every public method of each file the change reaches, changed or not, plus the other methods the change relies on. A note after `<-`, under nine words, says why the row exists or changed. On the line after the block, `Key Files:` links each file that still exists.
+One tree serves one file or many. Start it at a folder named by its path from the session's working folder, so cmod links every file row to its file. List every public method of each file the change reaches, changed or not, plus the other methods the change relies on. A note after `<-`, under nine words, says why the row exists or changed.
 Example:
   Only a team's owner can delete it now, and one `sync()` replaces two grant methods.
   ```diff
@@ -43,25 +43,24 @@ Example:
   +     └── PriceSnapshot.php                    <- the price at checkout
   +         └── of(Order $order): PriceSnapshot
   ```
-  Key Files: [TeamService.php](/srv/shop/app/Teams/TeamService.php), [AccessService.php](/srv/shop/app/Billing/AccessService.php), [PriceSnapshot.php](/srv/shop/app/Billing/PriceSnapshot.php)
 
 The same tree shows a database table with every column, and a name under review among its neighbours.
 
 ## 3. Show code and Prompt changes as diffs
 
-Above each diff, write `In`, a link to the file, what the diff cannot show, and a colon. Quote the diff in a blockquote, one file per diff. Summarize the code around the change in comments, and mark skipped lines with `⋯`.
+Above each diff, write what the diff cannot show, ending in a colon. Open the fence as `diff`, with `lang` set to the file's language and `title` set to its path from the working folder, one file per diff. Summarize the code around the change in comments, and mark skipped lines with `⋯`.
 Example:
-  In [AccessService.php](/srv/shop/app/Billing/AccessService.php), the check before any grant:
-  > ```diff
-  >   public function sync(Order $order): void
-  >   {
-  > -     if ($order->synced_at !== null) {
-  > +     if ($this->grants->existFor($buyer, $order)) {
-  >           return;
-  >       }
-  >       // grants every product, then emails the buyer
-  >   }
-  > ```
+  The check before any grant:
+  ```diff lang="php" title="app/Billing/AccessService.php"
+    public function sync(Order $order): void
+    {
+  -     if ($order->synced_at !== null) {
+  +     if ($this->grants->existFor($buyer, $order)) {
+            return;
+        }
+        // grants every product, then emails the buyer
+    }
+  ```
 
 IF a Prompt change rewrites more than one section:
 ### Show the Capabilities and Principles it changes, then its headings

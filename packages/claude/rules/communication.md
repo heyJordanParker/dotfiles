@@ -27,9 +27,6 @@ Never: an essay about a small change, a tutorial beside a report, or a section a
 Format every reply as markdown, and stack things vertically, never side by side.
 Never: several items listed inside one sentence, two ideas in one paragraph, or a run of paragraphs of one length.
 
-### Use `#` for every heading
-The terminal underlines a `#` heading and renders `##` and deeper as bold text that blends into the paragraphs around it.
-
 ### Write a list only for items of one kind and one importance
 A list continues the sentence above it, and that sentence ends in a colon and says what the items are. Each item is one complete idea, as important as the others. Ideas of different kinds or importance each get their own paragraph.
 Never: a list directly under a heading, a list in place of prose, or an item that holds several ideas.

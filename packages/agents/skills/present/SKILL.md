@@ -41,8 +41,8 @@ Template:
 
   A comment on one part of the drawing, in its own paragraph.
 
-  # Problem 1A      <- a Problem inside a Solution repeats the pair, lettered
-  # Solution 1A
+  ## Problem 1A     <- a pair inside a Solution is lettered, one level down
+  ## Solution 1A
 
   # Problem 2: numbered in the order the reply ranks them
 
@@ -59,7 +59,7 @@ Draw every change the Solution makes, so the Architect can approve or correct it
 Never: a summary of the Solution's parts, a list of decisions for the Architect to make, or options when only one would ship.
 
 ### Give each level a distinct style
-The Architect tells the levels apart by their look while scanning. The Goal is a double-line box in a `text` code block. Every Problem and Solution is a `#` heading. A nested pair is lettered.
+The Architect tells the levels apart by their look while scanning. The Goal is a double-line box in a code block with no language. A Problem and its Solution share one heading level: `#` for Problem 1 and Solution 1, and `##` for a lettered pair inside it, such as Problem 1A and Solution 1A.
 
 ### Order a Solution's drawings from the User inward
 Draw with /show-me the Capabilities with their WHY first, then the UX, then each Module the Solution changes, then the Architecture and code. The Architect judges what the User gets before how it is built.
