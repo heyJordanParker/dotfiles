@@ -97,6 +97,13 @@ type = "command"
 command = "python3 /Users/jordan/.agents/hooks/auto_approve_permissions.py"
 
 [[hooks.PostToolUse]]
+matcher = "Bash|Write|Edit|MultiEdit|NotebookEdit"
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = "rulebook hook PostToolUse --harness codex"
+timeout = 30
+
+[[hooks.PostToolUse]]
 matcher = "Write|Edit"
 [[hooks.PostToolUse.hooks]]
 type = "command"
@@ -107,13 +114,19 @@ timeout = 5
 matcher = "Bash|Write|Edit|MultiEdit|NotebookEdit|Agent|Workflow|RemoteTrigger"
 [[hooks.PreToolUse.hooks]]
 type = "command"
-command = "rulebook claude-hook"
+command = "rulebook hook PreToolUse --harness codex"
 timeout = 60
 
 [[hooks.SessionStart]]
 [[hooks.SessionStart.hooks]]
 type = "command"
 command = "python3 /Users/jordan/.agents/hooks/record_session_event.py"
+
+[[hooks.Stop]]
+[[hooks.Stop.hooks]]
+type = "command"
+command = "rulebook hook Stop --harness codex"
+timeout = 600
 
 [[hooks.UserPromptSubmit]]
 [[hooks.UserPromptSubmit.hooks]]

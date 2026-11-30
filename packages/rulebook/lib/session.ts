@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { Call } from '@cmodjs/rulebook'
@@ -28,7 +28,8 @@ export function isDispatched(call: Call): boolean {
 export function sessionState(session: string): Readonly<Record<string, unknown>> {
   if (!SESSION_ID.test(session)) return {}
   const root = join(process.env.CLAUDE_DATA_ROOT || join(homedir(), '.claude'), 'sessions')
-  const folder = [join(root, session), ...matches(root, `*/subagents/${session}`).sort()].find(isFolder)
+  const own = join(root, session)
+  const folder = isFolder(own) ? own : subagentFolders(root, session).find(isFolder)
   if (folder === undefined) return {}
   try {
     const state: unknown = JSON.parse(readFileSync(join(folder, 'state.json'), 'utf8'))
@@ -118,6 +119,10 @@ function startRecords(call: Call, named: string): readonly string[] {
   if (call.transcriptPath?.endsWith('.jsonl') === true) return matches(join(call.transcriptPath.slice(0, -'.jsonl'.length), 'subagents'), name)
   if (call.session === undefined || !SESSION_ID.test(call.session)) return []
   return matches(join(configFolder(), 'projects'), `*/${call.session}/subagents/${name}`)
+}
+
+function subagentFolders(root: string, session: string): readonly string[] {
+  return isFolder(root) ? readdirSync(root, { withFileTypes: true }).filter((owner) => owner.isDirectory()).map((owner) => join(root, owner.name, 'subagents', session)).sort() : []
 }
 
 function matches(folder: string, glob: string): string[] {

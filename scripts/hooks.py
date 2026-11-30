@@ -129,15 +129,27 @@ def _matcher_key(matchers):
 RUNNER = "combine_hooks"
 
 # Programs wired from a BINDING of their own, keyed by the command that runs them.
-# Codex checks its tool calls against the rulebook rules through `rulebook
-# claude-hook`; Claude Code reaches the same rules through the rulebook mod.
+# Codex checks its tool calls, results, and replies against the rulebook rules
+# through `rulebook hook`; Claude Code reaches the same rules through the rulebook mod.
 PROGRAMS = {
-    "rulebook claude-hook": {
+    "rulebook hook PreToolUse --harness codex": {
         "events": {"PreToolUse": ["Bash", "Write", "Edit", "MultiEdit", "NotebookEdit",
                                   "Agent", "Workflow", "RemoteTrigger"]},
         "harness": "codex",
         "standalone": True,
         "timeout": 60,
+    },
+    "rulebook hook PostToolUse --harness codex": {
+        "events": {"PostToolUse": ["Bash", "Write", "Edit", "MultiEdit", "NotebookEdit"]},
+        "harness": "codex",
+        "standalone": True,
+        "timeout": 30,
+    },
+    "rulebook hook Stop --harness codex": {
+        "events": {"Stop": []},
+        "harness": "codex",
+        "standalone": True,
+        "timeout": 600,
     },
 }
 
