@@ -56,6 +56,7 @@ brew "cristianoliveira/tap/aerospace-scratchpad"
 # Apps
 cask "1password"
 cask "1password-cli"
+cask "ardia"
 cask "ghostty"
 cask "helium-browser"
 cask "karabiner-elements"

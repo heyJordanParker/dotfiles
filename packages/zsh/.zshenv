@@ -12,8 +12,8 @@ export DEV_FOLDER="$HOME/Developer"
 export ZSH="$HOME/.oh-my-zsh"
 export BUN_INSTALL="$HOME/.bun"
 export GOPATH="$HOME/go"
-export DEV_BROWSER="Helium"
-export BROWSER="/Applications/Helium.app/Contents/MacOS/Helium"
+export DEV_BROWSER="Ardia"
+export BROWSER="/Applications/Ardia.app/Contents/MacOS/Ardia"
 export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 export HOMEBREW_NO_ENV_HINTS=1
 # npm auth lives untracked so `npm login` never writes into the dotfiles tree

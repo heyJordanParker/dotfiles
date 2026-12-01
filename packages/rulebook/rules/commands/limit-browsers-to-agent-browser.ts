@@ -22,7 +22,7 @@ const INTERPRETERS: ReadonlySet<string> = new Set(['node', 'deno', 'bun', 'ruby'
 const PAYLOAD_FLAGS: ReadonlySet<string> = new Set(['-e', '--eval', '-p', '--print', '-c', '-r', '--command'])
 const DRIVERS: ReadonlySet<string> = new Set(['chromedriver', 'geckodriver', 'msedgedriver', 'safaridriver', 'operadriver'])
 const BROWSER_EXECUTABLE = /^(google[ _-]?chrome(-stable)?|chrome|chromium(-browser)?|firefox(-bin)?|safari|microsoft[ _-]?edge|msedge|brave(-browser)?|thorium|waterfox|librewolf)([ _-](canary|beta|dev|developer[ _-]edition|nightly|stable))*$/i
-const BROWSER_APPLICATION = /^(google[ _-]?chrome(-stable)?|chrome|chromium(-browser)?|firefox(-bin)?|safari(-technology[ _-]preview)?|microsoft[ _-]?edge|msedge|edge|brave(-browser)?|thorium|waterfox|librewolf|arc|opera(-gx)?|vivaldi|orion|zen(-browser)?|dia|tor[ _-]browser|duckduckgo|min|sigmaos)([ _-](canary|beta|dev|developer[ _-]edition|nightly|stable|browser))*$/i
+const BROWSER_APPLICATION = /^(google[ _-]?chrome(-stable)?|chrome|chromium(-browser)?|firefox(-bin)?|safari(-technology[ _-]preview)?|microsoft[ _-]?edge|msedge|edge|brave(-browser)?|thorium|waterfox|librewolf|arc|opera(-gx)?|vivaldi|orion|zen(-browser)?|dia|ardia|helium|tor[ _-]browser|duckduckgo|min|sigmaos)([ _-](canary|beta|dev|developer[ _-]edition|nightly|stable|browser))*$/i
 const BROWSER_BUNDLE_ID = /^(com\.google\.chrome|com\.apple\.safari|org\.mozilla\.firefox|com\.microsoft\.edgemac|com\.brave\.browser|org\.chromium)/i
 const URL = /^(https?:\/\/|www\.)/i
 const INFORMATIONAL: ReadonlySet<string> = new Set(['--version', '-v', '-V', '--help', '-h', '--product-version', 'help'])
@@ -53,8 +53,8 @@ const VARIABLE = /^\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?$/
 const BROWSER_WORDS = /chrom|firefox|safari|webkit|puppeteer|playwright|selenium|webdriver|cypress|edge|browser/i
 
 export default defineRule({
-  description: 'Drive browsers only through agent-browser, headless.',
-  message: 'Read the usage docs with agent-browser skills get core, then use its open, snapshot, click, fill, and screenshot. Never launch Chrome, Playwright, Puppeteer, or any other browser yourself, and never pass --headed.',
+  description: "Drive browsers only through headless agent-browser, or ardia browse for sites that need the Architect's logins.",
+  message: "Read the usage docs with agent-browser skills get core, then use its open, snapshot, click, fill, and screenshot. For a site that needs the Architect's logins, run the same commands through ardia browse. Never launch Chrome, Ardia, Playwright, Puppeteer, or any other browser yourself, and never pass --headed.",
   files: ['@command'],
   create(context) {
     const { sourceCode } = context

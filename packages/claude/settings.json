@@ -504,6 +504,7 @@
   },
   "autoCompactWindow": 700000,
   "promptSuggestionEnabled": false,
+  "disableAgentView": true,
   "agent": "cto",
   "pluginConfigs": {
     "tracer@Developer-linked": {
