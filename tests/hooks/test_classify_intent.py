@@ -44,13 +44,11 @@ SCHEDULED_FIRE = [
 ]
 
 
-def test_a_scheduled_fire_keeps_the_commit_authorization(monkeypatch, state_root, write_transcript):
-    _run(monkeypatch, {"session_id": "ci1", "prompt": "/commit as you need to"})
+def test_a_scheduled_fire_switches_no_state(monkeypatch, state_root, write_transcript):
+    _run(monkeypatch, {"session_id": "ci1", "prompt": "/propose the parser"})
     _run(monkeypatch, {"session_id": "ci1", "prompt": "Cass tick /execute",
                        "transcript_path": write_transcript(SCHEDULED_FIRE)})
-    state = load_state("ci1")
-    assert state["commit_requested"] is True
-    assert state["state"] == "propose"
+    assert load_state("ci1")["state"] == "propose"
 
 
 def test_a_prompt_after_a_scheduled_turn_is_the_architects(monkeypatch, state_root, write_transcript):
@@ -59,9 +57,9 @@ def test_a_prompt_after_a_scheduled_turn_is_the_architects(monkeypatch, state_ro
         {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "ticked"}]}},
         {"type": "system", "subtype": "turn_duration", "durationMs": 1000},
     ]
-    _run(monkeypatch, {"session_id": "ci1", "prompt": "/commit as you need to",
+    _run(monkeypatch, {"session_id": "ci1", "prompt": "/execute the parser",
                        "transcript_path": write_transcript(after_fire)})
-    assert load_state("ci1")["commit_requested"] is True
+    assert load_state("ci1")["state"] == "execute"
 
 
 @pytest.mark.parametrize("command,mode", [("/orchestrate", "orchestrate"),

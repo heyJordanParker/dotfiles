@@ -161,7 +161,6 @@ def _default_main_state(session_id):
         "mode": "build",
         "mode_typed": False,
         "state": "propose",
-        "commit_requested": False,
         "current_turn_start": None,
         "schema_version": 1,
     }

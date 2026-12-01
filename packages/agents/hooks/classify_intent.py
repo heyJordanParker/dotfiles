@@ -241,12 +241,8 @@ def main():
     scanned = blank_spans(prompt)
     forced_state, forced_mode, forced_commit = forced_commands(scanned)
 
-    # Ensure the session exists and apply any typed mode-commands. The commit
-    # authorization is written on every human turn, not only when granted, so it
-    # expires with the turn that typed /commit instead of latching for the session.
-    # A <task-notification> wake-up and a scheduled task's fire return above, so async
-    # work and check-ins after the granting turn keep it; the next human turn revokes it.
-    update = {"commit_requested": forced_commit}
+    # Ensure the session exists and apply any typed mode-commands.
+    update = {}
     if forced_mode:
         update["mode"] = forced_mode
         update["mode_typed"] = True

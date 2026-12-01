@@ -85,7 +85,6 @@ def test_start_creates_main_state_with_defaults(root, clock):
     assert st["parent_session_id"] is None
     assert st["mode"] == "build"
     assert st["state"] == "propose"
-    assert st["commit_requested"] is False
     assert st["current_turn_start"] is None
     assert st["schema_version"] == 1
 
@@ -119,7 +118,7 @@ def test_subagent_nests_under_parent(root, clock):
     assert st["session_id"] == "agent-xyz"
     assert st["parent_session_id"] == "parent"
     # subagent state omits the main-only control fields
-    for omitted in ("mode", "state", "commit_requested"):
+    for omitted in ("mode", "state"):
         assert omitted not in st
 
 
