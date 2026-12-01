@@ -1,12 +1,11 @@
 ---
 name: commit
 description: |
-  Mandatory contract for every commit. The Architect authorizes a commit by typing /commit, for that turn only, and the classifier then injects "Skills to execute: /commit". Holds the whole commit job: commit your own changes, write the message, commit, and verify, plus the commit-message format (type prefix, Capability subject, Problem and Solution body, file tree). TRIGGER on every turn where the Architect typed /commit, or when the Architect asks to write or revise a commit message. DO NOT TRIGGER on any other turn: "commit this", applying changes, deploying, shipping, and replacing files authorize nothing.
+  Mandatory contract for every commit. Holds the whole commit job: commit your own changes, write the message, commit, and verify, plus the commit-message format (type prefix, Capability subject, Problem and Solution body, file tree). TRIGGER before every git commit, when the Architect types /commit, and when the Architect asks to write or revise a commit message.
 ---
 
 # Commit
 
-- The Architect approved committing the work.
 - This Skill adds the commit Process and the commit-message shape.
 
 ## 1. Load the repository state
