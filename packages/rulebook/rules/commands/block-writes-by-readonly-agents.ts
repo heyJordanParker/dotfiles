@@ -10,7 +10,7 @@ export default defineRule({
   files: ['**', '@command'],
   create(context) {
     const call = context.call
-    const definition = call === undefined || !isDispatched(call) ? '' : definitionPath(agentName(call))
+    const definition = call === undefined || !isDispatched(call) ? '' : definitionPath(call, agentName(call))
     if (call === undefined || definition === '') return {}
     if (WRITE_TOOLS.has(call.tool)) {
       if (isReadonly(definition) || declaresNoWriteTool(definition)) context.report({ node: context.sourceCode.ast })

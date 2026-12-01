@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import type { Call } from '@cmodjs/rulebook'
 
 export type Mode = 'orchestrate' | 'build'
@@ -18,7 +18,7 @@ const KEY = /^([A-Za-z_][\w-]*):\s?(.*)$/
 const WRITE_TOOLS: readonly string[] = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit']
 
 export function ownerSession(call: Call): string {
-  return process.env.CLAUDE_CODE_SESSION_ID || call.session || ''
+  return call.session ?? ''
 }
 
 export function isDispatched(call: Call): boolean {
@@ -44,12 +44,13 @@ export function agentName(call: Call): string {
   return named === '' ? '' : startedAs(call, named) || named
 }
 
-export function definitionPath(name: string): string {
+export function definitionPath(call: Call, name: string): string {
   if (name === '') return ''
-  const project = process.env.CLAUDE_PROJECT_DIR
-  const local = project ? join(project, '.claude', 'agents', `${name}.md`) : ''
-  if (local !== '' && isFile(local)) return local
-  return join(configFolder(), 'agents', `${name}.md`)
+  for (let folder = call.cwd; ; folder = dirname(folder)) {
+    const local = join(folder, '.claude', 'agents', `${name}.md`)
+    if (isFile(local)) return local
+    if (dirname(folder) === folder) return join(configFolder(), 'agents', `${name}.md`)
+  }
 }
 
 export function isReadonly(path: string): boolean {
@@ -73,7 +74,7 @@ export function declaresNoWriteTool(path: string): boolean {
 }
 
 export function declaredMode(call: Call): Mode {
-  const path = definitionPath(agentName(call))
+  const path = definitionPath(call, agentName(call))
   if (path === '') return 'build'
   try {
     const mode = declaration(path, 'mode')
@@ -104,7 +105,7 @@ export function stage(call: Call): Stage {
 }
 
 function startedAs(call: Call, named: string): string {
-  if (isFile(definitionPath(named))) return ''
+  if (isFile(definitionPath(call, named))) return ''
   for (const record of startRecords(call, named)) {
     try {
       const started: unknown = JSON.parse(readFileSync(record, 'utf8')).customAgentType

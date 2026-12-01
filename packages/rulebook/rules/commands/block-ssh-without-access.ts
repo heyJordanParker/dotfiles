@@ -8,7 +8,7 @@ export default defineRule({
   files: ['@command'],
   create(context) {
     const { call } = context
-    const definition = call === undefined || !isDispatched(call) ? '' : definitionPath(agentName(call))
+    const definition = call === undefined || !isDispatched(call) ? '' : definitionPath(call, agentName(call))
     if (definition === '' || allowsSsh(definition)) return {}
     return {
       Command(command) {
