@@ -276,10 +276,10 @@ def test_get_on_corrupt_state_is_soft(root, clock, capsys):
 
 def test_set_parses_json_scalars(root, clock):
     _run(["start", "s", "--transcript-path", "/foo/s.jsonl"])
-    _run(["set", "s", "commit_requested", "true"])
+    _run(["set", "s", "mode_typed", "true"])
     _run(["set", "s", "current_turn_start", "3"])
     st = _read(_state(root, "s"))
-    assert st["commit_requested"] is True
+    assert st["mode_typed"] is True
     assert st["current_turn_start"] == 3
 
 
