@@ -2,8 +2,8 @@
 """Put the agent back on a governing Skill it has run past, before every model request.
 
 A Skill's steps hold at the start of a session and get looser as it runs. The text
-is still in the conversation the whole time — the harness answers a second use with
-`instructions unchanged` — so nothing has been lost. What decays is adherence, and
+is still in the conversation the whole time. The harness answers a second use with
+`instructions unchanged`, so nothing has been lost. What decays is adherence, and
 what fixes it is being told to use the Process again, which is what the architect
 does by hand when he repeats the Skill.
 
@@ -19,7 +19,7 @@ the transcript shape is Claude's.
 Nothing here reads a list of what governs, because two libraries already answer it.
 `transcript.skill_arrivals` says which Skills reached the conversation and where,
 covering the ones the architect typed, the ones the agent used itself, and the ones
-this hook ordered — an order counts, so an overdue Skill is ordered once per
+this hook ordered. An order counts, so an overdue Skill is ordered once per
 distance, not once per request. `frontmatter.declared` says what each Skill asks
 for, as `reload-every: 5 turns` in its own file. This hook owns one thing: the
 distance between those two answers.
@@ -135,6 +135,19 @@ def in_use(recs):
             if not _skill_disables_model_invocation(name)]
 
 
+def reload_directive(skills):
+    """The order that makes each in-use Skill live again after a compaction.
+
+    It keeps the `Use /a, /b now` shape `transcript.ordered_skills` reads, and asks
+    for the Skill to be loaded, not acted on: the work a Skill governs, such as a
+    commit, waits until that work comes up.
+    """
+    if len(skills) == 1:
+        return "Use %s now to load it again, and follow it when its work comes up." % skills[0]
+    return ("Use %s now to load them again, and follow each one when its work comes up."
+            % ", ".join(skills))
+
+
 def compact_order(event, session_id, recs):
     """Every Skill in use, named again in one block after a compaction.
 
@@ -148,7 +161,7 @@ def compact_order(event, session_id, recs):
     body = directive(governing_state, mode, mode)
     rest = [name for name in in_use(recs)
             if name not in (governing_state, mode)]
-    parts = [part for part in (body, skills_directive(["/" + n for n in rest]) if rest else "")
+    parts = [part for part in (body, reload_directive(["/" + n for n in rest]) if rest else "")
              if part]
     if parts:
         feedback.context("reload_stale_skills", "SessionStart",

@@ -1,6 +1,6 @@
 ---
 name: review
-description: Read the changeset yourself, review it with the code-reviewer and ponytail Agents on the same target at once, triage their findings with /triage, and iterate until a round returns no breaking finding. TRIGGER on "review the changes", "code review", on the Review before a changeset is presented to the Architect, and when an /orchestrate step names it.
+description: Read the changeset yourself, review it with the code-reviewer and ponytail Agents on the same target at once, triage their findings with /triage, and check each fix by reading it. TRIGGER on "review the changes", "code review", on the Review before a changeset is presented to the Architect, and when an /orchestrate step names it.
 ---
 
 # Review
@@ -29,9 +29,10 @@ The dispatch tells each reviewer to trace every finding to its cause before repo
 ### Append each round to the one triage.md
 Each round appends its own section to the run's one triage.md, so a recurring finding is visible and a clean round is checked against the sheet, never against memory.
 
-## 4. Re-run both reviewers on the fixed changeset
+## 4. Check each fix by reading it
 
-Repeat steps 1 through 3 on the updated changeset.
+### Read every fix against the finding it closes
+A reviewer round on a fix re-reads the whole changeset to check a few lines.
 
-### Stop only on a clean round
-The Review ends when one full round from both reviewers returns no breaking finding. A round that fixed something is never the last round.
+IF a fix changes behavior beyond the finding it closes:
+### Run steps 1 through 3 again on the updated changeset

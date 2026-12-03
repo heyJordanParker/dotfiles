@@ -1,4 +1,4 @@
-"""Behavioral tests for reload_stale_skills.py — the distance gate on a Skill.
+"""Behavioral tests for reload_stale_skills.py, the distance gate on a Skill.
 
 These pin what the architect can observe: a Skill used recently is left alone, a
 Skill the session has run past its own `reload-every` is ordered again, a Skill the
@@ -188,7 +188,8 @@ def test_a_compaction_names_every_skill_in_use(monkeypatch, write_transcript):
     assert event == "SessionStart"
     assert text.startswith("### Use the Skills the compaction cut")
     assert "Use /orchestrate now." in text
-    assert "Use /naming, /delegate now" in text
+    assert ("Use /naming, /delegate now to load them again, and follow each one when its "
+            "work comes up.") in text
 
 
 def test_a_compaction_names_the_mode_and_state_skills_once(monkeypatch, write_transcript):

@@ -25,8 +25,9 @@ and coordination breaks. Read "in a worktree" in the architect's prose as "on on
 of the project's named branches", never as this harness primitive.
 
 IF a separate worktree is genuinely required:
-### Return to the architect and say so
-The architect controls worktree lifecycle."""
+### Name it in your reply and keep working here
+The architect creates and removes worktrees. Say in your reply which worktree you
+need, and continue in the shared worktree meanwhile."""
 
 
 def main():
