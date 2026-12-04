@@ -21,9 +21,9 @@ Invoked as `/talents:<name>`:
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
 - **create-loop**: write a repository its own work loop, with a queue, fixed stages, a cron tick, and a 4-hour retro
 - **create-verification**: write a repository its own verify Skill, which launches the app and drives each Critical Path
-- **design**: UI components, styling, CSS architecture, and interaction decisions
 - **critical-path**: measure the blast radius of a risky change, and wait for the Architect only on actions outside the repository
 - **debug**: systematic debugging that traces the root cause before any fix
+- **design**: UI components, styling, CSS architecture, and interaction decisions
 - **discover**: find every option that solves a problem before proposing one
 - **domain-design**: build a project's Domain.md and record its Decisions
 - **gh-issue**: create GitHub issues that carry the problem, the WHY, and the systems it crosses
@@ -33,14 +33,15 @@ Invoked as `/talents:<name>`:
 - **orchestrate**: orchestrate mode, where the agent decides every change, dispatches subagents through task.md, and judges what returns
 - **plan-tests**: list the tests a change needs before any code is written
 - **pragmatic-engineering**: keep engineering boring and complete
+- **precedent**: copy a whole system from one established, modern system instead of designing it
 - **present**: present proposals and findings so the reader can act on them
 - **propose**: the contract for proposing turns, with researched Solutions and their code, ordered by dependency
 - **prove**: prove work is done by running it the way the User does, and write the Evidence
 - **rank**: score a set of options and order them
 - **remember**: turn a correction into a change that stops every agent from repeating it
 - **research**: source-grounded research of current library, API, framework, and vendor behavior
-- **shaping**: shape a rough idea into requirements, boundaries, and solution options
 - **retro**: a postmortem of recent sessions: each correction, its root cause, and the fix /remember lands
+- **shaping**: shape a rough idea into requirements, boundaries, and solution options
 - **show-me**: draw every code change as a diff, an annotated file tree, or a diagram
 - **slicing**: break a modeled change into vertical slices with acceptance criteria
 - **tdd**: implement an approved change one Capability at a time, test first
