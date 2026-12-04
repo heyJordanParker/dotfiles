@@ -46,14 +46,13 @@ A Place is a bounded interaction area. The test is whether the User can interact
 Example: modal, whole-screen edit mode, confirmation popover, and backend edge are Places.
 Never: URL, component, dropdown, tooltip, or checkbox-revealed fields as Places by default.
 
-### Navigation wires to the Place itself
-Wires Out tracks control movement. Navigation points to `P2`, not to a UI Affordance inside `P2`.
+### Classify each row by what it is
+- A UI Affordance is something the User sees or acts on: an input, a button, displayed text, a spinner, and an email, notification, or export the User receives. Wrappers and layout containers are not.
+- A Code Affordance has a name in code: a method, a handler, a subscription, or a store write.
+- A Data Store is state that behavior writes and reads: a table, an array, an observable, the Browser URL, or localStorage.
 
-### Returns To tracks data movement
-Returns To names where an Affordance output goes: a display, a caller receiving a return, or a reader of a Data Store.
-
-### Containment is not wiring
-The Place column says where an Affordance lives. Wires Out and Returns To say what moves.
+### Keep containment, control, and data apart
+The Place column says where an Affordance lives. Wires Out is control movement: calls, triggers, writes, and navigation, which points to the Place itself, such as `P2`. Returns To is data movement: return values, display inputs, and Data Store reads.
 
 ## 3. Fill the tables from code or shaped parts
 
@@ -79,7 +78,7 @@ Put a Data Store in the Place whose behavior reads it. Lift it only when multipl
 
 ## 4. Present Database Schema
 
-Use /show-me for the tree of models and migrations touched, with each model's fields indented under it.
+Use /show-me for the tree of models and migrations touched, with each model's fields indented under it. When no persistent model changes, say so and list the component state the User path depends on.
 
 Template:
   ```diff
@@ -91,7 +90,7 @@ Template:
 
 ## 5. Present User Experience
 
-Group pages and components by Critical Path. Each root is tagged `(NEW page)` or `(EXISTING page, MODIFIED)`. Children are Affordances. `submit →` and `click →` show Wires Out inline; `└── success →` shows outcomes; `(REUSED)` marks shared components.
+Group pages and components by Critical Path, and keep an email, notification, or export the User receives even when no page owns it. Each root is tagged `(NEW page)` or `(EXISTING page, MODIFIED)`. Children are Affordances. `submit →` and `click →` show Wires Out inline; `└── success →` shows outcomes; `(REUSED)` marks shared components.
 
 Template:
   ```text
@@ -115,15 +114,12 @@ Architecture covers files, public APIs, and database. Internal transforms stay o
 
 Name which Rs from Shaping the Modeling artifact addresses, which stay open, the Decisions the Modeling revealed, and the Architecture edges confirmed unviolated.
 
+### Check every row connects
+Every display has a Returns To path feeding it, every Code Affordance has Wires Out or Returns To, and every Data Store has a reader. A row that fails is missing wiring or out of scope.
+
 ### Verify the Affordance count
 Count Affordances in the tables, count Affordances in the presentation, and assert equality. Every Affordance appears in exactly one Architect-facing section.
 
 ## 8. Continue to Slicing
 
 Invoke `/slicing` after Modeling is complete so the Modeling artifact becomes vertical implementation Slices with acceptance criteria and Verification.
-
-## References
-
-- Classification does not fit Place, UI Affordance, Code Affordance, Data Store, Wires Out, or Returns To → [catalog.md](references/catalog.md)
-- Existing system or shaped parts do not translate cleanly into the three Architect-facing sections → [examples.md](references/examples.md)
-- The Affordance tables need an optional Mermaid view that preserves Wires Out and Returns To → [mermaid.md](references/mermaid.md)

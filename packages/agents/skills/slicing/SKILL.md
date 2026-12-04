@@ -76,7 +76,7 @@ Name the Agent, test command, browser check, API call, or observable result for 
 Trace every code path the Slice touches, exercise real User scenarios end to end, and browser-test through `/agent-browser` when User Interface is involved, with the narrowest run that reaches the diff. Full suites and test categories run once, as the end gate after every Slice lands, never per Slice or per Subagent.
 
 ### Fix tactical failures autonomously
-Fix issues that do not change the Architecture. Present Architectural issues to the Architect with options.
+Fix issues that do not change the Architecture. An Architectural issue goes to the Architect as the one Solution you would ship.
 
 ## 6. Write `slices.md` and `V*-plan.md`
 
@@ -99,23 +99,11 @@ Must-have additions that block the Slice demo are flagged immediately with the m
 
 ## 7. Verify before presenting
 
-### Every R has a satisfying Slice
-Report any R with no satisfying Slice instead of hiding the gap.
-
-### Every Slice has the required acceptance categories
-Functional, Regression, Dependency audit, and Boundary criteria are mandatory.
-
-### Every modified file has regression coverage
-If a file is created or modified, the Plan names what existing behavior could regress and how to verify it.
-
-### Every Slice has Verification and passes the demo test
-The Plan must say how each demo is proven.
-
-### No open flags remain
-No ⚠️ survives into the Plan.
-
-### Every Architectural pick names what it builds on
-Each file, public API, database, module boundary, and dependency direction names the file or system it builds on, or the search proving none exists.
+- Every R has a satisfying Slice, and an R with none is reported, never hidden.
+- Every Slice carries the four acceptance categories and a Verification for each criterion.
+- Every created or modified file names the behavior that could regress and how it is checked.
+- Every Architectural pick names what it builds on, or the search proving nothing exists.
+- No ⚠️ survives into the Plan.
 
 ## 8. Present the Plan
 
@@ -123,4 +111,4 @@ Present the full requirements table with the Slice satisfying each R, the bounda
 
 ## References
 
-- Writing `slices.md`, `V*-plan.md`, Plan-mode symlinks, per-Slice Affordance tables, and optional Mermaid Slice-scope styling → [templates.md](references/templates.md)
+- Writing `slices.md` and each `V*-plan.md` → [templates.md](references/templates.md)

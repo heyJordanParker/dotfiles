@@ -97,6 +97,10 @@ Use ✅ or ❌ only in shape columns. Put short explanations in a minimal Notes 
 A flagged unknown means the WHAT is described but the HOW is not. The shape is ❌ until the unknown is researched and cleared by a Decision.
 Never: mark ⚠️ as passing.
 
+IF the Architect asks for a macro fit check:
+### Mark each top-level R twice per shape
+Addressed is ✅, ⚠️, or ❌ for whether a part speaks to the R. Answered is ✅ or ❌ for whether its HOW is traced. A Gaps table under it names each missing part and its sub-Rs.
+
 IF a shape passes every R but still feels wrong:
 ### Name the missing R and rerun the fit check
 The discomfort means the table is missing a requirement.
@@ -135,5 +139,4 @@ Break the modeled change into vertical Slices. Every Slice ends in demo-able fun
 
 ## References
 
-- Writing Shaping Prompt files, source capture, file layout, frontmatter, and research Prompts → [documents.md](references/documents.md)
-- Running a high-level Addressed and Answered fit check for chunked requirements and mostly-unknown shapes → [macro-fit-check.md](references/macro-fit-check.md)
+- Writing `frame.md`, `shaping.md`, or a research Prompt → [documents.md](references/documents.md)
