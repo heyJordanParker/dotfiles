@@ -19,6 +19,9 @@ description: Write a Proposal the Architect can approve or correct, naming the f
 
 Read the code every claim rests on. Use /understand to research the systems behind the change. Run what can be run here: the command, the API call, the page. Reuse an existing surface before creating one, name every noun the way the project names it, and stay inside every boundary the Claude.md files and the Architect set.
 
+### List the Capabilities of every app the change touches before you choose a Solution
+Read the `Capabilities.md` of each Module the change reaches, and of each Module those call or are called by. A Solution that rebuilds a listed Capability, or copies data a neighbor already holds, is wrong.
+
 ## 3. Order the Problems
 
 Put the biggest Problem first. Nest each smaller Problem under the Problem whose Solution decides whether it exists. Put the Problems the Architect already accepted last. When an accepted Solution blocks the only path, say so, and do not reopen it.

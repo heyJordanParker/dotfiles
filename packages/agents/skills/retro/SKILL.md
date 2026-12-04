@@ -21,7 +21,7 @@ description: Run a postmortem of this project's recent sessions. Find each failu
 1. **Corrections:** each prompt the Architect typed that corrected the work. A prompt that starts with `Another Claude session sent a message:`, a dispatch, or a Skill body is not one.
 2. **Orchestration:** each worker's idle minutes, each run or round redone, and each tick or retro that started late.
 3. **Triage:** each brief that came back as a worker's question, a missed file, or a wrong root cause.
-4. **Precedent:** each design in the window against its system's line in `docs/architecture/precedents.md`. A design that cites another system's Precedent, mixes two, or has none is a finding.
+4. **Precedent:** each design in the window against the `Precedent.md` of the Module it changed. A design that cites another system's Precedent, mixes two, or has none is a finding.
 5. **Priority:** whether the Critical Path went first, and which work waited with no worker on it.
 
 ### Ask why until the answer is in the setup
