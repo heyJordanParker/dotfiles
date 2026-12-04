@@ -5,7 +5,6 @@ description: Write and fix Claude Code Prompts. Use when building, editing, or c
 
 # Claude Code
 
-- Last synced with Claude Code v2.1.195 (2026-06-28).
 - Every file under `packages/agents/` is a Prompt: instructions that correct the Agent's Disposition toward what the Architect intends.
 - One Process: write or fix a Prompt so every line earns its place.
 - After a compaction the Harness restores each used Skill up to 5,000 tokens (20,000 characters) and drops the rest of its text for the session.
@@ -112,6 +111,9 @@ A Template is a label with the block indented on new lines beneath it.
 ## 6. Audit every line
 
 - Corrects nothing: cut.
+- Restates what the code already shows: cut.
+- States something a script, a lint, or a test can check: write that check with /rulebook:write-rule, then cut the line.
+- Contradicts the code: fix it against the code.
 - Cut what the Agent does not need to know. Every Prompt is written on a need-to-know basis.
 - Corrects too hard: smaller and positive ("Use X", never "consider using X"; the Agent mirrors the voice of the rules it reads).
 - Needed under 80% of the time: split out per Progressive Disclosure.
@@ -131,5 +133,3 @@ Control run first: if the failure doesn't show without the line, there is no gap
 - Making the Harness react to an event → automating-with-hooks.md
 - Giving one Agent a Frame → writing-agents.md
 - Shipping this setup to another repo → plugins-marketplace.md
-- Finding whether a built-in command already does it → user-commands.md
-- Syncing this skill with a new Claude Code release → updating-cc-skill.md

@@ -115,7 +115,7 @@ whole session.
 `anthropic` in Skill names, and no XML angle brackets in frontmatter.
 
 ### Read the live schema instead of a memorized key list
-updating-cc-skill.md reaches the current schema. Two keys decide who fires the Skill:
+Claude Code's Skills documentation at <https://code.claude.com/docs/en/skills> holds the current schema. Two keys decide who fires the Skill:
 `disable-model-invocation: true` makes it user-only and drops it from the listing, and
 `user-invocable: false` hides it from the slash menu only.
 
@@ -153,7 +153,7 @@ background reading.
 ### Name the Reference by the Problem it solves
 The link line names the doing, not the component.
 Example: `Your Example is not changing behavior → building-examples.md`.
-Never: `hooks.md — hook system`.
+Never: `Hook system → hooks.md`.
 
 ## 8. Verify against real behavior
 

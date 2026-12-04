@@ -28,7 +28,6 @@ Use an agent when the Task recurs across sessions and the separate Frame or runt
 - `tools` allows only the listed tools; omitting it inherits all tools.
 - `disallowedTools` denies listed tools.
 - `model` accepts `opus`, `sonnet`, `haiku`, `fable`, a full model identifier, or `inherit`; `inherit` matches the spawning conversation and is the default when omitted.
-- `best`, `opusplan`, and `[1m]` long-context model variants resolve.
 - `effort` sets a dispatched Agent's effort: `low`, `medium`, `high`, `xhigh`, or `max`. A session running as the Agent takes its effort from `modelSettings.<model>.effortLevel` in `settings.json`.
 - `skills` injects Skills into the Agent Context at startup when the agent is dispatched as a Subagent.
 - `permissionMode` accepts `acceptEdits`, `auto`, `bypassPermissions`, `default`, `dontAsk`, or `plan`.
@@ -38,21 +37,14 @@ Use an agent when the Task recurs across sessions and the separate Frame or runt
 - `mcpServers` scopes Model Context Protocol servers to the agent.
 - `hooks` scopes Hook wiring to the agent.
 - `memory: user|project|local` gives the agent a memory folder that persists across sessions.
-- `readonly: true` is ours, not the Harness's: it takes writing away from the Agent on both Harnesses — the write tools, the shell commands that change the tree, and output redirection. The key is optional, has no other value, and omitting it leaves the Agent writing (step 6).
+- `readonly: true` is ours, not the Harness's: it takes writing away from the Agent on both Harnesses: the write tools, the shell commands that change the tree, and output redirection. The key is optional, has no other value, and omitting it leaves the Agent writing (step 6).
 - `mode: orchestrate|build` is ours, not the Harness's: it sets how the Agent works. `orchestrate` spawns Subagents and `build` spawns none, whether the Agent runs as a session or is dispatched (step 7).
 - `ssh: enabled` is ours, not the Harness's: it lets the Agent reach another machine. It is the one opt-in declaration, so omitting it denies (step 6).
 - `background: true` always runs the agent in the background.
-- `isolation: worktree` runs the agent in a temporary git worktree.
-- `isolation: remote` runs the agent in a remote Claude Code remote environment and always backgrounds it.
-- `worktree.sparsePaths` limits large worktrees to selected paths.
-- `worktree.baseRef` accepts `fresh` or `head`; `fresh` branches from `origin/<default>`, while `head` carries local unpushed commits into the worktree (v2.1.133+).
 
 ### Name the model category, never a version or a variant
-Every place a Claude model is named — agent frontmatter `model`, settings JSON `"model"`, a `--model` flag — takes the category: `opus`, `sonnet`, `haiku`, `fable`. A pinned version or a variant suffix goes stale on the next release and has to be hunted down everywhere it was written. The category already resolves to the long-context variant: a bare `opus` session reports a 1,000,000-token context window, while a pinned `claude-opus-4-5` reports 200,000.
+Every place a Claude model is named takes the category, in agent frontmatter `model`, settings JSON `"model"`, and a `--model` flag: `opus`, `sonnet`, `haiku`, `fable`. A pinned version or a variant suffix goes stale on the next release and has to be hunted down everywhere it was written. The category already resolves to the long-context variant: a bare `opus` session reports a 1,000,000-token context window, while a pinned `claude-opus-4-5` reports 200,000.
 Never: `opus[1m]`, `claude-fable-5[1m]`, `claude-opus-4-5`.
-
-### Keep `fallbackModel` out of agent frontmatter
-The agent `.md` parser ignores `fallbackModel` in frontmatter (v2.1.195). Set fallback models in settings JSON or with `--fallback-model`.
 
 ### Use `description` as the complete trigger
 The frontmatter description is the only trigger surface. The body explains the Frame and Principles after the agent is already selected.
@@ -108,8 +100,6 @@ Example:
 - The agent's system Prompt replaces the default Claude Code system Prompt for `claude --agent <name>`.
 - Tool restrictions, model, permission mode, `hooks:`, and `mcpServers:` apply to `claude --agent <name>`.
 - The selected agent persists on resume and the header shows `@<name>`.
-- `--print` honors an agent's `tools:` and `disallowedTools:` fields (v2.1.119+).
-- Plugin-contributed agents resolve without the `plugin:` prefix (v2.1.143+).
 - `--agent <plugin>:<agent>` selects an agent from a specific plugin.
 - `"agent": "name"` in settings JSON sets the default agent for sessions; the command-line flag overrides it.
 - `--agents <json>` defines ephemeral Subagents for the session.
@@ -129,24 +119,13 @@ Example:
 - `general-purpose` inherits the model and has all tools.
 - `Bash` inherits the model and runs terminal commands in separate Context.
 - Custom agents in `.claude/agents/` or `~/.claude/agents/` are also available as Subagent types.
-- `subagent_type` matching is case-insensitive and separator-insensitive; `"Code Reviewer"` resolves to `code-reviewer` (v2.1.140+).
-- Subagents can spawn Subagents up to five levels deep (v2.1.172+).
-- Permission Rules can constrain spawns with `Agent(type)` deny Rules, `Agent(x,y)` allowed types, and `Tool(param:value)` matches such as `Agent(model:opus)` (v2.1.178+/v2.1.186+).
 - Every dispatch is async: the call returns an agentId at once and the report arrives later in a completion notification.
-- Agent teams are experimental behind `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`; `TeamCreate` and `TeamDelete` are removed (v2.1.178+), every session has one implicit team, and `team_name` is accepted but ignored.
-- With agent teams off, the Agent tool offers no `name` parameter, so every dispatch runs as a Subagent and returns its report.
 
 ### Continue a previously spawned agent with `SendMessage({to: agentId})`
 The Agent tool no longer accepts a `resume` parameter. Use `SendMessage({to: agentId})` to continue a previously spawned agent.
 
 ### Let `SendMessage` resume stopped agents
 `SendMessage` auto-resumes stopped agents in the background without an error.
-
-### Do not relay permission requests through `SendMessage` from another Claude session
-`SendMessage` relayed from another Claude session carries no user authority, so the receiver refuses relayed permission requests (v2.1.166+).
-
-### Read the background task output file path
-`TaskOutput` is deprecated. Use `Read` on the background task's output file path.
 
 ## 5. Let Skills load on demand
 
