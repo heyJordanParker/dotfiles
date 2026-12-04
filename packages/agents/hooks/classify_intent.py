@@ -68,6 +68,34 @@ def blank_spans(prompt):
     return _INLINE_SPAN.sub(_fill, _FENCED_SPAN.sub(_fill, prompt))
 
 
+_QUOTE_MIN = 20
+_MARKDOWN_LINK = re.compile(r"\[([^\]\n]*)\]\([^)\n]*\)")
+_DRAWN_ONLY = re.compile(r"<[^>\n]+>|[`*_#>\[\]!\u2500-\u257f\u2022\u25c6\u25cf\u25b8\u25b6\u23bf]")
+
+
+def _as_drawn(text):
+    return " ".join(_DRAWN_ONLY.sub(" ", _MARKDOWN_LINK.sub(r"\1", text)).split()).lower()
+
+
+def blank_quoted_replies(prompt, scanned, replies):
+    """`scanned` with each line of `prompt` that a recent reply holds blanked.
+
+    The architect pastes parts of replies back, often one written a few turns before
+    the newest. The terminal drew it without its markdown, so a `/propose` the reply
+    put in backticks arrives bare. A line shorter than `_QUOTE_MIN` always counts,
+    because it could match a reply by chance.
+    """
+    drawn = "\n".join(_as_drawn(reply) for reply in replies)
+    if not drawn:
+        return scanned
+    lines = scanned.split("\n")
+    for i, line in enumerate(prompt.split("\n")):
+        plain = _as_drawn(line)
+        if len(plain) >= _QUOTE_MIN and plain in drawn:
+            lines[i] = _SPAN_FILLER * len(lines[i])
+    return "\n".join(lines)
+
+
 def leading_commands(prompt):
     return _ANY_TOKEN.findall(prompt)
 
@@ -234,7 +262,8 @@ def main():
 
     # One blanking feeds both deterministic scans, so a quoted sentence can never
     # count as a mode command for one scan and a typed skill for the other.
-    scanned = blank_spans(prompt)
+    replies = transcript.recent_replies(field(event, "transcript_path", ""))
+    scanned = blank_quoted_replies(prompt, blank_spans(prompt), replies)
     forced_state, forced_mode, forced_commit = forced_commands(scanned)
 
     # Ensure the session exists and apply any typed mode-commands.

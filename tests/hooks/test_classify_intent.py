@@ -119,11 +119,34 @@ def test_incident_batch_approval_enters_executing(monkeypatch, state_root):
     assert "proposing-state" not in (text or "")
 
 
-def test_incident_enter_execute_is_overridden_by_a_stray_propose(monkeypatch, state_root):
-    # The architect typed /execute on line 1, then quoted a pasted finding that
-    # contains a bare, unquoted "/propose" further down. Under "any position,
-    # last wins" that stray token is indistinguishable from a typed command, so
-    # the message resolves to proposing against the architect's intent. No rule
-    # in the current contract can separate the two.
-    _run(monkeypatch, {"session_id": "ci1", "prompt": INCIDENT_ENTER_EXECUTE})
+def _turn(prompt, reply):
+    return [{"type": "user", "message": {"role": "user", "content": prompt}},
+            {"type": "assistant", "message": {"role": "assistant",
+                                              "content": [{"type": "text", "text": reply}]}}]
+
+
+# The reply the pasted finding in INCIDENT_ENTER_EXECUTE came from, as the agent wrote
+# it in markdown. The terminal drew it without the backticks and the bold.
+INCIDENT_REPLY = ("**Costs of the full reduction:**\n\n- unverified whether permission prompts "
+                  "function under your `bypassPermissions` default; codex has no plan mode, so "
+                  "cross-harness mode inheritance dies; your typed `/propose` becomes a harness UI mode")
+
+
+def test_a_line_quoted_from_a_recent_reply_is_not_a_typed_command(monkeypatch, state_root,
+                                                                  write_transcript):
+    # The architect copied a reply while the agent kept working, so the quoted reply is
+    # one turn older than the newest.
+    path = write_transcript(_turn("weigh the modes", INCIDENT_REPLY)
+                            + _turn("and the hooks?", "The hooks stay."))
+    _run(monkeypatch, {"session_id": "ci1", "prompt": INCIDENT_ENTER_EXECUTE,
+                       "transcript_path": path})
+    assert load_state("ci1")["state"] == "execute"
+
+
+def test_a_command_typed_beside_a_quoted_reply_still_counts(monkeypatch, state_root,
+                                                            write_transcript):
+    path = write_transcript(_turn("weigh the modes", INCIDENT_REPLY))
+    _run(monkeypatch, {"session_id": "ci1", "transcript_path": path,
+                       "prompt": "/execute\n\n- unverified whether permission prompts function "
+                                 "under your bypassPermissions default\n\nno, /propose first"})
     assert load_state("ci1")["state"] == "propose"

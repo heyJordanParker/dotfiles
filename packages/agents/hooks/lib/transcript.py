@@ -187,6 +187,34 @@ def is_scheduled_fire(path):
     return False
 
 
+def recent_replies(path, turns=5):
+    """The text the agent wrote in the last `turns` turns, newest first.
+
+    Read from the file's end, so the cost follows those turns, never the session.
+    """
+    if not path or not os.path.isfile(path):
+        return []
+    out = []
+    try:
+        for line in _lines_from_end(path):
+            try:
+                record = json.loads(line)
+            except ValueError:
+                continue
+            text = text_of(record)
+            if text.startswith(COMPACT_MARKER):
+                break
+            if is_real_user(record) and not harness_authored(text):
+                turns -= 1
+                if turns == 0:
+                    break
+            elif record.get("type") == "assistant" and text:
+                out.append(text)
+    except OSError:
+        return out
+    return out
+
+
 def current_turn(recs):
     """Records after the last genuine user message, chronological."""
     cut = 0
