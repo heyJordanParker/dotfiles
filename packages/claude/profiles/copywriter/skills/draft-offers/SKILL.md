@@ -5,7 +5,7 @@ description: Build offer OPTIONS, the pure invitation to buy with its outcome, d
 
 # Draft Offers
 
-One Process: build a set of offer options the owner picks from. An offer is the invitation to buy — the sentence that makes the product desirable for the right person: what the person gets and the exchange, and NOTHING else. Work the routed chain — the buyer's problems and the graded buyer evidence come first, and the product's facts are the material the invitation draws on to solve those problems, never the starting point. Every product has MULTIPLE ways to invite people to buy it; the offer is never one static thing, and it is never a deadline. How the Process is presented is the Mechanism, not part of the offer. Whether access is limited — a deadline, a seat cap, a bonus window — is a campaign-level limitation, not part of the offer; the same offer can run limited in one campaign and open in another. Never invent an offer fact; build only from stated facts, and always deliver offer shapes that feed the high-level strategies, never a standalone offer the owner picks alone (step 3).
+One Process: build a set of offer options the owner picks from. An offer is the invitation to buy: the sentence that makes the product desirable for the right person: what the person gets and the exchange, and NOTHING else. Work the routed chain. The buyer's problems and the graded buyer evidence come first, and the product's facts are the material the invitation draws on to solve those problems, never the starting point. Every product has MULTIPLE ways to invite people to buy it; the offer is never one static thing, and it is never a deadline. How the Process is presented is the Mechanism, not part of the offer. Whether access is limited (a deadline, a seat cap, a bonus window) is a campaign-level limitation, not part of the offer; the same offer can run limited in one campaign and open in another. Never invent an offer fact; build only from stated facts, and always deliver offer shapes that feed the high-level strategies, never a standalone offer the owner picks alone (step 3).
 
 ## 1. Build each option as a pure invitation
 
@@ -17,20 +17,20 @@ Every option cites the ONE verbatim objection quote from the records its shape a
 
 Per option, name only what the invitation carries:
 
-- **Outcome** — the dream result the buyer most wants, their words.
-- **Deliverables** — what they actually receive.
-- **Exchange** — what the buyer gives to get it: the price and payment, taken from the owner's stated pricing facts (an owner record in the research records). No stated price fact backs it: the Exchange carries an explicit `OPEN` marker routed to `OpenQuestions.md`, never an invented number.
-- **Risk reversal** — the guarantee that transfers purchase risk from buyer to seller, included only when the owner's product facts carry one.
-- **Proof burden** — what must be proven for the option to be believed, and whether the graded evidence can carry it.
+- **Outcome**: the dream result the buyer most wants, their words.
+- **Deliverables**: what they actually receive.
+- **Exchange**: what the buyer gives to get it: the price and payment, taken from the owner's stated pricing facts (an owner record in the research records). No stated price fact backs it: the Exchange carries an explicit `OPEN` marker routed to `OpenQuestions.md`, never an invented number.
+- **Risk reversal**: the guarantee that transfers purchase risk from buyer to seller, included only when the owner's product facts carry one.
+- **Proof burden**: what must be proven for the option to be believed, and whether the graded evidence can carry it.
 
-Never fold the Mechanism (how the Process is presented) or a campaign limitation (deadline, seat cap, bonus window) into an option — those are not part of the offer.
+Never fold the Mechanism (how the Process is presented) or a campaign limitation (deadline, seat cap, bonus window) into an option. Those are not part of the offer.
 Never: filling Exchange with a price the owner never stated.
 
 ### Cite the Problems.md pairings each option solves
-Every option names the `Problems.md` problem-by-buyer pairings it invites the buyer to solve — the rated problem-by-buyer landscape is what the offer recombines against, so each invitation points at the specific pairings it closes and the audience it closes them for. An offer is a recombination of blocks, not a chain from one problem: the same problem, offered to a different group, is a different option worth building. An option that cites no pairing is built from the product, not the buyer's problems, and fails the chain.
+Every option names the `Problems.md` problem-by-buyer pairings it invites the buyer to solve, because the rated problem-by-buyer landscape is what the offer recombines against, so each invitation points at the specific pairings it closes and the audience it closes them for. An offer is a recombination of blocks, not a chain from one problem: the same problem, offered to a different group, is a different option worth building. An option that cites no pairing is built from the product, not the buyer's problems, and fails the chain.
 
 ### Carry each pairing's ratings, and cite verified purchases of the shape
-Every option carries the ratings of the `Problems.md` pairing it builds on — the problem's evidence rating, its existence rating, and the buyer group's rating — so the owner picks with them visible; nothing is filtered out for a low rating. And the offer's shape carries its verified-purchase rating per grading's offer-shape ladder (see grading): a shape with no verified purchase rates unproven-demand, and that rating rides to the pick alongside the rest. A free-advice ask is not a purchase.
+Every option carries the ratings of the `Problems.md` pairing it builds on (the problem's evidence rating, its existence rating, and the buyer group's rating), so the owner picks with them visible; nothing is filtered out for a low rating. And the offer's shape carries its verified-purchase rating per grading's offer-shape ladder (see grading): a shape with no verified purchase rates unproven-demand, and that rating rides to the pick alongside the rest. A free-advice ask is not a purchase.
 
 ### Grade each option
 Every option reaches the owner graded per the grading skill (see grading): its computed rating with the arithmetic shown, and its market measurements. The owner compares options on those numbers, never on an agent's disposition.
