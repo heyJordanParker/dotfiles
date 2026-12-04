@@ -7,9 +7,10 @@
 ## 1. Animate intrinsic dimensions
 
 ### Resize width and height directly
-For width or height changes, animate the actual `width` and `height` properties. Modern CSS can tween the intrinsic property without `ResizeObserver` plus `requestAnimationFrame` tweening.
+For width or height changes, animate the actual `width` and `height` properties. `interpolate-size: allow-keywords` on `:root` lets a size tween to and from `auto`, so an expanding panel needs no `ResizeObserver` and no measured height.
 Example:
   ```css
+  :root { interpolate-size: allow-keywords; }
   .resizable {
     transition:
       width  var(--resize-duration) var(--resize-ease),
@@ -173,9 +174,23 @@ Example:
   }
   ```
 
-### Close through an explicit closing state
-To close, swap `.is-open` for `.is-closing`, then remove `.is-closing` after `--menu-close-duration`.
-Never: instantly remove the element before the close motion can communicate state.
+### Enter with `@starting-style` and exit with discrete transitions
+A `popover` or `<dialog>` animates in from its `@starting-style` values and out by transitioning `display` and `overlay` with `allow-discrete`, so no timer removes it. An element outside the top layer closes through a `.is-closing` class removed after `--menu-close-duration`.
+Example:
+  ```css
+  .dropdown {
+    transition:
+      transform var(--menu-open-duration) var(--menu-ease),
+      opacity   var(--menu-open-duration) var(--menu-ease),
+      display   var(--menu-open-duration) allow-discrete,
+      overlay   var(--menu-open-duration) allow-discrete;
+  }
+  .dropdown:popover-open { transform: scale(1); opacity: 1; }
+  @starting-style {
+    .dropdown:popover-open { transform: scale(var(--menu-pre-scale)); opacity: 0; }
+  }
+  ```
+Never: remove the element before the close motion shows the state change.
 
 ## 6. Use blur to sell short reveals
 

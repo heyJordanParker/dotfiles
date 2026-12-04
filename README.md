@@ -21,9 +21,9 @@ Invoked as `/talents:<name>`:
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
 - **create-loop**: write a repository its own work loop, with a queue, fixed stages, a cron tick, and a 4-hour retro
 - **create-verification**: write a repository its own verify Skill, which launches the app and drives each Critical Path
+- **design**: UI components, styling, CSS architecture, and interaction decisions
 - **critical-path**: measure the blast radius of a risky change, and wait for the Architect only on actions outside the repository
 - **debug**: systematic debugging that traces the root cause before any fix
-- **design**: UI components, styling, CSS architecture, and interaction decisions
 - **discover**: find every option that solves a problem before proposing one
 - **domain-design**: build a project's Domain.md and record its Decisions
 - **gh-issue**: create GitHub issues that carry the problem, the WHY, and the systems it crosses
@@ -74,10 +74,10 @@ cp /tmp/dotfiles/packages/agents/agents/researcher.md ~/.claude/agents/
 
 The split worth knowing:
 
-- **explorer**: in-codebase architectural mapping ("where is X used", "how does Y work end-to-end"), with the trace and understand skills
-- **researcher**: external research (library docs, APIs, framework references, web lookups), with the research, agent-browser, cc, and trace skills
+- **explorer**: in-codebase architectural mapping ("where is X used", "how does Y work end-to-end")
+- **researcher**: external research (library docs, APIs, framework references, web lookups)
 
-Every agent preloads [tracer](https://github.com/heyJordanParker/tracer)'s trace skill. The designer, researcher, and tester agents preload agent-browser, and designer also preloads impeccable. Install the [agent-browser](https://github.com/vercel-labs/agent-browser) and [impeccable](https://github.com/pbakaus/impeccable) plugins before using them.
+No agent preloads a Skill: each Skill loads when its description matches the work. The agents use [tracer](https://github.com/heyJordanParker/tracer)'s trace Skill, [agent-browser](https://github.com/vercel-labs/agent-browser) for browsers, and [impeccable](https://github.com/pbakaus/impeccable) for frontend design, so install those plugins first.
 
 ### Safe Delete
 

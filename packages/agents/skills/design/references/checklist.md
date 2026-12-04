@@ -70,14 +70,21 @@ Run after all design work. Every item is yes or no.
 - [ ] `prefers-reduced-motion` is respected.
 - [ ] Semantic HTML is used: button, not div; proper heading hierarchy.
 - [ ] All inputs have labels; `aria-label` exists when the visual label is missing.
-- [ ] Contrast ratios pass: 4.5:1 for normal text, 3:1 for large text and user interface elements.
+- [ ] APCA contrast passes: Lc 75 for body text, Lc 60 for other text, Lc 45 for large headings and interface elements.
 - [ ] All sizes are in `rem`.
 - [ ] Every `:hover` Rule is gated with `@media (hover: hover) and (pointer: fine)`.
+- [ ] Mobile inputs use at least `1rem` text, and browser zoom is never disabled.
+- [ ] Sticky and fixed elements never cover a focus ring, and they respect `env(safe-area-inset-*)`.
+- [ ] Tested at 1440, 768, and 390 pixels wide, with nothing scrolling sideways.
 
 ## 6. Verify User experience patterns
 
 ### Check that the User always knows what happened and what to do
 - [ ] Forms are single column, labels sit above inputs, and validation runs on blur.
+- [ ] Inputs carry `autocomplete`, a meaningful `name`, and the right `type` and `inputmode`, and paste always works.
+- [ ] A loading button keeps its label beside its spinner, and a failed submit focuses the first error.
+- [ ] The URL holds filters, tabs, pagination, and open panels, so Back and a shared link restore them.
+- [ ] Toasts and inline validation announce through a polite `aria-live` region.
 - [ ] Error messages appear near the source and include a recovery action.
 - [ ] Loading states are present so the User never wonders whether something is happening.
 - [ ] Empty states explain the space and provide an action.
@@ -94,3 +101,6 @@ Run after all design work. Every item is yes or no.
 - [ ] No animations that do not serve function.
 - [ ] No one-sided colored borders on the left, right, top, or bottom of an element.
 - [ ] No divider lines between content sections; spacing, size, and weight create separation except inside accordions or expandable elements.
+- [ ] None of the generated defaults in SKILL.md step 1 unless the brief named it.
+- [ ] One button pair, one card style, one radius scale, and one link look across the surface, and boxes nest two deep at most.
+- [ ] Every text container holds empty, short, and very long content without breaking.
