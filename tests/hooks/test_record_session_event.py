@@ -154,6 +154,18 @@ def test_a_session_cmod_starts_builds_in_the_executing_state(root, clock, monkey
     assert (st["mode"], st["mode_typed"], st["state"]) == ("build", True, "execute")
 
 
+def test_a_resumed_cmod_session_keeps_the_mode_the_architect_typed(root, clock, monkeypatch):
+    monkeypatch.setenv("CMOD_TASK", '{"session":"launcher","title":"Lane"}')
+    _fire({"hook_event_name": "SessionStart", "session_id": "c2", "source": "startup",
+           "transcript_path": "/p/c2.jsonl"}, monkeypatch)
+    session_state.merge_state("c2", {"mode": "orchestrate", "mode_typed": True, "state": "propose"})
+    rc = _fire({"hook_event_name": "SessionStart", "session_id": "c2", "source": "resume",
+                "transcript_path": "/p/c2.jsonl"}, monkeypatch)
+    assert rc == 0
+    st = _read(_state(root, "c2"))
+    assert (st["mode"], st["mode_typed"], st["state"]) == ("orchestrate", True, "propose")
+
+
 # ---------------------------------------------------------------------------
 # Never-block contract: exit 0 on every degenerate path
 # ---------------------------------------------------------------------------
