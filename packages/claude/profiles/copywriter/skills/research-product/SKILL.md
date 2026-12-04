@@ -1,6 +1,6 @@
 ---
 name: research-product
-description: Run the research pass on the product — mine its own artifacts and organize them into the three copy-shaped files a writer uses: the problems it solves, its features with their user-visible outcomes, and the step-by-step processes it runs, boundaries woven per feature, observed app behavior ranked over code intention. TRIGGER when the owner cannot supply the product facts and a plan or piece needs them. DO NOT TRIGGER to study a competitor's product (research-competitor) or to interview the owner for stated facts (setup).
+description: Run the research pass on the product. Mine its own artifacts and organize them into the three copy-shaped files a writer uses: the problems it solves, its features with their user-visible outcomes, and the step-by-step processes it runs, boundaries woven per feature, observed app behavior ranked over code intention. Use when the owner cannot supply the product facts and a plan or piece needs them.
 ---
 
 # Research Product

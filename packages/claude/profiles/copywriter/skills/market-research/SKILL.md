@@ -1,6 +1,6 @@
 ---
 name: market-research
-description: Run the market-research phase for one workspace — sweep every research axis wide, then mine the entries that surfaced into records, closing each thread and the phase under review. Produces the research/ tree the strategy phase later judges. TRIGGER when a workspace needs its market evidence gathered before any strategy or writing runs. DO NOT TRIGGER to research the product itself (product-research), to rate records into judged files (judge-research), or to plan a piece (plan-copy).
+description: Run the market-research phase for one workspace. Sweep every research axis wide, then mine the entries that surfaced into records, closing each thread and the phase under review. Produces the research/ tree the strategy phase later judges. Use when a workspace needs its market evidence gathered before any strategy or writing runs.
 ---
 
 # Market Research

@@ -1,6 +1,6 @@
 ---
 name: start
-description: Scaffold one project folder inside a product's workspace — a page or a campaign, with its re-derived judged files, strategy folder, plan-file placeholders, and working layout. TRIGGER when a new page or campaign enters an existing workspace. DO NOT TRIGGER to initialize the whole product workspace (setup) or to fill in the strategy (plan-copy).
+description: Scaffold one project folder inside a product's workspace, a page or a campaign, with its re-derived judged files, strategy folder, plan-file placeholders, and working layout. Use when a new page or campaign enters an existing workspace.
 ---
 
 # Start a project

@@ -30,7 +30,7 @@ Example:
   ```markdown
   ### Make the description the only trigger
   The body never carries a trigger section.
-  Example: `description: Write and fix Claude Code Prompts. TRIGGER when the task says "cc". DO NOT TRIGGER to name code identifiers; use /naming.`
+  Example: `description: Write and fix Claude Code Prompts. Use when building or editing a Skill, agent, Hook, command, rules file, or Claude.md.`
   Never: `description: Helps with prompts.`
   ```
 

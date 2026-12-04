@@ -1,6 +1,6 @@
 ---
 name: prove
-description: Prove work is done by running it the way the User does, and write the Evidence. TRIGGER before reporting a Task complete, writing report.md, presenting a changeset, or claiming fixed, passing, or pre-existing. DO NOT TRIGGER while still implementing.
+description: Prove work is done by running it the way the User does, and write the Evidence. Use before reporting a Task complete, presenting a changeset, or claiming fixed, passing, or pre-existing.
 ---
 
 # Prove

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Initialize a product's workspace — interview the owner for the owner-fact files and the product folder, and scaffold the folder the system works in. TRIGGER when a product has no workspace yet, or a new product enters the system. DO NOT TRIGGER to scaffold one deliverable inside an existing workspace (start) or to plan a piece's copy (plan-copy).
+description: Initialize a product's workspace. Interview the owner for the owner-fact files and the product folder, and scaffold the folder the system works in. Use when a product has no workspace yet, or a new product enters the system.
 ---
 
 # Set up a product

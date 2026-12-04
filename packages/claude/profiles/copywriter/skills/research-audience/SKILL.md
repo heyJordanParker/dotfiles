@@ -1,6 +1,6 @@
 ---
 name: research-audience
-description: The audience axis of the deep pass — mine ONE group deep across its venues for how it talks and what it already pays for, verbatim with URLs and dates, into the group's records. TRIGGER when one discovered group needs its language and spend mined. DO NOT TRIGGER to enumerate groups and venues broad (discover-audience) or to mine one source for problem-dimension quotes (research-problem).
+description: The audience axis of the deep pass. Mine ONE group deep across its venues for how it talks and what it already pays for, verbatim with URLs and dates, into the group's records. Use when one discovered group needs its language and spend mined.
 ---
 
 # Research Audience

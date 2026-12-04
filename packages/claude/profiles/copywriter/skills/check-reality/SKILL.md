@@ -1,6 +1,6 @@
 ---
 name: check-reality
-description: Attack whether the market, buyer, problem, and language a research or strategy artifact claims actually EXIST — the reality-attack pass. Not improvement, destruction of fabricated reality. Every item gets a 1-to-100 existence-confidence rating with reasoning, default low; internal coherence is not evidence. TRIGGER on research records, a judged root file, a project's re-derived buyers or problems, an assembled strategy, or a built piece, or when the Reality Reviewer runs the reality attack. DO NOT TRIGGER for whether a built piece's argument is constructed right (check-strategy), whether a claim resolves to a record (check-claims), or whether the reader believes it (buyer-review).
+description: Attack whether the market, buyer, problem, and language a research or strategy artifact claims actually EXIST: the reality-attack pass. Not improvement, destruction of fabricated reality. Every item gets a 1-to-100 existence-confidence rating with reasoning, default low; internal coherence is not evidence. Use on research records, a judged root file, a project's re-derived buyers or problems, an assembled strategy, or a built piece, or when the Reality Reviewer runs the reality attack.
 ---
 
 # Check reality

@@ -1,6 +1,6 @@
 ---
 name: write-leads
-description: Write the lead — the opening passage (first 10-20% of a piece) that earns the rest of the read, in the lead type the reader's awareness stage calls for. TRIGGER when a page, email, or long-form piece needs its opening passage written, or when a gate found a lead failure. DO NOT TRIGGER for the single headline line (write-headlines), the one line right after it (write-hooks), finding the idea the lead carries (big-idea), or a section-title chain (the page skills own their titles).
+description: Write the lead, the opening passage (first 10-20% of a piece) that earns the rest of the read, in the lead type the reader's awareness stage calls for. Use when a page, email, or long-form piece needs its opening passage written, or when a gate found a lead failure.
 ---
 
 # Write Leads

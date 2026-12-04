@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: The orchestrate mode's contract. You own the Architecture and your Subagents, decide every change, and Subagents implement it through task.md dispatches you judge against the code. TRIGGER when the session enters orchestrate mode, on the /orchestrate command, when orchestrate mode is re-injected after compaction, and when dispatching or resuming a Subagent. DO NOT TRIGGER in build mode, where the Agent does the work itself with no Subagents (that is /build).
+description: The orchestrate mode's contract. You own the Architecture and your Subagents, decide every change, and Subagents implement it through task.md dispatches you judge against the code. Use when the session enters orchestrate mode, and when dispatching or resuming a Subagent.
 ---
 
 # Orchestrate

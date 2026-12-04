@@ -1,6 +1,6 @@
 ---
 name: discover
-description: The broad pass of a research thread — take one subject, sweep wide, and return long lists of what exists with one line of observed context per entry, into research/<subject>/discovery/. Enumeration, never judgment. TRIGGER when a thread needs its field enumerated before any one entry is studied, or when a discovery specialization names this as its Process. DO NOT TRIGGER to study one entry deep (research) or to rate what discovery found (judge-research).
+description: The broad pass of a research thread. Take one subject, sweep wide, and return long lists of what exists with one line of observed context per entry, into research/<subject>/discovery/. Enumeration, never judgment. Use when a thread needs its field enumerated before any one entry is studied, or when a discovery specialization names this as its Process.
 ---
 
 # Discover

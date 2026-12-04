@@ -1,6 +1,6 @@
 ---
 name: grading
-description: The profile-wide grading standard — nothing is true/false; every claim, problem, buyer, offer, and strategy carries an EVIDENCE rating from 1 to 100 COMPUTED from countable evidence by the published rubric, arithmetic shown, with measurement contracts for market claims. Every rating rides to the owner's pick with its reasoning; nothing is auto-killed by a threshold. TRIGGER whenever any skill or agent states, compares, or hands the chief a claim, problem, buyer, offer, or strategy. DO NOT TRIGGER to run a specific check skill or to gather the evidence itself (the research skills).
+description: The profile-wide grading standard: nothing is true/false; every claim, problem, buyer, offer, and strategy carries an EVIDENCE rating from 1 to 100 COMPUTED from countable evidence by the published rubric, arithmetic shown, with measurement contracts for market claims. Every rating rides to the owner's pick with its reasoning; nothing is auto-killed by a threshold. Use whenever any skill or agent states, compares, or hands the chief a claim, problem, buyer, offer, or strategy.
 ---
 
 # Grading

@@ -1,6 +1,6 @@
 ---
 name: show-me
-description: Draw Public APIs, Module shape, Prompt changes, Architecture, Capabilities, and UX as diffed trees and terminal diagrams, so the Architect understands a reply by scanning it. TRIGGER on every reply that explains code, Architecture, a change, a name, or a finding, and whenever the Architect says "show me". DO NOT TRIGGER to score a set of options; that is /rank.
+description: Draw Public APIs, Module shape, Prompt changes, Architecture, Capabilities, and UX as diffed trees and terminal diagrams, so the Architect understands a reply by scanning it. Use on every reply that explains code, Architecture, a change, a name, or a finding.
 ---
 
 # Show Me

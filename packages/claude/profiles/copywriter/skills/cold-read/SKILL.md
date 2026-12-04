@@ -1,6 +1,6 @@
 ---
 name: cold-read
-description: React blank-slate to one piece of material — a single sentence or idea — as a cold reader who knows only WHO they are, and answer ONE question the initiator asked. Advisory, transient, never a kill vote. TRIGGER when an initiator wants a cold buyer's reaction to one bare sentence or idea to inform a selection. DO NOT TRIGGER to react to a written draft (buyer-review), to judge a built argument (check-strategy), or to write the plan itself (plan-copy).
+description: React blank-slate to one piece of material, a single sentence or idea, as a cold reader who knows only WHO they are, and answer ONE question the initiator asked. Advisory, transient, never a kill vote. Use when an initiator wants a cold buyer's reaction to one bare sentence or idea to inform a selection.
 ---
 
 # Cold read

@@ -1,6 +1,6 @@
 ---
 name: edit-sentences
-description: The within-sentence quality pass — clarity, economy, active voice, rhythm, plain words, positive form, modifier placement. Returns findings and suggested edits; the writer folds them in. Never mutates the draft. TRIGGER when tightening, proofing, or line-editing a draft's sentences, or when the Editor loads it for the edit-the-sentences stage. DO NOT TRIGGER for the joins between sections or the skim layer (check-structure), for genericness and AI tells (check-ai-writing), or for whether a claim is backed (check-claims).
+description: The within-sentence quality pass: clarity, economy, active voice, rhythm, plain words, positive form, modifier placement. Returns findings and suggested edits; the writer folds them in. Never mutates the draft. Use when tightening, proofing, or line-editing a draft's sentences, or when the Editor loads it for the edit-the-sentences stage.
 ---
 
 # Edit the sentences

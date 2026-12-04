@@ -1,6 +1,6 @@
 ---
 name: write-social-posts
-description: Write an organic social post in one of seven formats — tweet, thread, LinkedIn post, carousel, image post, story, or reel — written native to its feed, where the conversion is attention itself. TRIGGER when a piece is organic content in a space you do not own. DO NOT TRIGGER for a paid ad (write-ads), an email (write-emails), a page (the write-page skills), or a spoken video script (write-vsl, write-video-script).
+description: Write an organic social post in one of seven formats (tweet, thread, LinkedIn post, carousel, image post, story, or reel), written native to its feed, where the conversion is attention itself. Use when a piece is organic content in a space you do not own.
 ---
 
 # Write Social Posts

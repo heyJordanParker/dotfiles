@@ -1,6 +1,6 @@
 ---
 name: check-strategy
-description: Judge whether the piece's argument holds — right buyer at the right awareness and sophistication, sections answering the buyer's real questions in a real order, and nothing starring that shouldn't lead. A strategic judgment gate argued from the buyer's perspective, not a checklist. Findings block. TRIGGER on the assembled selection at the assembly step (plan-copy 1d) before any plan file is written, and again on the built piece in the final pass, or when the chief runs the strategy gate. DO NOT TRIGGER for the reader's emotional reaction or belief (buyer-review), the line-level joins between sections (check-structure), or the CTA path (cro-review).
+description: Judge whether the piece's argument holds: right buyer at the right awareness and sophistication, sections answering the buyer's real questions in a real order, and nothing starring that shouldn't lead. A strategic judgment gate argued from the buyer's perspective, not a checklist. Findings block. Use on the assembled selection at the assembly step (plan-copy 1d) before any plan file is written, and again on the built piece in the final pass, or when the chief runs the strategy gate.
 ---
 
 # Check Strategy

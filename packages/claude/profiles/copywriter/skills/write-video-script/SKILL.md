@@ -1,6 +1,6 @@
 ---
 name: write-video-script
-description: Write a content video script — a YouTube or educational video that earns and holds attention and delivers value, where the conversion is the watch, the subscribe, or a soft next step, not a closed sale. TRIGGER when a piece is a content video script. DO NOT TRIGGER for a sales video that closes one offer (write-vsl), an organic text post (write-social-posts), or an email or ad (write-emails, write-ads).
+description: Write a content video script for a YouTube or educational video that earns and holds attention and delivers value, where the conversion is the watch, the subscribe, or a soft next step, not a closed sale. Use when a piece is a content video script.
 ---
 
 # Write Video Script

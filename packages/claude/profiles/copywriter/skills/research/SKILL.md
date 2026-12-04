@@ -1,6 +1,6 @@
 ---
 name: research
-description: The deep pass of a research thread — take one subject, mine it deep, and write verbatim records into research/<subject>/<topic>.md with full citations. Records only, never judgment. TRIGGER when one discovered entry needs its records extracted, or when a research specialization names this as its Process. DO NOT TRIGGER to enumerate a field broad (discover) or to rate the records (judge-research).
+description: The deep pass of a research thread. Take one subject, mine it deep, and write verbatim records into research/<subject>/<topic>.md with full citations. Records only, never judgment. Use when one discovered entry needs its records extracted, or when a research specialization names this as its Process.
 ---
 
 # Research

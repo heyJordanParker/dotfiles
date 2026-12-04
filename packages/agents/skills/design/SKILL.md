@@ -1,6 +1,6 @@
 ---
 name: design
-description: TRIGGER when building UI components, styling pages, or making visual/interaction Decisions. Guides design thinking, anti-patterns, CSS Architecture, and responsive patterns.
+description: Design UI components, page styling, CSS Architecture, and interactions. Use when building UI components, styling pages, or making visual or interaction Decisions.
 ---
 
 # Frontend Design

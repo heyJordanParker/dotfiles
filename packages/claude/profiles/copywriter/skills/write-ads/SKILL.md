@@ -1,6 +1,6 @@
 ---
 name: write-ads
-description: Write a paid ad — the hook and body that earn the click and set the promise the landing page must keep. Owns the ad's own hook; loads one platform reference per invocation. TRIGGER when a piece is a paid placement (a Meta or Google ad). DO NOT TRIGGER for an organic feed post with no paid placement (write-social-posts), a page the ad lands on (the write-page skills), or a spoken video script (write-vsl, write-video-script).
+description: Write a paid ad: the hook and body that earn the click and set the promise the landing page must keep. Owns the ad's own hook; loads one platform reference per invocation. Use when a piece is a paid placement (a Meta or Google ad).
 ---
 
 # Write Ads

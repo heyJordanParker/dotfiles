@@ -1,6 +1,6 @@
 ---
 name: review-source
-description: Review ONE research URL for trustworthiness and usefulness (each 1-100) and record its facts into the sources registry — one judgment per URL, reasoning stated. TRIGGER when the source reviewer sweeps an unjudged URL the registry holds. DO NOT TRIGGER to locate sources (discover-audience) or to extract quotes from one (research-problem).
+description: Review ONE research URL for trustworthiness and usefulness (each 1-100) and record its facts into the sources registry, one judgment per URL, reasoning stated. Use when the source reviewer sweeps an unjudged URL the registry holds.
 ---
 
 # Review Source

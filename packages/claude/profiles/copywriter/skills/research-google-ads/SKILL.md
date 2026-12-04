@@ -1,6 +1,6 @@
 ---
 name: research-google-ads
-description: Run the research pass on one competitor's Google paid creative — its ads from the Google Ads Transparency Center, literal quoted hooks and claims with run dates — into the competitor thread. TRIGGER when a job needs a competitor's Search, Display, or YouTube ads captured. DO NOT TRIGGER for Meta ads (research-meta-ads), TikTok ads (research-tiktok-ads), or a competitor's own site pages (research-competitor).
+description: Run the research pass on one competitor's Google paid creative, its ads from the Google Ads Transparency Center with literal quoted hooks and claims and their run dates, into the competitor thread. Use when a job needs a competitor's Search, Display, or YouTube ads captured.
 ---
 
 # Research Google Ads

@@ -1,6 +1,6 @@
 ---
 name: big-idea
-description: Find the BIG IDEA of a piece — the one fresh, charged idea the whole thing hangs on, spiky enough that the reader stops and feels it. TRIGGER when a piece needs its core idea found or sharpened, when a draft reads as flat or generic, or when a headline or angle has no single idea underneath it. DO NOT TRIGGER for line polish (edit-sentences) or for writing the body once the idea is set (copywriting).
+description: Find the BIG IDEA of a piece: the one fresh, charged idea the whole thing hangs on, spiky enough that the reader stops and feels it. Use when a piece needs its core idea found or sharpened, when a draft reads as flat or generic, or when a headline or angle has no single idea underneath it.
 ---
 
 # Big Idea

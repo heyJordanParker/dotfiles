@@ -1,6 +1,6 @@
 ---
 name: rank
-description: Score a set of options and order them, so the best one gets picked instead of the first one written. TRIGGER only from a Skill step that says to use /rank. DO NOT TRIGGER when a Prompt says to rank, weigh, or judge something informally; that is thinking, not this Process.
+description: Score a set of options and order them, so the best one gets picked instead of the first one written. Use when a Skill step names /rank.
 ---
 
 # Rank

@@ -1,6 +1,6 @@
 ---
 name: research-meta-ads
-description: Run the research pass on one competitor's Meta paid creative — its live and past ads from the Meta Ad Library, literal quoted hooks and claims with run dates — into the competitor thread. TRIGGER when a job needs a competitor's Facebook or Instagram ads captured. DO NOT TRIGGER for Google ads (research-google-ads), TikTok ads (research-tiktok-ads), or a competitor's own site pages (research-competitor).
+description: Run the research pass on one competitor's Meta paid creative, its live and past ads from the Meta Ad Library with literal quoted hooks and claims and their run dates, into the competitor thread. Use when a job needs a competitor's Facebook or Instagram ads captured.
 ---
 
 # Research Meta Ads

@@ -1,7 +1,6 @@
 ---
 name: commit
-description: |
-  Mandatory contract for every commit. Holds the whole commit job: commit your own changes, write the message, commit, and verify, plus the commit-message format (type prefix, Capability subject, Problem and Solution body, file tree). TRIGGER before every git commit, when the Architect types /commit, and when the Architect asks to write or revise a commit message.
+description: Commit your own changes with a type prefix, a Capability subject, a Problem and Solution body, and a file tree. Use before every git commit, and when writing or revising a commit message.
 ---
 
 # Commit

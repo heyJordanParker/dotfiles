@@ -1,6 +1,6 @@
 ---
 name: discover-audience
-description: Buyer discovery — run the discover pass on the audience axis: who the people the product serves are (self-names observed with citations) and where they talk about their own situation in public. TRIGGER when the market thread needs its buyer groups and sources enumerated before any one is mined. DO NOT TRIGGER to extract quotes from one source (research-problem), to study a competitor's own pages including its review pages (research-competitor), or to draw the competitive set (discover-competitors).
+description: Buyer discovery. Run the discover pass on the audience axis: who the people the product serves are (self-names observed with citations) and where they talk about their own situation in public. Use when the market thread needs its buyer groups and sources enumerated before any one is mined.
 ---
 
 # Discover Audience

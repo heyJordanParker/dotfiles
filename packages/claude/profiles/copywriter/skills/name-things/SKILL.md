@@ -1,6 +1,6 @@
 ---
 name: name-things
-description: Name ONE thing the market will see — a mechanism, a system, a method, a product, an offer — as a set of tested name options for the owner's pick. TRIGGER when a mechanism, offer, or product needs its market-facing name. DO NOT TRIGGER to name code identifiers or files (naming), to find the piece's core idea (big-idea), or to build the offer itself (draft-offers).
+description: Name ONE thing the market will see, such as a mechanism, a system, a method, a product, or an offer, as a set of tested name options for the owner's pick. Use when a mechanism, offer, or product needs its market-facing name.
 ---
 
 # Name Things

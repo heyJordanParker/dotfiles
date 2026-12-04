@@ -1,6 +1,6 @@
 ---
 name: research
-description: Source-grounded external research for current library, API, framework, service, and vendor behavior. TRIGGER when the Task asks for current facts, docs, releases, compatibility, adoption, or external technical Decisions. DO NOT TRIGGER for in-codebase Architecture tracing; use /trace or the explorer agent.
+description: Research current library, API, framework, service, and vendor behavior from its sources. Use when the Task needs current facts, docs, releases, compatibility, or adoption outside this codebase.
 ---
 
 # Research

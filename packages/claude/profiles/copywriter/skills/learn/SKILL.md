@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Turn a session's owner input into system updates — classify each thing he said, then route only what earns persistence to its one home. TRIGGER before updating any skill, agent, or record from the owner's session input, or after a session rich in his feedback. DO NOT TRIGGER to write a known ruling to its home (record-decision), to file research knowledge (journal), or during the session's live work — classification is a persistence-time act, never a listening-time one.
+description: Turn a session's owner input into system updates. Classify each thing he said, then route only what earns persistence to its one home. Use before updating any skill, agent, or record from the owner's session input, or after a session rich in his feedback.
 ---
 
 # Learn from a session

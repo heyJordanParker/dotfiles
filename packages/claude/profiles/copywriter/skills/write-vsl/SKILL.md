@@ -1,6 +1,6 @@
 ---
 name: write-vsl
-description: Write a VSL — the spoken script behind a demo or video sales letter that carries a page's selling argument aloud and hands the viewer to the page's CTA. TRIGGER when a piece is a sales video script that sells one offer. DO NOT TRIGGER for a content video (YouTube, educational) that does not close an offer (write-video-script), the page the video sits on (write-sales-page), or an email or ad (write-emails, write-ads).
+description: Write a VSL, the spoken script behind a demo or video sales letter that carries a page's selling argument aloud and hands the viewer to the page's CTA. Use when a piece is a sales video script that sells one offer.
 ---
 
 # Write VSL

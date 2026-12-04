@@ -1,6 +1,6 @@
 ---
 name: discover-problems
-description: The problems axis of the broad pass — sweep a domain wide for the problems people voice, each in the speakers' own words with where it was voiced, one line per entry. TRIGGER when a thread needs the domain's voiced problems enumerated before any one is mined. DO NOT TRIGGER to mine one group's language deep (research-audience) or to find where a group talks (discover-audience).
+description: The problems axis of the broad pass. Sweep a domain wide for the problems people voice, each in the speakers' own words with where it was voiced, one line per entry. Use when a thread needs the domain's voiced problems enumerated before any one is mined.
 ---
 
 # Discover Problems

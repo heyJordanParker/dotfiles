@@ -1,6 +1,6 @@
 ---
 name: mechanism
-description: Find the most effective way to present the product's Process — the named Mechanism that makes the offer feel different from every other claim in the category. TRIGGER when a piece or offer needs its distinctive Mechanism named or sharpened. DO NOT TRIGGER to build the whole offer (draft-offers), to plan a piece (plan-copy), or to find the piece's core idea (big-idea).
+description: Find the most effective way to present the product's Process: the named Mechanism that makes the offer feel different from every other claim in the category. Use when a piece or offer needs its distinctive Mechanism named or sharpened.
 ---
 
 # Mechanism

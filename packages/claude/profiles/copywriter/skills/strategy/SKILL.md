@@ -1,6 +1,6 @@
 ---
 name: strategy
-description: Run the strategy phase for one project — re-derive its judged files from the research records, build the offer, mechanism, and big-idea options, recombine them into MULTIPLE rated strategies the owner picks among, and attack each for construction and reality. Produces the three plan files the writer executes against. TRIGGER when a project needs its strategy set before writing. DO NOT TRIGGER to gather the evidence it cites (market-research, product-research) or to write the copy (write).
+description: Run the strategy phase for one project. Re-derive its judged files from the research records, build the offer, mechanism, and big-idea options, recombine them into MULTIPLE rated strategies the owner picks among, and attack each for construction and reality. Produces the three plan files the writer executes against. Use when a project needs its strategy set before writing.
 ---
 
 # Strategy

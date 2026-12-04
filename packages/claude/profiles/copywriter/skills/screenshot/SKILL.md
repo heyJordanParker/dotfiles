@@ -1,6 +1,6 @@
 ---
 name: screenshot
-description: Capture a full-page screenshot of a web page through agent-browser, session closed in the same step. TRIGGER when a research or review step needs a page captured as an image — a competitor's landing page, a rendered design. DO NOT TRIGGER to read a page's text (browse) or to score a source (review-source).
+description: Capture a full-page screenshot of a web page through agent-browser, session closed in the same step. Use when a research or review step needs a page captured as an image, such as a competitor's landing page or a rendered design.
 ---
 
 # Screenshot

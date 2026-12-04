@@ -1,6 +1,6 @@
 ---
 name: write-story
-description: Write a narrative component — a founder origin, a customer story, a before-after, a case study told as a story — built only from captured evidence, delivered to the piece's writer. TRIGGER when a piece needs a story that carries the one belief shift, or a narrative proof block. DO NOT TRIGGER to write the surrounding page or email (the write-page and write-email skills), to find the idea the story carries (big-idea), or to check a claim in it (check-claims).
+description: Write a narrative component, such as a founder origin, a customer story, a before-after, or a case study told as a story, built only from captured evidence, delivered to the piece's writer. Use when a piece needs a story that carries the one belief shift, or a narrative proof block.
 ---
 
 # Write Story

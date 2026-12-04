@@ -1,6 +1,6 @@
 ---
 name: record-decision
-description: Write an owner ruling into the one home that owns it — his words verbatim, never restated. TRIGGER when the owner rules on a copy question and the ruling must persist, or when he states or corrects a business fact a flat fact file owns. DO NOT TRIGGER to record a within-job note (that lives with the deliverable).
+description: Write an owner ruling into the one home that owns it, in his words verbatim, never restated. Use when the owner rules on a copy question and the ruling must persist, or when he states or corrects a business fact a flat fact file owns.
 ---
 
 # Record a decision

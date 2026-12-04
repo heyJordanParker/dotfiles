@@ -1,6 +1,6 @@
 ---
 name: write
-description: Run the production phase for one project — draft each asset from its plan with the fitting write skill, drive it through the review loop to convergence, and hand version picks to the owner. Produces the finished copy. TRIGGER when a project's plan files are set and the copy is ready to be written. DO NOT TRIGGER to plan the piece's strategy (strategy) or to run one check in isolation (the check skills).
+description: Run the production phase for one project. Draft each asset from its plan with the fitting write skill, drive it through the review loop to convergence, and hand version picks to the owner. Produces the finished copy. Use when a project's plan files are set and the copy is ready to be written.
 ---
 
 # Write

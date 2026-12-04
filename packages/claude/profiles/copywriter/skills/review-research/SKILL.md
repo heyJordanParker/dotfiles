@@ -1,6 +1,6 @@
 ---
 name: review-research
-description: The research-phase review — read the assembled research against the research SOP and return a per-thread verdict of pass or return-for-re-execution with the named gap. TRIGGER when the chief closes the research phase and needs the assembled threads reviewed before the judged files are written. DO NOT TRIGGER to rate the records into judged files (judge-research) or to attack whether the claimed market exists (check-reality).
+description: The research-phase review. Read the assembled research against the research SOP and return a per-thread verdict of pass or return-for-re-execution with the named gap. Use when the chief closes the research phase and needs the assembled threads reviewed before the judged files are written.
 ---
 
 # Review Research

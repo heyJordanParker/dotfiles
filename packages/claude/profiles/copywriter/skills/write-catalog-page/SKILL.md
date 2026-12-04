@@ -1,6 +1,6 @@
 ---
 name: write-catalog-page
-description: Write a catalog page — a page that lists several offers, products, or pages and routes each reader to the right one, rather than closing a single thing. Titles first, then the sections. TRIGGER when a page's job is to present a set and route (a home at the root domain that catalogs offers, a browse page over several product lines). DO NOT TRIGGER for a page that closes one paid offer (write-sales-page) or trades for an email (write-optin-page). HOME is a field, not a skill: whichever page type lives at the root domain is written by its matching skill.
+description: Write a catalog page, a page that lists several offers, products, or pages and routes each reader to the right one, rather than closing a single thing. Titles first, then the sections. Use when a page's job is to present a set and route (a home at the root domain that catalogs offers, a browse page over several product lines).
 ---
 
 # Write Catalog Page

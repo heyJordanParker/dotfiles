@@ -1,6 +1,6 @@
 ---
 name: build
-description: The build mode's contract — the Agent does every edit and run itself, with no Subagents, deep full-file reads, and research before acting. TRIGGER when the session enters build mode, on the /build command, and when build mode is re-injected after compaction. DO NOT TRIGGER for orchestrate mode, where Subagents do the work (that is /orchestrate).
+description: The build mode's contract. The Agent does every edit and run itself, with no Subagents. Use when the session enters build mode.
 ---
 
 # Build

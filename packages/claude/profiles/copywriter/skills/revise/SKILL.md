@@ -1,6 +1,6 @@
 ---
 name: revise
-description: The writer's own draft loop — draft from the plan, fold findings to locally clean, then answer a review round's blocking findings; a rejected draft is never a seed. TRIGGER when a writer folds findings into their draft, in the local production loop before review or on a review round's blocking findings. DO NOT TRIGGER to run the checks that produce findings (review) or to judge a finished piece (the check skills).
+description: The writer's own draft loop. Draft from the plan, fold findings to locally clean, then answer a review round's blocking findings; a rejected draft is never a seed. Use when a writer folds findings into their draft, in the local production loop before review or on a review round's blocking findings.
 ---
 
 # Revise

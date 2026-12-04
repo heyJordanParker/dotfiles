@@ -1,6 +1,6 @@
 ---
 name: plan-copy
-description: Run the strategy stage for one project — re-derive the project's own judged buyers, problems, and statistics from the original research records, build multiple high-level strategies the owner picks among, fan the options inside the picked strategy, then write the three plan files (Reader.md, Brief.md, Proof.md) the writer executes against. TRIGGER when a project needs its strategy set before writing, or when a level needs its commissioning workspace-root Brief.md written before researchers run. DO NOT TRIGGER to gather the evidence a plan cites (the research skills), to build offer options (draft-offers), or to write the copy (the write skills).
+description: Run the strategy stage for one project. Re-derive the project's own judged buyers, problems, and statistics from the original research records, build multiple high-level strategies the owner picks among, fan the options inside the picked strategy, then write the three plan files (Reader.md, Brief.md, Proof.md) the writer executes against. Use when a project needs its strategy set before writing, or when a level needs its commissioning workspace-root Brief.md written before researchers run.
 ---
 
 # Plan Copy

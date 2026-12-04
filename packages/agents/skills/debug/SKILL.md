@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Find and fix the root cause of a bug, a failing test, or unexpected behavior. TRIGGER when something is broken, a test fails, or behavior differs from what the User expects, before you propose or write any fix.
+description: Find and fix the root cause of a bug, a failing test, or unexpected behavior. Use when something is broken, a test fails, or behavior differs from what the User expects, before you propose or write any fix.
 ---
 
 # Debug

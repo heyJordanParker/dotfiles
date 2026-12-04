@@ -1,6 +1,6 @@
 ---
 name: review-copy
-description: Run a review round on a deliverable — dispatch the applicable checks in parallel, collect findings, and drive the iteration to clean. TRIGGER when a draft or a set is ready for its checks, or when the chief runs a review round. DO NOT TRIGGER to run one check in isolation (the individual check skills) or to apply findings to a draft (revise).
+description: Run a review round on a deliverable. Dispatch the applicable checks in parallel, collect findings, and drive the iteration to clean. Use when a draft or a set is ready for its checks, or when the chief runs a review round.
 ---
 
 # Review Copy

@@ -1,6 +1,6 @@
 ---
 name: check-claims
-description: Trace every claim in a piece to a research record or a product fact — proof presence lives here. Unsourced claims are listed, never shipped, never auto-killed; they escalate to the chief. TRIGGER when fact-checking a draft, verifying claims and proof, or when the Fact Checker loads it for the check-the-claims stage. DO NOT TRIGGER for whether the reader believes the claim (buyer-review), for the CTA path (cro-review), or for genericness (check-ai-writing).
+description: Trace every claim in a piece to a research record or a product fact. Proof presence lives here. Unsourced claims are listed, never shipped, never auto-killed; they escalate to the chief. Use when fact-checking a draft, verifying claims and proof, or when the Fact Checker loads it for the check-the-claims stage.
 ---
 
 # Check the claims

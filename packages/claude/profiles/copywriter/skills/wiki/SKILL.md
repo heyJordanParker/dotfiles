@@ -1,6 +1,6 @@
 ---
 name: wiki
-description: Use the knowledge wiki — find its root, search before reading, read a topic and its Claude.md, reference material by relative path, re-index after writing. TRIGGER whenever a task needs something the wiki might hold, or writes anything into it. DO NOT TRIGGER to file a session's loose captures (that is journal) or to consolidate topics (that is dream).
+description: Use the knowledge wiki. Find its root, search before reading, read a topic and its Claude.md, reference material by relative path, re-index after writing. Use whenever a task needs something the wiki might hold, or writes anything into it.
 ---
 
 # Wiki

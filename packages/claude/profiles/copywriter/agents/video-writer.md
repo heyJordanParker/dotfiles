@@ -1,9 +1,8 @@
 ---
 name: video-writer
 description: |
-  Use to write video scripts that are content, not sales — YouTube and explainer scripts that teach
-  or tell rather than pitch. Returns the script from the brief and evidence. Does not research.
-  DO NOT TRIGGER for video sales letters; use ads-writer.
+  Writes content video scripts, the YouTube and explainer scripts that teach or tell rather than
+  pitch, from the brief and evidence. Use when a piece is a content video script.
 color: yellow
 model: opus
 effort: high

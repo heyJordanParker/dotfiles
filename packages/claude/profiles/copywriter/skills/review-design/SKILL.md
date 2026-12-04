@@ -1,6 +1,6 @@
 ---
 name: review-design
-description: Review the built design against the plan's argument — hierarchy matches, and nothing hides or fights the copy. Owns rendered action visibility. TRIGGER when a rendered design exists and needs checking against the copy's argument, or when the Designer loads it for the check-the-design stage. DO NOT TRIGGER for the copy's own section order (check-structure) or the CTA logic in the copy (cro-review).
+description: Review the built design against the plan's argument: hierarchy matches, and nothing hides or fights the copy. Owns rendered action visibility. Use when a rendered design exists and needs checking against the copy's argument, or when the Designer loads it for the check-the-design stage.
 ---
 
 # Check the design

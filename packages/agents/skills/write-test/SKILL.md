@@ -1,6 +1,6 @@
 ---
 name: write-test
-description: Write one test that states a Capability the app has and goes red when the app stops doing it: real types in the starting state, the call the app makes, an expected value written by hand. TRIGGER before writing or editing a test. DO NOT TRIGGER to decide which tests a change needs; use /plan-tests.
+description: Write one test that states a Capability the app has and goes red when the app stops doing it: real types in the starting state, the call the app makes, an expected value written by hand. Use before writing or editing a test.
 ---
 
 # Write Test

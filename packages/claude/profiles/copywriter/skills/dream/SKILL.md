@@ -1,6 +1,6 @@
 ---
 name: dream
-description: Consolidate the knowledge wiki — revisit journaled topics, fold repeated findings into each topic's Claude.md, surface contradictions, keep cross-links true. TRIGGER on a scheduled pass or when a topic tree has grown messy or redundant. DO NOT TRIGGER to file fresh session material (that is journal), or to gather new research.
+description: Consolidate the knowledge wiki: revisit journaled topics, fold repeated findings into each topic's Claude.md, surface contradictions, keep cross-links true. Use on a scheduled pass or when a topic tree has grown messy or redundant.
 ---
 
 # Dream

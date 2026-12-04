@@ -46,7 +46,7 @@ Template:
   ```markdown
   ---
   name: skill-directory-name
-  description: The Problem this Skill solves and what it delivers. TRIGGER when Users say the real phrases. DO NOT TRIGGER when the adjacent case applies; use other-skill.
+  description: What the Skill does. Use when the moment comes, or the Architect says the real phrases.
   ---
 
   # Skill Name
@@ -73,7 +73,7 @@ Example:
   ```markdown
   ---
   name: cc
-  description: Write and fix Claude Code Prompts — skills, agents, commands, hooks, rules files, Claude.md, and plugin distribution. TRIGGER when the task says "cc" or asks to build, edit, test, or share a Skill. DO NOT TRIGGER to name code identifiers; use /naming.
+  description: Write and fix Claude Code Prompts. Use when building or editing a Skill, agent, Hook, command, rules file, or Claude.md.
   ---
 
   # Claude Code
@@ -94,22 +94,16 @@ blank Rule slot filled for symmetry.
 
 ## 4. Write the description
 
-The description is what an Agent reads to decide whether to call this Skill.
+The description is what an Agent reads to decide whether to call this Skill. It copies Anthropic's Skill authoring guide: what the Skill does, then when to use it.
 
 Template:
-  description: <the Problem this Skill solves>. TRIGGER <the phrases and the moment>. DO NOT TRIGGER <the adjacent case>; use /other-skill.
+  description: <What the Skill does>. Use when <the moment, and the words the Architect says>.
 
-### Write the Problem the Skill solves, plus why to call it when the Problem alone does not show that
-Those two are everything the description carries. The Process stays in the body, which the Agent
-reads after it calls the Skill.
-Example: `description: Write and fix Claude Code Prompts. TRIGGER when the task says "cc" or asks to build a Skill. DO NOT TRIGGER to name code identifiers; use /naming.`
+### Write what the Skill does and when to use it, and nothing else
+The Process stays in the body, which the Agent reads after it calls the Skill.
+Example: `description: Write and fix Claude Code Prompts. Use when building or editing a Skill, agent, Hook, command, rules file, or Claude.md.`
 Never: `description: Audit a merge: each side's commits become claims, and each claim is verified in the merged code.`
-
-### Write TRIGGER with the phrases Users actually say
 Never: `description: Use this when needed.`
-
-### Write DO NOT TRIGGER with the adjacent case and the Skill that fires instead
-The adjacent case is the one an Agent genuinely confuses with this Skill, not every neighbour.
 
 ### Never leave the description empty
 An empty description puts the whole Skill body in the listing, in front of every Agent for the

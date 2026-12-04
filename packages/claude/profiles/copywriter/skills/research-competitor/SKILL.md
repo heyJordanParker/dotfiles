@@ -1,6 +1,6 @@
 ---
 name: research-competitor
-description: Orchestrate one competitor's research thread — dispatch single-task agents to capture its landing page, its user reviews, the problems it solves, the market it serves, and its offer, all from its own surfaces — into the competitor thread. TRIGGER when one named competitor needs its thread researched. DO NOT TRIGGER to draw the competitive set (discover-competitors), to mine where buyers talk (discover-audience), to research one problem (research-problem), or to pull ads (research-meta-ads, research-google-ads, research-tiktok-ads).
+description: Orchestrate one competitor's research thread. Dispatch single-task agents to capture its landing page, its user reviews, the problems it solves, the market it serves, and its offer, all from its own surfaces, into the competitor thread. Use when one named competitor needs its thread researched.
 ---
 
 # Research Competitor

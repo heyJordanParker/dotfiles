@@ -1,6 +1,6 @@
 ---
 name: journal
-description: File a session's loose material into the knowledge wiki — each capture into its owning topic folder, the topic's Claude.md kept current. TRIGGER after a session hands you loose captures (notes, clippings, findings, screenshots) that need a home in the wiki. DO NOT TRIGGER to gather new research, or to consolidate the wiki itself (that is dream).
+description: File a session's loose material into the knowledge wiki, each capture into its owning topic folder, the topic's Claude.md kept current. Use after a session hands you loose captures (notes, clippings, findings, screenshots) that need a home in the wiki.
 ---
 
 # Journal

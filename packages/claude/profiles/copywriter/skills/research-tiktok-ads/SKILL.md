@@ -1,6 +1,6 @@
 ---
 name: research-tiktok-ads
-description: Run the research pass on one competitor's TikTok paid creative — its ads from the TikTok Commercial Content Library, literal quoted hooks and claims with run dates — into the competitor thread. TRIGGER when a job needs a competitor's TikTok ads captured. DO NOT TRIGGER for Meta ads (research-meta-ads), Google ads (research-google-ads), or a competitor's own site pages (research-competitor).
+description: Run the research pass on one competitor's TikTok paid creative, its ads from the TikTok Commercial Content Library with literal quoted hooks and claims and their run dates, into the competitor thread. Use when a job needs a competitor's TikTok ads captured.
 ---
 
 # Research TikTok Ads

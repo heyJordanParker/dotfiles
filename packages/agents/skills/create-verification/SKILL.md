@@ -1,6 +1,6 @@
 ---
 name: create-verification
-description: Write a repository its own verification Skill at `.claude/skills/verify/`, which launches the app, drives it the way a User does, and captures Evidence, or bring an existing one back in line with the code. TRIGGER on /create-verification, "make a verification skill for this repo", and when a repository has no scripted way to prove its UI, CLI, or service behavior.
+description: Write a repository its own verification Skill at `.claude/skills/verify/`, which launches the app, drives it the way a User does, and captures Evidence, or bring an existing one back in line with the code. Use when a repository has no `.claude/skills/verify/`, or its verify Skill no longer matches the app.
 ---
 
 # Create verification

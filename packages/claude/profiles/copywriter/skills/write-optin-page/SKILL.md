@@ -1,6 +1,6 @@
 ---
 name: write-optin-page
-description: Write an opt-in page — a page that sells the opt-in itself, trading one specific free thing for an email and doing nothing else. Titles first, then the sections. TRIGGER when a page's job is to grow a list by trading for a lead magnet. DO NOT TRIGGER for a page that closes a paid offer (write-sales-page), a page that lists several offers or pages (write-catalog-page), or a standalone headline or lead (write-headlines, write-leads).
+description: Write an opt-in page, a page that sells the opt-in itself, trading one specific free thing for an email and doing nothing else. Titles first, then the sections. Use when a page's job is to grow a list by trading for a lead magnet.
 ---
 
 # Write Opt-in Page

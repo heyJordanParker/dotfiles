@@ -1,6 +1,6 @@
 ---
 name: architecture
-description: TRIGGER when presenting Architectural options, Architecting systems, or discussing tradeoffs. Append to any Prompt.
+description: Present Architectural options with their tradeoffs, and break each one before it ships. Use when presenting Architectural options, designing a system, or discussing tradeoffs.
 ---
 
 # Architecture

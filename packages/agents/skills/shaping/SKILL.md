@@ -1,6 +1,6 @@
 ---
 name: shaping
-description: Collaborative Shaping with the Architect: capture requirements, boundaries, shapes, fit checks, research unknown mechanics, and transition to Modeling then Slicing. TRIGGER when the Architect asks to shape, scope, compare approaches, or turn a rough idea into a modeled change.
+description: Collaborative Shaping with the Architect: capture requirements, boundaries, shapes, fit checks, research unknown mechanics, and transition to Modeling then Slicing. Use when the Architect asks to shape, scope, compare approaches, or turn a rough idea into a modeled change.
 ---
 
 # Shaping

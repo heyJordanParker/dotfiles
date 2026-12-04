@@ -1,6 +1,6 @@
 ---
 name: cc
-description: Write and fix Claude Code Prompts — skills, agents, commands, hooks, rules files, Claude.md, and plugin distribution. TRIGGER when the task says "cc"/"claude code"/"claude-code", or asks to build, edit, test, or share a skill/agent/hook/command, tune a description's triggering, write or prune a Claude.md, or cut prompt bloat. DO NOT TRIGGER to name a Claude.md's identifiers (that is /naming) or to record domain vocabulary (that is /domain-design).
+description: Write and fix Claude Code Prompts. Use when building, editing, or cutting a Skill, agent, Hook, command, rules file, Claude.md, or plugin, or when the Architect says "cc".
 ---
 
 # Claude Code

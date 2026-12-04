@@ -1,6 +1,6 @@
 ---
 name: copywriting
-description: The shared direct-response craft model — the awareness/sophistication axes, message-to-market match, persuasion structures, proof and cognitive levers, the offer-and-position frame, and the fascination — that the planning and writing skills draw on. TRIGGER when a decision needs the craft model behind it: which awareness stage the reader is in, how worn the market's claims are, which persuasion structure carries an idea, which proof or lever fits, or why a benefit bullet pulls. DO NOT TRIGGER to build a piece's plan (plan-copy), find its idea (big-idea), write an asset (the write-* skills), or check a draft (the check-* skills).
+description: The shared direct-response craft model that the planning and writing skills draw on: the awareness and sophistication axes, message-to-market match, persuasion structures, proof and cognitive levers, the offer-and-position frame, and the fascination. Use when a decision needs the craft model behind it: which awareness stage the reader is in, how worn the market's claims are, which persuasion structure carries an idea, which proof or lever fits, or why a benefit bullet pulls.
 ---
 
 # Copywriting

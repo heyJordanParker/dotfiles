@@ -1,6 +1,6 @@
 ---
 name: product-research
-description: Run the product-research phase for one workspace — mine the product's own artifacts into the three copy-shaped files a writer uses, on a channel isolated from market research. TRIGGER when the owner cannot supply the product facts and a workspace needs them before strategy or writing. DO NOT TRIGGER to research the market and its buyers (market-research) or to interview the owner for stated facts (setup).
+description: Run the product-research phase for one workspace. Mine the product's own artifacts into the three copy-shaped files a writer uses, on a channel isolated from market research. Use when the owner cannot supply the product facts and a workspace needs them before strategy or writing.
 ---
 
 # Product Research

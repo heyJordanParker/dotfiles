@@ -1,6 +1,6 @@
 ---
 name: curate-research
-description: After a research thread completes, lift its durable knowledge into the wiki as readable prose. Read only that thread's research folder, select the lasting facts about a company, a market, a person, or a source, write them into the owning wiki topics, and report what was filed and what was left transient. TRIGGER when a finished research thread's findings should reach the wiki. DO NOT TRIGGER to file a session's loose captures with their grades and dates (that is journal), to consolidate topics (that is dream), or to gather new research (the research skills).
+description: After a research thread completes, lift its durable knowledge into the wiki as readable prose. Read only that thread's research folder, select the lasting facts about a company, a market, a person, or a source, write them into the owning wiki topics, and report what was filed and what was left transient. Use when a finished research thread's findings should reach the wiki.
 ---
 
 # Curate Research

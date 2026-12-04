@@ -1,6 +1,6 @@
 ---
 name: plan-tests
-description: List the tests a change needs before any code is written, one per Capability the app must have once it lands, each with its expected result. TRIGGER from /tdd, or when the Architect asks which tests a change needs. DO NOT TRIGGER to write a test; use /write-test.
+description: List the tests a change needs before any code is written, one per Capability the app must have once it lands, each with its expected result. Use from /tdd, and when deciding which tests a change needs.
 ---
 
 # Plan Tests

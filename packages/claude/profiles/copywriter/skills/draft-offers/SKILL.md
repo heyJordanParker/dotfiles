@@ -1,6 +1,6 @@
 ---
 name: draft-offers
-description: Build offer OPTIONS — the pure invitation to buy: outcome, deliverables, exchange, risk reversal, proof burden — from the buyer's problems and evidence, drawing on product facts as the material, as proposals for the owner to pick. TRIGGER when a job touches the offer and needs options built. DO NOT TRIGGER to write copy for a settled offer (the write skills), to plan a piece's strategy (plan-copy), or to name the product's Process (mechanism).
+description: Build offer OPTIONS, the pure invitation to buy with its outcome, deliverables, exchange, risk reversal, and proof burden, from the buyer's problems and evidence, drawing on product facts as the material, as proposals for the owner to pick. Use when a job touches the offer and needs options built.
 ---
 
 # Draft Offers

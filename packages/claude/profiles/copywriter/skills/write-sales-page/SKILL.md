@@ -1,6 +1,6 @@
 ---
 name: write-sales-page
-description: Write a sales page — one long-scroll page that sells ONE thing. Titles first (the full title chain designed before any body), then the sections under it. TRIGGER when a page's job is to close one offer in a single scroll. DO NOT TRIGGER for a page that trades for an email (write-optin-page), a page that lists several offers or pages (write-catalog-page), the spoken script behind a demo (write-vsl), or a standalone headline or lead (write-headlines, write-leads).
+description: Write a sales page, one long-scroll page that sells ONE thing. Titles first (the full title chain designed before any body), then the sections under it. Use when a page's job is to close one offer in a single scroll.
 ---
 
 # Write Sales Page

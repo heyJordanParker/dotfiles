@@ -1,6 +1,6 @@
 ---
 name: discover-market
-description: The market axis of the broad pass — sweep a domain wide for its visible structure: the segments, the ways money moves in the category, how people buy, and the observable sizes and spend, one line per entry with where it was observed. TRIGGER when a thread needs the domain's market structure enumerated before any one part is mined. DO NOT TRIGGER to mine one part deep (research-market), to enumerate the problems people voice (discover-problems), or to draw the competitive set (discover-competitors).
+description: The market axis of the broad pass. Sweep a domain wide for its visible structure: the segments, the ways money moves in the category, how people buy, and the observable sizes and spend, one line per entry with where it was observed. Use when a thread needs the domain's market structure enumerated before any one part is mined.
 ---
 
 # Discover Market

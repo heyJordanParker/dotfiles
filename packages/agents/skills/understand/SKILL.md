@@ -1,6 +1,6 @@
 ---
 name: understand
-description: Deep research of the systems behind a change. Name the systems, show the architecture, read the git history for intent, trace the code, attack the understanding, and report in a layered file another Agent can act on coherently. TRIGGER when a change lands in a system the Agent has not mapped, when the Architect says "understand the system first", "research the architecture", "deep research", or "how did this come to be", and when a dispatch brief asks for system research. DO NOT TRIGGER for external library or vendor research (that is /research), or for one symbol or file lookup (that is /trace).
+description: Deep research of the systems behind a change. Name the systems, show the architecture, read the git history for intent, trace the code, attack the understanding, and report in a layered file another Agent can act on coherently. Use when a change lands in a system you have not mapped, or the Architect asks how a system works or came to be.
 ---
 
 # Understand

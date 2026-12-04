@@ -1,6 +1,6 @@
 ---
 name: write-headlines
-description: Write the headline unit — the hero headline, a standalone headline, its subhead, and its CTA line — matched to the reader's awareness stage. TRIGGER when the headline unit of a page, ad, section, or email is needed as a unit, or when a gate found a headline failure. DO NOT TRIGGER for the line right after the headline (write-hooks), the opening passage that earns the read (write-leads), a page's section-title chain (the page skills own their titles), or finding the idea underneath (big-idea).
+description: Write the headline unit, meaning the hero headline, a standalone headline, its subhead, and its CTA line, matched to the reader's awareness stage. Use when the headline unit of a page, ad, section, or email is needed as a unit, or when a gate found a headline failure.
 ---
 
 # Write Headlines

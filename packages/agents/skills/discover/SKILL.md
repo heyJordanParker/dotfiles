@@ -1,6 +1,6 @@
 ---
 name: discover
-description: Find every option that solves a Problem, so the one you propose is the best one and not the first one you thought of. TRIGGER before every Architecture Decision, and on "options", "approaches", "what are the ways", "how could we". DO NOT TRIGGER to score options already found; use /rank.
+description: Find every option that solves a Problem, so the one you propose is the best one and not the first one you thought of. Use before an Architecture Decision the system's Precedent leaves open.
 ---
 
 # Discover

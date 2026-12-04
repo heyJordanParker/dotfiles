@@ -56,7 +56,7 @@ The agent `.md` parser ignores `fallbackModel` in frontmatter (v2.1.195). Set fa
 
 ### Use `description` as the complete trigger
 The frontmatter description is the only trigger surface. The body explains the Frame and Principles after the agent is already selected.
-Example: `description: Use for read-only external research with sources. DO NOT TRIGGER for in-codebase tracing; use explorer.`
+Example: `description: Researches library docs, APIs, and vendor behavior with sources. Use for read-only external research.`
 Never: a trigger section in the body.
 
 Template:
@@ -64,8 +64,7 @@ Template:
   ---
   name: <agent-name>
   description: |
-    Use when <the Task and trigger phrases>.
-    DO NOT TRIGGER for <adjacent Task>; use <other Skill or agent>.
+    <What the agent does>. Use when <the Task and the words the Architect says>.
   color: <terminal color>
   model: inherit
   tools: Read, Grep, Glob, Bash
@@ -85,8 +84,8 @@ Example:
   ---
   name: researcher
   description: |
-    Use for external research with sources — library docs, APIs, framework references, web lookups,
-    and vendor specs. DO NOT TRIGGER for in-codebase Architecture tracing; use explorer.
+    Researches library docs, APIs, framework references, and vendor specs with sources. Use for
+    external research.
   color: green
   model: opus
   tools: Read, Grep, Glob, Bash, WebFetch, WebSearch

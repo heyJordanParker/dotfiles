@@ -1,6 +1,6 @@
 ---
 name: critical-path
-description: Process for changes with a large blast radius, and for actions that reach outside the repository. TRIGGER before editing a file whose facts show `imported_by` of 20 or more or a `complexity_rank` of `critical`, and before any push, pull-request operation, deploy, production or shared-infrastructure change, or third-party upload.
+description: Measure the blast radius of a risky change, and wait for the Architect before actions outside the repository. Use before editing a file whose facts show `imported_by` of 20 or more or a `complexity_rank` of `critical`, and before any push, pull-request operation, deploy, production or shared-infrastructure change, or third-party upload.
 ---
 
 # Critical Path

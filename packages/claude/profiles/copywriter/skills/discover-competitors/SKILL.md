@@ -1,6 +1,6 @@
 ---
 name: discover-competitors
-description: Competitor discovery — run the discover pass on the competitor axis: everyone competing for this buyer's money, drawn two ways (same-problem and same-audience). TRIGGER when the competitor thread needs its set enumerated before any one is studied. DO NOT TRIGGER to study one competitor's own surfaces (research-competitor), to find where buyers talk (discover-audience), or to pull a competitor's ads (research-meta-ads, research-google-ads, research-tiktok-ads).
+description: Competitor discovery. Run the discover pass on the competitor axis: everyone competing for this buyer's money, drawn two ways (same-problem and same-audience). Use when the competitor thread needs its set enumerated before any one is studied.
 ---
 
 # Discover Competitors

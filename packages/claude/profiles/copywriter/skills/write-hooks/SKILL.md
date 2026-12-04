@@ -1,6 +1,6 @@
 ---
 name: write-hooks
-description: Write the hook — the line right after the headline that wins the read (the first line of body, the second line of an ad, the opening sentence of an email). TRIGGER when the headline is set and the line that pays it off is needed, or when a gate found a hook failure. DO NOT TRIGGER for the headline itself (write-headlines), the longer opening passage that earns the whole read (write-leads), or a section-title chain (the page skills own their titles).
+description: Write the hook, the line right after the headline that wins the read (the first line of body, the second line of an ad, the opening sentence of an email). Use when the headline is set and the line that pays it off is needed, or when a gate found a hook failure.
 ---
 
 # Write Hooks

@@ -1,6 +1,6 @@
 ---
 name: extract
-description: Pull the problem quotes and on-subject facts out of ONE cached page against a named subject — verbatim quotes where a real person voices a problem, plus the concrete facts, praise and features skipped. TRIGGER when the assistant is handed one page to extract. DO NOT TRIGGER to enumerate a field (discover), to mine a whole thread (research), to rate what a page shows (judge-research), or to fetch a page (browse).
+description: Pull the problem quotes and on-subject facts out of ONE cached page against a named subject: verbatim quotes where a real person voices a problem, plus the concrete facts, praise and features skipped. Use when the assistant is handed one page to extract.
 ---
 
 # Extract

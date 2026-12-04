@@ -1,6 +1,6 @@
 ---
 name: buyer-review
-description: Read the piece AS the product's owner-approved buyer — believable, valuable, would they pay. Belief lives here. TRIGGER when a draft needs the buyer's reaction, a believability read, or when the Buyer Reviewer loads it for the review-as-a-buyer stage. DO NOT TRIGGER for whether a claim is technically backed (check-claims), the CTA path (cro-review), or line quality (edit-sentences).
+description: Read the piece AS the product's owner-approved buyer: believable, valuable, would they pay. Belief lives here. Use when a draft needs the buyer's reaction, a believability read, or when the Buyer Reviewer loads it for the review-as-a-buyer stage.
 ---
 
 # Review as a buyer

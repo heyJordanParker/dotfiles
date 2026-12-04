@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Implement an approved change one Capability at a time, each test written and watched failing before the code that makes it pass. TRIGGER when the Architect says "tdd" or hands over an approved change to implement with tests. DO NOT TRIGGER to write or fix a test with no implementation to follow; use /write-test.
+description: Implement an approved change one Capability at a time, each test written and watched failing before the code that makes it pass. Use when the Architect says "tdd", or hands over an approved change to implement with tests.
 ---
 
 # TDD

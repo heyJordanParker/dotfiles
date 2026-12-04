@@ -1,6 +1,6 @@
 ---
 name: ideate
-description: Fan wide takes on ONE thing — an offer, a Mechanism, a big idea, a hero, an angle, a name — then refute, iterate, and return 3–5 survivors that stood criticism for the owner's pick. The shared idea process every option set runs. TRIGGER when one decision point wants a set of real options instead of a single guess. DO NOT TRIGGER to write a full piece (the write skills) or to grade a draft (the check skills).
+description: Fan wide takes on ONE thing, such as an offer, a Mechanism, a big idea, a hero, an angle, or a name, then refute, iterate, and return 3–5 survivors that stood criticism for the owner's pick. The shared idea process every option set runs. Use when one decision point wants a set of real options instead of a single guess.
 ---
 
 # Ideate

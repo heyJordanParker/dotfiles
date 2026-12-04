@@ -1,6 +1,6 @@
 ---
 name: judge-research
-description: Turn a completed research phase into the four judged root files — read the research records and write Buyers.md, Competitors.md, Problems.md, and Statistics.md, each entry a 1-to-100 rating with its arithmetic, reasoning, and record citations. TRIGGER when research records are ready to be rated into the workspace's judged root files, or when the chief dispatches the judging step. DO NOT TRIGGER to re-derive a project's own judged files from those records (plan-copy) or to gather the evidence itself (the research skills).
+description: Turn a completed research phase into the four judged root files. Read the research records and write Buyers.md, Competitors.md, Problems.md, and Statistics.md, each entry a 1-to-100 rating with its arithmetic, reasoning, and record citations. Use when research records are ready to be rated into the workspace's judged root files, or when the chief dispatches the judging step.
 ---
 
 # Judge Research

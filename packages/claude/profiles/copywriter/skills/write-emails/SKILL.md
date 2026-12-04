@@ -1,6 +1,6 @@
 ---
 name: write-emails
-description: Write email — the subject, preheader, first line, body, and P.S., one job and one CTA per email. Loads one reference for the email's kind. TRIGGER when a piece is an email (a single broadcast, a lifecycle sequence, or a launch sequence). DO NOT TRIGGER for a page (the write-page skills), a paid ad (write-ads), an organic feed post (write-social-posts), or the standalone opening line of another piece (write-hooks, write-leads).
+description: Write email: the subject, preheader, first line, body, and P.S., one job and one CTA per email. Loads one reference for the email's kind. Use when a piece is an email (a single broadcast, a lifecycle sequence, or a launch sequence).
 ---
 
 # Write Emails

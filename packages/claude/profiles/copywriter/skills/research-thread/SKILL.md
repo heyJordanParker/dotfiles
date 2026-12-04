@@ -1,6 +1,6 @@
 ---
 name: research-thread
-description: Orchestrate ONE research thread end to end — take the dispatched kind (discover or research) and subject, run the axis's pass with one assistant per search or page, file the results, and close under review. TRIGGER when the researcher is handed one thread to run. DO NOT TRIGGER to sweep one field yourself (discover), to mine one entry yourself (research), to extract one page (extract), or to run a whole phase (market-research).
+description: Orchestrate ONE research thread end to end. Take the dispatched kind (discover or research) and subject, run the axis's pass with one assistant per search or page, file the results, and close under review. Use when the researcher is handed one thread to run.
 ---
 
 # Research Thread

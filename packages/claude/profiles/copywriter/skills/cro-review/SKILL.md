@@ -1,6 +1,6 @@
 ---
 name: cro-review
-description: Audit the action path — CTA presence, position, and size, competing actions, form friction, and ad-to-page continuity. TRIGGER when checking whether a piece drives one clear action, or when the Conversion Reviewer loads it for the check-calls-to-action-and-friction stage. DO NOT TRIGGER for whether the buyer believes the copy (buyer-review), the section order (check-structure), or whether the rendered design hides the copy (review-design).
+description: Audit the action path: CTA presence, position, and size, competing actions, form friction, and ad-to-page continuity. Use when checking whether a piece drives one clear action, or when the Conversion Reviewer loads it for the check-calls-to-action-and-friction stage.
 ---
 
 # Check calls to action and friction

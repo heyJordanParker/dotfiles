@@ -1,6 +1,6 @@
 ---
 name: modeling
-description: Transform Shaping output into a concrete Modeling artifact — database schema, User experience, and Architecture. TRIGGER between Shaping and Slicing, or when the Architect asks to model an existing system before Execution.
+description: Turn Shaping output into a Modeling artifact with the database schema, the User experience, and the Architecture. Use between Shaping and Slicing, or when the Architect asks to model an existing system before Execution.
 ---
 
 # Modeling

@@ -1,6 +1,6 @@
 ---
 name: naming
-description: Name a code identifier, or review the names code already has — variable, function, class, file, folder, database column, route, CSS class, enum case, attribute. TRIGGER when introducing or changing an identifier, on /naming, "rename", "what should I call", "naming ideas", or "review the naming". DO NOT TRIGGER when editing a body that introduces no identifier, when restructuring code (that is Architecture), or when writing UI copy for end Users.
+description: Name a code identifier so it matches the names around it. Use when introducing or renaming a variable, function, class, file, folder, database column, route, CSS class, enum case, or attribute.
 ---
 
 # Naming

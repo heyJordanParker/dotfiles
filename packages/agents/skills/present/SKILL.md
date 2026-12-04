@@ -1,6 +1,6 @@
 ---
 name: present
-description: Structure every reply that holds a Proposal, a report, or an Architecture discussion, so the Architect understands it by scanning its headings, first sentences, drawings, and callouts. TRIGGER on those replies and on /present. DO NOT TRIGGER for drawing one diagram, which is /show-me's job.
+description: Structure every reply that holds a Proposal, a report, or an Architecture discussion, so the Architect understands it by scanning its headings, first sentences, drawings, and callouts. Use when writing one of those replies.
 ---
 
 # Present
