@@ -19,7 +19,8 @@ Invoked as `/talents:<name>`:
 - **build**: build mode, where the agent does every edit and run itself, with no subagents
 - **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and Claude.md
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
-- **critical-path**: measure the blast radius of a risky change and verify what depends on it
+- **create-verification**: write a repository its own verify Skill, which launches the app and drives each Critical Path
+- **critical-path**: measure the blast radius of a risky change, and wait for the Architect only on actions outside the repository
 - **debug**: systematic debugging that traces the root cause before any fix
 - **design**: UI components, styling, CSS architecture, and interaction decisions
 - **discover**: find every option that solves a problem before proposing one
@@ -33,18 +34,14 @@ Invoked as `/talents:<name>`:
 - **pragmatic-engineering**: keep engineering boring and complete
 - **present**: present proposals and findings so the reader can act on them
 - **propose**: the contract for proposing turns, with researched Solutions and their code, ordered by dependency
-- **prove**: produce the Evidence that work is done before claiming it is
+- **prove**: prove work is done by running it the way the User does, and write the Evidence
 - **rank**: score a set of options and order them
-- **regressions**: map a diff to the Capabilities it affects and report any it breaks
 - **research**: source-grounded research of current library, API, framework, and vendor behavior
-- **review**: review the changeset with parallel reviewers and iterate until nothing breaking remains
 - **shaping**: shape a rough idea into requirements, boundaries, and solution options
 - **show-me**: draw every code change as a diff, an annotated file tree, or a diagram
 - **slicing**: break a modeled change into vertical slices with acceptance criteria
 - **tdd**: implement an approved change one Capability at a time, test first
-- **triage**: turn reviewer findings into one graded report and act on the gate
 - **understand**: deep research of the systems behind a change, written up for another agent
-- **user-testing**: trace real user flows through code changes and find the gaps
 - **write-test**: write one test that goes red when the app loses a Capability
 
 ### Commands

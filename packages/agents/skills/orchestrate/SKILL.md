@@ -17,13 +17,13 @@ Work out what the Architect's words mean against the code: what they reach, what
 Never: the Architect's words in a message to a Subagent.
 Never: a flag, a branch, or a second surface added so his words and the working system can both be true.
 
-### Use /architecture to attack a returned diff
-Look for the consumer missed, the case narrowed, the Capability dropped, and the boundary that does not hold. A return that proves a line of architecture.md wrong corrects that line before any fix dispatch. A fix that narrows the problem goes back with its root cause named.
+### Check a returned diff against architecture.md
+Read its contracts, boundaries, data shapes, and dependency directions against architecture.md. A diff that contradicts a line goes back, or the return proves the line wrong and you correct the line before any fix dispatch. A fix that narrows the problem goes back with its root cause named.
 
 ### Judge the Evidence against the code, never the report against itself
 Open the diff and the files it names, read report.md against them, and open its screenshots. /prove sets the bar for "done". Insufficient Evidence goes back to the same Subagent, naming the failed item. Evidence for a reported symptom shows the reporter's own page. A work item moves to fixed only with the Evidence path that proves it.
 Never: a Subagent dispatched to re-verify completed work, or to produce a before state.
-Never: a suite run, a browser walk, a reviewer dispatch, or polish before every Task has landed.
+Never: a suite run, a browser walk, or polish before every Task has landed.
 
 IF a finding contradicts what the Architect reported:
 ### Re-dispatch deeper until a Subagent reproduces his outcome
@@ -131,13 +131,9 @@ IF one Subagent has failed three fix attempts on one bug:
 
 Propose the one you would ship, shown as the change it makes, and name the other in one line.
 
-## 6. Review through /review
+## 6. Prove the changeset with /prove before presenting it
 
-Run /review on the changeset before presenting it to the Architect.
+Run the end gate once every Task has landed: the full suite, and every Critical Path the changeset reaches through the repository's verify Skill.
 
-### Close the Architecture before the Review
+### Close the Architecture before presenting
 A diff that contradicts a line of architecture.md leaves the changeset unpresentable. You decide which of the two is wrong.
-
-IF the changeset is mechanical (declarations, config, renames, no behavior change):
-### Verify by reading instead of a review round
-Read every changed line against the model. A fix diff re-verifies by reading.

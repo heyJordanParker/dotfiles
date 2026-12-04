@@ -1,83 +1,47 @@
 ---
 name: prove
-description: Produce the Evidence that proves work is done before any completion claim.
-  TRIGGER before reporting a Task complete, writing report.md, or claiming fixed,
-  passing, or pre-existing. DO NOT TRIGGER while still implementing.
+description: Prove work is done by running it the way the User does, and write the Evidence. TRIGGER before reporting a Task complete, writing report.md, presenting a changeset, or claiming fixed, passing, or pre-existing. DO NOT TRIGGER while still implementing.
 ---
 
 # Prove
 
-Every claim in a report is false until its Evidence exists. The report is written from
-the Evidence, never the other way around.
+- Proof is a run: a test, a command and its output, or the app driven the way the User drives it. Reading code proves nothing.
+- Every claim in a report is false until its Evidence exists, and the report is written from the Evidence.
+- The repository's verify Skill at `.claude/skills/verify/` launches the app and drives each Critical Path. /create-verification writes it when a repository has none.
 
-## Process
+## 1. List what the change reached
 
-1. List every claim the report will make: each Verification item, each "fixed", each
-   "passes", each "pre-existing".
+### List every claim, then every consumer of your diff
+Each Verification item, each "fixed", and each "passes" is a claim. Run `trace diff --symbols` on your own files, `trace callers` on each changed symbol, and `trace grep` on each name you removed, across code, docs, scripts, and Hooks. Each consumer joins the list.
 
-2. Derive what the change reached, and add each consumer to the claim list. The
-   dispatch's Verification block was written before anyone looked, so it names what
-   was expected to move, never what moved. The tree names what moved: `trace diff
-   --symbols` for the symbols in the files you changed — the tree carries other
-   Agents' work too, so read only your own — `trace callers` on each one, `trace grep` on
-   every name you removed — in code, comments, docs, scripts, and deploy Hooks. Zero
-   hits, or a reason per hit. A consumer surfacing here is read, not exercised, until
-   reading shows it broke.
+### Give every deleted Capability a new home
+Name what each deleted or replaced file did and where that lives now. A Capability with no new home is a defect you fix now.
 
-   ### Give every deleted Capability a new home
-   For each file you deleted or replaced, name what it did and where that lives now.
-   A Capability with no new home is a defect you fix before reporting, never a line
-   in the report.
+### Delete the second mechanism you just added
+Your new method beside one that already did the job is a defect you fix now.
 
-   ### Delete the second mechanism you just added
-   Your new method beside the one that already did the job is a defect you fix before
-   reporting, not a difference for a reviewer to find.
+## 2. Run each claim
 
-3. Exercise each claim with the narrowest run that reaches your own diff — one spec
-   file, one test, one browser session at most, closed on exit. Full suites, test
-   categories, and cross-cutting checks are the Orchestrator's single end gate; cite its
-   artifacts instead of re-running them. Run the concrete input, record the observed
-   output. A flow through a browser gets an ordered screenshot trail, one frame per step
-   the User takes, numbered in order. A single end-state frame proves the end state only.
-   Example: "POSTed `{email: a@b.co}` to `/api/v1/form-submit`; got 200; redirect to `/thanks`."
-   Never: "build succeeds", "types check", "logic is sound", or a confidence percentage in place of an observed run.
+### Run one test by name while the code is red, then its whole file
+Record the concrete input and the observed output.
+Example: "POSTed `{email: a@b.co}` to `/api/v1/form-submit`; got 200; redirect to `/thanks`."
+Never: "build succeeds", "types check", "logic is sound", or a confidence level in place of a run.
 
-   ### Iterate on one test, prove on the file
-   A whole test file repeats the migration, the fixtures, and the app boot for
-   every test in it, so it costs minutes where one test by name costs seconds.
-   While the code is red, run one test by name. Run the whole file, the browser
-   walk, or the same test twice to prove a race after that one test passes.
+### Run every Critical Path the change reaches through the verify Skill
+Screenshot each step the User takes, numbered in order, into the Evidence directory. A repository without `.claude/skills/verify/` gets one from /create-verification first.
 
-   IF a check already passed:
-   ### Re-run it only after you changed code it covers
-   A check that passed stays passed.
+### Look at every screenshot against the claim it backs
+A screenshot that shows the failure kills the claim. Fix the work.
 
-   IF you have no Orchestrator:
-   ### Run the end gate yourself
-   There are no artifacts to cite, so the full suite is yours to run.
+### Run the full suite once, at the end, before the changeset reaches the Architect
+The Agent that presents the changeset runs it. A builder working under an Orchestrator runs only its own tests.
 
-4. Look at every screenshot and check it against the claim it backs. A screenshot
-   showing the failure kills the claim — fix the work, never ship the image.
-   Never: attaching a screenshot unviewed; a blank, sliver, or cropped image as proof.
+## 3. Report
 
-5. IF a gate you own is still red:
-   The Task is not done. Fix it, or report unfinished with the red output shown.
-   Never: reporting movement as progress ("advanced past line 1836, now fails at 1875");
-   "unrelated", "existing failure", or "was broken before" offered as a pass.
+### Keep the Task open while any gate you ran is red
+Fix it, or report it unfinished with the command and its red output. The Orchestrator decides whether a failure came before the change.
+Never: "unrelated", "existing failure", "was broken before", or progress reported as a pass.
+Never: produce a before state, because the tree holds other Agents' uncommitted work.
 
-   IF a failure looks pre-existing:
-   ### Report the exact command and its red output to the Orchestrator and stop
-   Attribution is the Orchestrator's, not yours: it holds the diff, the other Tasks in
-   flight, and the before state. With no Orchestrator, fix the red gate or surface it in
-   your own report. You never produce a before state yourself, because the
-   tree carries other Agents' uncommitted work and any command that clears it destroys
-   their work.
-
-6. Write report.md in the named Evidence directory. Every claim carries its input,
-   observed output, and screenshot beside it, each screenshot named by its filename so
-   the reader opens the trail instead of trusting the claim. A claim without proof stays out.
-
-7. Post the completion summary: what was exercised start to finish, and what was not.
-   Both are facts you hold. What an unexercised part costs in production is the
-   Orchestrator's call, from the whole changeset — writing it here is a guess from
-   one Task's view.
+### Write report.md in the Evidence directory
+docs/agents/<YYYYMMDD>-<task-slug>/report.md carries every claim with its input, its observed output, and its screenshot filenames. End with what was run start to finish and what was not.

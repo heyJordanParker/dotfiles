@@ -1,6 +1,6 @@
 ---
 name: pragmatic-engineering
-description: Keep engineering boring and complete. TRIGGER when the Architect says KISS, pragmatic, don't overengineer, ship it, keep it simple, or asks for a pragmatic read on a Proposal, Plan, code review, or Architectural Decision. DO NOT TRIGGER when the Architect asks for maximum rigor over shipping pressure.
+description: Keep engineering boring and complete. TRIGGER when the Architect says KISS, pragmatic, don't overengineer, ship it, keep it simple, or asks for a pragmatic read on a Proposal, Plan, or Architectural Decision. DO NOT TRIGGER when the Architect asks for maximum rigor over shipping pressure.
 ---
 
 # Pragmatic Engineering
