@@ -6,7 +6,7 @@ description: Read the changeset yourself, review it with the code-reviewer and p
 # Review
 
 - Two reviewers read the same changeset, code-reviewer for correctness and ponytail for size, so a blind spot in one is caught by the other.
-- /delegate owns the dispatch Prompt; /orchestrate owns judging what returns.
+- /orchestrate owns the dispatch Prompt and judging what returns.
 
 ## 1. Read the changeset yourself first
 
@@ -16,7 +16,7 @@ Never: a Review whose every finding arrived in a reviewer's report.
 
 ## 2. Dispatch both reviewers on one target
 
-Use /delegate to send the code-reviewer and ponytail Agents in the same message, both given the same target and the same Verification.
+Use /orchestrate to send the code-reviewer and ponytail Agents in the same message, both given the same target and the same Verification.
 
 ### Give both reviewers the identical target
 Same diff, same surrounding code, same Prompt. A difference in scope makes the two returns incomparable.

@@ -21,7 +21,6 @@ Invoked as `/talents:<name>`:
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
 - **critical-path**: measure the blast radius of a risky change and verify what depends on it
 - **debug**: systematic debugging that traces the root cause before any fix
-- **delegate**: dispatch one-shot subagents with a complete brief and an Evidence folder
 - **design**: UI components, styling, CSS architecture, and interaction decisions
 - **discover**: find every option that solves a problem before proposing one
 - **domain-design**: build a project's Domain.md and record its Decisions
@@ -29,7 +28,7 @@ Invoked as `/talents:<name>`:
 - **handoff**: compact the conversation into a handoff document for another agent
 - **modeling**: turn a shaped change into a database schema, UX flows, and architecture
 - **naming**: name a code identifier, or review the names code already has
-- **orchestrate**: orchestrate mode, where subagents make every change and the agent validates them
+- **orchestrate**: orchestrate mode, where the agent decides every change, dispatches subagents through task.md, and judges what returns
 - **plan-tests**: list the tests a change needs before any code is written
 - **pragmatic-engineering**: keep engineering boring and complete
 - **present**: present proposals and findings so the reader can act on them

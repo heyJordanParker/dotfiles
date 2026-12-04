@@ -46,9 +46,9 @@ Show the Critical Paths and wait before dispatching Subagents.
 
 ## 3. Dispatch Subagents
 
-Spawn one Subagent per approved Critical Path through /delegate, all in parallel. Each Subagent works independently with no shared state.
+Spawn one Subagent per approved Critical Path through /orchestrate, all in one message. Each Subagent works independently with no shared state.
 
-Write each dispatch with /delegate, carrying the Intent and the Summary from step 1. What this Skill adds to that Template:
+Write each dispatch with /orchestrate's task.md Template, carrying the Intent and the Summary from step 1. What this Skill adds to that Template:
 
   ```markdown
   Goal: Trace [Critical Path name] step by step through the code. For each step, read the

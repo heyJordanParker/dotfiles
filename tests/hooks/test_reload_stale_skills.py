@@ -93,9 +93,9 @@ def test_a_skill_past_its_distance_is_ordered_again(monkeypatch, write_transcrip
 def test_a_tool_batch_is_measured_like_a_prompt(monkeypatch, write_transcript):
     """The model is called after a batch as it is after a prompt, and a session the
     architect walked away from is nothing but batches."""
-    path = write_transcript([_used("delegate"), _assistant("x" * (20 * TURN))])
-    _, text, event = _run(monkeypatch, _batch(path), {"delegate": 20})
-    assert text.startswith("Use /delegate now")
+    path = write_transcript([_used("review"), _assistant("x" * (20 * TURN))])
+    _, text, event = _run(monkeypatch, _batch(path), {"review": 20})
+    assert text.startswith("Use /review now")
     assert event == "PostToolBatch"
 
 
@@ -155,11 +155,11 @@ def test_a_mode_the_session_left_is_not_ordered(monkeypatch, write_transcript):
 
 def test_each_skill_is_measured_against_its_own_number(monkeypatch, write_transcript):
     """One conversation, two Skills used together: only the tighter one is due."""
-    path = write_transcript([_typed("5-whys"), _typed("delegate"),
+    path = write_transcript([_typed("5-whys"), _typed("review"),
                              _assistant("x" * (6 * TURN))])
-    _, text, _ = _run(monkeypatch, _payload(path), {"5-whys": 5, "delegate": 20})
+    _, text, _ = _run(monkeypatch, _payload(path), {"5-whys": 5, "review": 20})
     assert "/5-whys" in text
-    assert "/delegate" not in text
+    assert "/review" not in text
 
 
 def test_a_quoted_or_commented_number_still_reads(monkeypatch, tmp_path):
@@ -172,10 +172,10 @@ def test_a_quoted_or_commented_number_still_reads(monkeypatch, tmp_path):
 def test_a_compaction_puts_every_skill_out_of_distance_reach(monkeypatch, write_transcript):
     """The arrival survives in the file and not in the conversation, so measuring
     across the boundary would report a Skill the agent cannot see."""
-    path = write_transcript([_typed("delegate"),
+    path = write_transcript([_typed("review"),
                              _user("This session is being continued from a previous"),
                              _assistant("still here")])
-    _, text, _ = _run(monkeypatch, _payload(path), {"delegate": 20})
+    _, text, _ = _run(monkeypatch, _payload(path), {"review": 20})
     assert text is None
 
 
@@ -183,23 +183,23 @@ def test_a_compaction_names_every_skill_in_use(monkeypatch, write_transcript):
     """At SessionStart:compact the boundary is not written yet, so the whole window
     that just closed is the in-use set: the mode and state Skills off session state,
     then every Skill typed or used, whatever its reload-every."""
-    path = write_transcript([_typed("naming"), _used("delegate"), _assistant("x" * TURN)])
+    path = write_transcript([_typed("naming"), _used("review"), _assistant("x" * TURN)])
     _, text, event = _run(monkeypatch, _compact(path), {}, mode="orchestrate", state="execute")
     assert event == "SessionStart"
     assert text.startswith("### Use the Skills the compaction cut")
     assert "Use /orchestrate now." in text
-    assert ("Use /naming, /delegate now to load them again, and follow each one when its "
+    assert ("Use /naming, /review now to load them again, and follow each one when its "
             "work comes up.") in text
 
 
 def test_a_compaction_names_the_mode_and_state_skills_once(monkeypatch, write_transcript):
     """The agent used /orchestrate itself, and session state names it too: one
     block, each named once."""
-    path = write_transcript([_used("orchestrate"), _used("delegate"),
+    path = write_transcript([_used("orchestrate"), _used("review"),
                              _assistant("x" * TURN)])
     _, text, _ = _run(monkeypatch, _compact(path), {}, mode="orchestrate", state="execute")
     assert text.count("/orchestrate") == 1
-    assert text.count("/delegate") == 1
+    assert text.count("/review") == 1
 
 
 def test_a_compaction_order_counts_a_use_but_not_an_earlier_order(monkeypatch, write_transcript):
@@ -207,27 +207,27 @@ def test_a_compaction_order_counts_a_use_but_not_an_earlier_order(monkeypatch, w
     compaction on the strength of this hook's own earlier order."""
     path = write_transcript([_user("This session is being continued from a previous"),
                              _ordered("Use /naming now.", "SessionStart"),
-                             _used("delegate"), _assistant("x" * TURN)])
+                             _used("review"), _assistant("x" * TURN)])
     _, text, _ = _run(monkeypatch, _compact(path), {}, mode="build", state="execute")
-    assert "/delegate" in text
+    assert "/review" in text
     assert "/naming" not in text
 
 
 def test_a_compaction_in_the_previous_window_is_not_in_use(monkeypatch, write_transcript):
     path = write_transcript([_typed("naming"),
                              _user("This session is being continued from a previous"),
-                             _used("delegate"), _assistant("x" * TURN)])
+                             _used("review"), _assistant("x" * TURN)])
     _, text, _ = _run(monkeypatch, _compact(path), {}, mode="build", state="execute")
-    assert "/delegate" in text
+    assert "/review" in text
     assert "/naming" not in text
 
 
 def test_a_compaction_never_orders_a_skill_the_agent_cannot_use(monkeypatch, write_transcript):
     """A `disable-model-invocation` Skill the architect typed is in use, and an
     order to use it dead-ends on the Skill tool."""
-    path = write_transcript([_typed("handoff"), _used("delegate"), _assistant("x" * TURN)])
+    path = write_transcript([_typed("handoff"), _used("review"), _assistant("x" * TURN)])
     _, text, _ = _run(monkeypatch, _compact(path), {}, user_only=("handoff",))
-    assert "/delegate" in text
+    assert "/review" in text
     assert "/handoff" not in text
 
 
