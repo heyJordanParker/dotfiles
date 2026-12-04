@@ -5,82 +5,71 @@ description: Attack whether the market, buyer, problem, and language a research 
 
 # Check reality
 
-One Process: attack whether the market, buyer, problem, desire, and language a research or strategy artifact claims actually EXIST, and rate the existence confidence of each. This is not an improvement pass — the job is to destroy fabricated reality. check-strategy judges whether the argument is BUILT right for the buyer; this judges whether the buyer, problem, and language the argument rests on are REAL at all. The two are separate categories with separate owners; this pass never touches argument construction and never rewrites copy. The split from check-claims is by ARTIFACT: this pass verifies quote authenticity in the LANDSCAPE artifacts — the research records, the judged root files, and their evidence, where a fabricated quote fabricates the reality; check-claims resolves COPY claims to their records. This is the single home of that split; the consumers point here.
-
-Treat every proposed market, buyer, problem, desire, and language item as unsupported until concrete evidence forces otherwise. Default to a LOW existence rating. Internal coherence is not evidence — a document that hangs together is not a document that describes anything real.
+- This pass destroys fabricated reality. It rates whether each market, buyer, problem, desire, and language item exists, and never touches argument construction (check-strategy) or rewrites copy.
+- It checks quote authenticity in the landscape: the research records, the judged root files, and their evidence. check-claims resolves the copy's claims to their records. This is the one home of that split.
+- Every item is unsupported until concrete evidence forces otherwise, so the default rating is low. A document that hangs together describes nothing real by that alone.
 
 ### Return findings to the chief, never a verdict transcript on disk
-Every attack returns a rated finding to the chief, who corrects the research records or the judged rating it lands on. No PROVEN/UNPROVEN or REAL/FAKE status is ever written to disk, and no lineage-invalidation transcript persists. The existence rating rides with the item to the owner's pick; a low rating is a low rating, not a removal. The chief, holding the finding, decides whether to re-commission research, lower a judged rating, or strike a record — nothing is auto-killed by this pass.
+Every attack returns a rated finding to the chief, who re-commissions research, lowers a judged rating, or strikes a record. No PROVEN/UNPROVEN or REAL/FAKE status and no lineage transcript is written to disk. The existence rating rides with the item to the owner's pick.
 
 ### Run the attack product-blind
-The pass runs on the research records and the judged root files (`Problems.md`, `Buyers.md`) product-blind: it never receives product files, because whether the product addresses a problem is irrelevant to whether the problem is real, and seeing the product match rewards product-compatible fabrications. Judge whether a problem was read off a product feature from the evidence's shape, never from what the product does. On the built piece in the final pass, the same category attacks whether the copy reintroduced a market, buyer, or problem the records never held.
+It runs on the research records and the judged root files (`Problems.md`, `Buyers.md`) and never receives product files, because whether the product addresses a problem says nothing about whether the problem is real, and a visible match rewards product-shaped fabrications. Judge whether a problem was read off a product feature from the evidence's shape. On the built piece in the final pass, attack whether the copy reintroduced a market, buyer, or problem the records never held.
 
 ## 1. Hunt the fabrication patterns
 
-### Flag every pattern that manufactures a reality the evidence does not hold
-Read the artifact for these, each a way a writer invents a market that is not there:
+Each pattern below invents a market that is not there. Name the one that fired, and rate the item low with that reason:
 
-- a market that is only a category the document invented;
-- a buyer that is merely a persona, not a group that would recognize itself without explanation;
-- a problem derived from a product feature rather than found in the market;
-- language no buyer would naturally use — a strategist's, copywriter's, or founder's words put in the buyer's mouth;
-- a claim supported only by competitors — attribution companies existing proves attribution companies exist, never that the buyer wants attribution;
-- a rare or possible event presented as widespread;
-- emotional intensity the writer added, not the buyer's own;
-- evidence that shows the thing OCCURS but not that it MATTERS;
-- evidence that shows annoyance but not demand — a complaint is not purchasing intent.
+- a market that is only a category the document invented
+- a buyer that is a persona, not a group that would recognize itself without explanation
+- a problem derived from a product feature rather than found in the market
+- language no buyer would use: a strategist's, copywriter's, or founder's words in the buyer's mouth
+- a claim supported only by competitors, because attribution companies existing proves only that they exist
+- a rare or possible event presented as widespread
+- emotional intensity the writer added
+- evidence that the thing occurs, but not that it matters
+- annoyance without demand, because a complaint is not purchasing intent
+- any conversion on the researcher's never-convert list (`agents/researcher.md`), such as possible experience into common problem
 
-Each illegal conversion on the researcher's evidence bar (`agents/researcher.md`) — possible experience into common problem, product capability into buyer demand, and the rest of its never-convert list — is a fabrication pattern here. Naming which pattern fired sets the item's existence rating low with a concrete reason.
+### Fetch the cited element-2 quotes and record every outcome
+Fetch every element-2 citation when the record set has 6 or fewer problems, and every high-rated problem's above that. Record each outcome in the round's finding file as resolved verbatim, resolved with mismatch, or dead, because a rating without them is incomplete. Confirm the quote is verbatim, the speaker matches the page, and any source number such as a review count matches. Search claimed buyer language and venues with WebSearch. A quote that does not resolve, a metric from another page, or a speaker the page does not show is writer-invented, and the rating drops.
+Before declaring a citation dead, rebuild the URL from the thread numbers and titles and search for the quote. Declaring a live citation dead is a recorded system failure.
 
-### Fetch the cited element-2 quotes and record every fetch outcome
-Verification is a completion condition, not a spot-check. Fetch the cited URL for every element-2 quote when the record set has ≤6 problems; above 6, fetch every high-rated problem's element-2 citation. Record the fetch outcome per citation — resolved verbatim, resolved with mismatch, or dead — in the round's finding file; a rating without its recorded fetch outcomes is incomplete. Confirm the quote appears verbatim, the speaker identity matches what the page shows, and any source number (review count, rating) matches the source page. Search claimed buyer language and venues with WebSearch. A quote that does not resolve at its URL, a metric borrowed from a different page, or a speaker the page does not identify is WRITER-INVENTED evidence, not support — internal artifacts cannot verify their own reality, and the item's existence rating drops accordingly.
-Before declaring a citation dead, reconstruct the URL from the thread numbers and titles AND search for the quote; "no web footprint" is legal only after both fail. Misdeclaring a live citation dead is itself a recorded system failure.
+### Compare every problem against what its threads resolved to
+- An outcome the record left out, such as a hidden wrong affiliate link, a sale, or a fix that worked, drops the rating sharply, because the record misrepresents its thread.
+- A resolution or pivot the record kept supports occurrence, consequence, and behavior change. A solved problem was real, and a never-mattered problem is a different thing.
+- A trivial consequence, or an in-thread diagnosis that it was never a problem, such as normal variance or too small a sample, drops the rating with that reason. A confirming diagnosis never lowers it.
 
-### Compare every problem against its threads' outcomes
-Comparing each claimed problem against what its threads actually resolved to is a named completion condition, not optional. What the comparison forces depends on what the thread holds:
-- An outcome or diagnosis the record OMITTED — a wrong affiliate link the record hid, a sale that occurred, a fix that worked, left out of the record — drops the problem's existence rating sharply: the record misrepresents its own thread.
-- A resolution or successful pivot the record DID record is a recorded fact, not a downgrade. It SUPPORTS occurrence, consequence, and behavior change — the problem was real enough to drive the holder to resolve or pivot. A problem does not become unreal because its holder later solved it; a resolved problem and a never-mattered problem are different things, and conflating them destroys real evidence.
-- A trivial consequence, or an in-thread diagnosis showing the thing was never a problem (normal variance read as failure, too small a sample), drops the existence rating with that reason named. A recorded, confirming diagnosis is not a defect — it is the evidence working, and never lowers a rating.
-
-Fetching a thread means fetching its continuation pages too, or recording them unfetched; a problem resting on an unfetched continuation cannot rate high. A defect that violates the merge rules — root-cause divergence across the merged speakers, failure-stage mixing — lowers the rating; it never sits as a caveat beside a high one. A caveat that names a fatal defect and preserves a high rating is not an attack.
+Fetch a thread's continuation pages or record them unfetched, and a problem resting on an unfetched continuation cannot rate high. A merge-rule defect, such as root causes diverging across merged speakers or mixed failure stages, lowers the rating instead of sitting as a caveat beside a high one.
 
 ## 2. Apply the sensibility test
 
-### Rate low any claim that fails normal human behavior and intuition
-A claim rates high only if it holds up against what people NORMALLY do and say. A claim that has to redefine ordinary behavior to stand is fabricated, however coherent it reads.
-Example: "the funnel owns the sale" fails — the payment processor runs the transaction, the claim reads as unsafe, and it moves no one toward buying.
-Example: "the operator's bank contradicts the dashboard" fails — people read their bank AS the source of truth; the claim invents a behavior no one has to make its point.
+A claim rates high only if it holds against what people normally do and say. A claim that redefines ordinary behavior to stand is fabricated.
+Example: "the funnel owns the sale" fails, because the payment processor runs the transaction and the claim moves no one toward buying.
+Example: "the operator's bank contradicts the dashboard" fails, because people read their bank as the source of truth.
 
 ## 3. Apply the obviousness prior
 
-### Demand stronger evidence the less obvious the problem is
-Real problems are mostly OBVIOUS and driven by WHO the buyer is. A creator building courses obviously wants more money; that a creator building courses has, acknowledges, or will think about a "tracking problem" is far less obvious and far less likely. The less obvious a claimed problem, the more independent, concrete evidence it must carry before it rates high — a non-obvious claim on thin evidence rates low, not entertained because it is plausible.
+Real problems are mostly obvious and follow from who the buyer is. A creator building courses wants more money. That the same creator has, or will think about, a "tracking problem" is far less likely. The less obvious a claim, the more independent evidence it needs, and a non-obvious claim on thin evidence rates low.
 
 ## 4. Rate the existence of every item
 
-### Rate each claimed market, buyer, problem, desire, and language item from 1 to 100
-Each item gets one existence-confidence rating with its reasoning and the fabrication pattern (if any) that lowered it. The rating answers one question: how much concrete, fetched evidence forces this thing to exist outside our documents. Meet the kind's completion condition below before rating an item high.
+Each market, buyer, problem, desire, and language item gets one rating from 1 to 100 with its reasoning and the pattern that lowered it: how much fetched evidence forces it to exist outside our documents. Where evidence does not force existence, rate it low and say "we do not know".
 
 ### Meet the kind's completion condition before a high rating
-Each kind carries its own fetched-evidence completion condition; missing it caps the existence rating and the reasoning names what is absent:
-- a PROBLEM rates high only with all seven elements of the researcher's evidence bar (`agents/researcher.md`) present and its element-2 citations fetched per the fetch discipline above; a missing element caps the rating and names the missing elements.
-- a BUYER GROUP rates high only with its existence-outside-our-documents evidence fetched and confirmed — the self-name observed at a real venue, members speaking there; an unfetched or unconfirmed existence claim caps the rating and names the missing existence evidence.
-- a LANGUAGE item rates high only with its quote fetched and confirmed verbatim at its cited URL; a quote that does not resolve rates near zero as writer-invented; an unfetched one caps the rating and names the unfetched quote.
-- a DESIRE rates high only with the buyer's own quote naming the wanted outcome fetched and confirmed verbatim, AND the seeking behavior behind it observed — the buyer acting toward that outcome, not a writer asserting they want it; a desire missing its fetched quote or its observed seeking behavior caps the rating and names which is absent.
-A market or buyer inherits the completion condition of the problem and buyer-group evidence it rests on.
+Missing the condition caps the rating, and the reasoning names what is absent:
+- **Problem**: all seven elements of the researcher's evidence bar, with element-2 citations fetched.
+- **Buyer group**: the self-name observed at a real venue and members speaking there, fetched.
+- **Language**: the quote fetched and verbatim at its URL. One that does not resolve rates near zero.
+- **Desire**: the buyer's own fetched quote naming the outcome, and the buyer observed acting toward it.
+- **Market or buyer**: inherits the conditions of the problem and group evidence it rests on.
 
-### Prefer "we do not know" over a reasonable-sounding fill
-Where the evidence does not force existence, rate it low and say so. A blank filled with a plausible answer is the exact failure this pass exists to catch.
+## 5. Write the findings
 
-## 5. Findings block, and record what was caught
-
-### Write every attack as a rated finding in review-copy's format
-Write each attacked item as a finding (check, severity, location, finding, suggested fix) in review-copy's finding format, carrying its existence rating and the pattern that set it. Name the artifact and the exact item. A low-rated item returns to the chief with its reasoning; the chief corrects the record or the judged rating.
+### Write each attacked item as a finding in review-copy's format
+Check, severity, location, finding, and suggested fix, with its existence rating and the pattern that set it, naming the artifact and the exact item.
 
 ### Route a fabrication finding to the chief, never to revise
-A finding that a problem was read off a product feature, that language was writer-invented, or that a problem never mattered goes to the chief, never to revise: revising copy around a problem that does not exist ships fabricated reality polished. Name the item (the `Problems.md` or `Buyers.md` rating, or the research record behind it) and hand it to the chief, who re-commissions the research that produced it, lowers the judged rating, or strikes the record.
+A problem read off a product feature, writer-invented language, or a problem that never mattered goes to the chief with the `Problems.md` or `Buyers.md` rating or record named. Revising copy around a problem that does not exist ships polished fabrication.
 
-### Record every catch for tracing back into the system
-Every low rating or downgrade records what it caught and which pattern produced it, in the round's finding file, so the failure can be traced back and the upstream skill updated to produce fewer of them. A catch that is fixed silently teaches the system nothing.
-
-Verification: every claimed market, buyer, problem, desire, and language item carries one existence rating from 1 to 100 with its reasoning, meeting its kind's completion condition before a high rating; the required element-2 citations fetched with each fetch outcome recorded; every problem compared against its threads' outcomes with continuation pages fetched or recorded unfetched; the sensibility test and the obviousness prior applied to each; every fabrication finding routed to the chief with the item named; no PROVEN/UNPROVEN or REAL/FAKE status and no lineage transcript written to disk; every low rating recorded as a finding in review-copy's format with the pattern it caught named for tracing.
+### Record every catch for tracing
+Each low rating names what it caught and the pattern behind it in the round's finding file, so the upstream Skill can be fixed.
