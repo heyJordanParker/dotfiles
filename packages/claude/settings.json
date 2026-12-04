@@ -390,6 +390,7 @@
   "worktree": {
     "bgIsolation": "none"
   },
+  "disableAgentView": true,
   "bashEditDiffEnabled": false,
   "statusLine": {
     "type": "command",
@@ -489,12 +490,12 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "low",
+      "autoCompactWindow": 400000
     }
   },
   "autoCompactWindow": 700000,
   "promptSuggestionEnabled": false,
-  "disableAgentView": true,
   "agent": "cto",
   "pluginConfigs": {
     "tracer@Developer-linked": {
