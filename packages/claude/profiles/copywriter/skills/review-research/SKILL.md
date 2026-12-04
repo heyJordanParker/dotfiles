@@ -5,7 +5,7 @@ description: The research-phase review. Read the assembled research against the 
 
 # Review Research
 
-One Process: read the assembled research phase — the commissioning `Brief.md`, the chief's dispatch record, and the `research/` tree — and return one verdict per thread against the SOP below. You review the artifacts; you never rewrite a record or a discovery list. Each verdict is pass or return-for-re-execution with the one named gap, and the findings go to the chief, who re-commissions the returned thread. Nothing is auto-killed and no verdict status is written into the research tree.
+One Process: read the assembled research phase (the commissioning `Brief.md`, the chief's dispatch record, and the `research/` tree) and return one verdict per thread against the SOP below. You review the artifacts; you never rewrite a record or a discovery list. Each verdict is pass or return-for-re-execution with the one named gap, and the findings go to the chief, who re-commissions the returned thread. Nothing is auto-killed and no verdict status is written into the research tree.
 
 ## 1. Read the phase against its inputs
 
@@ -13,7 +13,7 @@ Read the commissioning `Brief.md` for the starting domains and the owner's probl
 
 ## 2. Check the four axes have real discovery per starting domain
 
-For each starting domain in the brief, confirm the four axes — audience, problems, competitors, product — carry threads whose `discovery/` lists hold real enumeration, not a thin stub. An axis with no discovery, or discovery that names one entry where the field holds many, is a gap: return the thread naming the axis and the domain it is thin on.
+For each starting domain in the brief, confirm the four axes (audience, problems, competitors, product) carry threads whose `discovery/` lists hold real enumeration, not a thin stub. An axis with no discovery, or discovery that names one entry where the field holds many, is a gap: return the thread naming the axis and the domain it is thin on.
 
 ## 3. Check competitor deep threads are single-subject
 
@@ -25,7 +25,7 @@ Sample records across the threads and confirm each traces to a page that was act
 
     python3 <profile>/skills/browse/scripts/browse.py <url>
 
-Confirm the record's verbatim words appear in the page text the gate returns. A record whose words are not on its cited page, or whose "source" is a search summary or snippet rather than a fetched page, is search-summary material in the records — return the thread naming the record. A record labeled PARAPHRASE is honest; a paraphrase presented as a verbatim quote is the gap.
+Confirm the record's verbatim words appear in the page text the gate returns. A record whose words are not on its cited page, or whose "source" is a search summary or snippet rather than a fetched page, is search-summary material in the records. Return the thread naming the record. A record labeled PARAPHRASE is honest; a paraphrase presented as a verbatim quote is the gap.
 
 ## 5. Check buyer voices are present in the problem threads
 
@@ -37,7 +37,7 @@ The competitor discovery for a category names the market leaders anyone in the c
 
 ## 7. Check every thread is encapsulated
 
-Each thread reads only its own inputs and references no other thread's files: the market and competitor threads run blind to each other, and the product thread runs isolated from both. A record that cites, quotes, or is shaped by a sibling thread's file breached its isolation — return the thread naming the breach.
+Each thread reads only its own inputs and references no other thread's files: the market and competitor threads run blind to each other, and the product thread runs isolated from both. A record that cites, quotes, or is shaped by a sibling thread's file breached its isolation. Return the thread naming the breach.
 
 ## 8. Return one verdict per thread
 

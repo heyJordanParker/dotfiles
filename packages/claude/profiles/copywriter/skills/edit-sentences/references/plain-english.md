@@ -1,8 +1,8 @@
 # Plain English
 
-Pompous word, plain twin. The plain-words step (edit-sentences step 4) fails any complex word here when its plain version carries the same meaning. Trimmed from the Plain English Campaign A-Z of Alternative Words (2001), the Australian Government Style Manual (2024), and plainlanguage.gov to the words that actually surface in SaaS copy — the legal and bureaucratic entries are dropped.
+Pompous word, plain twin. The plain-words step (edit-sentences step 4) fails any complex word here when its plain version carries the same meaning. Trimmed from the Plain English Campaign A-Z of Alternative Words (2001), the Australian Government Style Manual (2024), and plainlanguage.gov to the words that actually surface in SaaS copy. The legal and bureaucratic entries are dropped.
 
-The test is not "is the long word wrong" — it's "does the plain word lose anything?" If it doesn't, the long word was costing the reader for nothing.
+The test is not "is the long word wrong". It's "does the plain word lose anything?" If it doesn't, the long word was costing the reader for nothing.
 
 ## Swap these
 
@@ -95,7 +95,7 @@ The test is not "is the long word wrong" — it's "does the plain word lose anyt
 
 ## Empty abstraction nouns
 
-These nouns stand in for the concrete thing and drain the sentence — *case, character, nature, system, factor, feature*. There's no plain twin to swap in: cut the noun and name the thing it was hiding. Fail only the empty, padding use, never the word naming a real thing (an actual product feature, a real billing system).
+These nouns stand in for the concrete thing and drain the sentence: *case, character, nature, system, factor, feature*. There's no plain twin to swap in: cut the noun and name the thing it was hiding. Fail only the empty, padding use, never the word naming a real thing (an actual product feature, a real billing system).
 
 - "acts of a hostile character" → "hostile acts"
 - "his training was the great factor in his win" → "he won by being better trained"
@@ -103,7 +103,7 @@ These nouns stand in for the concrete thing and drain the sentence — *case, ch
 
 ## Delete entirely
 
-These add nothing. Cut them whole — no swap needed.
+These add nothing. Cut them whole, with no swap needed.
 
 - a total of
 - absolutely

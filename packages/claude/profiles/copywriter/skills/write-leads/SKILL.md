@@ -5,19 +5,19 @@ description: Write the lead, the opening passage (first 10-20% of a piece) that 
 
 # Write Leads
 
-One Process: the lead is the opening passage that decides whether the rest gets read — pick the lead type from the reader's awareness stage and open on what they are ready to hear.
+One Process: the lead is the opening passage that decides whether the rest gets read. Pick the lead type from the reader's awareness stage and open on what they are ready to hear.
 
-Write under the deliverable's Reader.md and the parent piece, and the product's Voice.md, which names the WHO speaking; the lead speaks in that voice to Reader.md's Audience — the named buyer, never a generic reader. The idea the lead carries is found first (big-idea); this skill opens on it, it does not invent it. Never state an offer mechanism the owner has not approved.
+Write under the deliverable's Reader.md and the parent piece, and the product's Voice.md, which names the WHO speaking; the lead speaks in that voice to Reader.md's Audience, the named buyer, never a generic reader. The idea the lead carries is found first (big-idea); this skill opens on it, it does not invent it. Never state an offer mechanism the owner has not approved.
 
 ## 1. Pick the lead type from the awareness stage
 
 Reader.md names the stage; the stage names the lead:
-- **Offer-led** — opens on the deal and terms. For the **most-aware** reader who already wants it.
-- **Promise-led** — opens on the bold result. For **solution-aware** readers weighing options.
-- **Problem-led** — opens on the pain, then agitates. For **problem-aware** readers who feel it but have not solved it. The SaaS workhorse.
-- **Story-led** — opens on a character and a narrative, slipping past the guard. For **unaware** or skeptical readers who would reject a direct pitch. (A full narrative component is write-story; this is the lead's opening beat.)
-- **Secret-led (mechanism)** — opens on a surprising how. For **solution-aware** readers in a tired market; the secret is the named mechanism (mechanism names it).
-- **Proclamation-led** — opens on a sweeping, provable claim, backed by proof immediately so it does not read as hype.
+- **Offer-led**: opens on the deal and terms. For the **most-aware** reader who already wants it.
+- **Promise-led**: opens on the bold result. For **solution-aware** readers weighing options.
+- **Problem-led**: opens on the pain, then agitates. For **problem-aware** readers who feel it but have not solved it. The SaaS workhorse.
+- **Story-led**: opens on a character and a narrative, slipping past the guard. For **unaware** or skeptical readers who would reject a direct pitch. (A full narrative component is write-story; this is the lead's opening beat.)
+- **Secret-led (mechanism)**: opens on a surprising how. For **solution-aware** readers in a tired market; the secret is the named mechanism (mechanism names it).
+- **Proclamation-led**: opens on a sweeping, provable claim, backed by proof immediately so it does not read as hype.
 
 ## 2. Open on what they already believe, then take one step
 
@@ -31,7 +31,7 @@ The lead's only job is to buy the read. It does not close, does not list feature
 No "you"-assertion of what they do, have, feel, or pay. Reference the reader only through a first-person carried question, a subordinate time clause of visit-proven behavior, a generic subject, or the approved possessives.
 
 ### Hold the line bar
-Fifth-grade words, one read. No metaphors, no metaphorical verbs. Be specific — every figure is the specific one, and it traces to a fact or graded source. Punctuate for consumption.
+Fifth-grade words, one read. No metaphors, no metaphorical verbs. Be specific: every figure is the specific one, and it traces to a fact or graded source. Punctuate for consumption.
 
 ## 4. Deliver options on the lead
 

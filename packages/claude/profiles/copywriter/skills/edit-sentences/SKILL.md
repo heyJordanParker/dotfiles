@@ -5,9 +5,9 @@ description: The within-sentence quality pass: clarity, economy, active voice, r
 
 # Edit the sentences
 
-One Process: read each sentence as a mechanical object and fix what reads wrong. This pass owns the inside of one sentence — how it reads on the first pass. It never judges whether a line persuades, whether the section order holds, or whether a claim is backed. Those are other checks.
+One Process: read each sentence as a mechanical object and fix what reads wrong. This pass owns the inside of one sentence: how it reads on the first pass. It never judges whether a line persuades, whether the section order holds, or whether a claim is backed. Those are other checks.
 
-This pass returns findings and suggested edits and never mutates the draft — beside the writer in production and inside a review round alike, it writes findings in review-copy's finding format and edits nothing. The writer folds the accepted fixes into the next numbered draft. Where a fix would change the argument or spend a claim, still findings-only, and name it plainly for the writer.
+This pass returns findings and suggested edits and never mutates the draft, beside the writer in production and inside a review round alike, it writes findings in review-copy's finding format and edits nothing. The writer folds the accepted fixes into the next numbered draft. Where a fix would change the argument or spend a claim, still findings-only, and name it plainly for the writer.
 
 The boundary that keeps this pass disjoint: **within one sentence only.** A problem that lives in the seam between two sections, in the title chain, or in the order of the argument is check-structure's, never touched here.
 
@@ -15,7 +15,7 @@ The boundary that keeps this pass disjoint: **within one sentence only.** A prob
 
 ### Make every sentence land on one read
 Fail a sentence doing too much, a pronoun with no clear referent, or jargon the reader does not share. Split it, name the referent, or cut the jargon.
-Never: "The thing that it does, which is what makes it work, is the part teams rely on" — nothing resolves.
+Never: "The thing that it does, which is what makes it work, is the part teams rely on": nothing resolves.
 
 ## 2. Active voice
 
@@ -49,7 +49,7 @@ The full swap table and the abstraction-noun rule: [references/plain-english.md]
 
 ### Read it aloud and vary the length
 Fail if you stumble, if every sentence is the same length, if clause after clause is strung by *and / but / who / which / while* into one slack line, or if the key word is buried at the tail. Front-load the strong word; mix simple, compound, and periodic sentences.
-Example: two devices pass, never fail — a periodic sentence holding the key word to the end for one climactic line, and a fragment for earned emphasis ("Again and again he called out. No reply.").
+Example: two devices pass, never fail: a periodic sentence holding the key word to the end for one climactic line, and a fragment for earned emphasis ("Again and again he called out. No reply.").
 
 ## 6. Positive form
 

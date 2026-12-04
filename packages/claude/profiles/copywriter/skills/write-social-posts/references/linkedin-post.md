@@ -1,10 +1,10 @@
 # LinkedIn Post
 
-A LinkedIn post is a mid-length post for a work feed — a personal insight or story, never a blog-style article.
+A LinkedIn post is a mid-length post for a work feed: a personal insight or story, never a blog-style article.
 Evidence (owner, verbatim): "LI does mid-length posts (we CAN call them long posts but they're FAR shorter than articles)"
 
 ### Open on a short hook, then a short rehook
-Both the hook and the rehook are short one-line things — one line on mobile — and the rehook is optional. The hook wins the tap on "see more"; the rehook holds the read past the fold.
+Both the hook and the rehook are short one-line things (one line on mobile), and the rehook is optional. The hook wins the tap on "see more"; the rehook holds the read past the fold.
 Evidence (owner, verbatim): "LI posts have a hook & rehook and BOTH are short one-line things (one line on MOBILE) with the rehook being optional"
 
 ### End on a hand-raiser or a question

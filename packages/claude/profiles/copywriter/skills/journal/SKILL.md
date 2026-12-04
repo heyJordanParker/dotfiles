@@ -5,13 +5,13 @@ description: File a session's loose material into the knowledge wiki, each captu
 
 # Journal
 
-One Process: a session's material gets a home in the wiki's topic tree and the topic's Claude.md stays current. The wiki root comes from the invocation or the calling context. A dispatched filer cannot ask: if the root is missing, escalate it to the dispatcher as a blocking gap and return the captures unfiled — never complete the task with reusable findings left unfiled.
+One Process: a session's material gets a home in the wiki's topic tree and the topic's Claude.md stays current. The wiki root comes from the invocation or the calling context. A dispatched filer cannot ask: if the root is missing, escalate it to the dispatcher as a blocking gap and return the captures unfiled. Never complete the task with reusable findings left unfiled.
 
 Run fresh: work only from the capture paths and origins handed to you, never the dispatching session's conclusions.
 
 ## 1. Find the owning topic
 
-The tree has four branches: `topics/copywriting/` for craft, `topics/markets/<market>/` for market findings, `topics/companies/<name>/` for competitor research, and `topics/products/<product>/` for product-specific material. Route each capture to its branch. A product-only capture that does not generalize does not belong in the wiki at all — it stays in that product's `research/`.
+The tree has four branches: `topics/copywriting/` for craft, `topics/markets/<market>/` for market findings, `topics/companies/<name>/` for competitor research, and `topics/products/<product>/` for product-specific material. Route each capture to its branch. A product-only capture that does not generalize does not belong in the wiki at all. It stays in that product's `research/`.
 
 Prefer an existing topic. Create a topic folder only when nothing owns the capture, name it in the plain words a person would say, and name the creation in your report.
 
@@ -21,11 +21,11 @@ A dated markdown file noting where it came from. Images and binaries sit beside 
 
 When the source's origin date and the filing date differ, the capture carries both as plain lines at the top: origin `YYYY-MM-DD` and filed `YYYY-MM-DD`.
 
-Link between topics and captures with relative markdown links resolved from the wiki root — `[name](topics/<topic>/<file>)` — never absolute paths.
+Link between topics and captures with relative markdown links resolved from the wiki root, as `[name](topics/<topic>/<file>)`, never absolute paths.
 
 ## 3. Keep the topic's Claude.md current
 
-Fold the capture's substance in. Never overwrite material that contradicts it — note the contradiction instead.
+Fold the capture's substance in. Never overwrite material that contradicts it. Note the contradiction instead.
 
 ## 4. Re-index
 

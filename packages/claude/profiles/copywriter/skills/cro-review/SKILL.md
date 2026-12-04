@@ -5,7 +5,7 @@ description: Audit the action path: CTA presence, position, and size, competing 
 
 # Check calls to action and friction
 
-One Process: walk the piece as the reader's path to one action and find everything that blocks or splits it. This pass owns the action path — presence, position, prominence, competition, friction, continuity. It does not judge whether the copy is believable (buyer-review) or whether the built design hides the button (review-design owns rendered visibility).
+One Process: walk the piece as the reader's path to one action and find everything that blocks or splits it. This pass owns the action path: presence, position, prominence, competition, friction, continuity. It does not judge whether the copy is believable (buyer-review) or whether the built design hides the button (review-design owns rendered visibility).
 
 ## 1. The primary action
 
@@ -17,7 +17,7 @@ Example: "Start your first project" over "Learn more" or "Get started today!".
 Reader.md names the awareness stage, and the stage sets how hard the ask can be: a soft next step (a next read, not a buy) for an unaware or problem-aware reader, a hard buy-now only for a most-aware one. Fail a hard CTA on a cold-stage piece and a soft CTA where the reader is ready to act. The response matrix ties stage to CTA → [../copywriting/references/awareness-and-sophistication.md](../copywriting/references/awareness-and-sophistication.md).
 
 ### Check the CRO notes were honored
-Read each section's layout block in the deliverable's Wireframe.md and fail where its CRO notes were not honored — a CTA below the stated size or prominence, a CTA placed above the fold where the block said not to, an above-fold rule ignored. The copy specifies the action path; this pass confirms it carried through.
+Read each section's layout block in the deliverable's Wireframe.md and fail where its CRO notes were not honored: a CTA below the stated size or prominence, a CTA placed above the fold where the block said not to, an above-fold rule ignored. The copy specifies the action path; this pass confirms it carried through.
 
 ## 2. Competing actions
 

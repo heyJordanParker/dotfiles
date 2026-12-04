@@ -5,11 +5,11 @@ description: Run the production phase for one project. Draft each asset from its
 
 # Write
 
-One Process: turn a project's plan files into finished copy — drafted, revised, and converged under review. This owns the phase; each write skill owns its asset shape and each check owns its judgment, never restated here.
+One Process: turn a project's plan files into finished copy: drafted, revised, and converged under review. This owns the phase; each write skill owns its asset shape and each check owns its judgment, never restated here.
 
 ## 1. Draft from the plan with the fitting write skill
 
-Pick the write skill the asset's type names — write-ads, write-emails, write-headlines, write-hooks, write-leads, write-optin-page, write-catalog-page, write-sales-page, write-social-posts, write-story, write-video-script, or write-vsl — each drawing on the shared craft model in copywriting. The writer drafts from Reader.md, Brief.md, and Proof.md, and folds line-pass findings to locally clean through revise before review.
+Pick the write skill the asset's type names (write-ads, write-emails, write-headlines, write-hooks, write-leads, write-optin-page, write-catalog-page, write-sales-page, write-social-posts, write-story, write-video-script, or write-vsl), each drawing on the shared craft model in copywriting. The writer drafts from Reader.md, Brief.md, and Proof.md, and folds line-pass findings to locally clean through revise before review.
 
 ## 2. Run the review loop to convergence
 
@@ -21,4 +21,4 @@ The phase stops at the version picks. Where a piece was drafted in versions, the
 
 ## Verification
 
-Every asset has a converged draft — two consecutive clean review rounds with all applicable checks present and `copycheck.py --strict` exiting 0 — and version picks are handed to the owner.
+Every asset has a converged draft (two consecutive clean review rounds with all applicable checks present and `copycheck.py --strict` exiting 0), and version picks are handed to the owner.

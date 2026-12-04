@@ -9,4 +9,4 @@ The first tweet earns the read for the whole chain. It carries the sharpest clai
 Run 5-7 value tweets between the hook and the close, each carrying one idea and readable on its own. A reader landing on any single tweet gets something whole.
 
 ### Close by asking for the reply
-End on a close that invites the reply. The question rule binds to a single tweet, never the thread as a whole — the thread's close may ask.
+End on a close that invites the reply. The question rule binds to a single tweet, never the thread as a whole. The thread's close may ask.

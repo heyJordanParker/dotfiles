@@ -29,7 +29,7 @@ IF you need what changed lately:
 
 ## 4. Reference material by relative path
 
-Cite a capture or resource with a relative markdown link resolved from the wiki root — `[name](topics/<topic>/<file>)` — never an absolute path, because the tree moves and gets shared.
+Cite a capture or resource with a relative markdown link resolved from the wiki root, as `[name](topics/<topic>/<file>)`, never an absolute path, because the tree moves and gets shared.
 
 ## 5. Re-index after writing
 

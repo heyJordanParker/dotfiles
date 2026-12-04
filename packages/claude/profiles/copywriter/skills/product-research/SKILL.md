@@ -9,11 +9,11 @@ One Process: produce the product's copy-shaped facts by running research-product
 
 ## 1. Mine the product on an isolated channel
 
-Run research-product against the product's own artifacts only. It organizes what it finds into the three copy-shaped files — the problems the product solves, its features with their user-visible outcomes, and the step-by-step processes it runs, boundaries woven per feature.
+Run research-product against the product's own artifacts only. It organizes what it finds into the three copy-shaped files: the problems the product solves, its features with their user-visible outcomes, and the step-by-step processes it runs, boundaries woven per feature.
 
 ## 2. Keep the channel isolated
 
-This phase runs isolated. Its output NEVER feeds market research — no product capability reaches buyer discovery, problem mining, or their reviewers, where a leaked capability biases every market agent toward solution-shaped problems. The product meets the market landscape only later, at strategy.
+This phase runs isolated. Its output NEVER feeds market research. No product capability reaches buyer discovery, problem mining, or their reviewers, where a leaked capability biases every market agent toward solution-shaped problems. The product meets the market landscape only later, at strategy.
 
 ## Owner boundary
 
