@@ -110,13 +110,11 @@ Template:
 
   ## Task N: Verification (fulfills all Rs)
 
-  Prove the Plan once every Slice has landed:
-  - Trace every code path touched.
-  - Validate real User scenarios end to end.
-  - Browser-test via tester Agent and /agent-browser when User Interface is involved.
-  - Run the full suite and expensive test categories once, as this final Task — never per Slice.
-  - Fix all issues that do not change the Plan's Architecture.
-  - Present results to the Architect for manual Verification and feedback; do not commit without approval.
+  Prove the Plan with /prove once every Slice has landed:
+  - Run every Critical Path the Plan reaches through the repository's verify Skill.
+  - Run the full suite once, as this final Task, never per Slice.
+  - Fix every issue that does not change the Plan's Architecture.
+  - Present the results to the Architect.
 
   ## Acceptance Criteria
 

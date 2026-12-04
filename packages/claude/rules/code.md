@@ -46,6 +46,6 @@ IF adding error handling, try/catch blocks, or recovery logic in production:
 Log everything in production. Non-critical features degrade gracefully.
 
 IF the file you are changing shows `imported_by` of 20 or more or a `complexity_rank` of
-`critical`, or the next action is destructive, hard to reverse, or visible outside the repo:
+`critical`, or the next action leaves the repository, such as a push, a deploy, or a production change:
 ### Run /critical-path first
 Run /critical-path before editing or taking the action.

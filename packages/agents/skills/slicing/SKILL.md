@@ -91,8 +91,8 @@ Changing file layout, module boundaries, dependency direction, Precedent, data o
 ### Tactical execution is flexible
 The Agent owns variable names within convention, error-message wording, internal implementation inside the same complexity class, test organization, and comments.
 
-### Deviations stop Execution
-When an executing Agent finds the Plan wrong or incomplete, it stops, states the issue, proposes options with tradeoffs, waits for approval, then records the approved deviation in the Slice completion summary.
+### A deviation that changes a Capability, the UX, or the Architecture stops Execution
+The executing Agent states the issue, proposes the Solution it would ship, and waits for the Architect. Every other deviation is the Agent's call, recorded in the Slice completion summary.
 
 ### Scope additions are not absorbed silently
 Must-have additions that block the Slice demo are flagged immediately with the minimal addition proposed. Nice-to-have additions are noted for later. Out-of-scope additions are summarized and not implemented.
