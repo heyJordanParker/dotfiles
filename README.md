@@ -17,6 +17,7 @@ Invoked as `/talents:<name>`:
 
 - **architecture**: present architectural options with their tradeoffs
 - **build**: build mode, where the agent does every edit and run itself, with no subagents
+- **capabilities**: write a Module's Capabilities.md, what the Module lets its Users do, one per line
 - **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and Claude.md
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
 - **create-loop**: write a repository its own work loop, with a queue, fixed stages, a cron tick, and a 4-hour retro
@@ -29,6 +30,7 @@ Invoked as `/talents:<name>`:
 - **gh-issue**: create GitHub issues that carry the problem, the WHY, and the systems it crosses
 - **handoff**: compact the conversation into a handoff document for another agent
 - **modeling**: turn a shaped change into a database schema, UX flows, and architecture
+- **module**: write a Module's Module.md, its Public API and the Modules it depends on
 - **naming**: name a code identifier, or review the names code already has
 - **orchestrate**: orchestrate mode, where the agent decides every change, dispatches subagents through task.md, and judges what returns
 - **plan-tests**: list the tests a change needs before any code is written

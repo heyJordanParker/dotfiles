@@ -31,7 +31,7 @@ Skills depend on Rules freely. A Skill names a Rule, builds on it, and is writte
 3. **Plans**: `docs/plans/<kebab-name>-V<N>.md`. Versions are new files, never overwrites.
 4. **Evidence**: `docs/agents/<YYYYMMDD>-<task-slug>/`: one directory per Evidence record, report.md plus screenshots beside it. It is scoped to the Task, not to a plan. An Agent producing Evidence off a Proposal or a bare Prompt writes to the same place with the same shape. When a plan, Slice, or Skill step demands Evidence, it names the expected directory.
 5. **Session state**: sessions root, `<id>/state.json`, Subagents nested.
-6. **Precedent and Capabilities**: each Module's root folder holds its own `Precedent.md` and `Capabilities.md`, and the Module's root Claude.md imports both with `@Precedent.md` and `@Capabilities.md`, so they load with the folder. `Precedent.md` names the one Precedent the Module copies, with each deviation and the Capability it serves, and /precedent writes it. `Capabilities.md` lists what the Module does for the User, one Capability per line. No file outside a Module records its Precedent or its Capabilities.
+6. **Module files**: each Module's root folder holds three small files, and the Module's root Claude.md imports each with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder. Each has one Skill that writes it and keeps it current. `Module.md` (/module) lists the Module's Public API and the Modules it depends on, one direction only. `Capabilities.md` (/capabilities) lists what the Module lets its Users do, one Capability per line. `Precedent.md` (/precedent) names the one Precedent the Module copies, with each deviation and the Capability it serves. No file outside a Module records any of the three.
 
 ## One home per block
 
@@ -46,7 +46,7 @@ A block has exactly one home. Every other Prompt that needs it names that home i
 | Condition | the glob for a whole rules file; inline on any Rule; on a Skill step; or a rules-file line naming a Skill |
 | Process | Skill / Command / Reference, named by every step that needs it |
 | WHY | folder's Claude.md, loading its references |
-| Precedent, Capabilities | the Module's root folder, imported by its root Claude.md |
+| Public API and dependencies, Capabilities, Precedent | `Module.md`, `Capabilities.md`, and `Precedent.md` in the Module's root folder, imported by its root Claude.md |
 | domain language | Domain.md |
 | Decision | docs/architecture/decisions/ |
 | Shaping, Plans | docs/shaping/<feature>/, docs/plans/ |

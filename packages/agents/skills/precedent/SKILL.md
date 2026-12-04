@@ -14,7 +14,7 @@ Name the system, never the feature.
 Example: "the job queue", never "retrying a failed upload".
 
 ### List what the system and its neighbors already do
-Read the `Capabilities.md` of the system's Module and of each Module it calls or that calls it. The Precedent covers only the Capabilities none of them has.
+Read the `Capabilities.md` of the system's Module and of its neighbors: each Module its `Module.md` depends on, and each Module whose `Module.md` depends on it. The Precedent covers only the Capabilities none of them has.
 
 ## 2. Use the Module's Precedent.md
 
@@ -30,7 +30,7 @@ Never: PHP, WordPress, Django, jQuery, or another architecture of an earlier era
 Never: two Precedents mixed in one system, or a Precedent picked for one Problem, such as Dagger's compile-time check for a test runner's access rule. A case the Precedent does not answer is a deviation line, never a second Precedent.
 
 ### Write the Module's Precedent.md in the Proposal that introduces it
-Put it in the Module's root folder, beside `Capabilities.md`, and add `@Precedent.md` to the Module's root Claude.md.
+Put it in the Module's root folder, beside `Module.md` and `Capabilities.md`, and add `@Precedent.md` to the Module's root Claude.md.
 Template:
   ```markdown
   # Precedent

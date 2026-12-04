@@ -1,6 +1,6 @@
 # Claude.md
 
-The Process for documenting a folder: its WHY and the Facts its whole folder consumes, plus a Module's Capabilities and Precedent at the Module's root.
+The Process for documenting a folder: its WHY and the Facts its whole folder consumes, plus a Module's three files at the Module's root.
 
 ## 1. Write the WHY
 
@@ -12,15 +12,8 @@ folder names the folder, so the folder never names it back.
 Never: "Checkout (`src/checkout/`) wraps the Stripe SDK in `CartService`, and Invoices render through it."
 
 IF the folder is a Module's root:
-### Import the Module's Capabilities.md and Precedent.md
-Write `Capabilities.md` beside the Claude.md, one Capability per line in the User's words, and keep it current with every change that adds or removes one. /precedent writes `Precedent.md`. The Claude.md imports both under its WHY with `@Capabilities.md` and `@Precedent.md`, so they load with the folder.
-Template:
-  ```markdown
-  # Capabilities
-
-  - A Customer pays for a cart in one page.
-  - A Customer gets a receipt by email for every paid Order.
-  ```
+### Import the Module's three files
+/module writes `Module.md`, /capabilities writes `Capabilities.md`, and /precedent writes `Precedent.md`, each beside the Claude.md. The Claude.md imports them under its WHY with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder.
 
 ## 2. Collect the Facts
 
@@ -55,6 +48,7 @@ Template:
   Buyers abandon a purchase when paying takes more than one page. The payment
   processor holds every card number, so a breach of the business leaks none.
 
+  @Module.md
   @Capabilities.md
   @Precedent.md
 
