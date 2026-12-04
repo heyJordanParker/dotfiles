@@ -319,7 +319,7 @@ def judge_url(connection: sqlite3.Connection, arguments: argparse.Namespace) -> 
     if source["judged_at"] and not arguments.force:
         raise SystemExit(
             f"already judged {source['judged_at']} (trust {source['trustworthiness']},"
-            f" useful {source['usefulness']}) — a URL is judged once; use --force to overwrite"
+            f" useful {source['usefulness']}). A URL is judged once; use --force to overwrite"
         )
     with connection:
         connection.execute(

@@ -1,4 +1,4 @@
-# Banned phrases — the mechanically sweepable subset of check-ai-writing's ai-tells.md.
+# Banned phrases: the mechanically sweepable subset of check-ai-writing's ai-tells.md.
 # One phrase per line. Case-insensitive, matched on whole-word boundaries.
 # JUDGMENT TELLS ARE NOT HERE: structural patterns ("it's not just X, it's Y"),
 # fake-familiarity ("questions I get asked"), the aphorism close, and the em-dash

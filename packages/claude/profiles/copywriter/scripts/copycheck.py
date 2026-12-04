@@ -70,7 +70,7 @@ PASSIVE_MIN_SENTENCES = 2
 # Repeated-phrase detection. Deliberate motifs in good copy are short (3-4
 # words: "checks against Stripe"), so the window is set to 6 words to skip them.
 # A headline echoed once in the body is standard craft, so the bar is 3+
-# occurrences across 2+ sections — that is over-repetition, not reinforcement.
+# occurrences across 2+ sections. That is over-repetition, not reinforcement.
 REPEAT_PHRASE_WORDS = 6
 REPEAT_MIN_OCCURRENCES = 3
 
@@ -93,10 +93,10 @@ PLACEHOLDER_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 # Lines that carry markup or stage directions, not prose. These are stripped
 # before the prose passes (sentences, banned phrases, repetition) but kept for
 # the placeholder pass, which is meant to see the brackets.
-# Copy-language flags. All are flag-only — the script never rewrites.
+# Copy-language flags. All are flag-only. The script never rewrites.
 # Em dashes are banned in copy outright; en dashes framed by spaces are the
 # same tell typed with the wrong key, so both fire.
-EM_DASH = re.compile(r"—|\s–\s")
+EM_DASH = re.compile(r"\u2014|\s\u2013\s")
 # A headline or positioning line is one whose bold label or section title
 # matches this. Heuristic: it only sees lines the draft labels as such.
 CLAIM_LABEL = re.compile(
@@ -108,15 +108,15 @@ POSITIONING_LABEL = re.compile(r"\bposition(ing)?\b", re.IGNORECASE)
 # noun pairs like "terms and conditions" (1 word each side) pass.
 AND_COMPOUND = re.compile(r"(\S+\s+\S+)\s+(?:and|&)\s+(\S+\s+\S+)", re.IGNORECASE)
 # Multi-claim separators inside one positioning line.
-CLAIM_SEPARATOR = re.compile(r"—|\s–\s|;|\.\s|\s+vs\.?\s+", re.IGNORECASE)
+CLAIM_SEPARATOR = re.compile(r"\u2014|\s\u2013\s|;|\.\s|\s+vs\.?\s+", re.IGNORECASE)
 # Hyphenated adjective-and-adjective persona labels: "burned-and-resigned".
 PERSONA_HYPHEN = re.compile(r"\b[A-Za-z]+-(?:and|but|yet)-[A-Za-z]+\b")
 
 HEADING = re.compile(r"^\s{0,3}#{1,6}\s")
 LIST_MARKER = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
-STAGE_DIRECTION = re.compile(r"\*\(.*?\)\*")      # *(design — ...)*
-BRACKET_NOTE = re.compile(r"\[[^\]]*\]")          # [link — destination TBD]
+STAGE_DIRECTION = re.compile(r"\*\(.*?\)\*")      # *(design: ...)*
+BRACKET_NOTE = re.compile(r"\[[^\]]*\]")          # [link: destination TBD]
 BOLD_LABEL = re.compile(r"^\s*\*\*[^*]+\*\*\s*")  # **H1**, **Body**, **Title**
 BOLD_ONLY = re.compile(r"^\s*\*\*([^*]+)\*\*\s*$")  # a line that is ONLY bold text
 INLINE_MARKUP = re.compile(r"[*_`#>]")
@@ -482,8 +482,8 @@ def check_banned(prose_lines, banned, findings: list) -> None:
 
 
 def check_placeholders(lines: list[str], findings: list) -> None:
-    """Runs on RAW lines — placeholders live in the brackets that the prose
-    passes strip out. One finding per line: a single `[link — destination TBD]`
+    """Runs on RAW lines. Placeholders live in the brackets that the prose
+    passes strip out. One finding per line: a single `[link: destination TBD]`
     trips three patterns, so collapse them into one labelled list."""
     for number, line in enumerate(lines, start=1):
         text = HTML_COMMENT.sub(" ", line)
@@ -546,7 +546,7 @@ def check_copy_language(lines: list[str], findings: list) -> int:
     Returns the count of UNLABELED suspect lines: body lines outside labeled
     headline/positioning regions carrying an em dash or an "and"-compound
     shape. The label-dependent checks never saw them, so the caller prints a
-    WARNING count — silence must not be read as clean."""
+    WARNING count. Silence must not be read as clean."""
     unlabeled_suspects = 0
     section = "(top)"
     for number, line in enumerate(lines, start=1):
@@ -657,7 +657,7 @@ def check_file(path: Path, banned, platform: str | None) -> int:
             f"{name}: WARNING: {unlabeled_suspects} unlabeled suspect "
             f"line{'s' if unlabeled_suspects != 1 else ''} (em dash or "
             f"and-compound shape outside labeled headline/positioning regions; "
-            f"label-dependent checks did not judge them — silence is not clean)",
+            f"label-dependent checks did not judge them; silence is not clean)",
             file=sys.stderr,
         )
 

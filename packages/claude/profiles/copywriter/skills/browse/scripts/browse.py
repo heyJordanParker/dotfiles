@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Read one web page for research: fetch, validate, clean, cache, and record.
 
-A plain-HTTP fetch with a browser User-Agent is the primary reader — it passes
+A plain-HTTP fetch with a browser User-Agent is the primary reader. It passes
 bot walls that block headless browsers (tested: 13/13 review quotes recovered on
 a Cloudflare-gated page where agent-browser and Playwright both failed).
 agent-browser is the one fallback, tried only when the direct fetch cannot read
 the page, its session closed inside this command.
 
 Reading is this script's job. The registry database has one owner, sources.py,
-whose write helpers this imports — this never touches the schema itself.
+whose write helpers this imports. This never touches the schema itself.
 
 Two files are written per readable page, so a wrong cleaner guess loses nothing:
     <hash>.txt      readability-cleaned main content (nav/footer/cookie stripped)
