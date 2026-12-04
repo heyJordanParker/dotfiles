@@ -25,9 +25,9 @@ The link needs a target.
 
 Template:
   ```markdown
-  # Module
+  # <the Module's name, in plain words>
 
-  <Module> <is what, in one sentence>.
+  <the Module> <is what, in one sentence>.
 
   ## Public API
 
