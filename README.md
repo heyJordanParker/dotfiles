@@ -19,6 +19,7 @@ Invoked as `/talents:<name>`:
 - **build**: build mode, where the agent does every edit and run itself, with no subagents
 - **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and Claude.md
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
+- **create-loop**: write a repository its own work loop, with a queue, fixed stages, a cron tick, and a 4-hour retro
 - **create-verification**: write a repository its own verify Skill, which launches the app and drives each Critical Path
 - **critical-path**: measure the blast radius of a risky change, and wait for the Architect only on actions outside the repository
 - **debug**: systematic debugging that traces the root cause before any fix
@@ -36,8 +37,10 @@ Invoked as `/talents:<name>`:
 - **propose**: the contract for proposing turns, with researched Solutions and their code, ordered by dependency
 - **prove**: prove work is done by running it the way the User does, and write the Evidence
 - **rank**: score a set of options and order them
+- **remember**: turn a correction into a change that stops every agent from repeating it
 - **research**: source-grounded research of current library, API, framework, and vendor behavior
 - **shaping**: shape a rough idea into requirements, boundaries, and solution options
+- **retro**: a postmortem of recent sessions: each correction, its root cause, and the fix /remember lands
 - **show-me**: draw every code change as a diff, an annotated file tree, or a diagram
 - **slicing**: break a modeled change into vertical slices with acceptance criteria
 - **tdd**: implement an approved change one Capability at a time, test first
@@ -53,7 +56,6 @@ Also invoked as `/talents:<name>`:
 - **copy-plan-path**: copy the current plan path to the clipboard
 - **copy-shaping-dir**: copy the current shaping directory path to the clipboard
 - **copy-transcript-path**: copy the current conversation transcript path to the clipboard
-- **retro**: analyze conversation history for patterns and improvements
 
 ### Tracer
 
