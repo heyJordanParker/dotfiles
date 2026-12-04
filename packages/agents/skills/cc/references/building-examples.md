@@ -53,7 +53,7 @@ recurring. It is not a dump for every possible mistake.
 
 ### Name the words that precede the violation
 A red-flag Never works because the Agent can check for the exact words while writing.
-Example: `Never: "keep it as reference" — delete code written before the test.`
+Example: `Never: "keep it as reference". Delete code written before the test.`
 Never: `Never: be sloppy.`
 
 ## 5. Use a Template when a slot is missing

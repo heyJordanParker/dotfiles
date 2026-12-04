@@ -1,6 +1,6 @@
 ---
 name: gh-issue
-description: Create or update GitHub issues. Writes the durable context an Agent cannot rediscover — the Problem, the WHY, the systems it crosses, the impact — and leaves the tactical HOW to the Agent that picks it up. Use when the Architect says "create an issue", "file an issue", "gh issue", "update the issue", or wants to turn a Plan into a trackable issue.
+description: Create or update GitHub issues. Writes the durable context an Agent cannot rediscover, which is the Problem, the WHY, the systems it crosses, and the impact, and leaves the tactical HOW to the Agent that picks it up. Use when the Architect says "create an issue", "file an issue", "gh issue", "update the issue", or wants to turn a Plan into a trackable issue.
 ---
 
 # GitHub Issue

@@ -32,4 +32,4 @@ Set its `BINDING` events to `{}` and run `sync.py`, then delete the file and run
 
 IF adding or changing a test under tests/:
 ### Earn the test with a demonstrated failure
-A new test is legal in exactly three cases: it fails against a demonstrated bug before the fix, it covers a new branch in a shared library under packages/agents/hooks/lib/, or it is the crash contract picking up a new hook. Never write a test from the implementation it tests — a test generated from the code encodes the code, bugs included. Gate behavior beyond one blocking and one allowing case per surface does not get tests.
+A new test is legal in exactly three cases: it fails against a demonstrated bug before the fix, it covers a new branch in a shared library under packages/agents/hooks/lib/, or it is the crash contract picking up a new hook. Never write a test from the implementation it tests. A test generated from the code encodes the code, bugs included. Gate behavior beyond one blocking and one allowing case per surface does not get tests.

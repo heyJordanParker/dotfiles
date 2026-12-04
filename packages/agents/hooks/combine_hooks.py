@@ -6,7 +6,7 @@ its own interpreter: one codex shell command started 22 of them, about 1.2
 CPU-seconds, half of it Python starting up, and codex runs several commands at
 once. The generator names the quick members of one group on this command line;
 each runs here against the same event, exactly as the harness would run it alone
-— its own `main()`, the event on stdin, its answer on stdout and stderr — and the
+(its own `main()`, the event on stdin, its answer on stdout and stderr), and the
 answers merge the way the harness merges separate hooks: every refusal is kept
 and wins, context joins, and a permission decision keeps its strictest value.
 

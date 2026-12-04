@@ -192,7 +192,7 @@ boost_and_rank() {
 }
 
 # ==============================================================================
-# Browse scorer — empty-pattern directory listing
+# Browse scorer: empty-pattern directory listing
 # ==============================================================================
 
 browse_rank() {
@@ -227,7 +227,7 @@ browse_rank() {
 }
 
 # ==============================================================================
-# Prefix search — Scope A: project-local directory prefixes
+# Prefix search: Scope A: project-local directory prefixes
 # Recursive fd under resolved local dir, depth-ranked shallowest-first,
 # alphabetical tiebreak. Optional fzf filter on post-slash text.
 # ==============================================================================
@@ -261,7 +261,7 @@ prefix_search() {
 }
 
 # ==============================================================================
-# Smart search — project first, workspace fills gaps
+# Smart search: project first, workspace fills gaps
 # ==============================================================================
 
 smart_search() {
@@ -272,7 +272,7 @@ smart_search() {
   [[ ! -d "$dir" ]] && return
 
   if [[ -z "$pat" ]]; then
-    # Browse mode — ls -t for mtime sort (faster than fd+stat)
+    # Browse mode: ls -t for mtime sort (faster than fd+stat)
     /bin/ls -1tpA "$dir" 2>/dev/null \
       | grep -vE "^($EXCLUDE_RE)/?$" \
       | head -20 \
@@ -305,7 +305,7 @@ smart_search() {
 }
 
 # ==============================================================================
-# Home navigation — explicit @~/ queries
+# Home navigation: explicit @~/ queries
 # ==============================================================================
 
 home_search() {

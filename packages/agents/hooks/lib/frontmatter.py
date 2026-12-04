@@ -1,10 +1,10 @@
 """Read the YAML frontmatter of a Prompt file, at build time and at hook time.
 
 Every definition in this repository declares itself the same way: an agent file,
-a SKILL.md, a rules file. Reading that block was written four times over — once
+a SKILL.md, a rules file. Reading that block was written four times over, once
 here as `parse` for the codex generator, once in `agent_definition` for the gates,
 once in `classify_intent` for `disable-model-invocation`, once more for a Skill's
-own `reload-every` — because this module used to live in `scripts/`, which is a
+own `reload-every`, because this module used to live in `scripts/`, which is a
 build-time path and is never stowed to ~/.agents where the hooks run from.
 
 It lives beside the hooks now, and `scripts/sync.py` already puts this directory

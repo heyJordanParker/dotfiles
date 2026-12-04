@@ -1,4 +1,4 @@
-"""Coverage for record_session_event.py — the one hook that reads a Claude Code
+"""Coverage for record_session_event.py, the one hook that reads a Claude Code
 event and records the matching session-state change through the store.
 
 It centralizes the session-state recording that settings.json wires for each
@@ -102,7 +102,7 @@ def test_session_start_records_the_declared_mode(root, tmp_path, clock, monkeypa
 
 
 def test_session_start_records_the_fallback_mode_when_nothing_is_declared(root, clock, monkeypatch):
-    """No agent names the session, so the omission fallback is what lands — over an
+    """No agent names the session, so the omission fallback is what lands, over an
     untyped orchestrate the hook itself recorded earlier."""
     _fire({"hook_event_name": "SessionStart", "session_id": "m2",
            "transcript_path": "/p/m2.jsonl"}, monkeypatch)
@@ -116,8 +116,8 @@ def test_session_start_records_the_fallback_mode_when_nothing_is_declared(root, 
 
 
 def test_session_start_keeps_a_typed_mode(root, tmp_path, clock, monkeypatch):
-    """The architect typed a mode in this session; a later SessionStart — a resume
-    or a compact — must not put the declaration back over it."""
+    """The architect typed a mode in this session; a later SessionStart (a resume
+    or a compact) must not put the declaration back over it."""
     _fire({"hook_event_name": "SessionStart", "session_id": "m3",
            "transcript_path": "/p/m3.jsonl"}, monkeypatch)
     session_state.merge_state("m3", {"mode": "build", "mode_typed": True})

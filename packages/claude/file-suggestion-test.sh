@@ -2,7 +2,7 @@
 # DX test suite for file-suggestion.sh
 # Self-contained: builds a fixture project + workspace siblings + fake $HOME
 # under mktemp -d, runs the suite against them, cleans up on exit.
-# No machine-specific dependencies — runs identically on any macOS box.
+# No machine-specific dependencies, so it runs identically on any macOS box.
 #
 # Usage:
 #   ./file-suggestion-test.sh                    # tests sibling file-suggestion.sh
@@ -85,13 +85,13 @@ touch scripts/deploy.sh
 touch resources/views/layout.blade.php
 touch trellis/group_vars/.gitkeep
 
-# admin/ — give it >5 children for "browse admin/" test
+# admin/: give it >5 children for "browse admin/" test
 mkdir -p admin/components admin/pages admin/layouts admin/api admin/styles admin/utils
 touch admin/components/PagesController.php admin/components/createApi.ts
 touch admin/pages/dashboard.tsx admin/layouts/main.tsx admin/api/client.ts \
       admin/styles/theme.css admin/utils/format.ts
 
-# app/ — main code with depth + naming variety
+# app/: main code with depth + naming variety
 mkdir -p app/Models app/Controllers app/Services app/Providers \
          app/Auth app/Sessions \
          app/Subscription \
@@ -345,7 +345,7 @@ has         "app/Tenant local nav unaffected"       "app/Tenant" "$PROJ" "Tenant
 count_check "config/ local nav unaffected"          "config/" "$PROJ" ">" 5
 
 echo ""
-echo "── 13. Prefix Scope — Local Directory Prefixes (Scope A) ──"
+echo "── 13. Prefix Scope: Local Directory Prefixes (Scope A) ──"
 has         "local prefix scope: .claude/md finds Claude.md"      ".claude/md" "$PROJ" ".claude/Claude.md"
 first       "local prefix leads: .claude/ → inside .claude/"      ".claude/" "$PROJ" ".claude/"
 has         "recursive: .claude/md finds nested agents/"          ".claude/md" "$PROJ" "agents/frontend"

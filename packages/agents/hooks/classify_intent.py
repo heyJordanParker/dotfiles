@@ -93,8 +93,8 @@ def directive(forced_state, forced_mode, governing_mode=None):
     Called on a typed command, and by reload_stale_skills after a compaction
     drops the skills a live session is still gated by.
 
-    The mode line names `governing_mode` — what lib.session_mode.resolve answers
-    for this event after the write landed — so the skill the agent uses and the
+    The mode line names `governing_mode`, which is what lib.session_mode.resolve answers
+    for this event after the write landed, so the skill the agent uses and the
     mode the gates enforce are read off one policy. Announcing the typed word
     instead let a turn that typed only /execute name the previous mode's skill.
     """
@@ -169,7 +169,7 @@ def _skill_disables_model_invocation(name):
 
     Such a skill reaches context only via the harness slash-dispatch when the user
     types `/<name>`; the Skill tool refuses it. The directive routes the model
-    through the Skill tool, so for these skills it dead-ends on a failing call —
+    through the Skill tool, so for these skills it dead-ends on a failing call:
     skip it. Commands (no SKILL.md) never carry the flag, so they're unaffected.
     """
     try:
@@ -219,7 +219,7 @@ def main():
     session_id = field(event, "session_id", "")
     # A dispatched agent gets its task from its dispatcher, not from a typed
     # command, so it is skipped. The architect's hand-managed teammates are not
-    # dispatched — they carry an agentId and nothing else — and skipping those
+    # dispatched (they carry an agentId and nothing else), and skipping those
     # dropped every mode command they typed, leaving session state on the mode the
     # roster declared while the statusline showed what he asked for.
     if not session_id or is_dispatched(event):
@@ -243,7 +243,7 @@ def main():
         update["mode"] = forced_mode
         update["mode_typed"] = True
     # /orchestrate and /build name how the architect wants the work done, which is
-    # already the approval to do it — "orchestrate agents to do this /execute" was
+    # already the approval to do it: "orchestrate agents to do this /execute" was
     # him typing the second half every time. A /propose typed in the same message
     # is him asking for the proposal instead, and it wins.
     if forced_mode and not forced_state:

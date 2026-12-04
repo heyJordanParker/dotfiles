@@ -89,7 +89,7 @@ echo "==> Setting up moshi (mobile terminal for agent sessions)..."
 brew services start moshi-hook
 moshi-hook host enable-ssh
 
-# Lando 3 hardcodes /Applications/Docker.app — create a stub app bundle that
+# Lando 3 hardcodes /Applications/Docker.app, so create a stub app bundle that
 # satisfies detection without symlinking to OrbStack (symlinks trigger macOS
 # LaunchServices to activate OrbStack's window on any path access)
 [ -L /Applications/Docker.app ] && rm /Applications/Docker.app
@@ -123,8 +123,8 @@ printf '#!/bin/sh\nexec /Applications/OrbStack.app/Contents/MacOS/xbin/docker "$
 chmod +x /Applications/Docker.app/Contents/Resources/bin/docker
 
 echo "==> Linking dotfiles & syncing generated files..."
-# All repo maintenance — the stow package->target mapping, restow, and the
-# generated codex files — lives in scripts/sync.py so setup.sh and the
+# All repo maintenance (the stow package->target mapping, restow, and the
+# generated codex files) lives in scripts/sync.py so setup.sh and the
 # pre-commit hook share one implementation. setup.sh stays the only bash file.
 if ! command -v python3 >/dev/null 2>&1; then
   echo "ERROR: python3 is required for repo maintenance (scripts/sync.py)." >&2

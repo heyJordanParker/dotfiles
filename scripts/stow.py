@@ -67,7 +67,7 @@ def restow(packages_dir):
         os.makedirs(target, exist_ok=True)
     # Each profile under packages/claude/profiles/ is its own config root. Its
     # target must be a real dir so the claude stow pass links its config files
-    # per-child instead of folding it into one symlink — that keeps Claude's
+    # per-child instead of folding it into one symlink, which keeps Claude's
     # runtime/credential JSON, written into the target, out of the tracked repo.
     profiles = os.path.join(packages_dir, "claude", "profiles")
     if os.path.isdir(profiles):

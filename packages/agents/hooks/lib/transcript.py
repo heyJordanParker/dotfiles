@@ -1,8 +1,8 @@
 """Shared Claude transcript layer.
 
 Locates, reads, and parses Claude Code's JSONL transcript and exposes the views
-hooks compose from — records, message blocks, the current turn, who spoke, and
-Skill arrivals — so each hook stops hand-rolling its own line-by-line parse.
+hooks compose from: records, message blocks, the current turn, who spoke, and
+Skill arrivals, so each hook stops hand-rolling its own line-by-line parse.
 """
 
 import json
@@ -197,7 +197,7 @@ def current_turn(recs):
 
 
 # The tag reload_stale_skills wraps its orders in, and the one sentence shape an
-# order takes: `Use /a, /b now`. Only that sentence names what was ordered — the
+# order takes: `Use /a, /b now`. Only that sentence names what was ordered. The
 # same block mentions other Skills in passing, such as `research with /discover`.
 RELOAD_TAG = "<reload_stale_skills_agent>"
 _ORDER = re.compile(r"\bUse ((?:/[a-z0-9][a-z0-9-]*(?:, )?)+) now\b")
@@ -231,7 +231,7 @@ def skill_arrivals(recs, orders=True):
     Three ways in. The architect types /<name> and the harness expands the Skill
     itself, writing the `Base directory for this skill:` record
     `_MACHINE_PREAMBLES` already knows. The agent uses the Skill through the Skill
-    tool, whose call stays in the transcript whatever the tool answers — and a
+    tool, whose call stays in the transcript whatever the tool answers, and a
     second use answers `instructions unchanged`, so the call is the only record of
     it. And reload_stale_skills orders one, which counts so that an overdue Skill is
     ordered once per distance rather than before every model request; pass

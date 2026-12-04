@@ -32,7 +32,7 @@ def definition_path(name):
 def declaration(path, key):
     """The frontmatter value the definition at `path` declares for `key`.
 
-    None when the file is absent or carries no such key — both are the undeclared
+    None when the file is absent or carries no such key. Both are the undeclared
     case, and the caller supplies its own default. The value comes back exactly
     as written, because this function does not know what its caller's values
     mean.

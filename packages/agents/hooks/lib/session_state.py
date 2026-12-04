@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""session-state — unified Claude session state helper.
+"""session-state: unified Claude session state helper.
 
 All hooks read/write per-session state through this module. Invoke as:
 python3 state.py <command> [args...]
@@ -109,7 +109,7 @@ def _locked(path):
     it stayed contended for the whole budget.
 
     The lock is an `fcntl.flock` on an open file description, which the kernel
-    drops when the holder's process ends — a hook killed mid-write cannot leave
+    drops when the holder's process ends, so a hook killed mid-write cannot leave
     one behind. Its predecessor was a lock directory released by hand in a
     `finally`, and one interrupted hook left a directory that failed every later
     write to that session for good.
@@ -127,7 +127,7 @@ def _locked(path):
             except BlockingIOError:
                 time.sleep(_LOCK_WAIT)
             except OSError:
-                # Not contention — spinning the whole budget on a broken lock would
+                # Not contention: spinning the whole budget on a broken lock would
                 # stall every hook on the event for five seconds each.
                 yield False
                 return
@@ -369,7 +369,7 @@ def _ensure_session(session_id, parent_override=""):
                 _err("Error: session_id '%s' collides case-insensitively with existing '%s'" % (session_id, on_disk))
                 return None
 
-    # Already exists — heal corrupt/missing/empty state.json in place
+    # Already exists: heal corrupt/missing/empty state.json in place
     session_dir = _session_dir(session_id)
     if session_dir:
         state_file = os.path.join(session_dir, "state.json")
@@ -399,7 +399,7 @@ def _ensure_session(session_id, parent_override=""):
             _atomic_write(state_file, _dump(default_state))
         return session_dir
 
-    # New session — agent-* without resolvable parent fails loud
+    # New session: agent-* without resolvable parent fails loud
     if session_id.startswith("agent-") and not resolved_parent:
         _err("Error: subagent session_id '%s' has no resolvable parent (transcript not found under $CLAUDE_PROJECTS_ROOT)" % session_id)
         return None

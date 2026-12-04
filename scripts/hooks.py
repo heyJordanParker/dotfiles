@@ -19,16 +19,16 @@ holds up no quick check. On a tool event the runner is formed per tool, so one
 tool call starts one runner whatever mix of matcher lists its hooks declare.
 `additionalContextLimit` is codex's own per-handler field, written verbatim.
 
-`roots: "all"` puts a hook in every Claude config root — the default settings.json
-and each profile's — instead of the default root alone. An optional
-`"except": ["<profile>"]` beside it keeps named profiles out — for a profile
+`roots: "all"` puts a hook in every Claude config root (the default settings.json
+and each profile's) instead of the default root alone. An optional
+`"except": ["<profile>"]` beside it keeps named profiles out, for a profile
 whose own machinery replaces the guard. A profile is a hand-kept
 copy, so a guard that must hold everywhere would otherwise depend on someone
 remembering to paste it into each one. Everything without the key stays in the
 default root only, which is where all the workflow hooks belong: a profile that
 declares `"hooks": {}` means it, and is left with only the hooks that opt in.
 
-This reads every hook's BINDING statically (ast.literal_eval — never imports or
+This reads every hook's BINDING statically (ast.literal_eval, which never imports or
 runs the hook, the way frontmatter.py reads agent files), then rewrites the
 managed entries of packages/claude/settings.json and packages/codex-system/config.toml.
 
@@ -37,8 +37,8 @@ its command and bound the same way. A program never joins the runner.
 
 Managed = a `type: command` hook whose command invokes ~/.agents/hooks/<module>.py,
 or a command `PROGRAMS` declares.
-Every other entry — inline `type: prompt` gates, third-party shell glue (tmux,
-herdr, superset) — is unmanaged and preserved byte-for-byte; non-hook sections
+Every other entry (inline `type: prompt` gates and third-party shell glue for tmux,
+herdr, and superset) is unmanaged and preserved byte-for-byte; non-hook sections
 (permissions, env, model, MCP servers, plugins) are never touched.
 """
 
@@ -54,13 +54,13 @@ CLAUDE_HOOK_DIR = "~/.agents/hooks"
 CODEX_HOOK_DIR = "/Users/jordan/.agents/hooks"
 
 # Every event codex has a field for, snake_case label keyed on the shared Event
-# name. This is the whole set — codex's hooks struct sets no deny_unknown_fields,
+# name. This is the whole set: codex's hooks struct sets no deny_unknown_fields,
 # so a table it has no field for is dropped without a warning, which is how the
 # entire codex wiring sat inert. An Event absent here is one codex cannot fire, so
 # emitting it would ship that same silence; `render_codex` raises instead.
 # `SessionEnd` was listed here and is not one of codex's.
 # Every event Claude Code fires, read from the harness binary at 2.1.226. Claude
-# ignores a hook wired to a name it does not know, in silence — the same failure
+# ignores a hook wired to a name it does not know, in silence, the same failure
 # mode CODEX_EVENT exists to stop, so the Claude side is checked the same way.
 CLAUDE_EVENT = {
     "PreToolUse", "PostToolUse", "PostToolUseFailure", "PostToolBatch", "Notification",
@@ -361,7 +361,7 @@ def _codex_hook_blocks(groups_by_event):
     """The [[hooks.<Event>]] TOML text, one table per group. timeout and
     additionalContextLimit are omitted when the BINDING omits them.
 
-    The table name is the Event verbatim — codex deserializes the `hooks` table
+    The table name is the Event verbatim, because codex deserializes the `hooks` table
     into a struct whose fields are renamed to the PascalCase event names, with no
     deny_unknown_fields. A snake_case table is an unknown key: it parses to an
     empty struct, no handler is ever discovered, and nothing warns. Every codex
@@ -384,7 +384,7 @@ def _codex_hook_blocks(groups_by_event):
 
 
 # The managed codex region runs from the first [[hooks. block to the next
-# top-level table outside hooks — everything between is generator-owned, so the
+# top-level table outside hooks, and everything between is generator-owned, so the
 # surrounding hand-authored TOML stays byte-identical. Codex reads this file as
 # its system layer, where every Hook is managed and needs no trust hash.
 _CODEX_BEGIN = re.compile(r"^\[\[hooks\.", re.M)
@@ -420,7 +420,7 @@ def generate(hooks_dir, claude_settings_path, codex_config_path, profiles_dir):
 
 def _profile_settings(profiles_dir):
     """Every profile's own settings.json. A profile slot that is a symlink back to
-    the default settings.json is skipped — writing through it would double-render
+    the default settings.json is skipped, because writing through it would double-render
     the default root's hooks into itself."""
     found = []
     for name in sorted(os.listdir(profiles_dir)):

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Prevents resurrect from overwriting a good save with a near-empty one.
-# Used as @resurrect-hook-post-save-layout — fires after the file is written
+# Used as @resurrect-hook-post-save-layout, which fires after the file is written
 # but before the `last` symlink is updated.
 
 new_file="$1"

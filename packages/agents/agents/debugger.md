@@ -2,8 +2,8 @@
 name: debugger
 description: |
   Use for bugs, test failures, errors, and mysterious behavior. Dispatched when something is broken
-  and needs systematic diagnosis — not guesswork. Handles "I tried X and it didn't work", flaky tests,
-  stack traces, and unexpected state. Investigates and reports — never writes code.
+  and needs systematic diagnosis, not guesswork. Handles "I tried X and it didn't work", flaky tests,
+  stack traces, and unexpected state. Investigates and reports, and never writes code.
 color: magenta
 model: opus
 effort: high

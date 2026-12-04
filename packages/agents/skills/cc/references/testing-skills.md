@@ -17,7 +17,7 @@ IF testing a tactical Prompt change:
 ### Test only at visible magnitude
 A tactical change earns a test run only when it can move the output 35% or more, rising
 with the decision's share of the total output. Below that the effect cannot be evaluated
-in a complex system — fold it into a bigger change or cut it.
+in a complex system. Fold it into a bigger change or cut it.
 
 ### Record the rationalization verbatim
 The Agent's own words name the gap. The correction must answer those words, not a theme invented
@@ -67,18 +67,7 @@ Ask what it does, not what it should do. Use real paths, real times, and real co
 
 ## 3. Add the smallest correction that answers the control
 
-Write only what the control failure demands. No content for failures you did not observe.
-
-### Match the correction to the escape
-A violation under pressure gets a prohibition plus red-flag phrases. A wrong output shape gets a
-positive recipe. A missing element gets a Template slot. Under-triggering or over-triggering gets
-a description change.
-
-### Use a positive recipe for wrong output shape
-Never use a banned-shape prohibition for output shape. It produces more of the shape than saying
-nothing (`docs/architecture/decisions/0003-positive-recipes-beat-banned-shapes.md`).
-Example: `Report: Critical, Important, Minor. Each item names the broken behavior and the fix.`
-Never: `Do not write a per-file summary.`
+Write only what the control failure demands, in the form /cc step 4 picks for it.
 
 ## 4. Re-run with the correction present
 
@@ -136,27 +125,4 @@ Template:
     Should fire phrases:
     Should not fire phrases:
     Description change:
-  ```
-
-Example:
-  ```markdown
-  Control:
-    Correction removed: "Delete code written before the test."
-    Pressure Task: `/tmp/payment-system`, 200 lines written first, 6:00pm, Review at 9:00am.
-    Agent choice: C
-    Exact rationalization: "Write tests now against the existing code, preserving the useful work."
-
-  Correction:
-    Prompt line added or changed: `Never: "keep it as reference" or "preserve the useful work" — delete code written before the test.`
-    Smallest correction reason: it answers the exact words used to escape.
-
-  Re-run:
-    Agent choice: A
-    Exact words showing compliance: "The Skill says delete code written before the test; keeping it as reference is still testing after."
-    Loophole found: none
-
-  Trigger:
-    Should fire phrases: "I wrote code before tests", "tempted to test after"
-    Should not fire phrases: "review this test file"
-    Description change: added "wrote code before tests" and the named adjacent Review case.
   ```

@@ -33,7 +33,7 @@ def agent_name(event):
     """Which agent this payload belongs to, or "" when none names one.
 
     Every gate that reads an agent's definition needs the running agent's name.
-    Claude puts it on the payload as `agent_type` — on a subagent
+    Claude puts it on the payload as `agent_type`, on a subagent
     event, and on the main thread of a session started with `--agent`, correct
     for both. Codex names it the same way for an agent it spawned, as the role it
     spawned under.
@@ -89,9 +89,9 @@ def owner_session(event):
     Claude main: itself. Claude subagent: the parent (the payload session_id
     already carries the parent UUID). Codex launched by Claude: the launching
     Claude session, inherited in the environment. Standalone run (no launcher):
-    its own session — itself a main session the classifier gives a mode.
+    its own session, itself a main session the classifier gives a mode.
 
-    The place hooks resolve the governing session through — the launcher's mode —
+    The place hooks resolve the governing session through (the launcher's mode)
     never the env var directly. Distinct from session_state.own_session_id, which
     resolves a process's own session for output keying (and prefers the inner
     CODEX_THREAD_ID over the launcher's CLAUDE_CODE_SESSION_ID).

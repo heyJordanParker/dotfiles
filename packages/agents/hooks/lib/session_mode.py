@@ -50,7 +50,7 @@ def resolve(event, session_id=None):
 
     `session_id` names the session to read the typed mode off. A gate omits it and
     gets the governing session `owner_session` answers. A hook that already knows
-    which session it writes — the prompt classifier — passes that one, so the mode
+    which session it writes (the prompt classifier) passes that one, so the mode
     it announces and the mode it stored are the same record.
     """
     declared = declared_mode(event)

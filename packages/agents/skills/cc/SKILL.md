@@ -58,9 +58,6 @@ Never name a `disable-model-invocation` Skill. The Architect fires those, and an
 ### A deterministic Hook IS its Rule
 Duplicate prose is cut. A model-backed Hook batches its event's Rules into one call and fails open, so the prose fallback stays.
 
-### Propose a new file type to the Architect
-Show the file and what it holds. The Architect accepts or corrects it.
-
 ## 4. Correct with the lightest delivery that holds
 
 Three axes pick the delivery: load guarantee (always-loaded, Condition-loaded, Skill the Agent uses), recency (session start, per turn, at the moment of the action), strength (prose, Example, checked, blocked).
@@ -118,7 +115,15 @@ A Template is a label with the block indented on new lines beneath it.
 - Corrects too hard: smaller and positive ("Use X", never "consider using X"; the Agent mirrors the voice of the rules it reads).
 - Needed under 80% of the time: split out per Progressive Disclosure.
 - Correcting more than the failure costs is Overprompting: the volume buries the signal and the Agent starts ignoring instructions wholesale.
-- Every Domain.md word keeps its capitalization; a term that traces to neither Domain.md nor the code is coined. Consult the Architect, never write it.
+- Every Domain.md word keeps its capitalization. A term that traces to neither Domain.md nor the code is coined, so write plain English instead.
+
+### Write for the current model
+Current Claude models follow every line literally, so a dated line over-applies:
+- Emphasis such as CRITICAL, MUST, or NEVER in capitals, and generic boosters such as "be thorough": state the rule at normal volume with its reason.
+- "Double-check your work" or "think step by step": cut it. The model checks and plans unprompted, and `effort` controls depth.
+- A version number, a "since v2.1.x" note, or an incident story: state the current rule only.
+- Two Prompts that rule on one point differently: keep the newer and delete the other, because the model reconciles them by guessing.
+- A rule no check, test, or reviewer enforces, which agents visibly break: enforce it in code or delete it.
 
 ## 7. Verify against real behavior, never intent
 

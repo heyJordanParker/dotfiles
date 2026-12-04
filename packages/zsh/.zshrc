@@ -43,7 +43,7 @@ eval "$(starship init zsh)"
 # FZF
 eval "$(fzf --zsh)"
 
-# Zoxide (smart cd) — overrides `cd` with directory-frecency jumping.
+# Zoxide (smart cd) overrides `cd` with directory-frecency jumping.
 # Lives in .zshrc (not .zprofile) because terminal multiplexers spawn non-login shells.
 eval "$(zoxide init --cmd cd zsh)"
 if [[ -n "$CLAUDE_CODE_ENTRYPOINT" ]]; then

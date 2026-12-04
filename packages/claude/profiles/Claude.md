@@ -5,5 +5,5 @@ Swappable Claude Code configuration directories for jobs that need different set
 # Facts
 
 - A profile is the Claude Code config directory (`CLAUDE_CONFIG_DIR`) of the sessions launched on it.
-- Each file or folder in a profile is a symlink to the default root's copy or the profile's own override.
+- Each Agent or Skill in a profile is the profile's own file or a symlink to its copy in `packages/agents`.
 - Every profile's `settings.json` sets `cleanupPeriodDays: 100000000`, because each profile keeps its own `projects/` folder and Claude Code deletes its transcripts after 30 days without it.

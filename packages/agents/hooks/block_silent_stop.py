@@ -2,7 +2,7 @@
 """Block a turn from ending on tool calls with no reply text (Stop).
 
 A turn that runs tools and writes no text reaches the architect as an empty
-reply — the ScheduleWakeup/SendMessage-ate-my-reply failure, reproduced on
+reply: the ScheduleWakeup/SendMessage-ate-my-reply failure, reproduced on
 demand on 2026-08-21. The prose rule ("end every turn on a plain-text reply")
 sat in memory and in the rules when it happened, so the fence is deterministic:
 any assistant text in the current turn allows; tool calls with none blocks.
@@ -21,7 +21,7 @@ BINDING = {
     "harness": "claude",
 }
 
-# The reply's records can land on disk AFTER Stop fires — observed twice live on
+# The reply's records can land on disk AFTER Stop fires, as observed twice live on
 # 2026-08-21, the text record 98ms behind the hook. One read cannot separate
 # "ended on a tool call" from "text still in flight", so a would-block re-reads
 # until the flush wins or the retries run out. A truly silent turn never grows

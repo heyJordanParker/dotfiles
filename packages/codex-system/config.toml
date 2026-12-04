@@ -3,7 +3,7 @@ model_reasoning_effort = "medium"
 approval_policy = "never"
 personality = "pragmatic"
 
-# Codex reads our nested Claude.md hierarchy natively — no parallel AGENTS.md needed
+# Codex reads our nested Claude.md hierarchy natively, so no parallel AGENTS.md is needed
 project_doc_fallback_filenames = ["Claude.md"]
 
 notify = ["/Users/jordan/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]

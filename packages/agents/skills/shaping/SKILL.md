@@ -64,7 +64,7 @@ Do not renumber old parts just to make the table prettier. The notation shows wh
 
 ### Parts describe what changes
 A part names the thing built or changed. It does not restate intent, boundary, or R.
-Example: `B1: Signing handler — includes WaiverSignatures table + handler`.
+Example: `B1: Signing handler, with the WaiverSignatures table and its handler`.
 Never: `B4: Data model`.
 
 ### Parts are vertical

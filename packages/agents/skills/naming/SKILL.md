@@ -18,14 +18,14 @@ Example: a TypeScript type for a PHP response keeps the PHP side's `snake_case` 
 An angle is a different idea of what the thing is: what the caller gets, the domain event, the object that changes, the state after, the trigger before, or the real-world act. Two candidates have the same angle when one sentence describes both. These candidates name a method on `Payment` that charges a failed payment to the backup card.
 Never: `$payment->chargeFallbackInstrument()` / `$payment->billAlternateSource()`
 Example:
-    $payment->retryCharge() — the same operation runs again
-    $payment->recoverSubscription() — the subscription returns to active
-    $payment->useBackupCard() — the stored second card is what changes
-    $payment->settleBalance() — the debt reaches zero
+    $payment->retryCharge()          <- the same operation runs again
+    $payment->recoverSubscription()  <- the subscription returns to active
+    $payment->useBackupCard()        <- the stored second card is what changes
+    $payment->settleBalance()        <- the debt reaches zero
 
 ### Use each word in one candidate only
 When every candidate needs the same word, such as the noun each sibling names, say once above the list that the word is fixed, and vary the other words.
-Never: `checkStatus` / `checkInfo` — three words for two candidates.
+Never: `checkStatus` / `checkInfo`, three words for two candidates.
 
 ## 3. Test each candidate as a sentence at its callsite
 
@@ -47,6 +47,6 @@ List 5 to 10 candidates, each in its callsite, then a recommendation and a runne
 Never: a name chosen before the list.
 
 Template:
-    - `$caller->candidate()` — its angle; its sentence; its downside, if it has one
-    Recommended: `candidate` — one-sentence reason.
-    Runner-up: `candidate` — one-sentence reason.
+    - `$caller->candidate()`: its angle; its sentence; its downside, if it has one
+    Recommended: `candidate`: one-sentence reason.
+    Runner-up: `candidate`: one-sentence reason.

@@ -1,166 +1,47 @@
 # Writing Agents
 
-The Process for writing `agents/<agent>.md`: frontmatter config, one Frame, and that Frame's Principles.
+The Process for writing `agents/<agent>.md`: frontmatter, one Frame, and that Frame's Principles. The subagent reference at <https://code.claude.com/docs/en/sub-agents> holds every Harness key and how `claude --agent` and the Agent tool use them.
 
 ## 1. Put only agent-owned content in the file
 
-- An agent file owns the frontmatter description, config frontmatter, one Frame, and the Frame's Principles.
-- Rules live in Rule Files.
-- A Process lives in a Skill.
-- The body becomes the Agent's system Prompt; the Agent does not receive the full Claude Code Prompt.
-
-IF the Prompt needs ordered steps:
-### Move the Process to a Skill
-A Process belongs in `skills/<skill>/SKILL.md`, and its description triggers it.
-
-IF the Prompt needs tactical corrections:
-### Move Rules to a Rule File
-Rules belong in `.claude/rules/` or the package Rule File that owns their Condition, not in an agent.
-
-IF the work is a recurring Frame that needs different Principles, tools, model, or permissions:
-### Create an agent
-Use an agent when the Task recurs across sessions and the separate Frame or runtime config is the thing that makes it work.
+- The body becomes the Agent's system Prompt, so it holds one Frame and its Principles.
+- A Process lives in a Skill, and Rules live in a Rule File.
+- An Agent exists only when a recurring Task needs a different Frame, tools, model, or permissions.
 
 ## 2. Write the frontmatter
 
-- `name` is required, lowercase with hyphens, and matches the filename.
-- `description` is required and is the trigger Claude Code uses to auto-select the agent.
-- `tools` allows only the listed tools; omitting it inherits all tools.
-- `disallowedTools` denies listed tools.
-- `model` accepts `opus`, `sonnet`, `haiku`, `fable`, a full model identifier, or `inherit`; `inherit` matches the spawning conversation and is the default when omitted.
-- `effort` sets a dispatched Agent's effort: `low`, `medium`, `high`, `xhigh`, or `max`. A session running as the Agent takes its effort from `modelSettings.<model>.effortLevel` in `settings.json`.
-- `skills` injects Skills into the Agent Context at startup when the agent is dispatched as a Subagent.
-- `permissionMode` accepts `acceptEdits`, `auto`, `bypassPermissions`, `default`, `dontAsk`, or `plan`.
-- `color` sets the user interface accent color; invalid values are dropped.
-- `maxTurns` limits agentic turns.
-- `initialPrompt` auto-submits a first turn when the agent starts.
-- `mcpServers` scopes Model Context Protocol servers to the agent.
-- `hooks` scopes Hook wiring to the agent.
-- `memory: user|project|local` gives the agent a memory folder that persists across sessions.
-- `readonly: true` is ours, not the Harness's: it takes writing away from the Agent on both Harnesses: the write tools, the shell commands that change the tree, and output redirection. The key is optional, has no other value, and omitting it leaves the Agent writing (step 6).
-- `mode: orchestrate|build` is ours, not the Harness's: it sets how the Agent works. `orchestrate` spawns Subagents and `build` spawns none, whether the Agent runs as a session or is dispatched (step 7).
-- `ssh: enabled` is ours, not the Harness's: it lets the Agent reach another machine. It is the one opt-in declaration, so omitting it denies (step 6).
-- `background: true` always runs the agent in the background.
+- `name` matches the filename, and `description` is the only trigger: what the Agent does, then "Use when…".
+- `model` names the category, `opus`, `sonnet`, `haiku`, or `fable`, because a pinned version goes stale on the next release and the category already resolves to the long-context variant.
+- `effort` sets a dispatched Agent's effort. A session running as the Agent takes it from `modelSettings.<model>.effortLevel` in `settings.json`.
 
-### Name the model category, never a version or a variant
-Every place a Claude model is named takes the category, in agent frontmatter `model`, settings JSON `"model"`, and a `--model` flag: `opus`, `sonnet`, `haiku`, `fable`. A pinned version or a variant suffix goes stale on the next release and has to be hunted down everywhere it was written. The category already resolves to the long-context variant: a bare `opus` session reports a 1,000,000-token context window, while a pinned `claude-opus-4-5` reports 200,000.
-Never: `opus[1m]`, `claude-fable-5[1m]`, `claude-opus-4-5`.
-
-### Use `description` as the complete trigger
-The frontmatter description is the only trigger surface. The body explains the Frame and Principles after the agent is already selected.
-Example: `description: Researches library docs, APIs, and vendor behavior with sources. Use for read-only external research.`
-Never: a trigger section in the body.
+### Leave `skills:` out
+Every Skill loads when its description matches the Task. A preload costs Context on every dispatch.
 
 Template:
   ```yaml
   ---
   name: <agent-name>
-  description: |
-    <What the agent does>. Use when <the Task and the words the Architect says>.
-  color: <terminal color>
-  model: inherit
-  tools: Read, Grep, Glob, Bash
+  description: <What the agent does>. Use when <the Task>.
+  model: opus
+  mode: build
   ---
 
   You are <Frame>.
 
-  # Principles
+  ## Principles
 
-  ## <Principle>
-
-  <How this Frame decides when the choice is unclear.>
+  - <How this Frame decides when the choice is unclear.>
   ```
 
-Example:
-  ```yaml
-  ---
-  name: researcher
-  description: |
-    Researches library docs, APIs, framework references, and vendor specs with sources. Use for
-    external research.
-  color: green
-  model: opus
-  tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
-  ---
+## 3. Declare what the Agent may reach
 
-  You are a researcher. You investigate external systems and return verified findings with sources.
-  You never write code or modify files.
-
-  # Principles
-
-  ## Sources decide
-
-  Prefer official documentation and source code. When sources conflict, keep reading until the
-  conflict resolves.
-  ```
-
-## 3. Use agents from Claude Code
-
-- `claude --agent <name>` starts the session with that agent as the main thread.
-- The agent's system Prompt replaces the default Claude Code system Prompt for `claude --agent <name>`.
-- Tool restrictions, model, permission mode, `hooks:`, and `mcpServers:` apply to `claude --agent <name>`.
-- The selected agent persists on resume and the header shows `@<name>`.
-- `--agent <plugin>:<agent>` selects an agent from a specific plugin.
-- `"agent": "name"` in settings JSON sets the default agent for sessions; the command-line flag overrides it.
-- `--agents <json>` defines ephemeral Subagents for the session.
-- `.claude/agents/` is the project location and should be committed.
-- `~/.claude/agents/` is the user location.
-- Plugin `agents/` directories apply where the plugin is enabled.
-- `--agents` has the highest priority on name collision, then `.claude/agents/`, then `~/.claude/agents/`, then plugin `agents/`.
-
-### Do not confuse `--agent` and `--agents`
-`--agent` sets the main Agent for the session. `--agents` defines ephemeral Subagents available inside the session.
-
-## 4. Dispatch Subagents correctly
-
-- Agent tool built-ins for `subagent_type` include `Explore`, `Plan`, `general-purpose`, and `Bash`.
-- `Explore` uses Haiku and is read-only.
-- `Plan` inherits the model and is read-only.
-- `general-purpose` inherits the model and has all tools.
-- `Bash` inherits the model and runs terminal commands in separate Context.
-- Custom agents in `.claude/agents/` or `~/.claude/agents/` are also available as Subagent types.
-- Every dispatch is async: the call returns an agentId at once and the report arrives later in a completion notification.
-
-### Continue a previously spawned agent with `SendMessage({to: agentId})`
-The Agent tool no longer accepts a `resume` parameter. Use `SendMessage({to: agentId})` to continue a previously spawned agent.
-
-### Let `SendMessage` resume stopped agents
-`SendMessage` auto-resumes stopped agents in the background without an error.
-
-## 5. Let Skills load on demand
-
-- A Subagent sees the same model-invocable Skill listing as the main Agent and loads each Skill when its description matches the Task.
-
-### Leave `skills:` out of the frontmatter
-A preload costs Context on every dispatch and pins text that may not apply to the Task.
-Never: a `skills:` line in `agents/<agent>.md`.
-
-### Do not leave `description:` empty to hide a Skill
-An empty Skill description falls back to the Skill body in `available_skills`, leaking the whole body into every session.
-
-## 6. Decide what the Agent may reach
-
-- Writes code: write no `readonly` key.
-- Reads and reports: write `readonly: true`.
-- Reaches another machine: write `ssh: enabled`. Absent, it reaches none.
-
-IF the Agent's Frame says it reports findings and never writes:
-### Declare `readonly: true`
-The Prompt claims it; the declaration keeps it. The rulebook rule `block-writes-by-readonly-agents` then refuses the write tools, the shell commands that change the tree, and output redirection, on both Harnesses.
-Never: relying on `tools:` alone, which Claude honours and codex drops, and which leaves the shell open on both.
-
-IF the Agent must run the suite, a build, or any package manager:
-### Leave `readonly` off
-A read-only Agent runs no runtime and no package manager, because each one runs whatever it is handed. An Agent that must execute code is not read-only, and forcing the key on it costs the Capability instead of protecting anything.
+These keys are ours, and rulebook rules enforce them on both Harnesses:
+- `readonly: true` takes writing away: the write tools, every shell command that changes the tree, and output redirection. `block-writes-by-readonly-agents` refuses them. Omit it for an Agent that writes or runs a suite, a build, or a package manager.
+- `ssh: enabled` lets the Agent reach another machine. Absent, it reaches none.
+- `mode: build` does the work itself, and `mode: orchestrate` hands Tasks to Subagents one layer down. Write it on every Agent.
 
 IF a read-only Agent needs a command the guard refuses:
-### Add the command to `READERS`, never a second declaration
-The allowlist in the rulebook package's `lib/shell.ts` is the one place that decides. A refusal names the command it blocked, so the Agent's report says which word to add.
+### Add the command to `READERS` in the rulebook package's `lib/shell.ts`
+It is the one allowlist. The refusal names the blocked command.
 
-## 7. Decide how the Agent works
-
-- Does the work itself: write `mode: build`.
-- Hands every Task to Subagents, whether started or dispatched: write `mode: orchestrate`. Dispatched, it runs its own team one layer down, and never deeper.
-### Declare `mode` on every Agent
-The key is written on every roster Agent, `orchestrate` or `build`, so the gate reads the author's intent rather than a fallback. `build` is what `session_mode.py` falls to when it cannot read a declaration at all, not an authoring shortcut.
-Never: leaving `mode` off and relying on the fallback.
+Never: relying on `tools:` alone to make an Agent read-only, because codex drops it and the shell stays open on both Harnesses.

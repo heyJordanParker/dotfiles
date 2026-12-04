@@ -1,11 +1,11 @@
-"""Spine coverage for lib/session_state.py — the per-session state store every
+"""Spine coverage for lib/session_state.py, the per-session state store every
 hook reads and writes through.
 
 This guards the store's load-bearing properties in-process: concurrent writes,
 corrupt/empty/missing-state healing, and subagent nesting and resolution.
 
 Every test runs against a per-test data root (CLAUDE_DATA_ROOT / CLAUDE_PROJECTS_ROOT
-under tmp_path) — nothing touches the real ~/.claude. Time is driven by monkeypatching
+under tmp_path), so nothing touches the real ~/.claude. Time is driven by monkeypatching
 the module's clock function.
 """
 
@@ -464,7 +464,7 @@ def test_no_command_exits_1(root, clock):
 
 
 # ---------------------------------------------------------------------------
-# In-process accessors load_state / merge_state — the read/write path the
+# In-process accessors load_state / merge_state: the read/write path the
 # guards use directly (cmd_merge delegation stays covered by the merge tests).
 # ---------------------------------------------------------------------------
 

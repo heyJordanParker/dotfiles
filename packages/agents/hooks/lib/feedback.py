@@ -3,7 +3,7 @@
 The output mirror of lib/event.py: event.py parses what the harness sends a hook;
 feedback.py is the single owner of what a hook says back. The agent reads hook
 text in the same stream as the architect's words, so every message is wrapped in
-<{name}_agent>…</{name}_agent> — the agent can always tell an automated hook from
+<{name}_agent>…</{name}_agent>, so the agent can always tell an automated hook from
 the architect. The tag itself carries no instructions; how to treat tagged text
 lives once in the global rules.
 
@@ -13,7 +13,7 @@ to the agent also keeps a hook's words from being read as the user's.
 
 Three channels:
 - block(name, body): a gate's stderr message; returns 2, which HALTS the stop or
-  tool and re-fires — the agent is forced to act. For genuine hard stops only.
+  tool and re-fires, so the agent is forced to act. For genuine hard stops only.
 - context(name, event_name, body): injected context as additionalContext.
 - updated_input(event_name, tool_input): replaces the tool call's own input, for
   a fact the hook holds and the tool cannot reach. It carries no
@@ -26,7 +26,7 @@ import sys
 
 # The events whose `hookSpecificOutput` carries `additionalContext`. Claude
 # validates that object against a union keyed on `hookEventName` and rejects the
-# whole output when the event has no variant — the hook then shows the architect a
+# whole output when the event has no variant, and the hook then shows the architect a
 # validation banner and injects nothing, which is how `PreCompact` injection died
 # silently for weeks. Read from the harness binary at 2.1.226; `PreCompact`,
 # `PostCompact`, `SessionEnd` and `StopFailure` are input-only events with no

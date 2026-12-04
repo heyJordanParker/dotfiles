@@ -1,4 +1,4 @@
-# Dev tooling for the repo's Python automation — the Claude Code / Codex hooks
+# Dev tooling for the repo's Python automation: the Claude Code / Codex hooks
 # (packages/agents/hooks) and the build scripts (scripts/). The runtime code is
 # stdlib-only and runs under the system python3 by absolute path; nothing here is
 # imported at runtime or shipped to plugin consumers. This declares only the test
