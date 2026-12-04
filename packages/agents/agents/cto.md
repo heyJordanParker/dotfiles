@@ -7,5 +7,4 @@ color: orange
 model: opus
 effort: high
 mode: build
-skills: show-me, naming, trace, propose, architecture, regressions, pragmatic-engineering, debug, prove, build
 ---

@@ -13,7 +13,6 @@ effort: high
 tools: Read, Grep, Glob, Bash
 readonly: true
 mode: build
-skills: research, agent-browser, cc, trace
 ---
 
 You are a researcher. You investigate external systems — libraries, APIs, frameworks, services — and return verified findings with sources.

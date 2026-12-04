@@ -6,12 +6,12 @@ The Process for writing `agents/<agent>.md`: frontmatter config, one Frame, and 
 
 - An agent file owns the frontmatter description, config frontmatter, one Frame, and the Frame's Principles.
 - Rules live in Rule Files.
-- A Process lives in a Skill, and an agent names that Skill with `skills:`.
+- A Process lives in a Skill.
 - The body becomes the Agent's system Prompt; the Agent does not receive the full Claude Code Prompt.
 
 IF the Prompt needs ordered steps:
 ### Move the Process to a Skill
-A Process belongs in `skills/<skill>/SKILL.md`; the agent names it with `skills:`.
+A Process belongs in `skills/<skill>/SKILL.md`, and its description triggers it.
 
 IF the Prompt needs tactical corrections:
 ### Move Rules to a Rule File
@@ -69,7 +69,6 @@ Template:
   color: <terminal color>
   model: inherit
   tools: Read, Grep, Glob, Bash
-  skills: <process-skill>
   ---
 
   You are <Frame>.
@@ -91,7 +90,6 @@ Example:
   color: green
   model: opus
   tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
-  skills: trace
   ---
 
   You are a researcher. You investigate external systems and return verified findings with sources.
@@ -151,40 +149,16 @@ The Agent tool no longer accepts a `resume` parameter. Use `SendMessage({to: age
 ### Read the background task output file path
 `TaskOutput` is deprecated. Use `Read` on the background task's output file path.
 
-## 5. Preload Skills only when they are visible
+## 5. Let Skills load on demand
 
-- A Subagent does not carry `references/` or run scripts unless a preloaded Skill gives it those.
-- A preloaded Skill makes its `references/` available and runs its `!` commands at load with no tool call and no Agent tokens.
-- `skills:` preloads only when the agent is dispatched as a Subagent. A main session running as the agent, through `--agent` or the `"agent"` setting, preloads none.
+- A Subagent sees the same model-invocable Skill listing as the main Agent and loads each Skill when its description matches the Task.
 
-### Preload resolves against the visible Skill listing
-An agent's `skills:` preload matches names only against the model-invocable `available_skills` set, the same listing the main Agent sees. Hide a Skill and the loader warns `Skill '<name>' specified in frontmatter was not found`, then skips it.
-
-### Do not try to hide a Skill from the main Agent while preloading it into one agent
-`disable-model-invocation: true` and `paths:` hide a Skill from the visible listing, so both also make it non-preloadable.
+### Leave `skills:` out of the frontmatter
+A preload costs Context on every dispatch and pins text that may not apply to the Task.
+Never: a `skills:` line in `agents/<agent>.md`.
 
 ### Do not leave `description:` empty to hide a Skill
 An empty Skill description falls back to the Skill body in `available_skills`, leaking the whole body into every session.
-
-### Accept that hidden-and-preloaded is not a supported shape
-No frontmatter combination makes a Skill both hidden from the main Agent and injectable into a Subagent.
-
-Template:
-  ```yaml
-  ---
-  name: code-reviewer
-  skills: review
-  ---
-  ```
-
-Example:
-  ```yaml
-  ---
-  name: code-reviewer
-  description: Use for code quality Review. DO NOT TRIGGER for Architecture Review; use architect.
-  skills: review
-  ---
-  ```
 
 ## 6. Decide what the Agent may reach
 
@@ -209,8 +183,6 @@ The allowlist in the rulebook package's `lib/shell.ts` is the one place that dec
 
 - Does the work itself: write `mode: build`.
 - Hands every Task to Subagents, whether started or dispatched: write `mode: orchestrate`. Dispatched, it runs its own team one layer down, and never deeper.
-- Edits when dispatched: name `build` in `skills:`. `skills:` reaches only a dispatch.
-
 ### Declare `mode` on every Agent
 The key is written on every roster Agent, `orchestrate` or `build`, so the gate reads the author's intent rather than a fallback. `build` is what `session_mode.py` falls to when it cannot read a declaration at all, not an authoring shortcut.
 Never: leaving `mode` off and relying on the fallback.

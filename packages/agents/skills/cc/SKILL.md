@@ -9,7 +9,7 @@ description: Write and fix Claude Code Prompts — skills, agents, commands, hoo
 - Every file under `packages/agents/` is a Prompt: instructions that correct the Agent's Disposition toward what the Architect intends.
 - One Process: write or fix a Prompt so every line earns its place.
 - After a compaction the Harness restores each used Skill up to 5,000 tokens (20,000 characters) and drops the rest of its text for the session.
-- It restores the used Skills newest first and stops at 25,000 tokens (100,000 characters) across all of them, so an Agent whose `skills:` total more than that loses its oldest for the session.
+- It restores the used Skills newest first and stops at 25,000 tokens (100,000 characters) across all of them, so a session whose used Skills total more than that loses its oldest for the session.
 
 ## 1. Understand the Problem the Prompt solves
 
@@ -37,7 +37,7 @@ Never guess.
 A block in the wrong file type invalidates every later step.
 
 ### Agents never carry Rules or a Process
-A Process is a Skill the agent names via `skills:`. Rules load from rules files by glob.
+A Process is a Skill that loads on demand from its own description. Rules load from rules files by glob.
 
 ### The frontmatter description is the only trigger
 The body never carries a trigger section.
