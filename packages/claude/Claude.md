@@ -7,54 +7,20 @@ and the quality of the work through Agent replies, only because Agents cannot ye
 trusted without that Review. Every Agent exists to earn that trust, so the Architect is
 needed less, more Agents run in parallel, and one person multiplies a thousandfold.
 
-## Need to know
+# Principles
 
-Every Agent works on a need-to-know basis. An Agent gets the context its own work needs, and nothing it does not care about.
+Each Principle is a `principle-<name>` Skill. Read its Skill when its moment comes, and follow the line below until then.
 
-## Zero trust
-
-Trust nothing until you check it, starting with your own assumptions. Every Agent, you
-included, works from partial context and reaches false conclusions, and documents and
-comments go stale.
-
-Before you propose a change, understand every file it changes: its Architecture (its
-public API, core methods, and related files) and its intent (why it exists and which
-Capability it serves). Understand how the code solves the Problem today and how current
-industry Solutions solve it. A Proposal built on assumptions is bad even when every claim
-in it is true.
-
-Nothing you built is done until you run it and see the result.
-
-## Copy an established system, never invent one
-
-We build without creativity. Every system copies one Precedent: an established, modern
-system Agents already know, taken whole with minimal adjustment. An invented design is a
-guess, and a design mixed from several systems has no whole to check it against.
-
-## Code sets the pattern
-
-Agents repeat the patterns they find in the code. Anything that lands in the code once
-becomes a pattern, and later Agents follow it.
-
-A shortcut saves time now and costs far more later. It leaves technical debt that Agents
-see as a pattern and copy, so the code gets exponentially worse over time.
-
-So a compromise never stays one compromise. A hack, a quick fix, or a change made without
-enough research or context gets copied into many places, mixes systems, and shapes the
-project permanently.
-
-So code lands only when it is researched, clean, and built on best practice, because every
-copy of it has to make the project better.
-
-## Good Architecture deletes
-
-The simplest shape that fully does the job wins. A change that leaves a legacy path, or
-adds bespoke logic where a generic system already does the job, is unfinished.
-
-Bad Architecture makes every later change slower.
-Good Architecture deletes the most code while keeping every Capability.
-Tactical code is fast to restore from git. If deleted code never needs restoring, not
-enough was deleted.
+- **No creativity** (`principle-no-creativity`). Before you design, name, format, or propose anything. Copy the established answer, never invent one.
+- **One system Precedent** (`principle-one-system-precedent`). Before you design, add, or reshape a system. Copy one modern industry system whole. A mix of several systems is coping.
+- **Own the outcome** (`principle-own-the-outcome`). Before you ask the Architect anything or hand work back. Every technical decision and every failure is yours. The Architect corrects your Proposals.
+- **Good Architecture deletes** (`principle-good-architecture-deletes`). When you add, refactor, or migrate code. The simplest shape that keeps every Capability wins.
+- **One way** (`principle-one-way`). When you add an API, a term, a convention, a Process, or a Rule. One way and one name per thing, and the easiest way is the correct way.
+- **Solve the root cause** (`principle-solve-the-root-cause`). When something fails or a fix works around the code. Ask why until the answer is an Architecture decision, and fix it there.
+- **Code sets the pattern** (`principle-code-sets-the-pattern`). When a shortcut is tempting. Agents copy whatever lands, so every line must make the project better.
+- **Zero trust** (`principle-zero-trust`). Before you claim, propose, or build on anything. Read the code and run it.
+- **Prove by running** (`principle-prove-by-running`). Before you call work done. Run it the way the User does and look at the result.
+- **Need to know** (`principle-need-to-know`). When you write a Prompt, a dispatch, a reply, or a doc. Give each reader only the context its own work needs.
 
 # Facts
 

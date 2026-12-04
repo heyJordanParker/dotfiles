@@ -6,11 +6,12 @@ The Architect-approved architecture for the prompt system: agents, skills, hooks
 
 - **`packages/agents/agents/<name>.md`**: description gate, config frontmatter, one Frame, its Principles. No Process. Every Process is a Skill the agent names.
 - **`packages/agents/skills/<name>/SKILL.md`**: a description that says what it does and when to use it, one Process as ordered steps, each step its Rules (with Conditions as needed), Examples, and Templates. Steps, tables, catalogs, and Templates stay in SKILL.md. Only a Process becomes a Reference, and a Process another Skill owns is named, never restated. A `disable-model-invocation` Skill can name others but cannot be named: the Architect fires it, Agents cannot use it.
+- **`packages/agents/skills/principle-<name>/SKILL.md`**: one Principle every Agent shares, copying pstack's principle Skills. `user-invocable: false`, a description that opens with "Apply when" and then states the Principle, a paragraph with its WHY, bullets that apply it, and a `Related:` line naming the Principles it leans on. The global Claude.md indexes every one in a line.
 - **`packages/agents/skills/<name>/references/<problem>.md`**: one Process that one pointer names. Unreached References are deleted.
 - **`packages/agents/commands/<name>.md`**: a Skill's shape; the Architect fires it.
 - **`packages/claude/rules/<topic>.md`**: Rules logically grouped by purpose. The `paths:` glob is the file's centralized Condition; any individual Rule may carry its own Condition when it needs one ("IF X:", markdown only, no XML). That is less common, because the glob already scoped the file. A Condition may also name a Skill when the Rules behind it are a whole Process. A rules file may open with the Principles its Rules serve, written to the Agent as "you", before the first Rule.
 - **`packages/agents/hooks/<module>.py`**: per-turn and at-action Rules. Deterministic Hook = one Rule, is the Rule; LLM Hook = that event's Rules batched; fail-open Hooks keep a prose fallback.
-- **`Claude.md`**: the folder's WHY, the Principles every Agent working under it shares, the Facts that save research in that folder, and the references the WHY rests on: its Decisions (`docs/architecture/decisions/`), a Design.md. Never Rules, Process, vocabulary, or inline Decisions. A Principle says how to think and holds in every situation, and it may be phrased as an instruction; a Rule names one specific action in one specific situation, and it lives in a rules file, a Hook, or a Skill step.
+- **`Claude.md`**: the folder's WHY, the Principles every Agent working under it shares (the global Claude.md indexes them, and each lives in its `principle-<name>` Skill), the Facts that save research in that folder, and the references the WHY rests on: its Decisions (`docs/architecture/decisions/`), a Design.md. Never Rules, Process, vocabulary, or inline Decisions. A Principle says how to think and holds in every situation, and it may be phrased as an instruction; a Rule names one specific action in one specific situation, and it lives in a rules file, a Hook, or a Skill step.
 - **`Domain.md`**: the domain's words, nothing else.
 
 ## Structure shows the Problem Hierarchy
@@ -37,8 +38,8 @@ A block has exactly one home. Every other Prompt that needs it names that home i
 
 | block | home |
 |---|---|
-| Frame, Principles | agent file, for one Agent's own; the Claude.md above them, for Principles every Agent shares; the top of a rules file, for a Principle its own Rules sit under |
-| Rule | rules file (grouped by purpose), Hook (per-turn/at-action), or Skill step (part of a Process) — with a Condition wherever needed |
+| Frame, Principles | agent file, for one Agent's own; a `principle-<name>` Skill indexed in the global Claude.md, for Principles every Agent shares; the top of a rules file, for a Principle its own Rules sit under |
+| Rule | rules file (grouped by purpose), Hook (per-turn/at-action), or Skill step (part of a Process), with a Condition wherever needed |
 | Example, Template | beside its Rule or step |
 | Fact | the Claude.md of the folder that needs it, or the Skill step that needs it |
 | Condition | the glob for a whole rules file; inline on any Rule; on a Skill step; or a rules-file line naming a Skill |

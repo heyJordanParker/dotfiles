@@ -45,12 +45,16 @@ The body never carries a trigger section.
 ### A Skill step carries a block only where it corrects something
 A blank filled for symmetry is Fluff. A Skill never carries a Frame, never Principles beyond its one Process.
 
+IF the block is a Principle every Agent shares:
+### Write it as a `principle-<name>` Skill and index it in the global Claude.md
+Copy the shape of the existing `principle-*` Skills. Extend an existing one before you add another.
+
 ### Only a Process becomes a Reference
 A roster, catalog, worked-example set, or data table stays in SKILL.md even when that makes it long. Never split out content needed 80% of the time: the Agent writes a working Prompt from SKILL.md alone. A Reference that reads as optional background is never opened; cut it or fold it back. The link line names the Problem the Reference solves.
 
 ### A Process another Skill owns is named, never restated
 Use `/skill-name` in the step that needs it. Both Harnesses take the named Skill whole.
-Never name a `disable-model-invocation` Skill — the Architect fires those; an Agent naming one falls through to whatever Claude ships under that name.
+Never name a `disable-model-invocation` Skill. The Architect fires those, and an Agent naming one falls through to whatever Claude ships under that name.
 
 ### A deterministic Hook IS its Rule
 Duplicate prose is cut. A model-backed Hook batches its event's Rules into one call and fails open, so the prose fallback stays.
@@ -77,7 +81,7 @@ Never: a nuance clause appended to a winning correction. One banned phrase plus 
 ## 5. Write every block in its shape
 
 ### Write every block specific, never abstract
-Name the specific thing, the specific action, and the specific Condition it holds under. An abstraction hands the Agent the choice of which case is meant, and it chooses differently each time — which is the judgement the block was written to remove.
+Name the specific thing, the specific action, and the specific Condition it holds under. An abstraction hands the Agent the choice of which case is meant, and it chooses differently each time. That judgement is what the block was written to remove.
 Example: "Run the Hook tests with `uv run pytest tests/hooks` from the repo root" is specific in all three.
 Never: an abstract noun standing in for the thing, such as "the relevant artifact" or "the appropriate layer"; an abstract qualifier such as "as needed", "where appropriate", "if relevant", "properly", "correctly", or "generally"; or a principle written where an instruction belongs.
 
@@ -101,7 +105,7 @@ A Condition is one IF line above the one Rule or step it owns, markdown, never a
 An Example or a Never is a labeled line directly under its Rule:
 
   Example: add `"ghostty"` to `CONFIG`, then `python3 scripts/sync.py`.
-  Never: `stow -t ~/.config/ghostty ghostty` by hand — sync.py never restows it again.
+  Never: `stow -t ~/.config/ghostty ghostty` by hand, because sync.py never restows it again.
 
 A Template is a label with the block indented on new lines beneath it.
 

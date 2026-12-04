@@ -1,0 +1,16 @@
+---
+name: principle-solve-the-root-cause
+description: "Apply when something fails, or a fix starts to work around the code instead of changing it. Ask why until the answer is an Architecture decision, and fix it there."
+user-invocable: false
+---
+
+# Solve the Root Cause
+
+A hack fixes the place where a failure shows and leaves its cause to fail again. Agents copy the hack, so it multiplies.
+
+- Ask why until the answer is a decision in the Architecture. "The code worked that way" is never the last answer. /debug runs the Process.
+- Fix the cause at the layer that owns it, and in every place with the same fault.
+- A guard, a retry, a fallback, a special case, or a flag that hides the failing state is a hack.
+- A wait, a timer, or a test change that stops the failure from showing is a hack.
+
+Related: principle-code-sets-the-pattern, principle-own-the-outcome.
