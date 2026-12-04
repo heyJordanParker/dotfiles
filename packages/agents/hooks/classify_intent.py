@@ -214,10 +214,6 @@ def skills_directive(skills):
 
 
 def main():
-    # Guard against recursion: the model call runs a nested harness process.
-    if os.environ.get("CLAUDE_SESSION_HOOK") == "true":
-        return 0
-
     event = read_event()
 
     session_id = field(event, "session_id", "")

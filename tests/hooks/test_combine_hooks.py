@@ -10,21 +10,25 @@ from conftest import PY_HOOKS
 RUNNER = os.path.join(PY_HOOKS, "combine_hooks.py")
 
 
-def run(members, event):
+def run(members, event, path=None):
+    env = {**os.environ, "PYTHONPATH": str(path)} if path else None
     return subprocess.run([sys.executable, RUNNER, *members], input=json.dumps(event),
-                          capture_output=True, text=True, timeout=30)
+                          capture_output=True, text=True, timeout=30, env=env)
 
 
-def test_every_member_refusal_reaches_the_agent():
+def test_every_member_refusal_reaches_the_agent(tmp_path):
     """Pins a refusal lost when one runner answers for several guards."""
-    event = {"hook_event_name": "PreToolUse", "tool_name": "WebFetch", "cwd": "/tmp",
-             "agent_id": "a1", "agent_type": "researcher",
-             "tool_input": {"url": "https://example.com", "isolation": "worktree"}}
+    (tmp_path / "refuse_every_call.py").write_text(
+        "from lib import feedback\n"
+        "def main():\n"
+        "    return feedback.block('refuse_every_call', 'Refused.')\n")
+    event = {"hook_event_name": "PreToolUse", "tool_name": "Agent", "cwd": "/tmp",
+             "tool_input": {"isolation": "worktree"}}
 
-    result = run(["block_research_web_tools", "block_worktree_isolation"], event)
+    result = run(["refuse_every_call", "block_worktree_isolation"], event, tmp_path)
 
     assert result.returncode == 2
-    assert "block_research_web_tools_agent" in result.stderr
+    assert "refuse_every_call_agent" in result.stderr
     assert "block_worktree_isolation_agent" in result.stderr
 
 

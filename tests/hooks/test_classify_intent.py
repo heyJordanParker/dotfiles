@@ -9,7 +9,6 @@ from lib.session_state import load_state
 def state_root(tmp_path, monkeypatch):
     root = tmp_path / "claude"
     monkeypatch.setenv("CLAUDE_DATA_ROOT", str(root))
-    monkeypatch.delenv("CLAUDE_SESSION_HOOK", raising=False)
     # The hook resolves the governing session through owner_session, which prefers the
     # environment — the harness running pytest would otherwise lend these cases its own
     # session, and the payload's `ci1` would never be the session read back.
