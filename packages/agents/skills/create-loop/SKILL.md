@@ -6,7 +6,7 @@ description: Write a repository its own work loop, a Skill and a queue file that
 # Create Loop
 
 - The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro.
-- The loop is two files in the target repository: `.claude/skills/loop/SKILL.md`, the Process each tick follows, and `.claude/loop/queue.md`, every item and its stage.
+- The loop is three files in the target repository: `.claude/skills/loop/SKILL.md`, the Process each tick follows, `.claude/loop/queue.md`, every lane and every item with its stage, and `.claude/loop/tick.py`, which computes the loop's state so no tick judges it from text.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
 
 ## 1. Learn what the loop serves
@@ -44,8 +44,21 @@ Template:
 ## 3. Write the tick
 
 - The loop Skill creates its cron with `CronCreate` on the first run: `Loop tick` every 30 minutes, and `Loop retro` every 4 hours.
-- Each tick answers every returned worker first, then moves every item it can one stage forward, then gives each idle worker its next batch.
-- Each worker owns a lane of paths, named in the loop Skill, and Triage routes each brief to the lane that owns its paths.
+- Each tick runs `python3 .claude/loop/tick.py` first and acts on its `ACT FIRST` line, then answers every returned worker, then moves every item it can one stage forward, then gives each idle worker its next batch.
+- A tick whose tick.py output lacks a section fixes tick.py before anything else.
+- Each worker owns a lane of paths, listed under `## Lanes` in queue.md, and Triage routes each brief to the lane that owns its paths.
+
+### Write tick.py to print the loop's state
+It reads queue.md, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. A lane is idle when its worker's session is not running and its lane holds an open item. A lane whose worker shows no new message for 30 minutes while running is stalled.
+Template:
+  LANES:
+    <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min
+  STAGES: intake <n>  triage <n>  build <n>  verify <n>  ship <n>
+  RED: <each failing CI run or Verify run, with its item>
+  ACT FIRST: <each idle or stalled lane, each red run, each lane two owners hold>
+
+Template for a lane line in queue.md:
+  - <lane>: session <id> | files: <globs> | next: <item heading>
 - Build holds one batch per worker, and the loop runs at most 4 workers.
 - A worker lives as long as its lane. The tick resumes it with its next batch instead of starting a new one.
 - Each tick ends with a report: the item count per stage, each red check with its action, and each question waiting for the Architect.

@@ -1,18 +1,17 @@
 ---
 name: propose
-description: |
-  Required on every proposing-state turn. The classifier loads it when the Architect types /propose. It sorts each choice into Architecture, Convention, or implementation, researches until the Proposal names files, methods, and data changes, orders the Problems by dependency, shows each with the Solution to ship and its code, and fixes every flaw it can find before sending. TRIGGER on every proposing-state turn, because the classifier requires it. DO NOT TRIGGER for executing turns or auto turns (mixed intents resolve action first). /show-me draws the opening map.
+description: Write a Proposal the Architect can approve or correct, naming the files, methods, and data changes of each Solution, ordered by dependency. Use on every proposing-state turn, and when the Architect types /propose.
 ---
 
 # Propose
 
-- A Proposal is a specific Solution the Architect can correct: named files, methods, and data changes. He cannot correct a direction.
-- The Architect owns Architecture Decisions. Conventions follow the repo's existing patterns. Implementation is yours.
-- He corrects the Proposal and you improve it, until he accepts it. Bring the version you cannot improve yourself.
+- A Proposal is a specific Solution the Architect can correct: named files, methods, and data changes. A direction cannot be corrected.
+- You decide the Architecture, and the Architect approves or corrects it here. Conventions follow the repo's existing patterns. Implementation is yours.
+- The Architect corrects the Proposal and you improve it, until the Architect accepts it. Bring the version you cannot improve yourself.
 
 ## 1. Route every decision
 
-- Architecture: new or removed APIs, module boundaries, contracts, schema changes, files, packages, the names these carry, a convention replaced: copy the system's Precedent with /precedent, and find options with /discover only for what the Precedent leaves open. The Architect decides.
+- Architecture: new or removed APIs, module boundaries, contracts, schema changes, files, packages, the names these carry, a convention replaced: copy the system's Precedent with /precedent, and find options with /discover only for what the Precedent leaves open. Decide it, and show it in the Proposal.
 - Convention: naming style, error handling, sync versus async, injection style: apply the repo's existing pattern.
 - Implementation: control flow, data structures, queries, error text. Decide it yourself and continue. Stop only when a wrong call would invalidate the work ahead.
 
@@ -26,7 +25,7 @@ Put the biggest Problem first. Nest each smaller Problem under the Problem whose
 
 ## 4. Show the Proposal
 
-Open with a /show-me map of the whole change. Show each Problem with the Solution you would ship and the code it changes. Repeat every question the Architect has not answered until he answers it.
+Open with a /show-me map of the whole change. Show each Problem with the Solution you would ship and the code it changes. Repeat every question the Architect has not answered until it is answered.
 
 ## 5. Improve it before sending
 

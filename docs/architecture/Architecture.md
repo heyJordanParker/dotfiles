@@ -31,6 +31,7 @@ Skills depend on Rules freely. A Skill names a Rule, builds on it, and is writte
 3. **Plans**: `docs/plans/<kebab-name>-V<N>.md`. Versions are new files, never overwrites.
 4. **Evidence**: `docs/agents/<YYYYMMDD>-<task-slug>/`: one directory per Evidence record, report.md plus screenshots beside it. It is scoped to the Task, not to a plan. An Agent producing Evidence off a Proposal or a bare Prompt writes to the same place with the same shape. When a plan, Slice, or Skill step demands Evidence, it names the expected directory.
 5. **Session state**: sessions root, `<id>/state.json`, Subagents nested.
+6. **Precedents**: `docs/architecture/precedents.md`: one line per system, `<system>: <Precedent>`, with each deviation and the Capability it serves. /precedent writes it, and it is the only place a Precedent is recorded.
 
 ## One home per block
 

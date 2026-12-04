@@ -1,6 +1,6 @@
 ---
 name: precedent
-description: Copy a whole system from one established, modern system Agents already know, instead of designing it. TRIGGER before designing, adding, or reshaping a system, before a Proposal picks an Architecture, and on /precedent, which realigns the current work to its Precedent. DO NOT TRIGGER for naming one identifier (that is /naming) or for one method's internals.
+description: Copy a whole system from one established, modern system Agents already know, instead of designing it. Use before designing, adding, or reshaping a system, before a Proposal picks an Architecture, and on /precedent, which realigns the current work to its Precedent.
 ---
 
 # Precedent
@@ -15,7 +15,7 @@ Example: "the job queue", never "retrying a failed upload".
 
 ## 2. Use the system's recorded Precedent
 
-The project's Claude.md or a Decision in `docs/architecture/decisions/` names it, and a recorded Precedent governs.
+`docs/architecture/precedents.md` holds one line per system, `<system>: <Precedent>`, and a recorded Precedent governs.
 
 IF no Precedent is recorded for the system:
 ### Pick the one Precedent that passes all three tests
@@ -24,11 +24,10 @@ IF no Precedent is recorded for the system:
 3. It is modern, established software that solves the Problem the way current software does.
 Example: Stripe's API for a public API, Git's object model for versioned content, Temporal's workflows for long-running jobs, React's component model for UI, VS Code's extension API for plugins.
 Never: PHP, WordPress, Django, jQuery, or another architecture of an earlier era.
-Never: two Precedents mixed in one system, or a Precedent picked for one Problem, such as Dagger's compile-time check for a test runner's access rule.
+Never: two Precedents mixed in one system, or a Precedent picked for one Problem, such as Dagger's compile-time check for a test runner's access rule. A case the Precedent does not answer is a deviation line, never a second Precedent.
 
-IF the Architect accepts a new Precedent:
-### Record it as a Decision
-Write `docs/architecture/decisions/000N-<system>-follows-<precedent>.md`, naming the system, its Precedent, and every deviation.
+### Record it in `docs/architecture/precedents.md`
+Add the system's line, with each deviation and the Capability it serves, in the Proposal that introduces it.
 
 ## 3. Copy the Precedent whole
 
