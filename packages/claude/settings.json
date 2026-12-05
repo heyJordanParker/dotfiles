@@ -42,7 +42,8 @@
     "deny": [
       "EnterWorktree",
       "AskUserQuestion",
-      "ExitWorktree"
+      "ExitWorktree",
+      "mcp__claude_ai_Claude_Docs"
     ],
     "defaultMode": "bypassPermissions"
   },
