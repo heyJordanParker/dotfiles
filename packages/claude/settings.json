@@ -509,5 +509,7 @@
   "skipDangerousModePermissionPrompt": true,
   "fileCheckpointingEnabled": false,
   "remoteControlAtStartup": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "feedbackDrafts": "off",
+  "enableArtifact": false
 }
