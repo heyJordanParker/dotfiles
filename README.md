@@ -20,7 +20,7 @@ Invoked as `/talents:<name>`:
 - **capabilities**: write a Module's Capabilities.md, what the Module lets its Users do, one per line
 - **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and Claude.md
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
-- **create-loop**: write a repository its own work loop, with a queue, fixed stages, a cron tick, and a 4-hour retro
+- **create-loop**: write a repository its own work loop, with a queue, fixed stages, a cron tick whose hooks put the whole Process into every tick, and a 4-hour retro
 - **create-verification**: write a repository its own verify Skill, which launches the app and drives each Critical Path
 - **critical-path**: measure the blast radius of a risky change, and wait for the Architect only on actions outside the repository
 - **debug**: systematic debugging that traces the root cause before any fix

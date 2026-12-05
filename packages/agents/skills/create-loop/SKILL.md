@@ -1,12 +1,13 @@
 ---
 name: create-loop
-description: Write a repository its own work loop, a Skill and a queue file that move each item through fixed stages on a cron tick, with a retro every 4 hours. Use when the Architect wants a repository maintained, or a migration run, by a loop instead of by hand.
+description: Write a repository its own work loop, a Process and a queue file that move each item through fixed stages on a cron tick, with a retro every 4 hours. Use when the Architect wants a repository maintained, or a migration run, by a loop instead of by hand.
 ---
 
 # Create Loop
 
-- The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro.
-- The loop is three files in the target repository: `.claude/skills/loop/SKILL.md`, the Process each tick follows, `.claude/loop/queue.md`, every lane and every item with its stage, and `.claude/loop/tick.py`, which computes the loop's state so no tick judges it from text.
+- The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro. Its tick copies php#'s maintain tick, whose hooks put the whole Process into every tick.
+- The loop is four files in the target repository's `.claude/loop/`: `loop.md`, the Process each tick follows, `queue.md`, every lane and every item with its stage, `tick.py`, which computes the loop's state so no tick judges it from text, and `hook.py`, which puts loop.md and tick.py's output into the session on every tick.
+- A tick's cron prompt is its name alone, `Loop tick` or `Loop retro`. hook.py reads loop.md from disk on each tick, so an edit to loop.md reaches the next tick, and the Agent never loads it itself.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
 
 ## 1. Learn what the loop serves
@@ -17,7 +18,10 @@ IF the repository has no `.claude/skills/verify/`:
 ### Write one with /create-verification first
 The Verify stage runs it, so the loop cannot prove anything without it.
 
-## 2. Write the stages into the loop Skill
+## 2. Write the stages into loop.md
+
+### Write the whole Process into loop.md, never into a Skill
+An Agent can skip loading a Skill, and a tick it runs from memory runs the wrong stages. loop.md names other Skills, such as /retro and the verify Skill, for the steps they own. hook.py injects 4 parts of 9,000 characters, so loop.md stays under 36,000 characters.
 
 Each item holds one stage, and each stage ends in one named outcome:
 
@@ -29,8 +33,8 @@ Each item holds one stage, and each stage ends in one named outcome:
    - `proposal`: a Capability, UX, or Architecture change. The item waits for the Architect's approval.
 3. **Build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one.
 4. **Verify.** The verify Skill runs the item's Critical Path and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to Build with the run.
-5. **Ship.** The repository's ship command runs. A push or a deploy runs only under the standing approval the Architect gave this loop, written in the loop Skill.
-6. **Retro.** Every 4 hours, /retro runs on the window, and each finding enters the queue at Intake.
+5. **Ship.** The repository's ship command runs. A push or a deploy runs only under the standing approval the Architect gave this loop, written in loop.md.
+6. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding enters the queue at Intake.
 
 ### Write each stage's outcome into the queue entry
 Template:
@@ -43,13 +47,16 @@ Template:
 
 ## 3. Write the tick
 
-- The loop Skill creates its cron with `CronCreate` on the first run: `Loop tick` every 30 minutes, and `Loop retro` every 4 hours.
-- Each tick runs `python3 .claude/loop/tick.py` first and acts on its `ACT FIRST` line, then answers every returned worker, then moves every item it can one stage forward, then gives each idle worker its next batch.
-- A tick whose tick.py output lacks a section fixes tick.py before anything else.
+### Copy hook.py unchanged and install its hooks
+Copy [hook.py](scripts/hook.py) to `.claude/loop/hook.py`, then run `python3 .claude/loop/hook.py install` from the repository root. It writes the hook entries into `.claude/settings.json`: each `Loop tick` and `Loop retro` prompt gets loop.md and tick.py's output, and each start of the loop's own session, a compaction included, gets loop.md again.
+
+- loop.md's first step: on the first tick, write `- orchestrator: session <this session's id>` as queue.md's first line, and create the crons with `CronCreate`, prompt `Loop tick` every 30 minutes and `Loop retro` every 4 hours. hook.py finds the loop's session by that line.
+- Each tick acts on tick.py's `ACT FIRST` line first, then answers every returned worker, then moves every item it can one stage forward, then gives each idle worker its next batch.
+- A tick whose context shows `TICK INPUT MISSING` or `TICK INPUT STALE` fixes that before anything else.
 - Each worker owns a lane of paths, listed under `## Lanes` in queue.md, and Triage routes each brief to the lane that owns its paths.
 
-### Write tick.py to print the loop's state
-It reads queue.md, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. A lane is idle when its worker's session is not running and its lane holds an open item. A lane whose worker shows no new message for 30 minutes while running is stalled.
+### Write tick.py to print the loop's state within 50 seconds
+It reads queue.md, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because hook.py stops it at 50 seconds. A lane is idle when its worker's session is not running and its lane holds an open item. A lane whose worker shows no new message for 30 minutes while running is stalled. hook.py shows its `STAGES` line to the Architect on every tick.
 Template:
   LANES:
     <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min
@@ -66,4 +73,4 @@ Template for a lane line in queue.md:
 
 ## 4. Prove the loop
 
-Run one tick by hand on a real item and watch it move a stage. Then run the Verify stage on a built item and open its Evidence.
+Start a new session in the repository and type `Loop tick`. Its context holds every part of loop.md and tick.py's output, and it creates both crons. Then watch an item move a stage, and run the Verify stage on a built item and open its Evidence.
