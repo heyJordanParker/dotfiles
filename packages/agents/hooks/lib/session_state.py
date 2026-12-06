@@ -8,9 +8,6 @@ Storage root: $CLAUDE_DATA_ROOT or ~/.claude
 Sessions live at: <root>/sessions/<session_id>/
 Subagents nest at: <root>/sessions/<parent_id>/subagents/<agent_id>/
 Schema version: 1
-
-The clock and ISO timestamp shell out to `date` so the test harness's
-PATH-level `date` mock can drive time deterministically.
 """
 
 import contextlib
@@ -18,19 +15,10 @@ import fcntl
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
 import time
 from glob import glob
-
-# This module is imported both ways: as `lib.session_state` by every hook, and
-# bare by its own CLI entry point and by its tests, which put the lib directory
-# on the path. Only one spelling resolves in each, so both are tried.
-try:
-    from lib import transcript
-except ImportError:
-    import transcript
 
 _SID_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_-]*$")
 
@@ -49,12 +37,6 @@ def _sessions_root():
 
 def _projects_root():
     return os.environ.get("CLAUDE_PROJECTS_ROOT") or os.path.join(os.path.expanduser("~"), ".claude", "projects")
-
-
-def _now():
-    # Shell out so the harness's `date` mock (PATH override) drives time.
-    out = subprocess.run(["date", "+%s"], capture_output=True, text=True)
-    return int(out.stdout.strip())
 
 
 def _err(msg):
@@ -139,20 +121,6 @@ def _locked(path):
         gate.close()
 
 
-def _human_prompt(content):
-    """True if the architect typed it, False if a machine wrote it.
-
-    `transcript.harness_authored` is the one test, and this asks it. The two used
-    to be separate copies, and the copy here knew four machine shapes where the
-    other knew six: a relayed cross-session message and replayed stop-gate
-    feedback opened a turn here while every prompt hook treated the same text as
-    machine-written. That split the turn boundary from the turn's own contract.
-    """
-    if not content:
-        return False
-    return not transcript.harness_authored(content)
-
-
 def _default_main_state(session_id):
     return {
         "session_id": session_id,
@@ -161,7 +129,6 @@ def _default_main_state(session_id):
         "mode": "build",
         "mode_typed": False,
         "state": "propose",
-        "current_turn_start": None,
         "schema_version": 1,
     }
 
@@ -171,7 +138,6 @@ def _default_subagent_state(session_id, parent_id=""):
         "session_id": session_id,
         "role": "subagent",
         "parent_session_id": (parent_id if parent_id else None),
-        "current_turn_start": None,
         "schema_version": 1,
     }
 
@@ -631,42 +597,12 @@ def cmd_merge(args):
     return 0
 
 
-def cmd_prompt(args):
-    if len(args) < 1:
-        _err("Error: prompt requires session_id")
-        return 1
-    session_id = args[0]
-    if not _is_valid_session_id(session_id):
-        _err("Error: invalid session_id: %s" % session_id)
-        return 1
-    content = sys.stdin.read()
-    if not _human_prompt(content):
-        return 0
-    session_dir = _ensure_session(session_id)
-    if session_dir is None:
-        return 1
-    state_file = os.path.join(session_dir, "state.json")
-    with _locked(state_file) as held:
-        if not held:
-            _err("Error: lock timeout: %s" % state_file)
-            return 1
-        state = _read_json(state_file)
-        if not isinstance(state, dict):
-            _err("Error: failed to record prompt event: %s" % state_file)
-            return 1
-        state["current_turn_start"] = _now()
-        if not _atomic_write(state_file, _dump(state)):
-            return 1
-        return 0
-
-
 _DISPATCH = {
     "start": cmd_start,
     "end": cmd_end,
     "get": cmd_get,
     "set": cmd_set,
     "merge": cmd_merge,
-    "prompt": cmd_prompt,
 }
 
 

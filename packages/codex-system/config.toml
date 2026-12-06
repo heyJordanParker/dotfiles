@@ -133,9 +133,6 @@ timeout = 600
 type = "command"
 command = "python3 /Users/jordan/.agents/hooks/classify_intent.py"
 timeout = 60
-[[hooks.UserPromptSubmit.hooks]]
-type = "command"
-command = "python3 /Users/jordan/.agents/hooks/record_session_event.py"
 
 [marketplaces.openai-bundled]
 source_type = "local"

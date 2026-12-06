@@ -8,8 +8,7 @@ never-block contract.
 
 The store is isolated under tmp_path via CLAUDE_DATA_ROOT (same as the
 session_state tests). The hook imports the store as `lib.session_state`; we drive
-the hook through its `main()` by feeding the payload on stdin, and monkeypatch the
-store's clock for determinism.
+the hook through its `main()` by feeding the payload on stdin.
 """
 
 import io
@@ -22,7 +21,7 @@ from conftest import PY_HOOKS
 
 # The hook imports `from lib.session_state import ...`; the store module also
 # refers to itself as a bare `session_state`. Put the lib dir on the path and pin
-# the same module object under both names so a clock patch on one is seen by both.
+# the same module object under both names so a patch on one is seen by both.
 sys.path.insert(0, os.path.join(PY_HOOKS, "lib"))
 
 import record_session_event  # noqa: E402
@@ -40,13 +39,6 @@ def root(tmp_path, monkeypatch):
                 "CLAUDE_CONFIG_DIR", "CMOD_TASK"):
         monkeypatch.delenv(var, raising=False)
     return data_root
-
-
-@pytest.fixture
-def clock(monkeypatch):
-    state = {"now": 1000}
-    monkeypatch.setattr(session_state, "_now", lambda: state["now"])
-    return lambda v: state.update(now=v)
 
 
 def _fire(payload, monkeypatch):
@@ -91,7 +83,7 @@ def _declare_agent(tmp_path, monkeypatch, mode):
     return name
 
 
-def test_session_start_records_the_declared_mode(root, tmp_path, clock, monkeypatch):
+def test_session_start_records_the_declared_mode(root, tmp_path, monkeypatch):
     agent = _declare_agent(tmp_path, monkeypatch, "orchestrate")
     rc = _fire({"hook_event_name": "SessionStart", "session_id": "m1",
                 "transcript_path": "/p/m1.jsonl", "agent_type": agent}, monkeypatch)
@@ -101,7 +93,7 @@ def test_session_start_records_the_declared_mode(root, tmp_path, clock, monkeypa
     assert st["mode_typed"] is False
 
 
-def test_session_start_records_the_fallback_mode_when_nothing_is_declared(root, clock, monkeypatch):
+def test_session_start_records_the_fallback_mode_when_nothing_is_declared(root, monkeypatch):
     """No agent names the session, so the omission fallback is what lands, over an
     untyped orchestrate the hook itself recorded earlier."""
     _fire({"hook_event_name": "SessionStart", "session_id": "m2",
@@ -115,7 +107,7 @@ def test_session_start_records_the_fallback_mode_when_nothing_is_declared(root, 
     assert st["mode_typed"] is False
 
 
-def test_session_start_keeps_a_typed_mode(root, tmp_path, clock, monkeypatch):
+def test_session_start_keeps_a_typed_mode(root, tmp_path, monkeypatch):
     """The architect typed a mode in this session; a later SessionStart (a resume
     or a compact) must not put the declaration back over it."""
     _fire({"hook_event_name": "SessionStart", "session_id": "m3",
@@ -130,7 +122,7 @@ def test_session_start_keeps_a_typed_mode(root, tmp_path, clock, monkeypatch):
     assert st["mode_typed"] is True
 
 
-def test_session_start_rewrites_a_mode_nobody_typed(root, tmp_path, clock, monkeypatch):
+def test_session_start_rewrites_a_mode_nobody_typed(root, tmp_path, monkeypatch):
     """An untyped mode is the hook's own record, so a restart under a different
     agent replaces it."""
     _fire({"hook_event_name": "SessionStart", "session_id": "m4",
@@ -145,7 +137,7 @@ def test_session_start_rewrites_a_mode_nobody_typed(root, tmp_path, clock, monke
     assert st["mode_typed"] is False
 
 
-def test_a_session_cmod_starts_builds_in_the_executing_state(root, clock, monkeypatch):
+def test_a_session_cmod_starts_builds_in_the_executing_state(root, monkeypatch):
     monkeypatch.setenv("CMOD_TASK", '{"session":"launcher","title":"Lane"}')
     rc = _fire({"hook_event_name": "SessionStart", "session_id": "c1", "source": "startup",
                 "transcript_path": "/p/c1.jsonl"}, monkeypatch)
@@ -154,7 +146,7 @@ def test_a_session_cmod_starts_builds_in_the_executing_state(root, clock, monkey
     assert (st["mode"], st["mode_typed"], st["state"]) == ("build", True, "execute")
 
 
-def test_a_resumed_cmod_session_keeps_the_mode_the_architect_typed(root, clock, monkeypatch):
+def test_a_resumed_cmod_session_keeps_the_mode_the_architect_typed(root, monkeypatch):
     monkeypatch.setenv("CMOD_TASK", '{"session":"launcher","title":"Lane"}')
     _fire({"hook_event_name": "SessionStart", "session_id": "c2", "source": "startup",
            "transcript_path": "/p/c2.jsonl"}, monkeypatch)

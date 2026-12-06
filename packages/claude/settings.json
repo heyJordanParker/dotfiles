@@ -253,7 +253,7 @@
           },
           {
             "type": "command",
-            "command": "python3 ~/.agents/hooks/combine_hooks.py record_session_event reload_stale_skills"
+            "command": "python3 ~/.agents/hooks/reload_stale_skills.py"
           }
         ]
       }
