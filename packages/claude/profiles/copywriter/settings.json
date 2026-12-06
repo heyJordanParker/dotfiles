@@ -11,7 +11,6 @@
     "CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING": "1",
     "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "272000",
     "ENABLE_TOOL_SEARCH": "true",
-    "EDITOR": "prompt-editor",
     "USER_TYPE": "ant"
   },
   "includeCoAuthoredBy": false,

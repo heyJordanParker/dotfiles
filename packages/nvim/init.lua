@@ -588,31 +588,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Prompt-editor mode (Claude Code)
-if os.getenv("CLAUDE_PROMPT_EDITOR") then
-  vim.opt.wrap = true
-  -- Auto-save on quit
-  vim.api.nvim_create_autocmd("QuitPre", {
-    pattern = "*",
-    callback = function()
-      if vim.bo.modified and vim.bo.buftype == "" then
-        vim.cmd("silent! write")
-      end
-    end,
-  })
-
-  -- Ctrl+G to quit AND signal auto-submit
-  vim.keymap.set("n", "<C-g>", function()
-    io.open("/tmp/claude-submit", "w"):close()
-    vim.cmd("qa!")
-  end, { silent = true })
-  vim.keymap.set("i", "<C-g>", function()
-    vim.cmd("stopinsert")
-    io.open("/tmp/claude-submit", "w"):close()
-    vim.cmd("qa!")
-  end, { silent = true })
-end
-
 -- Visual mode overlay (top-right, minimal, inverted colors)
 vim.api.nvim_set_hl(0, "VisualModeOverlay", { fg = "#1e1e2e", bg = "#cdd6f4", bold = true })
 local visual_overlay = nil

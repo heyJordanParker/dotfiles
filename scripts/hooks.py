@@ -37,8 +37,8 @@ its command and bound the same way. A program never joins the runner.
 
 Managed = a `type: command` hook whose command invokes ~/.agents/hooks/<module>.py,
 or a command `PROGRAMS` declares.
-Every other entry (inline `type: prompt` gates and third-party shell glue for tmux,
-herdr, and superset) is unmanaged and preserved byte-for-byte; non-hook sections
+Every other entry (inline `type: prompt` gates and third-party shell glue for
+herdr and Moshi) is unmanaged and preserved byte-for-byte; non-hook sections
 (permissions, env, model, MCP servers, plugins) are never touched.
 """
 
