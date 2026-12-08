@@ -9,6 +9,7 @@ description: Write a repository its own work loop, a Process and a queue file th
 - The loop is four files in the target repository's `.claude/loop/`: `loop.md`, the Process each tick follows, `queue.md`, every lane and every item with its stage, `tick.py`, which computes the loop's state so no tick judges it from text, and `hook.py`, which puts loop.md and tick.py's output into the session on every tick.
 - A tick's cron prompt is its name alone, `Loop tick` or `Loop retro`. hook.py reads loop.md from disk on each tick, so an edit to loop.md reaches the next tick, and the Agent never loads it itself.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
+- Designs live in the repository's tracked `docs/designs/`, as Kubernetes keeps its design proposals in its own repository. Triage commits an item's design there before any worker sees it.
 
 ## 1. Learn what the loop serves
 
@@ -27,10 +28,10 @@ Each item holds one stage, and each stage ends in one named outcome:
 
 1. **Intake.** The item goes into `queue.md` first, as the problem the User sees, with its source.
 2. **Triage**, in its own Subagent, which reproduces the problem and ends in one outcome:
-   - `brief`: the root cause, the Solution, the files, and the acceptance check. The item moves to Build.
+   - `brief`: the root cause, the Solution, the files, and the acceptance check, committed as `docs/designs/<YYYYMMDD>-<item>.md`. The item moves to Build.
    - `wontfix`: the reason. The item closes.
    - `needs-info`: the one question. The item waits for the Architect.
-   - `proposal`: a Capability, UX, or Architecture change. The item waits for the Architect's approval.
+   - `proposal`: a Capability, UX, or Architecture change, committed as `docs/designs/<YYYYMMDD>-<item>.md`. The item waits for the Architect's approval.
 3. **Build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one.
 4. **Verify.** The verify Skill runs the item's Critical Path and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to Build with the run.
 5. **Ship.** The repository's ship command runs. A push or a deploy runs only under the standing approval the Architect gave this loop, written in loop.md.
@@ -42,7 +43,7 @@ Template:
   - source: <issue, CI run, or the Architect's words>
   - stage: intake | triage | build | verify | ship | closed
   - outcome: brief | wontfix | needs-info | proposal
-  - brief: <root cause, Solution, files, acceptance check>
+  - design: docs/designs/<YYYYMMDD>-<item>.md
   - evidence: <docs/agents path, or the commit and its run>
 
 ## 3. Write the tick

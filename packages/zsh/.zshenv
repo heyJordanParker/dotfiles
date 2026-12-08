@@ -5,7 +5,8 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export EDITOR="nvim"
 
 # Developer directories
-export DEV_FOLDER="$HOME/Developer"
+export PROJECTS_FOLDER="${PROJECTS_FOLDER:-$HOME/Developer}"
+export REFERENCES_FOLDER="${REFERENCES_FOLDER:-$HOME/Developer/references}"
 
 # Tool roots and global command path. Keep this file pure: no command
 # substitution, no output, no interactive shell setup.

@@ -40,6 +40,7 @@ Invoked as `/talents:<name>`:
 - **propose**: the contract for proposing turns, with researched Solutions and their code, ordered by dependency
 - **prove**: prove work is done by running it the way the User does, and write the Evidence
 - **rank**: score a set of options and order them
+- **references**: read another project's source code from a local copy, ours or a third party's
 - **remember**: turn a correction into a change that stops every agent from repeating it
 - **research**: source-grounded research of current library, API, framework, and vendor behavior
 - **retro**: a postmortem of recent sessions: each correction, its root cause, and the fix /remember lands

@@ -17,7 +17,8 @@ brew "bat"
 brew "starship"
 brew "zinit"
 brew "atuin"
-brew "trash"
+brew "trash" if OS.mac?
+brew "trash-cli" if OS.linux?
 brew "zippoxer/tap/recall"
 brew "tobi/try/try"
 brew "superfile"

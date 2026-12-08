@@ -20,7 +20,7 @@ Never: use `trace` as the source for the external library's current behavior.
 
 Rank sources by distance from ground truth:
 
-1. A cloned or updated upstream repository in `~/Developer/references`: actual source code, git history, CHANGELOG, tags, and release artifacts.
+1. The upstream repository, read locally through /references: actual source code, git history, CHANGELOG, tags, and release artifacts.
 2. GitHub directly: latest release, recent commits, open issues, and pull requests.
 3. Official docs with a visible version, release line, or publication/update date.
 4. Web search results, blogs, AI summaries, and community posts: leads and pointers only.
@@ -31,19 +31,14 @@ Never: "Search says the latest version does X" without a repo commit, tag, relea
 
 ## 3. Ground current claims in the upstream repo
 
-Clone the source repository into `~/Developer/references`, or update the existing clone, before trusting search results about current behavior.
+Read the upstream source through /references before trusting search results about current behavior. Inspect the source, history, CHANGELOG, tags, and releases for the version in question.
 
 Template:
   ```bash
-  mkdir -p ~/Developer/references
-  git -C ~/Developer/references/<repo> fetch --all --tags --prune
-  trace -C ~/Developer/references/<repo> history --commit HEAD
-  git -C ~/Developer/references/<repo> tag --sort=-creatordate | head
+  git -C <reference> fetch --unshallow --tags
+  trace -C <reference> history --commit HEAD
+  git -C <reference> tag --sort=-creatordate
   ```
-
-IF the repository is not cloned:
-### Clone the upstream source before answering current behavior
-Clone it under `~/Developer/references`, then inspect the source, history, CHANGELOG, tags, and releases for the version in question.
 
 IF the upstream repository cannot be cloned or updated:
 ### Label repo-grounding as blocked
