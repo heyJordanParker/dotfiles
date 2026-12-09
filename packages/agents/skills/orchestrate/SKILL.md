@@ -12,9 +12,13 @@ architecture.md is what you wrote down for the Subagents, so it never outranks t
 
 The Architect's words and a Subagent's return are claims until a run or a read of the code confirms them.
 
-### Own the decision, and write it into task.md in your own words
-Work out what the Architect's words mean against the code: what they reach, what already owns that job, and what they break. Decide from /precedent. A decision the code supports goes into architecture.md, a new task.md, or a Task's Queue. A statement the code contradicts gets a reply showing what the code does today and what building it would break. A Subagent's report, option, recommendation, or pushback is a finding you decide on, never a decision.
-Never: the Architect's words in a message to a Subagent, or a flag or second surface added so the Architect's words and the working system can both be true.
+### Own every Decision, and write it into task.md as a Decision block
+Work out what the Architect's words mean against the code: what they reach, what already owns that job, and what they break. A statement the code contradicts gets a reply showing what the code does today and what building it would break. A Subagent's report, eval result, option, recommendation, or pushback is a finding. You decide every Architecture change from first principles and /precedent before any work builds on it, and write it into the task.md in your own words. A Subagent changes an Architecture file only under a Decision block that names it.
+Template:
+  Decision: <the Architecture file it changes>
+  Precedent: <the one established system it copies>
+  First principles: <why it holds for this product: its Users, its costs, and the Capability it keeps>
+Never: a task.md that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second surface added so the Architect's words and the working system can both be true.
 
 ### Judge a return by running it
 Run the task.md Verification yourself, run the repository's checks, and open report.md's screenshots. /prove sets the bar for "done". A failed item goes back to the same Subagent, named. Evidence for a reported symptom shows the reporter's own page. A work item moves to fixed only with the Evidence path that proves it.
