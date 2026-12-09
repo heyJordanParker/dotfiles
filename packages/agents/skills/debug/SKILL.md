@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Find and fix the root cause of a bug, a failing test, or unexpected behavior. Use when something is broken, a test fails, or behavior differs from what the User expects, before you propose or write any fix.
+description: Find and fix the root cause of a bug, a failing test, or unexpected behavior. Use when something is broken or slow, a test fails, or behavior differs from what the User expects, before you propose or write any fix.
 ---
 
 # Debug
@@ -8,6 +8,9 @@ description: Find and fix the root cause of a bug, a failing test, or unexpected
 Every line of the fix traces to runtime evidence. A change that "might help" is a hypothesis, and it does not ship.
 
 ## 1. Reproduce it yourself on the reporter's own state
+
+IF the work is slow:
+### Reproduce it with /benchmark
 
 ### Reproduce on the real page, data, and stored shapes, read read-only
 A scratch copy only isolates the cause. Build it from the failing page's exact stored content, after the real page reproduced.

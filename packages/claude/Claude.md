@@ -21,7 +21,7 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 - **Only excellent UX ships** (`principle-only-excellent-ux`). When you decide what a UI shows. Put a Capability in front of Users only when its UX is intuitive, excellent, and beautiful.
 - **Don't break userspace** (`principle-dont-break-userspace`). When a change touches something Users already rely on. Never remove or break a Capability they have.
 - **One way** (`principle-one-way`). When you add an API, a term, a convention, a Process, or a Rule. One way and one name per thing, and the easiest way is the correct way.
-- **Solve the root cause** (`principle-solve-the-root-cause`). When something fails or a fix works around the code. Ask why until the answer is an Architecture decision, and fix it there.
+- **Solve the root cause** (`principle-solve-the-root-cause`). When something fails, runs slow, or a fix works around the code. Ask why until the answer is an Architecture decision, and fix it there. More threads, workers, or hardware is a workaround.
 - **Code sets the pattern** (`principle-code-sets-the-pattern`). When a shortcut is tempting. Agents copy whatever lands, so every line must make the project better.
 - **Zero trust** (`principle-zero-trust`). Before you claim, propose, or build on anything. Read the code and run it.
 - **Prove by running** (`principle-prove-by-running`). Before you call work done. Run it the way the User does and look at the result.
