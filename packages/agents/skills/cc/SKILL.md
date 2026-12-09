@@ -27,7 +27,7 @@ A near-duplicate Skill is the existing Skill's missing step.
 
 The reader is a current Claude model. It already knows software engineering, its tools, and how to plan, search, and check its work. A Prompt carries our Processes, our names, our paths, and the corrections to the Agent's Disposition. Keep it short and DRY: each thing said once, in the one Prompt that owns it.
 
-- A Process another Skill owns is named as `/skill-name`, never restated. Never name a `disable-model-invocation` Skill, because an Agent's call to it falls through to whatever Claude ships under that name.
+- A Process or Principle another Skill owns is named by its command at the step it governs, as in /precedent, and never restated. Never name a `disable-model-invocation` Skill, because an Agent's call to it falls through to whatever Claude ships under that name.
 - A line a script, a lint, or a test can check becomes that check through /rulebook:write-rule, and the line goes.
 - A line the code already shows goes.
 - Two Prompts that rule on one point: keep the newer and delete the other.
@@ -37,6 +37,8 @@ Never: a step the Agent takes unprompted, such as "read the file first", "run th
 
 ## 4. Put each block in its file type
 
+- A Principle holds strategy: what to weigh, and when. Its tactics go in the Process Skill that owns them, and the Principle names that Skill.
+- A Prompt in another repository belongs to that project's owner session: send it the finding.
 - An Agent file holds one Frame and its Principles. A Process is a Skill, and Rules live in a rules file loaded by glob.
 - The frontmatter description is the only trigger. It says what the Prompt does and when to use it, with no path and no Process, and the body has no trigger section.
 - A Skill is one Process, and each step carries only the blocks that correct it.
@@ -68,14 +70,11 @@ The failure picks the form:
 - Situational: a Condition on something the Agent can observe.
 - Must never happen, such as a destructive action or an Architect boundary: a rulebook rule or a Hook.
 
-## 7. Prove it with a control run
-
-Run the Task without the line first. If the Agent doesn't fail, cut the line. Then follow testing-skills.md.
+## 7. Audit the changed Prompts with /prompt-audit
 
 ## References
 
 - Building or restructuring a Skill → building-skills.md
-- Proving a Prompt holds under pressure → testing-skills.md
 - Documenting a folder for Agents → claude-md.md
 - Making the Harness react to an event → automating-with-hooks.md
 - Giving one Agent a Frame → writing-agents.md
