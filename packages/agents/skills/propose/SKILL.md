@@ -28,7 +28,7 @@ Put the biggest Problem first. Nest each smaller Problem under the Problem whose
 
 ## 4. Show the Proposal
 
-Open with a /show-me map of the whole change. Show each Problem with the Solution you would ship and the code it changes. Repeat every question the Architect has not answered until it is answered.
+Open with a /show-me map of the whole change. Show each Problem with the Solution you would ship and the code it changes. List the Non-goals: what a reader could expect this Proposal to build that it will not, as the Non-goals section of a Google design doc does. Repeat every question the Architect has not answered until it is answered.
 
 ## 5. Improve it before sending
 
