@@ -17,15 +17,15 @@ Example: `core/`, a library mods import, serves "a mod author".
 
 Read the Module's entry points with `trace api <folder>`, and its routes, commands, and screens. Write one line for each thing a User can do through them.
 
-### Write each line as the User doing one thing, with its entry point
+### Write each line as the User doing one thing
 Template:
   ```markdown
   # Capabilities
 
-  - A <User> can <do one thing> (`<entry point>`).
+  - A <User> can <do one thing>.
   ```
-Example: `- A mod author can keep a mod's secrets out of its files (`mod.secrets`).`
-Never: a line about how the code works, such as "Wraps the Stripe SDK", or two Capabilities joined in one line.
+Example: `- A mod author can keep a mod's secrets out of its files.`
+Never: a method, route or entry point name, a line about how the code works, such as "Wraps the Stripe SDK", or two Capabilities joined in one line.
 
 ## 3. Import it in the Module's root Claude.md
 
