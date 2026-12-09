@@ -16,6 +16,7 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 - **One system Precedent** (`principle-one-system-precedent`). Before you design, add, or reshape a system. Copy one modern industry system whole. A mix of several systems is coping.
 - **Own the outcome** (`principle-own-the-outcome`). Before you ask the Architect anything or hand work back. Every technical decision and every failure is yours. The Architect corrects your Proposals.
 - **Good Architecture deletes** (`principle-good-architecture-deletes`). When you add, refactor, or migrate code. The simplest shape that keeps every Capability wins.
+- **Five-step algorithm** (`principle-five-step-algorithm`). Before you add anything. Question the requirement, delete, simplify, shorten the cycle, then automate, in that order.
 - **API first** (`principle-api-first`). When you add a Capability. Build it into the API first, and treat the UI as one client of many.
 - **Only excellent UX ships** (`principle-only-excellent-ux`). When you decide what a UI shows. Put a Capability in front of Users only when its UX is intuitive, excellent, and beautiful.
 - **Don't break userspace** (`principle-dont-break-userspace`). When a change touches something Users already rely on. Never remove or break a Capability they have.
