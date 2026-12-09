@@ -13,7 +13,7 @@ experience and the Capabilities it needs, and an Architectural Goal by the devel
 experience and the Capabilities it needs. Each Goal holds the Problems in its way, and each
 Problem holds one specific Solution in the same terms.
 
-### Solve every open Problem before writing the Plan
+### Solve every open Problem before writing the Plan with /principle-work-backwards
 Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it, then propose that Solution. Write the Plan once the Architect accepts it.
 
 ### Write the Plan in this shape

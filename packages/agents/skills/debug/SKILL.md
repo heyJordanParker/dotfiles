@@ -26,13 +26,11 @@ Get runtime evidence for each split. When program state is unclear, add instrume
 
 ### Confirm the surviving mechanism with runtime evidence before you plan a fix
 
-## 3. Fix the root cause
+## 3. Fix the root cause with /principle-solve-the-root-cause
 
 ### Fix the first place the system did something wrong
 Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, find what produced it.
 Never: a guard, retry, swallowed error, or clamp that hides an illegitimate state.
-
-### Fix every place with the same fault
 
 IF two fixes that share one premise have failed:
 ### Write the premise down and test it directly before another fix

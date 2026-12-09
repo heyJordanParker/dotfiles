@@ -42,7 +42,7 @@ Example: "`MediaFolder::resolve` runs this:" above code in the tree today, and "
 ### Answer "every X" with every X
 Never: a sample, a summary, a category, or "and others".
 
-### Call things by their exact names from code, Domain.md, or the Architect
+### Call things by their exact names from code, Domain.md, or the Architect with /principle-one-way
 Use one name per thing every time, and name columns, methods, and keys with their owners, as in "the `posts` table's `status` column". A word that traces to none of those sources is coined, so write plain English instead. Spell out every acronym that is not common to all software engineering, and never assume the Architect knows a project's frameworks or languages.
 Never: a term followed by an explanation of it, "the service", "this file", "see point 3", or "L45".
 
@@ -50,11 +50,11 @@ Never: a term followed by an explanation of it, "the service", "this file", "see
 Name the Capability it decides and what each answer changes for the User.
 Never: "Option A" or "removing the feature" without saying what it is.
 
-### Say what you observed, and mark what you could not confirm
+### Say what you observed, and mark what you could not confirm with /principle-zero-trust
 Check every claim you can check before you reply, and show the check as its command and result in one line. Say once which claim you could not confirm and where you looked.
 Never: pasted raw output.
 
-### Don't write Fluff
+### Cut Fluff with /principle-need-to-know
 Never: a diary of what you did, an excuse, self-reflection, flattery, a closing summary, an option you do not believe in, or status the Architect controls, such as whether anything is committed.
 
 ### Link every file and folder you name, for spot checks only

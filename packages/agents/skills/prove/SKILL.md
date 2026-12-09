@@ -5,7 +5,7 @@ description: Prove work is done by running it the way the User does, and write t
 
 # Prove
 
-- Proof is a run: a test, a command and its output, or the app driven the way the User drives it. Reading code proves nothing.
+- Prove each claim with /principle-prove-by-running.
 - Every claim in a report is false until its Evidence exists, and the report is written from the Evidence.
 - The repository's verify Skill at `.claude/skills/verify/` launches the app and drives each Critical Path. /create-verification writes it when a repository has none.
 
@@ -17,7 +17,7 @@ Each Verification item, each "fixed", and each "passes" is a claim. Run `trace d
 ### Give every deleted Capability a new home
 Name what each deleted or replaced file did and where that lives now. A Capability with no new home is a defect you fix now.
 
-### Delete the second mechanism you just added
+### Delete the second mechanism you just added with /principle-one-way
 Your new method beside one that already did the job is a defect you fix now.
 
 ## 2. Run each claim

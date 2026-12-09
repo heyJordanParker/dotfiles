@@ -27,13 +27,13 @@ paths:
 ### Write no comments
 Write code that doesn't need comments or special cases. Use deterministic lints and tests for everything important or unusual.
 
-### Support no legacy code
+### Support no legacy code with /principle-good-architecture-deletes
 Production code serves only the current shape. Move old data with a one-time
 migration, then delete the old path.
 Never: a shim for an old field or state, a re-export of a removed type, an
 unused variable renamed to `_x`, or a `// removed for X` comment.
 
-### Verify by running what changed and what it reaches
+### Verify by running what changed and what it reaches with /principle-prove-by-running
 Run the migration, the code, the tests, and the User-facing Critical Path
 your change reaches. The baseline works until Evidence shows otherwise.
 

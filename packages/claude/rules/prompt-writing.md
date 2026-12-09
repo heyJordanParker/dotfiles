@@ -11,7 +11,7 @@ paths:
   - "**/Architecture.md"
 ---
 
-### Write Prompts through /cc
+### Write Prompts through /cc and /principle-need-to-know
 Use /cc and follow its Process. Read Domain.md and the Prompt Architecture before writing,
 and place every block per the Architecture's allowance. Trace every term to Domain.md or the
 code. A term that traces to neither is coined, so write plain English instead.

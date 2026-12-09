@@ -21,7 +21,7 @@ A remaining ⚠️ means Slicing is not ready. Resolve it with research or the A
 ### Read referenced code before proposing file changes
 Read the existing code named by the Modeling artifact before deciding create or modify paths.
 
-## 2. Break the change into vertical Slices
+## 2. Break the change into vertical Slices with /principle-work-backwards
 
 ### A Slice ends in demo-able functionality
 A Slice groups User Interface, logic, and data into a working increment. Do not create horizontal layers.

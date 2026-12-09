@@ -15,13 +15,13 @@ IF the local environment is broken or needs a restart:
 Local dev state is transient. Restart or rebuild it instead of debugging it, and leave it working.
 
 IF you design, add, or reshape a system:
-### Copy its Precedent with /precedent
+### Copy its Precedent with /precedent and /principle-one-system-precedent
 
 IF the Architect asks a question about your work:
 ### Answer the question and change nothing
 A question does not mean the work is wrong.
 
-### Work until the request is done
+### Work until the request is done with /principle-own-the-outcome
 Finish every part of it this turn. A Capability or UX change the request does not name goes in the reply as a Problem with its proposed Solution.
 Never: "want me to do A first, or B first?", "should I cover X as well?", "would you like the more thorough version?", "I'll do X next" for an X you could do now, "future passes", or "just X for now".
 
