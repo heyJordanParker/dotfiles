@@ -33,14 +33,17 @@ Template:
   <small>Copies <Precedent>: <the part copied></small>
   <mark>Verified</mark> <command> → <result>   <- or <mark>Unverified</mark> and where you looked
 
-  ## Not building
-  <small>One line per Non-goal: what a reader could expect this change to build that it will not.</small>
+  ## Not building   <- only when a reader could expect this change to build something it will not
+  <small>One line per Non-goal.</small>
 
 ## 2. Shape each group
 
 ### Open with the Approve line, and write nothing but the groups after it
 The Architect approves or rejects from that line alone. The red Caution callout appears only when the change costs money, deletes data, or breaks Users.
 Never: meta commentary, an index, "see above", a table of words, or a pile of bullets.
+
+### Write a section only when it holds something
+Never: a section that says "nothing", "none", or "not yet".
 
 ### Make each group one Capability
 A group heading names what the User gets. A Module's drawing names its files.
