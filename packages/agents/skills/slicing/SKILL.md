@@ -31,6 +31,9 @@ Never: set up all data models.
 ### V1 proves the core mechanism
 V1 is the smallest demo-able Slice that proves the core mechanism. Later Slices layer one more mechanism each.
 
+### Keep a Slice's UX behind a feature flag
+Keep a Slice's UX behind a feature flag until it meets `principle-only-excellent-ux`.
+
 ### Keep Slice count under nine
 Combine related mechanisms when the work would exceed nine Slices.
 

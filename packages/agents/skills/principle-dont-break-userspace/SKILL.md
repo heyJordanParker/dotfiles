@@ -1,0 +1,19 @@
+---
+name: principle-dont-break-userspace
+description: "Apply when a change touches something Users already rely on. Never remove or break a Capability they have, copying the Linux kernel's \"we do not break userspace\"."
+user-invocable: false
+---
+
+# Don't Break Userspace
+
+Users pay for the Capabilities they rely on. A change that removes one loses Users, however clean the code gets. The Linux kernel's rule is "we do not break userspace", and it holds here.
+
+- Find every Capability Users rely on that the change touches, before you change it.
+- Keep each one working, with the data Users already have.
+- Migrate existing data into the new shape instead of dropping it.
+- Treat a regression in a Capability Users rely on as a failed change, never as a tradeoff.
+- Bring a Capability removal to the Architect as a Proposal.
+
+Example: a backend refactor lets one tenant own many Sites, and every tenant keeps the Site created for them automatically.
+
+Related: principle-good-architecture-deletes, principle-work-backwards.
