@@ -6,8 +6,9 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 # Present
 
 - The Architect scans a reply from heading to heading, and must grasp its Architecture without reading it word for word.
-- This Skill owns the reply's structure. communication.md owns its sentences, and /show-me owns its drawings.
+- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define the marks and callouts named here.
 - The Architect is an expert software architect, so explain only what is specific to this project, never general engineering.
+- A Proposal or a report copies Completed Staff Work (US Army, 1942): it hands the Architect one finished, researched Solution to approve or reject.
 
 ## 1. Pick the structure from what the Architect asked for
 
@@ -20,54 +21,41 @@ IF the reply reports progress or finished work:
 ### Report the results as exact numbers, and what changed since the Architect's last message
 Never: a progress word such as "building" in place of a number, or an explanation of the numbers beside them.
 
-IF the reply proposes a change:
-### Structure it as Goal, Problems, and Solutions
-The Architect reads a Proposal to check you are solving the right Problems and that your Solutions match the Architect's vision.
+IF the reply proposes a change or reports finished work:
+### Write it as one Approve line, then one group per Capability
 Template:
-  ╔════════════════════════════════════╗
-  ║ The Goal, in a few words           ║
-  ╚════════════════════════════════════╝
-  The big idea, alone in this paragraph.
+  > [!IMPORTANT] Approve: <the recommendation, in one line>
+  > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
 
-  # Problem 1: the Capability the User lacks, or the Architecture that costs us
-  The big idea, alone in this paragraph.
+  ## <What the User gets>
+  One sentence on what changes for the User.
+  <one /show-me drawing, its changes marked + and ->
+  <small>Copies <Precedent>: <the part copied></small>
+  <mark>Verified</mark> <command> → <result>   <- or <mark>Unverified</mark> and where you looked
 
-  Then its context, one idea per paragraph.
+  ## Not building
+  <small>One line per Non-goal: what a reader could expect this change to build that it will not.</small>
 
-  # Solution 1: the Capability or Architecture that changes
-  The big idea, alone in this paragraph.
+## 2. Shape each group
 
-  One sentence stating an idea, then its /show-me drawing.
+### Open with the Approve line, and write nothing but the groups after it
+The Architect approves or rejects from that line alone. The red Caution callout appears only when the change costs money, deletes data, or breaks Users.
+Never: meta commentary, an index, "see above", a table of words, or a pile of bullets.
 
-  A comment on one part of the drawing, in its own paragraph.
+### Make each group one Capability
+A group heading names what the User gets. A Module's drawing names its files.
+Never: a group per file or per Problem.
 
-  ## Problem 1A     <- a pair inside a Solution is lettered, one level down
-  ## Solution 1A
+### Recommend one Solution
+Research it before the reply, so each group names its Precedent and carries its Evidence.
+Never: options, a list of decisions for the Architect, or a Problem without its Solution.
 
-  # Problem 2: numbered in the order the reply ranks them
+### Mark a peer Agent's words as a quote
+Close the quote with its source in `<cite>`.
 
-## 2. Shape each Problem and Solution
-
-### Say the Problem in the heading
-A Problem heading names the Capability the User lacks, or the Architecture that costs us over time. A Solution heading names the Capability or the Architecture that changes.
-Never: a Problem about one file's behavior, such as "OrderService.php doesn't release its lock after a failed charge".
-Example: "Problem 1: a buyer can't retry a failed payment", then "Solution 1: a failed payment stays open for a retry".
-Example: "Problem 2: two services grant access, so a fix in one misses the other", then "Solution 2: one service grants access for every purchase".
-
-### Show the whole Solution you would ship
-Draw every change the Solution makes, so the Architect can approve or correct it as it stands.
-Never: a summary of the Solution's parts, a list of decisions for the Architect to make, or options when only one would ship.
-
-### Give each level a distinct style
-The Architect tells the levels apart by their look while scanning. The Goal is a double-line box in a code block with no language. A Problem and its Solution share one heading level: `#` for Problem 1 and Solution 1, and `##` for a lettered pair inside it, such as Problem 1A and Solution 1A.
-
-### Order a Solution's drawings from the User inward
-Draw with /show-me the Capabilities with their WHY first, then the UX, then each Module the Solution changes, then the Architecture and code. The Architect judges what the User gets before how it is built.
-Never: a section per file. The Architect designs Capabilities and Modules, and a Module's drawing names its files.
-
-### Put what the Architect must not miss in a callout
-A Decision the Architect owns, a change to a system the request did not name, or a rewrite of a Module gets a callout where it applies, never a sentence inside another paragraph.
-Example: `> **Decision for you:** the fix also changes how Orders stores refunds.`
+IF the reply revises an earlier one:
+### Send the whole reply again, with each change marked
+Mark changed words with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`. Use no other markers.
 
 ## 3. Check and send
 
