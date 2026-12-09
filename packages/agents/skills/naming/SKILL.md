@@ -5,7 +5,7 @@ description: Name a code identifier so it matches the names around it. Use when 
 
 # Naming
 
-The files, the Public API, the database, and the names in them form the application's language. A name is right when its full callsite reads as a plain sentence, in the project's domain language, about the Capability it gives the caller. The Architect builds the final name from words across the candidates, so each word on the list is a separate option.
+Names form the application's language. A name is right when its full callsite reads as a plain sentence, in the project's domain language, about the Capability it gives the caller.
 
 ## 1. Follow the project's conventions and language with /principle-no-creativity
 
@@ -41,12 +41,12 @@ Remove a candidate whose sentence:
 
 Replace a removed candidate with another word for the same angle. Keep a candidate that is only long or close to a sibling, and state that downside.
 
-## 4. Reply with the candidates
+## 4. Pick the name from the candidates
 
-List 5 to 10 candidates, each in its callsite, then a recommendation and a runner-up, and stop. A review of existing names lists every name whose sentence fails, each with its sentence and its own candidates.
+List 5 to 10 candidates, each in its callsite, then the name and a runner-up. The name may combine words from several candidates. A review of existing names lists every name whose sentence fails, each with its sentence and its own candidates.
 Never: a name chosen before the list.
 
 Template:
     - `$caller->candidate()`: its angle; its sentence; its downside, if it has one
-    Recommended: `candidate`: one-sentence reason.
+    Name: `candidate`: one-sentence reason.
     Runner-up: `candidate`: one-sentence reason.
