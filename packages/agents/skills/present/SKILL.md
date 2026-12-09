@@ -22,13 +22,13 @@ IF the reply reports progress or finished work:
 Never: a progress word such as "building" in place of a number, or an explanation of the numbers beside them.
 
 IF the reply proposes a change or reports finished work:
-### Write it as one Approve line, then one group per Capability
+### Write it as its main idea, then one group per Capability
 Template:
-  > [!IMPORTANT] Approve: <the recommendation, in one line>
+  > [!IMPORTANT] <the main idea, in one line>
   > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
 
   ## <What the User gets>
-  One sentence on what changes for the User.
+  <the group's main idea, in one sentence>   <- plain text, never highlighted
   <one /show-me drawing, its changes marked + and ->
   <small>Copies <Precedent>: <the part copied></small>
   <mark>Verified</mark> <command> → <result>   <- or <mark>Unverified</mark> and where you looked
@@ -38,9 +38,9 @@ Template:
 
 ## 2. Shape each group
 
-### Open with the Approve line, and write nothing but the groups after it
-The Architect approves or rejects from that line alone. The red Caution callout appears only when the change costs money, deletes data, or breaks Users.
-Never: meta commentary, an index, "see above", a table of words, or a pile of bullets.
+### Open every level with its main idea
+The reply, each group, and each paragraph start with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks Users.
+Never: meta commentary, an index, "see above", a table of words, a pile of bullets, or telling the Architect to approve, reply, or answer.
 
 ### Write a section only when it holds something
 Never: a section that says "nothing", "none", or "not yet".
