@@ -16,6 +16,6 @@ Software lives only while Users value it enough to pay for it. Work that starts 
 - Answer what the experience looks like, as the User sees it.
 - Decide the Capabilities, the UX, and the Architecture from those answers.
 
-Example: a backend refactor lets one tenant own many Sites. The API lets one tenant own many Sites, the UI still shows one Site, and every tenant keeps the Site created for them automatically.
+Example: a backend refactor lets one tenant own many Sites through the API, the UI still shows one Site, and every tenant keeps the Site created for them automatically.
 
 Related: principle-api-first, principle-only-excellent-ux, principle-dont-break-userspace.
