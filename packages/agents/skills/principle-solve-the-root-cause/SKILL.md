@@ -12,7 +12,7 @@ A hack fixes the place where a failure shows and leaves its cause to fail again.
 - Fix the cause at the layer that owns it, and in every place with the same fault.
 - A guard, a retry, a fallback, a special case, or a flag that hides the failing state is a hack.
 - A wait, a timer, or a test change that stops the failure from showing is a hack.
-- More threads, workers, memory, or a bigger machine that hides slow work is a hack. /benchmark finds what limits it.
-  Never: "raise the thread count", "add workers", "about 3 hours instead of 7" before /benchmark names the limiter.
+- More threads, workers, memory, or a bigger machine that hides slow work is a hack. /optimize finds what limits it and deletes it.
+  Never: "raise the thread count", "add workers", "about 3 hours instead of 7" before /optimize names the limiter.
 
 Related: principle-code-sets-the-pattern, principle-own-the-outcome.

@@ -10,7 +10,7 @@ Every line of the fix traces to runtime evidence. A change that "might help" is 
 ## 1. Reproduce it yourself on the reporter's own state
 
 IF the work is slow:
-### Reproduce it with /benchmark
+### Make it fast with /optimize
 
 ### Reproduce on the real page, data, and stored shapes, read read-only
 A scratch copy only isolates the cause. Build it from the failing page's exact stored content, after the real page reproduced.

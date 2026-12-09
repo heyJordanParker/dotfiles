@@ -36,6 +36,9 @@ A screenshot that shows the failure kills the claim. Fix the work.
 ### Run the full suite once, at the end, before the changeset reaches the Architect
 The Agent that presents the changeset runs it. A builder working under an Orchestrator runs only its own tests.
 
+IF a run you made is over the limit /optimize sets for it:
+### Make it fast with /optimize
+
 ## 3. Report
 
 ### Keep the Task open while any gate you ran is red
