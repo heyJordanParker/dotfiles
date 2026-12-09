@@ -3,7 +3,11 @@
 # This won't be added again if you remove it.
 Include ~/.orbstack/ssh/config
 
-Host *
+# 1Password's agent where its app runs, and the forwarded SSH_AUTH_SOCK everywhere else
+Match exec "test -S '%d/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock'"
 	IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 Host *-vps devbox
 	User root
+Host mac-studio
+	ServerAliveInterval 15
+	ServerAliveCountMax 4

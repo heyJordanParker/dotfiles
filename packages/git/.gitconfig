@@ -13,14 +13,7 @@
 	line-numbers = true
 	hyperlinks = true
 
-[gpg]
-	format = ssh
-[gpg "ssh"]
-	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
-[commit]
-	gpgsign = true
 [user]
-	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILEq2/lXBeDmLB84SXWxSMtXry28x5HyR+vnlaGA5kYv
 	email = jordan@parkerlabs.co
 	name = Jordan Parker
 [push]
@@ -64,6 +57,6 @@
 	detachedHead = false
 	statusHints = false
 [credential]
-	helper = 
+	helper =
 [url "git@github.com:"]
 	insteadOf = https://github.com/

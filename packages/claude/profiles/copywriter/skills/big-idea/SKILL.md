@@ -5,7 +5,7 @@ description: Find the BIG IDEA of a piece: the one fresh, charged idea the whole
 
 # Big Idea
 
-One Process: pin the one charged idea the piece hangs on. Method distilled from the wiki's `prompts/Big Ideas.md` (400+ proven ideas) and `prompts/Big Idea Generator.md` (the volume→filter method), resolved from the wiki root per the wiki skill (`$WIKI_PATH`, default `/Users/jordan/Developer/wiki`). Cite those for examples, never invent examples.
+One Process: pin the one charged idea the piece hangs on. Method distilled from the wiki's `prompts/Big Ideas.md` (400+ proven ideas) and `prompts/Big Idea Generator.md` (the volume→filter method), resolved from the wiki root per the wiki skill (`$WIKI_PATH`, default `$PROJECTS_FOLDER/wiki`). Cite those for examples, never invent examples.
 
 The core principle is **volume then filter**: generate far more candidate ideas than you need, then cut ruthlessly to the one that survives. Success is measured by what you eliminate.
 

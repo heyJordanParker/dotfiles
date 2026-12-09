@@ -46,7 +46,7 @@
     ],
     "defaultMode": "bypassPermissions"
   },
-  "model": "opus",
+  "model": "sonnet",
   "modelPicker": {
     "options": [
       {
@@ -66,7 +66,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -77,7 +77,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": false
           }
         ]
@@ -98,7 +98,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -108,7 +108,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -140,7 +140,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -150,7 +150,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -171,7 +171,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -183,7 +183,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/Users/jordan/.claude/hooks/herdr-agent-state.sh' session",
+            "command": "bash ~/.claude/hooks/herdr-agent-state.sh session",
             "timeout": 10
           }
         ]
@@ -192,7 +192,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -220,7 +220,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -239,7 +239,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/opt/homebrew/bin/moshi-hook' claude-hook",
+            "command": "moshi-hook claude-hook",
             "async": true
           }
         ]
@@ -374,8 +374,11 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high",
+      "effortLevel": "low",
       "autoCompactWindow": 400000
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
     }
   },
   "autoCompactWindow": 700000,

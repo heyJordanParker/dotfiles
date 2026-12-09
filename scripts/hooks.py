@@ -50,8 +50,7 @@ import re
 
 import files
 
-CLAUDE_HOOK_DIR = "~/.agents/hooks"
-CODEX_HOOK_DIR = "/Users/jordan/.agents/hooks"
+HOOK_DIR = "~/.agents/hooks"
 
 # Every event codex has a field for, snake_case label keyed on the shared Event
 # name. This is the whole set: codex's hooks struct sets no deny_unknown_fields,
@@ -233,7 +232,7 @@ def render_claude(settings, bindings):
     """Return a new settings dict with managed hook entries regenerated from
     BINDING; unmanaged entries and every non-hook section stay identical.
     """
-    groups = _commands_by_group(bindings, CLAUDE_HOOK_DIR, {"all", "claude"})
+    groups = _commands_by_group(bindings, HOOK_DIR, {"all", "claude"})
     for event, _matcher_key in groups:
         if event not in CLAUDE_EVENT:
             raise ValueError(
@@ -303,7 +302,7 @@ def render_codex(config_text, bindings):
     from BINDING; every other section (mcp_servers, features, plugins,
     marketplaces, ...) stays byte-identical.
     """
-    groups = _commands_by_group(bindings, CODEX_HOOK_DIR, {"all", "codex"})
+    groups = _commands_by_group(bindings, HOOK_DIR, {"all", "codex"})
     blocks = _codex_hook_blocks(_codex_groups(groups))
     return _replace_codex_hook_region(config_text, blocks)
 

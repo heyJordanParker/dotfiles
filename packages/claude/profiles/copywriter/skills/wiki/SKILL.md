@@ -5,11 +5,11 @@ description: Use the knowledge wiki. Find its root, search before reading, read 
 
 # Wiki
 
-One Process: touch the wiki through its index, not by crawling the tree. The index is `scripts/wiki.py` at the wiki root; `WIKI_PATH` names the root, default `/Users/jordan/Developer/wiki`.
+One Process: touch the wiki through its index, not by crawling the tree. The index is `scripts/wiki.py` at the wiki root; `WIKI_PATH` names the root, default `$PROJECTS_FOLDER/wiki`.
 
 ## 1. Find the root
 
-`$WIKI_PATH`, else `/Users/jordan/Developer/wiki`.
+`$WIKI_PATH`, else `$PROJECTS_FOLDER/wiki`.
 
 IF `scripts/wiki.py` is absent at the root:
 ### Fall back to reading Claude.md files directly

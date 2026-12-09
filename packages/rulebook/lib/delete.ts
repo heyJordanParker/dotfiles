@@ -6,9 +6,16 @@ import { isInTmp, shellOf } from './shell.ts'
 
 const HOME = homedir()
 
+const FOLDERS: Readonly<Record<string, string>> = {
+  HOME,
+  PROJECTS_FOLDER: process.env.PROJECTS_FOLDER || `${HOME}/Developer`,
+  REFERENCES_FOLDER: process.env.REFERENCES_FOLDER || `${HOME}/Developer/references`,
+}
+
 const ALLOWED_PREFIXES: readonly string[] = [
   normalize(join(realpathSync(import.meta.dir), '..', '..', '..')),
-  `${HOME}/Developer`,
+  FOLDERS.PROJECTS_FOLDER,
+  FOLDERS.REFERENCES_FOLDER,
   `${HOME}/Downloads`,
   `${HOME}/Desktop`,
   `${HOME}/conductor`,
@@ -19,7 +26,7 @@ const ZSH_RUNNERS: ReadonlySet<string> = new Set(['exec', 'time', 'zsh'])
 
 const NO_RCS: ReadonlySet<string> = new Set(['-f', '--no-rcs'])
 
-const HOME_PREFIX = /^(~|\$HOME|\$\{HOME\})(?=\/|$)/
+const FOLDER_PREFIX = /^(?:~|\$(\w+)|\$\{(\w+)\})(?=\/|$)/
 
 const UNPROVABLE = /[$`]|^~/
 
@@ -60,7 +67,7 @@ function judgedPath(operand: string, folder: string, cwd: string): string | unde
 }
 
 function expanded(path: string): string {
-  return path.replace(HOME_PREFIX, HOME)
+  return path.replace(FOLDER_PREFIX, (prefix, name, braced) => FOLDERS[name ?? braced ?? 'HOME'] ?? prefix)
 }
 
 function isAllowed(path: string | undefined): boolean {

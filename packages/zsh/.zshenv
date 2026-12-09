@@ -4,6 +4,21 @@ export XDG_CONFIG_HOME="$HOME/.config"
 # Default editor
 export EDITOR="nvim"
 
+# Platform: the one place the shell checks the OS
+case "$OSTYPE" in
+  darwin*)
+    export HOMEBREW_PREFIX="/opt/homebrew"
+    export DEV_BROWSER="Ardia"
+    export BROWSER="/Applications/Ardia.app/Contents/MacOS/Ardia"
+    export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    ;;
+  linux*)
+    export HOMEBREW_PREFIX="/home/linuxbrew/.linuxbrew"
+    # Oh My Zsh runs compinit, so Ubuntu's /etc/zsh/zshrc skips its own
+    skip_global_compinit=1
+    ;;
+esac
+
 # Developer directories
 export PROJECTS_FOLDER="${PROJECTS_FOLDER:-$HOME/Developer}"
 export REFERENCES_FOLDER="${REFERENCES_FOLDER:-$HOME/Developer/references}"
@@ -13,14 +28,11 @@ export REFERENCES_FOLDER="${REFERENCES_FOLDER:-$HOME/Developer/references}"
 export ZSH="$HOME/.oh-my-zsh"
 export BUN_INSTALL="$HOME/.bun"
 export GOPATH="$HOME/go"
-export DEV_BROWSER="Ardia"
-export BROWSER="/Applications/Ardia.app/Contents/MacOS/Ardia"
-export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 export HOMEBREW_NO_ENV_HINTS=1
 # npm auth lives untracked so `npm login` never writes into the dotfiles tree
 export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NPM_CONFIG_FUND=false
-export PATH="$HOME/.local/bin:$HOME/.claude/local:$HOME/bin:$BUN_INSTALL/bin:$GOPATH/bin:$HOME/.antigravity/antigravity/bin:$HOME/.lando/bin:/opt/homebrew/opt/ruby/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
+export PATH="$HOME/.local/bin:$HOME/.claude/local:$HOME/bin:$BUN_INSTALL/bin:$GOPATH/bin:$HOME/.antigravity/antigravity/bin:$HOME/.lando/bin:$HOMEBREW_PREFIX/opt/ruby/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/local/bin:${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
 
 # Safe delete - moves to Trash instead of permanent deletion
 rm() {
@@ -32,5 +44,5 @@ rm() {
   trash "${args[@]}"
 }
 
-# Machine-local secrets (untracked; repopulate from 1Password via setup-secrets.sh)
+# Machine-local secrets (untracked), among them the 1Password service-account token setup.sh asks for
 [[ -r "$HOME/.config/zsh/secrets.env" ]] && source "$HOME/.config/zsh/secrets.env"

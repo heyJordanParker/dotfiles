@@ -94,7 +94,7 @@ enabled = true
 matcher = "*"
 [[hooks.PermissionRequest.hooks]]
 type = "command"
-command = "python3 /Users/jordan/.agents/hooks/auto_approve_permissions.py"
+command = "python3 ~/.agents/hooks/auto_approve_permissions.py"
 
 [[hooks.PostToolUse]]
 matcher = "Bash|Write|Edit|MultiEdit|NotebookEdit"
@@ -107,7 +107,7 @@ timeout = 30
 matcher = "Write|Edit"
 [[hooks.PostToolUse.hooks]]
 type = "command"
-command = "python3 /Users/jordan/.agents/hooks/sync_shaping.py"
+command = "python3 ~/.agents/hooks/sync_shaping.py"
 timeout = 5
 
 [[hooks.PreToolUse]]
@@ -120,7 +120,7 @@ timeout = 60
 [[hooks.SessionStart]]
 [[hooks.SessionStart.hooks]]
 type = "command"
-command = "python3 /Users/jordan/.agents/hooks/record_session_event.py"
+command = "python3 ~/.agents/hooks/record_session_event.py"
 
 [[hooks.Stop]]
 [[hooks.Stop.hooks]]
@@ -131,7 +131,7 @@ timeout = 600
 [[hooks.UserPromptSubmit]]
 [[hooks.UserPromptSubmit.hooks]]
 type = "command"
-command = "python3 /Users/jordan/.agents/hooks/classify_intent.py"
+command = "python3 ~/.agents/hooks/classify_intent.py"
 timeout = 60
 
 [marketplaces.openai-bundled]

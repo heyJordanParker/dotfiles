@@ -6,7 +6,7 @@ fpath=(${fpath:#($ZSH|$HOME/.cache/zinit|$HOME/.local/share/zinit)/*})
 
 # --- ZINIT (Plugin Manager) ---
 # Load BEFORE OMZ so completions are in fpath when OMZ runs compinit
-source /opt/homebrew/opt/zinit/zinit.zsh
+source "$HOMEBREW_PREFIX/opt/zinit/zinit.zsh"
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
@@ -16,6 +16,8 @@ ZSH_THEME="robbyrussell"
 plugins=(git)
 # updates without asking, so a shell an agent or anyhost starts never stops at "Would you like to update? [Y/n]"
 zstyle ':omz:update' mode auto
+# root on Linux runs Homebrew as the linuxbrew account, whose completion folders the audit rejects
+[[ -O $HOMEBREW_PREFIX ]] || ZSH_DISABLE_COMPFIX=true
 
 source $ZSH/oh-my-zsh.sh
 unsetopt share_history

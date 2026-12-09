@@ -1,3 +1,3 @@
 #!/bin/bash
-export HCLOUD_TOKEN=$(op item get "Hetzner" --fields cliKey --reveal)
-exec /opt/homebrew/bin/hcloud "$@"
+export HCLOUD_TOKEN=$(op item get "Hetzner" --vault Development --fields cliKey --reveal)
+exec "$HOMEBREW_PREFIX/bin/hcloud" "$@"

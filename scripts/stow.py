@@ -6,8 +6,16 @@ setup.sh and the pre-commit hook restow through this.
 
 import os
 import subprocess
+import sys
 
 HOME = os.path.expanduser("~")
+
+# packages for one platform's programs, by sys.platform
+PLATFORM_ONLY = {
+    "hyprspace": "darwin",
+    "borders": "darwin",
+    "karabiner": "darwin",
+}
 
 # package -> target directory
 TARGETS = {
@@ -55,6 +63,7 @@ def restow(packages_dir):
     plan = dict(TARGETS)
     for pkg in CONFIG:
         plan[pkg] = f"{HOME}/.config/{pkg}"
+    plan = {pkg: target for pkg, target in plan.items() if PLATFORM_ONLY.get(pkg, sys.platform) == sys.platform}
     # Each shared roster target must be a real dir so stow links its contents
     # per-child, letting foreign tools' installs coexist there instead of folding
     # the whole dir into one symlink.

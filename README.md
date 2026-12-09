@@ -113,7 +113,7 @@ This silently strips `rm` flags (`-rf`, `-i`, etc.) and sends files to Trash. Cl
 
 ## Dotfiles
 
-macOS dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
+macOS and Linux (Debian or Ubuntu) dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ### New Machine Setup
 
@@ -130,7 +130,7 @@ git clone https://github.com/heyJordanParker/dotfiles.git <path>
 cd <path> && ./setup.sh
 ```
 
-Either way installs Xcode CLI tools, Homebrew, all packages from `Brewfile`, bun, and symlinks configs.
+Either way installs Homebrew, the packages from `Brewfile` and `Brewfile.macos` or `Brewfile.linux`, Claude Code, bun, and the tracer and rulebook mods, links the configs, and signs in to GitHub, Cloudflare, and 1Password. On Linux it runs as root or as a user with sudo, and as root it runs Homebrew as a `linuxbrew` account.
 
 ### Manual Usage
 

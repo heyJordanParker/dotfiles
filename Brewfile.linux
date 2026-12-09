@@ -1,0 +1,2 @@
+# Linux only
+brew "trash-cli"                # the trash command the rm wrapper in .zshenv calls

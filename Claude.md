@@ -1,6 +1,6 @@
 # WHY
 
-Reproducible macOS environment setup and Claude Code plugin distribution from a single repository: GNU Stow lays every package down at its target, and the `claude` package doubles as the plugin marketplace source.
+Reproducible macOS and Linux environment setup and Claude Code plugin distribution from a single repository: GNU Stow lays every package down at its target, and the `claude` package doubles as the plugin marketplace source.
 
 # Facts
 
@@ -15,6 +15,7 @@ Reproducible macOS environment setup and Claude Code plugin distribution from a 
 - Plugin packaging dereferences `packages/claude` symlinks into real files in the plugin cache.
 - Our codex settings and Hook wiring live in `packages/codex-system/config.toml`, stowed to `/etc/codex`, codex's read-only system layer. `~/.codex/config.toml` is codex's own local file, never committed, where it writes project trust and app state.
 - `packages/codex/Agents.md` is a symlink that stows to `~/.codex/Agents.md` and resolves to `~/.claude/Claude.md`, so Codex loads the same user-global Claude.md as Claude Code after stow.
-- The Brewfile installs `moshi-hook`; `setup.sh` starts its daemon through `brew services` and enables Remote Login, `moshi` serves the Moshi Desktop web client on `127.0.0.1:24544`, and `moshi-hook host setup` prints an Easy Pair QR code that only the Architect can scan.
+- The Brewfile installs `moshi-hook`; `setup.sh` starts its daemon through `brew services` on macOS and `moshi-hook service install` on Linux with systemd, and enables Remote Login, `moshi` serves the Moshi Desktop web client on `127.0.0.1:24544`, and `moshi-hook host setup` prints an Easy Pair QR code that only the Architect can scan.
 - `setup.sh` installs bun with Bun's own installer at `~/.bun/bin/bun`, never Homebrew. Homebrew installs every program read-only, and a read-only bun leaves an 88 MB copy of itself in the working folder after every `bun build --compile` (oven-sh/bun pull request 46624). The installer runs with `SHELL=/bin/sh`, so it writes no line into the stowed `.zshrc`. `.zsh_completions.zsh` holds bun's completions, and `bun upgrade` updates it.
-- `~/Developer/references` holds repositories cloned to read and delete when done.
+- `setup.sh`, `packages/zsh/.zshenv`, and `scripts/stow.py` each check the platform once, at their top. `setup.sh` installs `Brewfile` on every machine, then `Brewfile.macos` or `Brewfile.linux`, and runs Homebrew as the `linuxbrew` account on a Linux machine set up as root, because Homebrew refuses root.
+- `packages/zsh/.zshenv` sets `PROJECTS_FOLDER` and `REFERENCES_FOLDER`. Scripts, Skills, and rulebook rules reach those folders through them, with the same defaults, so the same files work on every machine.

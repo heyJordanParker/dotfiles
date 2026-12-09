@@ -60,7 +60,7 @@ DOTFILES_DIR="$(cd -P "$(dirname "$SOURCE")/../.." && pwd)"
 if [[ -n "$FSG_WORKSPACE_DIRS" ]]; then
   IFS=':' read -ra WORKSPACE_DIRS <<< "$FSG_WORKSPACE_DIRS"
 else
-  WORKSPACE_DIRS=("$HOME_DIR/Developer" "$DOTFILES_DIR" "$HOME_DIR/conductor")
+  WORKSPACE_DIRS=("${PROJECTS_FOLDER:-$HOME_DIR/Developer}" "$DOTFILES_DIR" "$HOME_DIR/conductor")
 fi
 
 EXCLUDE_RE='\.git|node_modules|vendor|__pycache__|\.venv|\.Trash|\.DS_Store|dist|build|\.next|\.bun|worktrees|\.worktrees|playwright-report|test-results'

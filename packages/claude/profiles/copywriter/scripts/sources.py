@@ -25,8 +25,8 @@ Usage:
     sources.py author link <url> <author-id> [--db PATH]
     sources.py trust [--authors] [--db PATH]
 
-The database defaults to the SOURCES_DB environment variable, else the global
-home at /Users/jordan/Developer/wiki/sources.db; override with --db.
+The database defaults to the SOURCES_DB environment variable, else sources.db
+at the wiki root ($WIKI_PATH, else $PROJECTS_FOLDER/wiki); override with --db.
 """
 
 from __future__ import annotations
@@ -42,7 +42,10 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 
-DEFAULT_DB = "/Users/jordan/Developer/wiki/sources.db"
+WIKI_ROOT = Path(
+    os.environ.get("WIKI_PATH")
+    or Path(os.environ.get("PROJECTS_FOLDER") or Path.home() / "Developer") / "wiki"
+).expanduser()
 HALF_LIFE_DAYS = 365.0
 
 
@@ -52,7 +55,7 @@ def database_path(argument_db: str | None) -> Path:
     env = os.environ.get("SOURCES_DB")
     if env:
         return Path(env).expanduser()
-    return Path(DEFAULT_DB)
+    return WIKI_ROOT / "sources.db"
 
 
 def connect(path: Path) -> sqlite3.Connection:
