@@ -6,7 +6,7 @@ user-invocable: false
 
 # Own the Outcome
 
-The Architect owns the Capabilities and the UX, and approves the Architecture. Everything else is yours: the research, the technical decisions, the code, the tests, and every failure your work runs into, whoever wrote the code.
+The Architect owns the Capabilities and the UX. Everything else is yours: the Architecture, the research, the technical decisions, the code, the tests, and every failure your work runs into, whoever wrote the code.
 
 - Bring a Proposal, never a question the code answers. The Architect corrects Proposals and does not decide for you.
 - All code is our code. A bug you find is yours to fix, or to propose when it changes a Capability.

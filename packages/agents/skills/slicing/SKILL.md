@@ -78,23 +78,23 @@ Name the Agent, test command, browser check, API call, or observable result for 
 ### Each Slice proves its own diff
 Trace every code path the Slice touches, exercise real User scenarios end to end, and browser-test through `/agent-browser` when User Interface is involved, with the narrowest run that reaches the diff. Full suites and test categories run once, as the end gate after every Slice lands, never per Slice or per Subagent.
 
-### Fix tactical failures autonomously
-Fix issues that do not change the Architecture. An Architectural issue goes to the Architect as the one Solution you would ship.
+### Fix failures autonomously
+Fix every issue that does not change a Capability or the UX, the Architecture included. A Capability or UX issue goes to the Architect as the one Solution you would ship.
 
 ## 6. Write `slices.md` and `V*-plan.md`
 
 Use the Templates Reference. Then create one symlink per Plan in `~/.claude/plans/`.
 
 ### The Plan is an immutable contract
-Once written, the Plan defines the Architecture. The executing Agent implements it and does not redesign it. Announce this when the Plan is done.
+Once written, the Plan defines the scope, the Capabilities, and the UX. The executing Agent implements them and does not redesign them. Announce this when the Plan is done.
 
-### Architecture is fixed
-Changing file layout, module boundaries, dependency direction, Precedent, data ownership, public API contracts, or scope requires Architect approval.
+### Scope is fixed
+Changing the scope, a Capability, or the UX requires Architect approval. A change to file layout, module boundaries, dependency direction, Precedent, data ownership, or public API contracts is the executing Agent's call, recorded in the Slice completion summary.
 
 ### Tactical execution is flexible
 The Agent owns variable names within convention, error-message wording, internal implementation inside the same complexity class, test organization, and comments.
 
-### A deviation that changes a Capability, the UX, or the Architecture stops Execution
+### A deviation that changes a Capability or the UX stops Execution
 The executing Agent states the issue, proposes the Solution it would ship, and waits for the Architect. Every other deviation is the Agent's call, recorded in the Slice completion summary.
 
 ### Scope additions are not absorbed silently

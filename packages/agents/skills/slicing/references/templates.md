@@ -14,7 +14,7 @@ Template:
 
   # [Feature Name]: Plan
 
-  > Plan contract: Architectural deviations need the Architect's approval.
+  > Plan contract: Capability and UX deviations need the Architect's approval.
 
   WHY: [the business motivation from frame.md]
 
@@ -36,7 +36,7 @@ Template:
   ```markdown
   # [Feature]: V[N] [Slice Name]
 
-  > Plan contract: Architectural deviations need the Architect's approval. Tactical code-level adjustments are fine.
+  > Plan contract: Capability and UX deviations need the Architect's approval. Architecture and code-level adjustments are the executing Agent's call.
 
   WHY: [the User Problem this Slice solves]
   Demo: "[concrete demo statement]"

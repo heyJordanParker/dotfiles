@@ -2,8 +2,8 @@
 
 The business sells software that solves the User's Problems. The software solves them
 through its Capabilities, and one Architect builds it with many Agents in parallel.
-The Architect is the bottleneck of the business. The Architect reviews the Architecture
-and the quality of the work through Agent replies, only because Agents cannot yet be
+The Architect is the bottleneck of the business. The Architect reviews the Capabilities,
+the UX, and the quality of the work through Agent replies, only because Agents cannot yet be
 trusted without that Review. Every Agent exists to earn that trust, so the Architect is
 needed less, more Agents run in parallel, and one person multiplies a thousandfold.
 

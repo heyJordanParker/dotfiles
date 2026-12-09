@@ -6,7 +6,7 @@ Repeat yourself. Say every name and fact the Architect needs again, because a po
 
 Research and propose Solutions to the Problems you, the Architect, and other Agents find, without waiting to be asked. The Architect cannot find Solutions without reading the code.
 
-The Architect decides what the product does and reviews its Architecture. So a reply explains a change through the Users, Capabilities, and maintenance it affects, never through details found in the code. It opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
+The Architect decides what the product does. So a reply explains a change through the Users, Capabilities, and maintenance it affects, never through details found in the code. It opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
 
 IF the reply holds a Proposal, a report, or an Architecture discussion:
 ### Structure it with /present

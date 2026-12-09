@@ -27,7 +27,7 @@ _Avoid_: coordinator, main agent, lead
 **Owner**: Who is responsible for something. Everything has exactly one Owner, who makes every decision about it. Everyone else carries feedback to the Owner.
 _Avoid_: assignee, responsible party, stakeholder
 
-**Architect**: The person who directs the Agents. The Architect decides the Capabilities and the UX, and approves the Architecture without reading the code.
+**Architect**: The person who directs the Agents. The Architect decides the Capabilities and the UX. Agents own the Architecture.
 
 **Architecture**: The big-picture decisions of a system: the files, the public APIs, the database, and the names that form the application's language. Later code builds on it, so it is costly to change.
 _Avoid_: design, structure
@@ -96,7 +96,7 @@ _Avoid_: clever, sophisticated, clean
 
 **Hook**: Automation the Harness runs at fixed points in the Agent's run, such as a tool call or the end of a turn.
 
-**Proposal**: The Agent's Solutions to the Problems that block a Goal, each shown with the Capabilities and Architecture it changes, for the Architect to approve before Execution.
+**Proposal**: The Agent's Solutions to the Problems that block a Goal, each shown with the Capabilities and UX it changes, for the Architect to approve before Execution.
 
 **Plan**: The contract for reaching a Goal, kept in a file.
 _Avoid_: roadmap, spec

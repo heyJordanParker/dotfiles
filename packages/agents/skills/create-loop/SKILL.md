@@ -31,7 +31,7 @@ Each item holds one stage, and each stage ends in one named outcome:
    - `brief`: the root cause, the Solution, the files, and the acceptance check, committed as `docs/designs/<YYYYMMDD>-<item>.md`. The item moves to Build.
    - `wontfix`: the reason. The item closes.
    - `needs-info`: the one question. The item waits for the Architect.
-   - `proposal`: a Capability, UX, or Architecture change, committed as `docs/designs/<YYYYMMDD>-<item>.md`. The item waits for the Architect's approval.
+   - `proposal`: a Capability or UX change, committed as `docs/designs/<YYYYMMDD>-<item>.md`. The item waits for the Architect's approval.
 3. **Build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one.
 4. **Verify.** The verify Skill runs the item's Critical Path and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to Build with the run.
 5. **Ship.** The repository's ship command runs. A push or a deploy runs only under the standing approval the Architect gave this loop, written in loop.md.

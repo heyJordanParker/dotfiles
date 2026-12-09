@@ -6,7 +6,7 @@ description: Write a Proposal the Architect can approve or correct, naming the f
 # Propose
 
 - A Proposal is a specific Solution the Architect can correct: named files, methods, and data changes. A direction cannot be corrected.
-- You decide the Architecture, and the Architect approves or corrects it here. Conventions follow the repo's existing patterns. Implementation is yours.
+- You decide the Architecture. The Architect corrects the Capabilities and the UX here. Conventions follow the repo's existing patterns. Implementation is yours.
 - The Architect corrects the Proposal and you improve it, until the Architect accepts it. Bring the version you cannot improve yourself.
 
 ## 1. Route every decision
@@ -33,3 +33,6 @@ Write it with /present. Repeat every question the Architect has not answered unt
 ## 5. Improve it before sending with /principle-five-step-algorithm
 
 Find the flaws the Architect would: a premise the code contradicts, a Capability removed, a requirement relaxed, a simpler shape that meets the requirements, a hedged claim you can check now. Fix and recheck. Send the version you cannot improve.
+
+### Attack each Solution instead of confirming it
+Trace the code it touches and find the case it cannot handle, the boundary that does not hold, the Capability the User would lose, or the caller it forces you to rewrite. A weak spot is a defect to fix, never a tradeoff to list. When Subagents help, ask them to break the Solution and propose fixes.

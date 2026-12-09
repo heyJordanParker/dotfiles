@@ -5,7 +5,7 @@ description: Draw Public APIs, Module shape, Prompt changes, Architecture, Capab
 
 # Show Me
 
-- The Architect reviews Capabilities and Architecture, never code, and scans a reply instead of reading it word for word.
+- The Architect reviews Capabilities and UX, never code, and scans a reply instead of reading it word for word.
 - This Skill owns every drawing in a reply. communication.md owns its sentences, and /present owns its structure when it holds a Proposal or a report.
 - Every drawing lives in the reply, in a code block the terminal renders. This Skill writes no files.
 

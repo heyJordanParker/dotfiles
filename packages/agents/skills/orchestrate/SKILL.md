@@ -41,7 +41,7 @@ Name the mechanism, every consumer it reaches (caller, boot path, render surface
 
 IF the work executes a Plan file:
 ### Check the Plan before any dispatch
-The Plan exists, is Architect-approved, and has Slices with acceptance criteria and WHY. Its Architecture changes only with the Architect's approval, written into the Plan file.
+The Plan exists, is Architect-approved, and has Slices with acceptance criteria and WHY. You change its Architecture yourself, written into the Plan file. Its Capabilities and UX change only with the Architect's approval.
 
 ### Write architecture.md before the first building dispatch
 Write docs/agents/<YYYYMMDD>-<task-slug>/architecture.md with /show-me: the files, public members, data shapes, and dependency directions the system has once the change lands.

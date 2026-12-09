@@ -5,7 +5,7 @@ description: Name a code identifier so it matches the names around it. Use when 
 
 # Naming
 
-The files, the Public API, the database, and the names in them form the application's language, and the Architect reviews them as Architecture. A name is right when its full callsite reads as a plain sentence, in the project's domain language, about the Capability it gives the caller. The Architect builds the final name from words across the candidates, so each word on the list is a separate option.
+The files, the Public API, the database, and the names in them form the application's language. A name is right when its full callsite reads as a plain sentence, in the project's domain language, about the Capability it gives the caller. The Architect builds the final name from words across the candidates, so each word on the list is a separate option.
 
 ## 1. Follow the project's conventions and language with /principle-no-creativity
 
