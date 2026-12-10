@@ -1,0 +1,61 @@
+---
+name: review-proposal
+description: Find every flaw in another agent's Proposal before the Architect reads it. Use when an agent asks you to check its Proposal.
+---
+
+# Review a Proposal
+
+- The agent owns its code and its Architecture. Read the Proposal, never the agent's code.
+- Review only the newest revision. A revision the Architect already corrected is the agent's to fix.
+- A Proposal with one flaw left is not ready. Approval belongs to the Architect alone.
+
+## 1. Rebuild the system the Proposal changes
+
+Write down what exists today, from first principles: each thing, the Capability it owns, who creates it, when it starts and ends, how many there are, and what holds what. Judge every change against that model.
+A Proposal that does not show today's model whole has its first flaw there.
+Example: a Task starts with a prompt and ends with the reply. Prompts sent while it runs start nested Tasks, and Tasks the agent starts nest below. A Proposal where only a tool call opens a Task contradicts the model.
+
+## 2. Ask why of every change
+
+Each change needs a reason that follows from what the thing is. A consumer's request, an adapter's detail, or a Precedent alone is not a reason.
+
+Flaws in the model:
+- A change that contradicts how today's system works: its lifetime, its source, its count.
+- A redesign of a core system before the Proposal shows that system.
+- Two things that own one Capability, such as a new Process beside the existing Harness.
+- Data on a thing that does not own it, such as a result held in a Note, or every new field stacked on Prompt.
+- A message between Tasks modeled as a Prompt. A Prompt is an instruction for an AI.
+- One thing recorded in two places.
+- A new kind that is only a property of an existing kind.
+- An old field kept beside its replacement.
+
+Flaws in the reasoning:
+- A design explained through a consumer or through one harness's internals.
+- A Precedent copied without mapping it onto our own model, such as its `callId` where we have Tasks.
+- A construct the code has never had, with no reason for it.
+- A rename that solves no Problem in the Proposal.
+- A rename described as a removal.
+- A niche case solved in place of the whole Capability, such as pasted images where any attached file type is the Capability.
+- A Capability dropped without saying so.
+- An open problem left for later. The Proposal exists to solve it.
+
+Flaws in names and types:
+- A magic string where the code uses a constant.
+- A name for something that does not exist, such as a `CommandRun` with no Command.
+- A member named after its own type, such as a `background_task` kind of background task.
+- An adjective false for some members, such as `pending` on work that is running.
+- One word for two concepts, such as a mention and an attachment.
+- Names a reader confuses, such as `CommandInfo` for the definition and `Command` for the run.
+- A type that repeats one the code already has.
+
+Flaws in the presentation:
+- Changed lines shown without the whole resulting API.
+- A change without its change tag.
+- A pointer to a file in place of its content.
+- A diagram that does not render or does not match the text.
+- Instructions to the Architect on how to handle a Proposal.
+
+## 3. Send the flaws to the agent
+
+Quote each flawed line and say why it is wrong. Review the next revision the same way, until none is left.
+Send the Architect nothing until then: no copies, no rounds, no commentary. Tell the Architect only that the Proposal is ready and where it is.
