@@ -46,6 +46,12 @@ const NUMBERS: ReadonlySet<string> = new Set(['number', 'integer', 'float'])
 
 const STRINGS: ReadonlySet<string> = new Set(['string_fragment', 'string_content'])
 
+const LOOPS = /(?:^|[;&|({\n]|\b(?:do|then|else)\b)\s*(?:while|until)\s+([\s\S]*?)(?:;|\n)\s*do\b[\s\S]*?\bdone\b/g
+
+const READS = /^(?:!\s*)?(?:\w+=(?:\$?'[^']*'|"[^"]*"|\S*)\s+)*read\b/
+
+const DATA = /<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n\s*\2[ \t]*(?=\n|$)|'[^']*'|"(?:\\.|[^"\\])*"/g
+
 export default defineRule({
   description: "Don't make a test or a command wait.",
   files: [
@@ -59,6 +65,8 @@ export default defineRule({
     '@command',
   ],
   create(context) {
+    const { ast, text } = context.sourceCode
+    if ('commands' in ast && polls(text.replace(DATA, '""$3'))) context.report({ node: ast })
     const reported = new Set<number>()
     const report = (node: SgNode): void => {
       const line = node.range().start.line
@@ -80,11 +88,15 @@ export default defineRule({
         if (command.field('name')?.text() === 'sleep') report(command)
       },
       Command(command) {
-        if (command.program === 'sleep') context.report({ node: command })
+        if (command.program === 'sleep' || command.argv.some(polls)) context.report({ node: command })
       },
     }
   },
 })
+
+function polls(script: string): boolean {
+  return [...script.matchAll(LOOPS)].some(([, condition]) => !READS.test(condition.trim()))
+}
 
 function isWait(call: SgNode): boolean {
   const callee = call.field('name') ?? call.field('function')
