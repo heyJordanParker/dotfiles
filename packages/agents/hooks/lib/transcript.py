@@ -35,7 +35,7 @@ def records(path):
                 record = json.loads(line)
             except ValueError:
                 continue
-            if text_of(record).startswith(COMPACT_MARKER):
+            if is_compact_summary(record):
                 break
             out.append(record)
     except OSError:
@@ -93,6 +93,15 @@ def is_real_user(record):
     return True
 
 
+def is_compact_summary(record):
+    """The summary the harness writes where it compacted the conversation: everything
+    before it is out of the model's sight.
+
+    Claude flags it `isCompactSummary`. Its text is no marker: Claude Code began
+    opening it with `<artifact-content-authored-by-others/>` in December 2026."""
+    return record.get("isCompactSummary") is True
+
+
 def _queued(record):
     """The `queued_command` attachment a Claude record carries, or None.
 
@@ -132,12 +141,8 @@ def text_of(record):
 # The record a Skill's own arrival writes, named because two readers key on it:
 # the machine-authored test below, and `skill_arrivals`.
 SKILL_PREAMBLE = "Base directory for this skill:"
-# The summary the harness writes where it compacted the conversation: everything
-# before it is out of the model's sight.
-COMPACT_MARKER = "This session is being continued"
 
 _MACHINE_PREAMBLES = (
-    COMPACT_MARKER,
     SKILL_PREAMBLE,
     "Stop hook feedback:",
     "Another Claude session sent a message:",
@@ -201,9 +206,9 @@ def recent_replies(path, turns=5):
                 record = json.loads(line)
             except ValueError:
                 continue
-            text = text_of(record)
-            if text.startswith(COMPACT_MARKER):
+            if is_compact_summary(record):
                 break
+            text = text_of(record)
             if is_real_user(record) and not harness_authored(text):
                 turns -= 1
                 if turns == 0:

@@ -19,9 +19,9 @@ def test_records_start_after_the_newest_compaction(tmp_path):
     p = tmp_path / "t.jsonl"
     p.write_text(
         '{"type":"user","message":{"content":"first window"}}\n'
-        '{"type":"user","message":{"content":"This session is being continued from a"}}\n'
+        '{"type":"user","isCompactSummary":true,"message":{"content":"This session is being continued from a"}}\n'
         '{"type":"user","message":{"content":"second window"}}\n'
-        '{"type":"user","message":{"content":"This session is being continued from b"}}\n'
+        '{"type":"user","isCompactSummary":true,"message":{"content":"<artifact-content-authored-by-others/>\\nThis session is being continued from b"}}\n'
         '{"type":"user","message":{"content":"live"}}\n'
         '{"type":"assistant","message":{"content":"answer"}}\n')
     assert [transcript.text_of(r) for r in transcript.records(str(p))] == ["live", "answer"]

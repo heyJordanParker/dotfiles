@@ -19,6 +19,11 @@ def _user(text):
     return {"type": "user", "message": {"content": text}}
 
 
+def _summary():
+    return {"type": "user", "isCompactSummary": True, "message": {"content":
+            "<artifact-content-authored-by-others/>\nThis session is being continued from a previous"}}
+
+
 def _assistant(text):
     return {"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}}
 
@@ -173,7 +178,7 @@ def test_a_compaction_puts_every_skill_out_of_distance_reach(monkeypatch, write_
     """The arrival survives in the file and not in the conversation, so measuring
     across the boundary would report a Skill the agent cannot see."""
     path = write_transcript([_typed("review"),
-                             _user("This session is being continued from a previous"),
+                             _summary(),
                              _assistant("still here")])
     _, text, _ = _run(monkeypatch, _payload(path), {"review": 20})
     assert text is None
@@ -205,7 +210,7 @@ def test_a_compaction_names_the_mode_and_state_skills_once(monkeypatch, write_tr
 def test_a_compaction_order_counts_a_use_but_not_an_earlier_order(monkeypatch, write_transcript):
     """A Skill the agent stopped obeying is not carried from compaction to
     compaction on the strength of this hook's own earlier order."""
-    path = write_transcript([_user("This session is being continued from a previous"),
+    path = write_transcript([_summary(),
                              _ordered("Use /naming now.", "SessionStart"),
                              _used("review"), _assistant("x" * TURN)])
     _, text, _ = _run(monkeypatch, _compact(path), {}, mode="build", state="execute")
@@ -215,7 +220,7 @@ def test_a_compaction_order_counts_a_use_but_not_an_earlier_order(monkeypatch, w
 
 def test_a_compaction_in_the_previous_window_is_not_in_use(monkeypatch, write_transcript):
     path = write_transcript([_typed("naming"),
-                             _user("This session is being continued from a previous"),
+                             _summary(),
                              _used("review"), _assistant("x" * TURN)])
     _, text, _ = _run(monkeypatch, _compact(path), {}, mode="build", state="execute")
     assert "/review" in text
