@@ -28,7 +28,7 @@ Put the biggest Problem first. Nest each smaller Problem under the Problem whose
 
 ## 4. Show the Proposal
 
-Write it with /present. Repeat every question the Architect has not answered until it is answered.
+Write it with /present, as the path from the code today to the Goal. Research and run until no question and no unverified claim is left in it.
 
 ## 5. Improve it before sending with /principle-five-step-algorithm
 

@@ -50,8 +50,8 @@ Never: a term followed by an explanation of it, "the service", "this file", "see
 Name the Capability it decides and what each answer changes for the User.
 Never: "Option A" or "removing the feature" without saying what it is.
 
-### Say what you observed, and mark what you could not confirm with /principle-zero-trust
-Check every claim you can check before you reply, and show the check as its command and result in one line. Say once which claim you could not confirm and where you looked.
+### Say only what you observed, with /principle-zero-trust
+Check every claim before you reply, and show the check as its command and result in one line. A claim you have not checked is work left to do, so it never appears in the reply.
 Never: pasted raw output.
 
 ### Cut Fluff with /principle-need-to-know

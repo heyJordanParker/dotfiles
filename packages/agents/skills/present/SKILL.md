@@ -31,7 +31,7 @@ Template:
   <the group's main idea, in one sentence>   <- plain text, never highlighted
   <one /show-me drawing, its changes marked + and ->
   <small>Copies <Precedent>: <the part copied></small>
-  <mark>Verified</mark> <command> → <result>   <- or <mark>Unverified</mark> and where you looked
+  <mark>Verified</mark> <command> → <result>
 
   ## Not building   <- only when a reader could expect this change to build something it will not
   <small>One line per Non-goal.</small>
@@ -51,7 +51,7 @@ Never: a group per file or per Problem.
 
 ### Recommend one Solution
 Research it before the reply, so each group names its Precedent and carries its Evidence.
-Never: options, a list of decisions for the Architect, or a Problem without its Solution.
+Never: options, a list of decisions for the Architect, a question, an unverified claim, or a Problem without its Solution.
 
 ### Mark a peer Agent's words as a quote
 Close the quote with its source in `<cite>`.

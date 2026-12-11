@@ -1,7 +1,7 @@
 import { defineRule } from '@cmodjs/rulebook'
 import { findInProse } from '../lib/prose.ts'
 
-const HEDGES = /\b(probably|perhaps)\b/i
+const HEDGES = /\b(probably|perhaps|unverified|could not confirm|didn't find whether)\b/i
 
 export default defineRule({
   description: "Don't hedge a claim you can check.",
