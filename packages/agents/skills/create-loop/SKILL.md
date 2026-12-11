@@ -5,9 +5,9 @@ description: Write a repository its own work loop, a Process and a queue file th
 
 # Create Loop
 
-- The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro. Its tick copies php#'s maintain tick, whose hook puts the whole Process into every tick.
-- The loop is three files in the target repository's `.claude/loop/`: `loop.md`, the Process each tick follows, `queue.md`, every lane and every item with its stage, and `tick.py`, which computes the loop's state so no tick judges it from text. A hook puts loop.md and tick.py's output into the session on every tick.
-- A tick's cron prompt is its name alone, `Loop tick` or `Loop retro`. The hook reads loop.md from disk on each tick and forces it into the context as one message, so an edit to loop.md reaches the next tick, and the Agent never chooses to load it. Every other prompt gets nothing.
+- The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro. Its tick is a cron job.
+- The loop is three files in the target repository's `.claude/loop/`: `loop.md`, the Process each tick follows, `queue.md`, every lane and every item with its stage, and `tick.py`, which computes the loop's state so no tick judges it from text.
+- Each tick is a crontab line that sends the Orchestrator's session loop.md and tick.py's output as one prompt, with `cmod sessions send`. cron reads loop.md from disk at each tick, so an edit reaches the next tick, the Agent never chooses to load it, and the loop survives `/restart`, resume, and reboots.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
 - Designs live in the repository's tracked `docs/designs/`, as Kubernetes keeps its design proposals in its own repository. Triage commits an item's design there before any worker sees it.
 
@@ -48,15 +48,22 @@ Template:
 
 ## 3. Write the tick
 
-### Write the hook that forces loop.md into every tick
-A cron tick reaches the session as a prompt. On a `Loop tick` or `Loop retro` prompt, the hook puts all of loop.md and tick.py's output into the context. Every other prompt gets nothing from it.
+### Install the tick and the retro as two crontab lines
+Each line sends the whole of loop.md, then tick.py's output, as one prompt. A prompt starts a turn in an idle session, and a Board wake does not, because it arrives as a note.
+Example:
+  */30 * * * * cd <repository> && <path to cmod> sessions send <session id> "$(cat .claude/loop/loop.md; echo; /usr/bin/python3 .claude/loop/tick.py)"
+  0 */4 * * * cd <repository> && <path to cmod> sessions send <session id> "$(echo Loop retro; cat .claude/loop/loop.md; echo; /usr/bin/python3 .claude/loop/tick.py)"
+- cron runs with almost no PATH, so each line names cmod and every program by its full path.
+- The loop ends when its crontab lines are removed.
 
-- loop.md's first step: on the first tick, create the crons with `CronCreate`, prompt `Loop tick` every 30 minutes and `Loop retro` every 4 hours.
-- Each tick acts on tick.py's `ACT FIRST` line first, then answers every returned worker, then moves every item it can one stage forward, then gives each idle worker its next batch.
+### Hand out work only when a worker is free
+- Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
 - Each worker owns a lane of paths, listed under `## Lanes` in queue.md, and Triage routes each brief to the lane that owns its paths.
+- New items wait in queue.md until their lane is idle. A running worker gets a message only when its own batch changed.
+- A worker gets its brief and nothing else, and replies only `DONE` or `BLOCKED`, as /orchestrate's task.md Process says. The Architect's messages reach the Orchestrator alone, and Intake turns them into queue items.
 
 ### Write tick.py to print a short status report within 50 seconds
-It reads queue.md, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because the hook waits on it. A lane is idle when its worker's session is not running and its lane holds an open item. A lane whose worker shows no new message for 30 minutes while running is stalled. The hook shows its `STAGES` line to the Architect on every tick.
+It reads queue.md, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because the cron line waits on it. A lane is idle when its worker's session is not running and its lane holds an open item. A lane whose worker shows no new message for 30 minutes while running is stalled.
 Template:
   LANES:
     <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min
@@ -73,4 +80,4 @@ Template for a lane line in queue.md:
 
 ## 4. Prove the loop
 
-Start a new session in the repository and type `Loop tick`. Its context holds all of loop.md and tick.py's output, and it creates both crons. Then type any other message, and its context gets nothing from the loop. Then watch an item move a stage, and run the Verify stage on a built item and open its Evidence.
+Run the tick's crontab command by hand while the Orchestrator's session is idle, and read the session: a turn started on the whole of loop.md and tick.py's output. Then watch an item move a stage, and run the Verify stage on a built item and open its Evidence.

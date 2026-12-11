@@ -79,6 +79,7 @@ Template:
   1. Read every file marked * in the Architecture block
   2. Implement against the Goal, one file at a time
   3. Use /prove before you report done, writing report.md beside task.md
+  4. Reply only once, when you finish or are blocked: `DONE <report.md path>` or `BLOCKED <the one thing you need>`
 
   Queue:
 
@@ -97,8 +98,14 @@ IF a second Subagent is running on the surface you are about to correct:
 
 ## 4. Resume and recover
 
+### Keep the backlog yourself, and hand an Owner work only when it is free
+Work that arrives while an Owner is busy goes into the Queue of its next task.md, never into a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
+
 ### Message an Owner only at a task boundary, with the task.md path
 A boundary is the founding dispatch, the resume after the Owner returns, or a verification failure. The Queue carries everything for that Owner at once. An Owner with no report.md is still working. Resume it early only when a plan change invalidated its Goal, with `GOAL INVALIDATED` as the first Queue line.
+
+### Read an Owner's reply as DONE or BLOCKED
+Anything else it sends is progress you did not ask for: answer nothing, and judge the work once it says DONE.
 
 ### Resume only to finish or correct the founding Task
 `cmod sessions send <id> <task.md path>` resumes a Subagent. A new finding, failure, or changed Goal founds a fresh Task. `cmod sessions read tasks` lists every Subagent this session dispatched.
