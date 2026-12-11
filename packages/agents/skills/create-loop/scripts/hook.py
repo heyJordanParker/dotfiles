@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Put the loop's Process and state into the loop's session on every tick.
+"""Put the loop's whole Process and state into the loop's session on every tick.
 
 /create-loop copies this file unchanged to `.claude/loop/hook.py`. A tick's cron prompt
-is its name alone, and these hooks put the rest in: `loop.md`, read from disk on each
-tick, and `tick.py`'s output. An Agent can skip loading a Skill, and a tick it runs from
-memory of an older Process runs the wrong stages, so nothing here waits on the Agent.
+is its name alone, and this hook puts the rest in, as one message: `loop.md`, read from
+disk on each tick, then `tick.py`'s short status report. An Agent can skip loading a
+Skill, and a tick it runs from memory of an older Process runs the wrong stages, so
+nothing here waits on the Agent. Any prompt that is not a tick gets nothing.
 
-    hook.py install    write the hook entries into .claude/settings.json
-    hook.py state      UserPromptSubmit: tick.py's output, on a tick
-    hook.py part <n>   UserPromptSubmit and SessionStart: part n of loop.md
+    hook.py install    write the hook entry into .claude/settings.json
+    hook.py            UserPromptSubmit: loop.md and tick.py's output, on a tick
 
 Claude Code swaps a hook message over 10,000 characters for a file path and a
-2,000-character preview, so loop.md goes in as parts under PART_LIMIT, one hook each,
-and the parts arrive in any order because Claude Code runs an event's hooks at once.
-It stops a command hook after 60 seconds, so tick.py gets STATE_TIMEOUT.
+2,000-character preview, so a message over LIMIT carries only the error that says to cut
+loop.md. It stops a command hook after 60 seconds, so tick.py gets STATE_TIMEOUT.
 
 The Precedent is php#'s maintain tick (.claude/hooks/maintain_tick.py), which runs this
 way on a 30-minute cron.
@@ -25,43 +24,18 @@ import subprocess
 import sys
 
 TICKS = ("Loop tick", "Loop retro")
-PART_LIMIT = 9_000
-PARTS = 4
+LIMIT = 10_000
 STATE_TIMEOUT = 50
 HOOK = "hook.py"
 
 
-def loop_folder(event):
-    project = os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd", "")
-    return os.path.join(project, ".claude", "loop")
-
-
-def parts(folder):
-    """loop.md cut at paragraph breaks into parts of at most PART_LIMIT characters."""
+def process(folder):
     path = os.path.join(folder, "loop.md")
     try:
         with open(path, encoding="utf-8") as fh:
-            text = fh.read().strip()
+            return fh.read().strip()
     except OSError as error:
-        return [f"TICK INPUT MISSING: {path} could not be read: {error}. Fix that before any other step."]
-    found, current = [], ""
-    for paragraph in text.split("\n\n"):
-        if current and len(current) + len(paragraph) + 2 > PART_LIMIT:
-            found.append(current)
-            current = paragraph
-        else:
-            current = f"{current}\n\n{paragraph}" if current else paragraph
-    return found + [current]
-
-
-def orchestrator(folder):
-    """The loop session's id, as queue.md's `- orchestrator: session <id>` line names it."""
-    try:
-        with open(os.path.join(folder, "queue.md"), encoding="utf-8") as fh:
-            named = re.search(r"^- orchestrator: session ([0-9a-f-]{8,})", fh.read(), re.M)
-    except OSError:
-        return ""
-    return named.group(1) if named else ""
+        return f"TICK INPUT MISSING: {path} could not be read: {error}. Fix that before any other step."
 
 
 def state(folder):
@@ -77,28 +51,26 @@ def state(folder):
 
 
 def install(project):
-    """Write this file's hook entries into .claude/settings.json, replacing any it wrote before."""
+    """Write this file's hook entry into .claude/settings.json, replacing any it wrote before."""
     path = os.path.join(project, ".claude", "settings.json")
     try:
         with open(path, encoding="utf-8") as fh:
             settings = json.load(fh)
     except FileNotFoundError:
         settings = {}
-    command = f'python3 "$CLAUDE_PROJECT_DIR/.claude/loop/{HOOK}"'
-    every_part = [{"type": "command", "command": f"{command} part {n}"} for n in range(1, PARTS + 1)]
-    ours = {
-        "UserPromptSubmit": [{"type": "command", "command": f"{command} state", "timeout": 60}] + every_part,
-        "SessionStart": every_part,
-    }
+    ours = {"type": "command", "command": f'python3 "$CLAUDE_PROJECT_DIR/.claude/loop/{HOOK}"', "timeout": 60}
     hooks = settings.setdefault("hooks", {})
-    for event, entries in ours.items():
+    for event in ("UserPromptSubmit", "SessionStart"):
         groups = [group for group in hooks.get(event, [])
                   if not any(f".claude/loop/{HOOK}" in hook.get("command", "") for hook in group.get("hooks", []))]
-        hooks[event] = groups + [{"hooks": entries}]
+        hooks[event] = groups
+        if not groups:
+            del hooks[event]
+    hooks["UserPromptSubmit"] = hooks.get("UserPromptSubmit", []) + [{"hooks": [ours]}]
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(settings, fh, indent=2)
         fh.write("\n")
-    print(f"Wrote {len(ours['UserPromptSubmit'])} UserPromptSubmit and {PARTS} SessionStart hooks to {path}")
+    print(f"Wrote 1 UserPromptSubmit hook to {path}")
     return 0
 
 
@@ -109,45 +81,26 @@ def main():
         event = json.load(sys.stdin)
     except ValueError:
         return 0
-    hook = event.get("hook_event_name", "")
-    folder = loop_folder(event)
     prompt = event.get("prompt", "").strip()
     name = prompt.split("\n", 1)[0].strip()
-    if hook == "UserPromptSubmit":
-        if name not in TICKS:
-            return 0
-    elif hook == "SessionStart":
-        owner = orchestrator(folder)
-        if not owner or not event.get("session_id", "").startswith(owner):
-            return 0
-    else:
+    if event.get("hook_event_name") != "UserPromptSubmit" or name not in TICKS:
         return 0
-    if sys.argv[1:] == ["state"]:
-        if hook != "UserPromptSubmit":
-            return 0
-        report = state(folder)
-        stages = re.search(r"^STAGES:.*$", report, re.M)
-        output = {"hookSpecificOutput": {"hookEventName": hook, "additionalContext": f"=== tick.py ===\n\n{report}"}}
-        if stages:
-            output["systemMessage"] = stages.group(0)
-        json.dump(output, sys.stdout)
-        return 0
-    if len(sys.argv) != 3 or sys.argv[1] != "part" or not sys.argv[2].isdigit():
-        return 0
-    found = parts(folder)
-    number = int(sys.argv[2])
-    if number > len(found):
-        return 0
-    context = found[number - 1]
-    if number == 1:
-        if len(found) > PARTS:
-            context = (f"TICK INPUT MISSING: loop.md is {len(found)} parts and hook.py injects {PARTS}. Cut loop.md "
-                       f"under {PARTS * PART_LIMIT} characters before any other step.\n\n{context}")
-        if hook == "UserPromptSubmit" and prompt != name:
-            context = (f"TICK INPUT STALE: this tick's prompt is more than `{name}`. CronDelete its job and CronCreate "
-                       f"it again with exactly `{name}` as the prompt.\n\n{context}")
-    label = f"=== .claude/loop/loop.md, part {number} of {len(found)}, read in part order ==="
-    json.dump({"hookSpecificOutput": {"hookEventName": hook, "additionalContext": f"{label}\n\n{context}"}}, sys.stdout)
+    project = os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd", "")
+    folder = os.path.join(project, ".claude", "loop")
+    report = state(folder)
+    context = f"=== .claude/loop/loop.md ===\n\n{process(folder)}\n\n=== tick.py ===\n\n{report}"
+    if prompt != name:
+        context = (f"TICK INPUT STALE: this tick's prompt is more than `{name}`. CronDelete its job and CronCreate "
+                   f"it again with exactly `{name}` as the prompt.\n\n{context}")
+    if len(context) > LIMIT:
+        context = (f"TICK INPUT TOO LONG: loop.md and tick.py's report come to {len(context)} characters, and a "
+                   f"hook message holds {LIMIT}. Cut loop.md, or shorten tick.py's report, before any other step."
+                   f"\n\n=== tick.py ===\n\n{report[:2000]}")
+    output = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": context}}
+    stages = re.search(r"^STAGES:.*$", report, re.M)
+    if stages:
+        output["systemMessage"] = stages.group(0)
+    json.dump(output, sys.stdout)
     return 0
 
 
