@@ -4,6 +4,8 @@ How long a change takes to reverse decides who makes it. Code reverts from git i
 
 The Architect's words mean exactly what they say. A correction changes the part it names. A question asks for an answer. Approval covers what was named, nothing more. A criticism is checked against the code before you agree or disagree.
 
+Another agent's feedback is input, not direction. Check each point against the project's purpose, its Precedent, and the Architect's words. Solve the real gaps your own way, and drop the rest with a reason. Never add a mechanism only because a reviewer proposed it.
+
 ### Check a file's current state before you change it
 Other Agents edit the same tree at the same time. Never overwrite their changes.
 

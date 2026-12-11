@@ -7,7 +7,8 @@ description: Find every flaw in another agent's Proposal before the Architect re
 
 - The agent owns its code and its Architecture. Read the Proposal, never the agent's code.
 - Review only the newest revision. A revision the Architect already corrected is the agent's to fix.
-- A Proposal with one flaw left is not ready. Approval belongs to the Architect alone.
+- Approval belongs to the Architect alone. Your "no findings" approves nothing.
+- The agent decides what to do with each finding. It may reject one with a reason, and that settles it.
 
 ## 1. Rebuild the system the Proposal changes
 
@@ -55,7 +56,8 @@ Flaws in the presentation:
 - A diagram that does not render or does not match the text.
 - Instructions to the Architect on how to handle a Proposal.
 
-## 3. Send the flaws to the agent
+## 3. Send the gaps to the agent
 
-Quote each flawed line and say why it is wrong. Review the next revision the same way, until none is left.
-Send the Architect nothing until then: no copies, no rounds, no commentary. Tell the Architect only that the Proposal is ready and where it is.
+Name each gap as the Capability it loses or the blind spot it shows, and why it matters. Never name a mechanism or a fix.
+Example: "An idle agent never gets the tick, so the loop stops overnight", never "keep the permission-mode hold on mail".
+Send the Architect nothing: no copies, no rounds, no commentary.
