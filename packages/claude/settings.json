@@ -360,7 +360,6 @@
       "autoUpdate": true
     }
   },
-  "outputStyle": "Concise",
   "feedbackDrafts": "off",
   "alwaysThinkingEnabled": true,
   "modelSettings": {
@@ -375,7 +374,7 @@
     },
     "claude-opus-5-5": {
       "effortLevel": "low",
-      "autoCompactWindow": 400000
+      "autoCompactWindow": 600000
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
@@ -389,10 +388,16 @@
       "options": {
         "tracerOnly": true
       }
+    },
+    "totalrecall@Developer-linked": {
+      "options": {
+        "agents": ""
+      }
     }
   },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
+  "viewMode": "focus",
   "skipDangerousModePermissionPrompt": true,
   "fileCheckpointingEnabled": false,
   "remoteControlAtStartup": true,
