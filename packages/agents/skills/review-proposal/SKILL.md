@@ -8,12 +8,13 @@ description: Find every flaw in another agent's Proposal before the Architect re
 - The agent owns its code and its Architecture. Read the Proposal, never the agent's code.
 - Review only the newest revision. A revision the Architect already corrected is the agent's to fix.
 - Approval belongs to the Architect alone. Your "no findings" approves nothing.
-- The agent decides what to do with each finding. It may reject one with a reason, and that settles it.
+- The agent may reject a finding with a reason. A reason that holds settles it. A weak one gets the finding back, until the Proposal makes sense.
 
 ## 1. Rebuild the system the Proposal changes
 
 Write down what exists today, from first principles: each thing, the Capability it owns, who creates it, when it starts and ends, how many there are, and what holds what. Judge every change against that model.
 A Proposal that does not show today's model whole has its first flaw there.
+A Proposal that leaves out the context its claims rest on goes back until it shows that context. Never read the code or assume to fill the gap.
 Example: a Task starts with a prompt and ends with the reply. Prompts sent while it runs start nested Tasks, and Tasks the agent starts nest below. A Proposal where only a tool call opens a Task contradicts the model.
 
 ## 2. Ask why of every change
@@ -31,6 +32,9 @@ Flaws in the model:
 - An old field kept beside its replacement.
 
 Flaws in the reasoning:
+- A claim that rests on assertion alone, with no measurement, code fact, or Precedent behind it.
+- A Precedent named but not matched: the design differs from the system it cites.
+- A design that contradicts the existing code the Proposal itself describes.
 - A design explained through a consumer or through one harness's internals.
 - A Precedent copied without mapping it onto our own model, such as its `callId` where we have Tasks.
 - A construct the code has never had, with no reason for it.
@@ -39,6 +43,10 @@ Flaws in the reasoning:
 - A niche case solved in place of the whole Capability, such as pasted images where any attached file type is the Capability.
 - A Capability dropped without saying so.
 - An open problem left for later. The Proposal exists to solve it.
+
+Flaws in proportion:
+- Code out of proportion to its User impact, such as a case that reaches a tiny share of Users doubling a Module's code.
+- A mechanism, layer, or option that no current Capability needs.
 
 Flaws in names and types:
 - A magic string where the code uses a constant.
