@@ -1,6 +1,6 @@
 ---
 name: review-design
-description: Review the built design against the plan's argument: hierarchy matches, and nothing hides or fights the copy. Owns rendered action visibility. Use when a rendered design exists and needs checking against the copy's argument, or when the Designer loads it for the check-the-design stage.
+description: "Review the built design against the plan's argument: hierarchy matches, and nothing hides or fights the copy. Owns rendered action visibility. Use when a rendered design exists and needs checking against the copy's argument, or when the Designer loads it for the check-the-design stage."
 ---
 
 # Check the design

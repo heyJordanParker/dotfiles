@@ -1,6 +1,6 @@
 ---
 name: mechanism
-description: Find the most effective way to present the product's Process: the named Mechanism that makes the offer feel different from every other claim in the category. Use when a piece or offer needs its distinctive Mechanism named or sharpened.
+description: "Find the most effective way to present the product's Process: the named Mechanism that makes the offer feel different from every other claim in the category. Use when a piece or offer needs its distinctive Mechanism named or sharpened."
 ---
 
 # Mechanism

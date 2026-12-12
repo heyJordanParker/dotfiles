@@ -1,6 +1,6 @@
 ---
 name: cro-review
-description: Audit the action path: CTA presence, position, and size, competing actions, form friction, and ad-to-page continuity. Use when checking whether a piece drives one clear action, or when the Conversion Reviewer loads it for the check-calls-to-action-and-friction stage.
+description: "Audit the action path: CTA presence, position, and size, competing actions, form friction, and ad-to-page continuity. Use when checking whether a piece drives one clear action, or when the Conversion Reviewer loads it for the check-calls-to-action-and-friction stage."
 ---
 
 # Check calls to action and friction

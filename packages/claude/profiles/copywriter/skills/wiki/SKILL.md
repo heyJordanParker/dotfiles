@@ -1,6 +1,6 @@
 ---
 name: wiki
-description: Use the knowledge wiki. Find its root, search before reading, read a topic and its Claude.md, reference material by relative path, re-index after writing. Use whenever a task needs something the wiki might hold, or writes anything into it.
+description: Use the knowledge wiki. Find its root, search before reading, read a topic and its CLAUDE.md, reference material by relative path, re-index after writing. Use whenever a task needs something the wiki might hold, or writes anything into it.
 ---
 
 # Wiki
@@ -12,8 +12,8 @@ One Process: touch the wiki through its index, not by crawling the tree. The ind
 `$WIKI_PATH`, else `$PROJECTS_FOLDER/wiki`.
 
 IF `scripts/wiki.py` is absent at the root:
-### Fall back to reading Claude.md files directly
-The wiki is a topic tree of folders, each with a `Claude.md` summarizing the topic and captures beside it. Read the root `Claude.md`, then the topic folder's `Claude.md`, then the captures. Skip every step below that calls `wiki.py`.
+### Fall back to reading CLAUDE.md files directly
+The wiki is a topic tree of folders, each with a `CLAUDE.md` summarizing the topic and captures beside it. Read the root `CLAUDE.md`, then the topic folder's `CLAUDE.md`, then the captures. Skip every step below that calls `wiki.py`.
 
 ## 2. Search before reading the tree
 
@@ -21,7 +21,7 @@ Run `python3 scripts/wiki.py search "<terms>"` first. It returns the topics and 
 
 ## 3. Read a topic
 
-`python3 scripts/wiki.py topic <name>` for its captures, and read the topic folder's `Claude.md` for the consolidated summary. The `Claude.md` is the knowledge; the captures are the evidence under it.
+`python3 scripts/wiki.py topic <name>` for its captures, and read the topic folder's `CLAUDE.md` for the consolidated summary. The `CLAUDE.md` is the knowledge; the captures are the evidence under it.
 
 IF you need what changed lately:
 ### Use recent

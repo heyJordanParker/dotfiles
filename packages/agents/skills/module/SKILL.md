@@ -5,7 +5,7 @@ description: Write or update a Module's Module.md, its Public API and the Module
 
 # Module
 
-- `Module.md` sits in a Module's root folder, and the root Claude.md imports it with `@Module.md`.
+- `Module.md` sits in a Module's root folder, and the root CLAUDE.md imports it with `@Module.md`.
 - It copies Backstage's `catalog-info.yaml`: one descriptor per component, beside its code, with what it provides and what it depends on.
 - Dependencies point one way. A Module lists the Modules it uses, never the Modules that use it, so each edge has one home.
 
@@ -42,7 +42,7 @@ Never: the Modules that use this one, a file tree, or how an entry point works i
 ### Find the Modules that use it from their Module.md
 Run `trace grep '<folder>/Module.md' -g '**/Module.md'`. Each match is a Module that depends on this one.
 
-## 4. Import it in the Module's root Claude.md
+## 4. Import it in the Module's root CLAUDE.md
 
 Add `@Module.md` on its own line under the WHY, above `@Capabilities.md`.
 

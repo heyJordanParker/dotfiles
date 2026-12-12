@@ -1,6 +1,6 @@
 ---
 name: cc
-description: Write and fix Claude Code Prompts. Use when building, editing, or cutting a Skill, agent, Hook, command, rules file, Claude.md, or plugin, or when the Architect says "cc".
+description: Write and fix Claude Code Prompts. Use when building, editing, or cutting a Skill, agent, Hook, command, rules file, CLAUDE.md, or plugin, or when the Architect says "cc".
 ---
 
 # Claude Code
@@ -42,7 +42,7 @@ Never: a step the Agent takes unprompted, such as "read the file first", "run th
 - An Agent file holds one Frame and its Principles. A Process is a Skill, and Rules live in a rules file loaded by glob.
 - The frontmatter description is the only trigger. It says what the Prompt does and when to use it, with no path and no Process, and the body has no trigger section.
 - A Skill is one Process, and each step carries only the blocks that correct it.
-- A Principle every Agent shares is a `principle-<name>` Skill, indexed in the global Claude.md. Extend an existing one first.
+- A Principle every Agent shares is a `principle-<name>` Skill, indexed in the global CLAUDE.md. Extend an existing one first.
 - A Reference is a hard sub-task split out of a Skill, needed under 80% of the time. A roster, a catalog, or a set of Examples stays in SKILL.md. The link line names the Problem the Reference solves.
 - A deterministic Hook is its Rule, so no prose repeats it.
 
@@ -77,5 +77,5 @@ The failure picks the form:
 - A Skill that must load, trigger, and run its steps the way you wrote them: `SKILL.md` files → building-skills.md
 - An Agent that must run with the right Frame, tools, model, and Context: `agents/<agent>.md` files → writing-agents.md
 - A Rule that must hold at an event, whatever the Agent decides: Hook modules → automating-with-hooks.md
-- A folder whose Agents must get its WHY and Facts: `Claude.md` files → claude-md.md
+- A folder whose Agents must get its WHY and Facts: `CLAUDE.md` files → claude-md.md
 - Another repository that must get this setup: the plugin manifest and marketplace → plugins-marketplace.md

@@ -1,6 +1,6 @@
 ---
 name: discover-audience
-description: Buyer discovery. Run the discover pass on the audience axis: who the people the product serves are (self-names observed with citations) and where they talk about their own situation in public. Use when the market thread needs its buyer groups and sources enumerated before any one is mined.
+description: "Buyer discovery. Run the discover pass on the audience axis: who the people the product serves are (self-names observed with citations) and where they talk about their own situation in public. Use when the market thread needs its buyer groups and sources enumerated before any one is mined."
 ---
 
 # Discover Audience

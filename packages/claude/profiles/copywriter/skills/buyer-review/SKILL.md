@@ -1,6 +1,6 @@
 ---
 name: buyer-review
-description: Read the piece AS the product's owner-approved buyer: believable, valuable, would they pay. Belief lives here. Use when a draft needs the buyer's reaction, a believability read, or when the Buyer Reviewer loads it for the review-as-a-buyer stage.
+description: "Read the piece AS the product's owner-approved buyer: believable, valuable, would they pay. Belief lives here. Use when a draft needs the buyer's reaction, a believability read, or when the Buyer Reviewer loads it for the review-as-a-buyer stage."
 ---
 
 # Review as a buyer

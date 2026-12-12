@@ -67,7 +67,7 @@ touch media.test.ts
 
 # .claude/ project-local config (depth 2+)
 mkdir -p .claude/agents/frontend .claude/agents/architect .claude/rules
-touch .claude/Claude.md
+touch .claude/CLAUDE.md
 touch .claude/agents/frontend/notes.md
 touch .claude/agents/architect/notes.md
 touch .claude/rules/coding.md
@@ -122,7 +122,7 @@ git add -A
 git commit -q -m init >/dev/null 2>&1
 
 # Modified files (for git-modified priority + .env.example test)
-echo modified > Claude.md
+echo modified > CLAUDE.md
 echo modified > .env.example
 echo modified > app/Controllers/MediaController.php
 mkdir -p admin/components
@@ -135,7 +135,7 @@ TRANSCRIPT_DIR="$FAKE_HOME/.claude/projects/$SLUG"
 mkdir -p "$TRANSCRIPT_DIR"
 cat > "$TRANSCRIPT_DIR/test.jsonl" <<EOF
 {"file_path":"$PROJ/routes/api.php"}
-{"file_path":"$PROJ/Claude.md"}
+{"file_path":"$PROJ/CLAUDE.md"}
 {"file_path":"$PROJ/app/Controllers/MediaController.php"}
 EOF
 
@@ -227,7 +227,7 @@ echo "================================================================"
 echo ""
 echo "── 1. Basic Discovery ──"
 count_check "empty browse returns results"          "" "$PROJ" ">" 10
-has         "empty browse shows Claude.md"          "" "$PROJ" "Claude.md"
+has         "empty browse shows CLAUDE.md"          "" "$PROJ" "CLAUDE.md"
 has         "empty browse shows app dir"            "" "$PROJ" "app"
 count_check "single char 'a' returns results"       "a" "$PROJ" ">" 5
 has         "finds exact filename"                  "artisan" "$PROJ" "artisan"
@@ -253,7 +253,7 @@ has   "missing middle: mdia"            "mdia" "$PROJ" "media"
 has   "keyboard adjacent: contriller"   "contriller" "$PROJ" "Controller"
 has   "abbreviated: subs"               "subs" "$PROJ" "Subscription"
 has   "case insensitive: CONTROLLER"    "CONTROLLER" "$PROJ" "Controller"
-has   "case insensitive: claude.md"     "claude.md" "$PROJ" "Claude.md"
+has   "case insensitive: claude.md"     "claude.md" "$PROJ" "CLAUDE.md"
 
 echo ""
 echo "── 4. Disambiguation ──"
@@ -317,7 +317,7 @@ has         "sibling has README"                "README" "$SIBLING" "README"
 echo ""
 echo "── 10. Claude Code Session Awareness ──"
 has   "transcript surfaces api.php"     "api" "$PROJ" "api.php"
-has   "transcript surfaces Claude.md"   "Claude.md" "$PROJ" "Claude.md"
+has   "transcript surfaces CLAUDE.md"   "CLAUDE.md" "$PROJ" "CLAUDE.md"
 
 echo ""
 echo "── 11. Result Quality ──"
@@ -346,7 +346,7 @@ count_check "config/ local nav unaffected"          "config/" "$PROJ" ">" 5
 
 echo ""
 echo "── 13. Prefix Scope: Local Directory Prefixes (Scope A) ──"
-has         "local prefix scope: .claude/md finds Claude.md"      ".claude/md" "$PROJ" ".claude/Claude.md"
+has         "local prefix scope: .claude/md finds CLAUDE.md"      ".claude/md" "$PROJ" ".claude/CLAUDE.md"
 first       "local prefix leads: .claude/ → inside .claude/"      ".claude/" "$PROJ" ".claude/"
 has         "recursive: .claude/md finds nested agents/"          ".claude/md" "$PROJ" "agents/frontend"
 count_check ".claude/md returns ≥3 results"                       ".claude/md" "$PROJ" ">=" 3
@@ -367,7 +367,7 @@ fast "deep: ExpressCheckout"    "ExpressCheckout" "$PROJ" 200
 fast "typo: contorller"         "contorller" "$PROJ" 200
 fast "global: ~/Dev"            "~/Dev" "$PROJ" 200
 fast "path: app/Ten"            "app/Ten" "$PROJ" 200
-fast "Claude.md"                "Claude.md" "$PROJ" 200
+fast "CLAUDE.md"                "CLAUDE.md" "$PROJ" 200
 fast "browse: app/"             "app/" "$PROJ" 200
 fast "ws browse: references/"   "references/" "$PROJ" 200
 fast "ws deep: references/mago" "references/mago" "$PROJ" 200

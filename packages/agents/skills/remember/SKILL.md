@@ -23,7 +23,7 @@ Ask each question in order, and stop at the first answer that settles it:
 2. A rulebook pattern or script rule, written with /rulebook:write-rule, with a test built from the real mistake.
 3. A test of the behavior.
 4. A step in the repository Skill that runs at that moment.
-5. A line in the repository's Claude.md, only for a Fact or a Principle the code cannot show.
+5. A line in the repository's CLAUDE.md, only for a Fact or a Principle the code cannot show.
 6. An agentic rulebook rule, only with the Architect's approval, set to `runs: manual`.
 
 ### Prove the check fails on the real mistake

@@ -1,6 +1,6 @@
 ---
 name: extract
-description: Pull the problem quotes and on-subject facts out of ONE cached page against a named subject: verbatim quotes where a real person voices a problem, plus the concrete facts, praise and features skipped. Use when the assistant is handed one page to extract.
+description: "Pull the problem quotes and on-subject facts out of ONE cached page against a named subject: verbatim quotes where a real person voices a problem, plus the concrete facts, praise and features skipped. Use when the assistant is handed one page to extract."
 ---
 
 # Extract

@@ -8,9 +8,9 @@ The Process for shipping this repository's Skills and Commands to another reposi
 - The entry sets `"strict": false`, so it is the whole plugin definition and no `plugin.json` exists. `packages/claude` is stow configuration first, so the entry owns the plugin.
 - It ships `"skills": ["./skills/"]`, `"commands": ["./commands/"]`, and `"agents": []`.
 
-### Keep Rule Files, settings, Hooks, and Claude.md local
-Plugins do not carry Rule Files, settings, or Claude.md, and this repository's Hooks are generated for its own stow layout.
-Never: list `rules/`, `settings.json`, `hooks/`, or `Claude.md` in the marketplace entry.
+### Keep Rule Files, settings, Hooks, and CLAUDE.md local
+Plugins do not carry Rule Files, settings, or CLAUDE.md, and this repository's Hooks are generated for its own stow layout.
+Never: list `rules/`, `settings.json`, `hooks/`, or `CLAUDE.md` in the marketplace entry.
 
 ## 2. Write plugin paths and state for any install location
 

@@ -1,6 +1,6 @@
 ---
 name: check-ai-writing
-description: The sole de-slop pass: AI tells, metaphors and metaphorical verbs, synthetic cadence, template smell, and the additive distinctiveness check. Anything whose cause is genericness. Use when de-slopping a draft, hunting AI tells or generic SaaS phrasing, or when the editor loads it for the check-for-ai-writing stage.
+description: "The sole de-slop pass: AI tells, metaphors and metaphorical verbs, synthetic cadence, template smell, and the additive distinctiveness check. Anything whose cause is genericness. Use when de-slopping a draft, hunting AI tells or generic SaaS phrasing, or when the editor loads it for the check-for-ai-writing stage."
 ---
 
 # Check for AI writing

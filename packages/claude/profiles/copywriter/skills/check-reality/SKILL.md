@@ -1,6 +1,6 @@
 ---
 name: check-reality
-description: Attack whether the market, buyer, problem, and language a research or strategy artifact claims actually EXIST: the reality-attack pass. Not improvement, destruction of fabricated reality. Every item gets a 1-to-100 existence-confidence rating with reasoning, default low; internal coherence is not evidence. Use on research records, a judged root file, a project's re-derived buyers or problems, an assembled strategy, or a built piece, or when the Reality Reviewer runs the reality attack.
+description: "Attack whether the market, buyer, problem, and language a research or strategy artifact claims actually EXIST: the reality-attack pass. Not improvement, destruction of fabricated reality. Every item gets a 1-to-100 existence-confidence rating with reasoning, default low; internal coherence is not evidence. Use on research records, a judged root file, a project's re-derived buyers or problems, an assembled strategy, or a built piece, or when the Reality Reviewer runs the reality attack."
 ---
 
 # Check reality

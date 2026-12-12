@@ -1,6 +1,6 @@
 ---
 name: big-idea
-description: Find the BIG IDEA of a piece: the one fresh, charged idea the whole thing hangs on, spiky enough that the reader stops and feels it. Use when a piece needs its core idea found or sharpened, when a draft reads as flat or generic, or when a headline or angle has no single idea underneath it.
+description: "Find the BIG IDEA of a piece: the one fresh, charged idea the whole thing hangs on, spiky enough that the reader stops and feels it. Use when a piece needs its core idea found or sharpened, when a draft reads as flat or generic, or when a headline or angle has no single idea underneath it."
 ---
 
 # Big Idea

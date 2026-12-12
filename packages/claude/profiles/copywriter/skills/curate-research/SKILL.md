@@ -39,7 +39,7 @@ When a durable fact arrives with our rating attached, write the fact and strip t
 
 Use the wiki skill to find the root, search before crawling, and read the owning topic. Route each fact to its branch: `topics/markets/<market>/` for market findings, `topics/companies/<name>/` for a competitor, `topics/products/<product>/` for product-specific material, `topics/copywriting/` for craft. Prefer an existing topic; create one only when nothing owns the fact, named in plain words, and name every topic you create in the report.
 
-Fold the fact into the topic's `Claude.md` as prose:
+Fold the fact into the topic's `CLAUDE.md` as prose:
 
 - Readable pages organized by what the topic is about, matching the voice already on the page.
 - Light frontmatter at most. No metadata tables, no formal citation blocks.

@@ -1,11 +1,11 @@
 ---
 name: journal
-description: File a session's loose material into the knowledge wiki, each capture into its owning topic folder, the topic's Claude.md kept current. Use after a session hands you loose captures (notes, clippings, findings, screenshots) that need a home in the wiki.
+description: File a session's loose material into the knowledge wiki, each capture into its owning topic folder, the topic's CLAUDE.md kept current. Use after a session hands you loose captures (notes, clippings, findings, screenshots) that need a home in the wiki.
 ---
 
 # Journal
 
-One Process: a session's material gets a home in the wiki's topic tree and the topic's Claude.md stays current. The wiki root comes from the invocation or the calling context. A dispatched filer cannot ask: if the root is missing, escalate it to the dispatcher as a blocking gap and return the captures unfiled. Never complete the task with reusable findings left unfiled.
+One Process: a session's material gets a home in the wiki's topic tree and the topic's CLAUDE.md stays current. The wiki root comes from the invocation or the calling context. A dispatched filer cannot ask: if the root is missing, escalate it to the dispatcher as a blocking gap and return the captures unfiled. Never complete the task with reusable findings left unfiled.
 
 Run fresh: work only from the capture paths and origins handed to you, never the dispatching session's conclusions.
 
@@ -23,7 +23,7 @@ When the source's origin date and the filing date differ, the capture carries bo
 
 Link between topics and captures with relative markdown links resolved from the wiki root, as `[name](topics/<topic>/<file>)`, never absolute paths.
 
-## 3. Keep the topic's Claude.md current
+## 3. Keep the topic's CLAUDE.md current
 
 Fold the capture's substance in. Never overwrite material that contradicts it. Note the contradiction instead.
 
@@ -37,4 +37,4 @@ In an orchestrated multi-agent run, only the last writer (or the orchestrator) r
 
 What was filed where, topics created, contradictions noted.
 
-Verification: every capture is on disk under a topic, every touched topic's Claude.md mentions it, nothing that was there before is gone, and `wiki.py index` ran last unless an index run was reserved for the orchestrator.
+Verification: every capture is on disk under a topic, every touched topic's CLAUDE.md mentions it, nothing that was there before is gone, and `wiki.py index` ran last unless an index run was reserved for the orchestrator.

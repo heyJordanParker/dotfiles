@@ -1,6 +1,6 @@
 ---
 name: discover-competitors
-description: Competitor discovery. Run the discover pass on the competitor axis: everyone competing for this buyer's money, drawn two ways (same-problem and same-audience). Use when the competitor thread needs its set enumerated before any one is studied.
+description: "Competitor discovery. Run the discover pass on the competitor axis: everyone competing for this buyer's money, drawn two ways (same-problem and same-audience). Use when the competitor thread needs its set enumerated before any one is studied."
 ---
 
 # Discover Competitors

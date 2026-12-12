@@ -5,7 +5,7 @@ paths:
 ---
 
 ### Keep local config out of plugin distribution
-Never commit `settings.json`, `Claude.md`, or other local config to plugin distribution. Local config stays local. Plugin consumers get Skills and Commands; never Hooks, Rules, or settings.
+Never commit `settings.json`, `CLAUDE.md`, or other local config to plugin distribution. Local config stays local. Plugin consumers get Skills and Commands; never Hooks, Rules, or settings.
 
 ### Keep Rules out of the plugin manifest
 Never put Rules in the plugin manifest. The plugin schema does not support them.

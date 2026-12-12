@@ -114,7 +114,7 @@ _Avoid_: message, request, query, command, instruction
 **Rule**: Tactical correction of the Agent's Disposition: a specific action in a specific situation, for what Principles and the Frame still leave wrong.
 _Avoid_: requirement, constraint, boundary, instruction
 
-**Fact**: Declarative statement that saves research the code cannot show. It lives in the Claude.md of the folder that needs it, or on the Skill step that needs it.
+**Fact**: Declarative statement that saves research the code cannot show. It lives in the CLAUDE.md of the folder that needs it, or on the Skill step that needs it.
 _Avoid_: note, context, info
 
 **Example**: Concrete case attached to a Rule or a Skill, always showing the correct behavior.
@@ -142,7 +142,7 @@ _Avoid_: filler, padding
 
 ## Documentation
 
-**Claude.md**: The WHY of a part of the codebase and the Facts its folder consumes, nested so a deep file inherits every folder above it.
+**CLAUDE.md**: The WHY of a part of the codebase and the Facts its folder consumes, nested so a deep file inherits every folder above it.
 
 **Domain.md**: The business's one vocabulary, written down so code, conversation, and documentation match it.
 _Avoid_: glossary, dictionary

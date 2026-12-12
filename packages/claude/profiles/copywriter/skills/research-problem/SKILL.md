@@ -1,6 +1,6 @@
 ---
 name: research-problem
-description: Run the research pass on one problem into the market thread: where it lives, whose words voice it, what the failure cost, the SHAPE of help sought or bought, and who circles it. Use when one problem needs its buyer language mined deep.
+description: "Run the research pass on one problem into the market thread: where it lives, whose words voice it, what the failure cost, the SHAPE of help sought or bought, and who circles it. Use when one problem needs its buyer language mined deep."
 ---
 
 # Research Problem

@@ -10,7 +10,7 @@ description: Measure the blast radius of a risky change, and wait for the Archit
 
 ## 1. Measure the blast radius
 
-Use /trace to measure callers and complexity for what you are changing. Read the nearest Claude.md for the boundary it protects.
+Use /trace to measure callers and complexity for what you are changing. Read the nearest CLAUDE.md for the boundary it protects.
 
 ### Treat a widely imported or critically complex file as Critical Path
 A file with `imported_by` of 20 or more or a `complexity_rank` of `critical` requires this Skill before editing.

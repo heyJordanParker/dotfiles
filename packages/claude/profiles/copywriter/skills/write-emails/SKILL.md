@@ -1,6 +1,6 @@
 ---
 name: write-emails
-description: Write email: the subject, preheader, first line, body, and P.S., one job and one CTA per email. Loads one reference for the email's kind. Use when a piece is an email (a single broadcast, a lifecycle sequence, or a launch sequence).
+description: "Write email: the subject, preheader, first line, body, and P.S., one job and one CTA per email. Loads one reference for the email's kind. Use when a piece is an email (a single broadcast, a lifecycle sequence, or a launch sequence)."
 ---
 
 # Write Emails

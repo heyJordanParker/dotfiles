@@ -18,7 +18,7 @@ Invoked as `/talents:<name>`:
 - **architecture**: present architectural options with their tradeoffs
 - **build**: build mode, where the agent does every edit and run itself, with no subagents
 - **capabilities**: write a Module's Capabilities.md, what the Module lets its Users do, one per line
-- **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and Claude.md
+- **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and CLAUDE.md
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
 - **create-loop**: write a repository its own work loop, with a queue, fixed stages, a cron tick whose hooks put the whole Process into every tick, and a 4-hour retro
 - **create-verification**: write a repository its own verify Skill, which launches the app and drives each Critical Path
@@ -51,7 +51,7 @@ Invoked as `/talents:<name>`:
 - **understand**: deep research of the systems behind a change, written up for another agent
 - **write-test**: write one test that goes red when the app loses a Capability
 
-Principles load on their own when their moment comes, and the global Claude.md indexes them: `principle-no-creativity`, `principle-one-system-precedent`, `principle-own-the-outcome`, `principle-good-architecture-deletes`, `principle-one-way`, `principle-solve-the-root-cause`, `principle-code-sets-the-pattern`, `principle-zero-trust`, `principle-prove-by-running`, and `principle-need-to-know`.
+Principles load on their own when their moment comes, and the global CLAUDE.md indexes them: `principle-no-creativity`, `principle-one-system-precedent`, `principle-own-the-outcome`, `principle-good-architecture-deletes`, `principle-one-way`, `principle-solve-the-root-cause`, `principle-code-sets-the-pattern`, `principle-zero-trust`, `principle-prove-by-running`, and `principle-need-to-know`.
 
 ### Commands
 
@@ -152,4 +152,4 @@ stow -R -t ~/.config/newapp newapp
 
 ### Structure
 
-Stow packages live under `dotfiles/packages/<pkg>/`. Each package contains the actual files that get symlinked to its target. `Claude.md` describes the full architecture.
+Stow packages live under `dotfiles/packages/<pkg>/`. Each package contains the actual files that get symlinked to its target. `CLAUDE.md` describes the full architecture.

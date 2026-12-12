@@ -1,0 +1,3 @@
+description: Name instruction files CLAUDE.md, AGENTS.md, and SKILL.md, in capitals.
+message: Write the name in capitals, because Claude Code and Codex read no other spelling on Linux.
+files: ['**/Claude.md', '**/claude.md', '**/Agents.md', '**/agents.md', '**/Skill.md', '**/skill.md']

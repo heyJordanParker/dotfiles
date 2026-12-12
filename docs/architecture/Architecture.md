@@ -6,12 +6,12 @@ The Architect-approved architecture for the prompt system: agents, skills, hooks
 
 - **`packages/agents/agents/<name>.md`**: description gate, config frontmatter, one Frame, its Principles. No Process. Every Process is a Skill the agent names.
 - **`packages/agents/skills/<name>/SKILL.md`**: a description that says what it does and when to use it, one Process as ordered steps, each step its Rules (with Conditions as needed), Examples, and Templates. Steps, tables, catalogs, and Templates stay in SKILL.md. Only a Process becomes a Reference, and a Process another Skill owns is named, never restated. A `disable-model-invocation` Skill can name others but cannot be named: the Architect fires it, Agents cannot use it.
-- **`packages/agents/skills/principle-<name>/SKILL.md`**: one Principle every Agent shares, copying pstack's principle Skills. `user-invocable: false`, a description that opens with "Apply when" and then states the Principle, a paragraph with its WHY, bullets that apply it, and a `Related:` line naming the Principles it leans on. The global Claude.md indexes every one in a line.
+- **`packages/agents/skills/principle-<name>/SKILL.md`**: one Principle every Agent shares, copying pstack's principle Skills. `user-invocable: false`, a description that opens with "Apply when" and then states the Principle, a paragraph with its WHY, bullets that apply it, and a `Related:` line naming the Principles it leans on. The global CLAUDE.md indexes every one in a line.
 - **`packages/agents/skills/<name>/references/<problem>.md`**: one Process that one pointer names. Unreached References are deleted.
 - **`packages/agents/commands/<name>.md`**: a Skill's shape; the Architect fires it.
 - **`packages/claude/rules/<topic>.md`**: Rules logically grouped by purpose. The `paths:` glob is the file's centralized Condition; any individual Rule may carry its own Condition when it needs one ("IF X:", markdown only, no XML). That is less common, because the glob already scoped the file. A Condition may also name a Skill when the Rules behind it are a whole Process. A rules file may open with the Principles its Rules serve, written to the Agent as "you", before the first Rule.
 - **`packages/agents/hooks/<module>.py`**: per-turn and at-action Rules. Deterministic Hook = one Rule, is the Rule; LLM Hook = that event's Rules batched, with a prose fallback. Every Hook fails open, because `scripts/hooks.py` writes no `onFailure`.
-- **`Claude.md`**: the folder's WHY, the Principles every Agent working under it shares (the global Claude.md indexes them, and each lives in its `principle-<name>` Skill), the Facts that save research in that folder, and the references the WHY rests on: its Decisions (`docs/architecture/decisions/`), a Design.md. Never Rules, Process, vocabulary, or inline Decisions. A Principle says how to think and holds in every situation, and it may be phrased as an instruction; a Rule names one specific action in one specific situation, and it lives in a rules file, a Hook, or a Skill step.
+- **`CLAUDE.md`**: the folder's WHY, the Principles every Agent working under it shares (the global CLAUDE.md indexes them, and each lives in its `principle-<name>` Skill), the Facts that save research in that folder, and the references the WHY rests on: its Decisions (`docs/architecture/decisions/`), a Design.md. Never Rules, Process, vocabulary, or inline Decisions. A Principle says how to think and holds in every situation, and it may be phrased as an instruction; a Rule names one specific action in one specific situation, and it lives in a rules file, a Hook, or a Skill step.
 - **`Domain.md`**: the domain's words, nothing else.
 
 ## Structure shows the Problem Hierarchy
@@ -24,14 +24,14 @@ Rules are the main system and Skills are its subsystems. A Rule calls a Skill, s
 
 Skills depend on Rules freely. A Skill names a Rule, builds on it, and is written to serve it.
 
-## Artifacts outside Claude.md and SKILL.md
+## Artifacts outside CLAUDE.md and SKILL.md
 
 1. **Decisions**: `docs/architecture/decisions/000N-<the-decision>.md`: the situation, the choice, and why, in one to three sentences, plus measured scores when an experiment produced them. The Agent writes one after the Architect accepts the Solution it records.
 2. **Shaping**: `docs/shaping/<feature>/`: frame.md, shaping.md (`shaping: true`), affordances.md (`modeling: true`), slices.md, V<N>-plan.md, research-<topic>.md. Frontmatter types the artifact, and `sync_shaping.py` fires on the frontmatter.
 3. **Plans**: `docs/plans/<kebab-name>-V<N>.md`. Versions are new files, never overwrites.
 4. **Evidence**: `docs/agents/<YYYYMMDD>-<task-slug>/`: one directory per Evidence record, report.md plus screenshots beside it. It is scoped to the Task, not to a plan. An Agent producing Evidence off a Proposal or a bare Prompt writes to the same place with the same shape. When a plan, Slice, or Skill step demands Evidence, it names the expected directory.
 5. **Session state**: sessions root, `<id>/state.json`, Subagents nested.
-6. **Module files**: each Module's root folder holds three small files, and the Module's root Claude.md imports each with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder. Each has one Skill that writes it and keeps it current. `Module.md` (/module) lists the Module's Public API and the Modules it depends on, one direction only. `Capabilities.md` (/capabilities) lists what the Module lets its Users do, one Capability per line. `Precedent.md` (/precedent) names the one Precedent the Module copies, with each deviation and the Capability it serves. No file outside a Module records any of the three.
+6. **Module files**: each Module's root folder holds three small files, and the Module's root CLAUDE.md imports each with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder. Each has one Skill that writes it and keeps it current. `Module.md` (/module) lists the Module's Public API and the Modules it depends on, one direction only. `Capabilities.md` (/capabilities) lists what the Module lets its Users do, one Capability per line. `Precedent.md` (/precedent) names the one Precedent the Module copies, with each deviation and the Capability it serves. No file outside a Module records any of the three.
 
 ## One home per block
 
@@ -39,14 +39,14 @@ A block has exactly one home. Every other Prompt that needs it names that home i
 
 | block | home |
 |---|---|
-| Frame, Principles | agent file, for one Agent's own; a `principle-<name>` Skill indexed in the global Claude.md, for Principles every Agent shares; the top of a rules file, for a Principle its own Rules sit under |
+| Frame, Principles | agent file, for one Agent's own; a `principle-<name>` Skill indexed in the global CLAUDE.md, for Principles every Agent shares; the top of a rules file, for a Principle its own Rules sit under |
 | Rule | rules file (grouped by purpose), Hook (per-turn/at-action), or Skill step (part of a Process), with a Condition wherever needed |
 | Example, Template | beside its Rule or step |
-| Fact | the Claude.md of the folder that needs it, or the Skill step that needs it |
+| Fact | the CLAUDE.md of the folder that needs it, or the Skill step that needs it |
 | Condition | the glob for a whole rules file; inline on any Rule; on a Skill step; or a rules-file line naming a Skill |
 | Process | Skill / Command / Reference, named by every step that needs it |
-| WHY | folder's Claude.md, loading its references |
-| Public API and dependencies, Capabilities, Precedent | `Module.md`, `Capabilities.md`, and `Precedent.md` in the Module's root folder, imported by its root Claude.md |
+| WHY | folder's CLAUDE.md, loading its references |
+| Public API and dependencies, Capabilities, Precedent | `Module.md`, `Capabilities.md`, and `Precedent.md` in the Module's root folder, imported by its root CLAUDE.md |
 | domain language | Domain.md |
 | Decision | docs/architecture/decisions/ |
 | Shaping, Plans | docs/shaping/<feature>/, docs/plans/ |

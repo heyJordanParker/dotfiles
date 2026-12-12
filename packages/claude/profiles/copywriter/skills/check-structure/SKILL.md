@@ -1,6 +1,6 @@
 ---
 name: check-structure
-description: The between-sections pass: coherence, the seams between parts, the skim layer (the title chain alone tells the story), structural repetition, and set-level continuity across a multi-piece deliverable. Returns findings and suggested edits; the writer folds them in. Never mutates the draft. Use when checking a draft's flow, section order, title chain, or how a sequence holds together.
+description: "The between-sections pass: coherence, the seams between parts, the skim layer (the title chain alone tells the story), structural repetition, and set-level continuity across a multi-piece deliverable. Returns findings and suggested edits; the writer folds them in. Never mutates the draft. Use when checking a draft's flow, section order, title chain, or how a sequence holds together."
 ---
 
 # Check the structure

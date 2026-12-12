@@ -31,7 +31,7 @@ Template:
 ## 2. Write the description
 
 It says what the Skill does, then when to use it, and nothing else. The Process stays in the body.
-Example: `description: Write and fix Claude Code Prompts. Use when building or editing a Skill, agent, Hook, command, rules file, or Claude.md.`
+Example: `description: Write and fix Claude Code Prompts. Use when building or editing a Skill, agent, Hook, command, rules file, or CLAUDE.md.`
 Never: `description: Use this when needed.`
 
 The Skill listing cuts a description at 1,536 characters, so the use case comes first.

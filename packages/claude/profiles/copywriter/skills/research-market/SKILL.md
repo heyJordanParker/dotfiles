@@ -1,6 +1,6 @@
 ---
 name: research-market
-description: The market axis of the deep pass. Mine ONE part of the market's structure deep from primary sources: how money moves in that segment, how people buy, and the observable sizes and spend, verbatim with URLs and dates. Use when one discovered part of the market structure needs its records extracted.
+description: "The market axis of the deep pass. Mine ONE part of the market's structure deep from primary sources: how money moves in that segment, how people buy, and the observable sizes and spend, verbatim with URLs and dates. Use when one discovered part of the market structure needs its records extracted."
 ---
 
 # Research Market

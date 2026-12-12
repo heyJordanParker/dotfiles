@@ -1,4 +1,4 @@
-# Claude.md
+# CLAUDE.md
 
 The Process for documenting a folder: its WHY and the Facts its whole folder consumes, plus a Module's three files at the Module's root.
 
@@ -13,7 +13,7 @@ Never: "Checkout (`src/checkout/`) wraps the Stripe SDK in `CartService`, and In
 
 IF the folder is a Module's root:
 ### Import the Module's three files
-/module writes `Module.md`, /capabilities writes `Capabilities.md`, and /precedent writes `Precedent.md`, each beside the Claude.md. The Claude.md imports them under its WHY with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder.
+/module writes `Module.md`, /capabilities writes `Capabilities.md`, and /precedent writes `Precedent.md`, each beside the CLAUDE.md. The CLAUDE.md imports them under its WHY with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder.
 
 ## 2. Collect the Facts
 
@@ -22,16 +22,16 @@ Facts give the intent and the Architectural decisions behind the folder, because
 shows what it does but not why. A few are about the code, such as the command that runs it.
 
 ### Enforce a rule with a tool instead of writing it
-A rule a lint rule, a test, or a Hook can check lives there, and no Claude.md states it.
+A rule a lint rule, a test, or a Hook can check lives there, and no CLAUDE.md states it.
 
 ### Keep only Facts the whole folder consumes
 A Fact one Process consumes goes on that Skill's step, not here.
 
 ## 3. Push it to the deepest folder it applies to
 
-A deep file inherits every Claude.md above it. Those from the session's starting folder upward load at launch. A subfolder's Claude.md loads once the Agent reads, writes, or edits a file in that subfolder.
+A deep file inherits every CLAUDE.md above it. Those from the session's starting folder upward load at launch. A subfolder's CLAUDE.md loads once the Agent reads, writes, or edits a file in that subfolder.
 
-### Never repeat a parent Claude.md
+### Never repeat a parent CLAUDE.md
 The chain loads together, so duplication reads as emphasis while doubling the staleness
 risk. Litmus: would an Agent in a sibling folder need this line? No: it stays deep.
 
