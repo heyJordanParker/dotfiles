@@ -1,6 +1,6 @@
 ---
 name: create-verification
-description: Write a repository its own verification Skill at `.claude/skills/verify/`, which launches the app, drives it the way a User does, and captures Evidence, or bring an existing one back in line with the code. Use when a repository has no `.claude/skills/verify/`, or its verify Skill no longer matches the app.
+description: Write a repository its own verification Skill at `.claude/skills/verify/`, which launches the app, drives it the way a User does, captures Evidence, and times every check against its budget, or bring an existing one back in line with the code. Use when a repository has no `.claude/skills/verify/`, when its verify Skill no longer matches the app, or when its tests or checks run slow.
 ---
 
 # Create verification
@@ -26,6 +26,7 @@ Answer each question from the code and the repository's docs. Ask the Architect 
 - Drive: the harness the repository already has (test specs, expect scripts, PTY helpers, curl-able endpoints, a debug port). Otherwise agent-browser for web and Electron, a tmux or PTY session for CLI and TUI, and HTTP for services.
 - Observe: the Evidence the app yields, as screenshots, terminal transcripts, response bodies, logs, exit codes, and database state.
 - Isolate: whether two instances run side by side on separate ports, data folders, and profiles.
+- Time: the wall-clock seconds of the full test suite, one focused test, each check run before a commit, launch to ready, and a deploy, each measured with the machine's load average beside it.
 
 IF the checkout does not build or start:
 ### Fix it or report it exactly before generating
@@ -45,6 +46,11 @@ Write `.claude/skills/verify/SKILL.md` with `name: verify` and a `description` t
 - Evidence: what to capture and where it lands. Drive the real User path, never internal setters or test-only endpoints. Capture the action and the resulting state. Check side effects such as files written, rows inserted, and messages sent. Mock only where a production boundary already isolates the external system. Check what a dry run or test mode really skips by watching files, network, and git refs.
 - Cleanup: tear down only the instances the run started, by process id, never by process name. Evidence survives cleanup at the location the Skill names.
 - Helpers: every script the Skill ships is executable, and the Skill body shows its invocation.
+- Timing: every verification command appends `{command, files, seconds, load, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it.
+
+### Hold the full test suite under 2 minutes, always
+An Agent improves only as fast as its feedback loop, so a command over its budget is a defect. Name the root cause of its time and fix it there: delete a test that proves no Capability, and share a browser, model, or booted app across tests instead of starting one per test.
+Never: skipping work to meet a budget, raising a budget to match today's time, or CI on every push for a product with no Users yet.
 
 ## 3. Seed the feature map
 
@@ -55,7 +61,7 @@ When the seed data lacks a precondition, the journey reports a failure and the r
 
 ## 4. Run the generated Skill end to end
 
-Launch, run Doctor, drive one mapped Capability, capture Evidence, and clean up. Then check the Evidence still exists at its named location. Run the generated cleanup after every failed attempt too, so no process or port is stranded.
+Launch, run Doctor, drive one mapped Capability, capture Evidence, and clean up. Then check the Evidence still exists at its named location, and that the timing log holds each command's seconds within its budget. Run the generated cleanup after every failed attempt too, so no process or port is stranded.
 
 ### Ship only a Skill you ran
 A generated Skill that never ran is a draft.
@@ -76,8 +82,9 @@ Edit only the verification Skill's own folder: its SKILL.md, `features/`, and it
 2. Source: for each feature file, explain from the source how the Capability works, and record drift with file citations and one live recipe. Never drive the app or edit files in this step.
 3. Reconcile: merge the recipes into as few app states as practical. Spot-check cited drift. Search recent commits for User-facing surfaces the map lacks, and name a concrete source path before calling one missing.
 4. Live: drive every Capability at least once, even when the source looks clean, with the launch model the Skill's Launch section names.
-5. Triage: a wrong or missing User description is doc drift, so fix the map. Working behavior the harness cannot drive is a harness gap, so fix the harness and re-drive it live. Broken app behavior is a product gap, so report it to the Architect and keep it out of the map.
-6. Report one outcome with /prove: `clean` when every Capability had source and live coverage and nothing changed, `changed` with the proven corrections, or `blocked` with exactly what blocked it.
+5. Timing: read the timing log and time each command again. Every command over its budget is a finding with its root cause.
+6. Triage: a wrong or missing User description is doc drift, so fix the map. Working behavior the harness cannot drive is a harness gap, so fix the harness and re-drive it live. Broken app behavior is a product gap, so report it to the Architect and keep it out of the map.
+7. Report one outcome with /prove: `clean` when every Capability had source and live coverage, every command ran within its budget, and nothing changed, `changed` with the proven corrections, or `blocked` with exactly what blocked it.
 
 ### Hold three invariants through the whole live pass
 Run Doctor before the first drive, on each fresh session, and after any failed drive. Reset or relaunch a wedged UI that Doctor reports healthy. Evidence survives every cleanup, checked at its location. Nothing a drive started outlives that drive, and on a shared instance you clean the residue, never the instance.
