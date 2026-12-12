@@ -26,7 +26,7 @@ Answer each question from the code and the repository's docs. Ask the Architect 
 - Drive: the harness the repository already has (test specs, expect scripts, PTY helpers, curl-able endpoints, a debug port). Otherwise agent-browser for web and Electron, a tmux or PTY session for CLI and TUI, and HTTP for services.
 - Observe: the Evidence the app yields, as screenshots, terminal transcripts, response bodies, logs, exit codes, and database state.
 - Isolate: whether two instances run side by side on separate ports, data folders, and profiles.
-- Time: the wall-clock seconds of the full test suite, one focused test, each check run before a commit, launch to ready, and a deploy, each measured with the machine's load average beside it.
+- Time: the wall-clock seconds of the full test suite, one focused test, each check run before a commit, launch to ready, and a deploy.
 
 IF the checkout does not build or start:
 ### Fix it or report it exactly before generating
@@ -46,11 +46,11 @@ Write `.claude/skills/verify/SKILL.md` with `name: verify` and a `description` t
 - Evidence: what to capture and where it lands. Drive the real User path, never internal setters or test-only endpoints. Capture the action and the resulting state. Check side effects such as files written, rows inserted, and messages sent. Mock only where a production boundary already isolates the external system. Check what a dry run or test mode really skips by watching files, network, and git refs.
 - Cleanup: tear down only the instances the run started, by process id, never by process name. Evidence survives cleanup at the location the Skill names.
 - Helpers: every script the Skill ships is executable, and the Skill body shows its invocation.
-- Timing: every verification command appends `{command, files, seconds, load, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it.
+- Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it.
 
 ### Hold the full test suite under 2 minutes, always
 An Agent improves only as fast as its feedback loop, so a command over its budget is a defect. Name the root cause of its time and fix it there: delete a test that proves no Capability, and share a browser, model, or booted app across tests instead of starting one per test.
-Never: skipping work to meet a budget, raising a budget to match today's time, or CI on every push for a product with no Users yet.
+Never: blaming the machine's load, skipping work to meet a budget, raising a budget to match today's time, or CI on every push for a product with no Users yet.
 
 ## 3. Seed the feature map
 
