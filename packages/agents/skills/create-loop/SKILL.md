@@ -1,19 +1,20 @@
 ---
 name: create-loop
-description: Write a repository its own work loop, a Process and a queue file that move each item through fixed stages on a cron tick, with a retro every 4 hours. Use when the Architect wants a repository maintained, or a migration run, by a loop instead of by hand.
+description: Write a repository its own work loop, a Process and a queue file that move each item through fixed stages on a scheduled tick, with a retro every 4 hours. Use when the Architect wants a repository maintained, or a migration run, by a loop instead of by hand.
 ---
 
 # Create Loop
 
-- The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro. Its tick copies php#'s maintain tick, whose hook puts the whole Process into every tick.
-- The loop is three files in the target repository's `.claude/loop/`: `loop.md`, the Process each tick follows, `queue.md`, every lane and every item with its stage, and `tick.py`, which computes the loop's state so no tick judges it from text. A hook puts loop.md and tick.py's output into the session on every tick.
-- A tick's cron prompt is its name alone, `Loop tick` or `Loop retro`. The hook reads loop.md from disk on each tick and forces it into the context as one message, so an edit to loop.md reaches the next tick, and the Agent never chooses to load it. Every other prompt gets nothing.
+- The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro. Its tick is a cmod Board schedule, which copies Kubernetes CronJob with `concurrencyPolicy: Forbid`.
+- The loop is three files in the target repository's `.claude/loop/`: `loop.md`, the Process each tick follows, `queue.md`, every lane and every item with its stage, and `tick.py`, which computes the loop's state so no tick judges it from text.
+- Each tick is one prompt: `Loop tick` or `Loop retro`, then all of loop.md, then tick.py's output. The schedule runs that command fresh at each send, so an edit to loop.md reaches the next tick, and the Agent never chooses to load it.
+- The schedules belong to the Orchestrator's session. They survive its restarts, move with it to another computer, and skip a send while the last one still waits unread.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
 - Designs live in the repository's tracked `docs/designs/`, as Kubernetes keeps its design proposals in its own repository. Triage commits an item's design there before any worker sees it.
 
 ## 1. Learn what the loop serves
 
-Read the repository's Claude.md, its Critical Paths, and its verify Skill. Find where work arrives (issues, CI failures, the Architect's messages, a migration list) and how a change ships (a release script, a deploy, or a merge).
+Read the repository's CLAUDE.md, its Critical Paths, and its verify Skill. Find where work arrives (issues, CI failures, the Architect's messages, a migration list) and how a change ships (a release script, a deploy, or a merge).
 
 IF the repository has no `.claude/skills/verify/`:
 ### Write one with /create-verification first
@@ -35,7 +36,14 @@ Each item holds one stage, and each stage ends in one named outcome:
 3. **Build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one.
 4. **Verify.** The verify Skill runs the item's Critical Path and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to Build with the run.
 5. **Ship.** The repository's ship command runs. A push or a deploy runs only under the standing approval the Architect gave this loop, written in loop.md.
-6. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding enters the queue at Intake.
+6. **Sweep.** A change that reaches existing data at scale, such as a re-tag, a recapture, a backfill, a data migration, or a list publish, runs on a sample of at most 20 items first. The Architect spot-checks that sample through its links, and the rest runs only after he answers.
+7. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding enters the queue at Intake.
+
+### Gate every sweep on the Architect's spot check
+The Orchestrator misjudges what good output looks like, and a sweep can spend a day and a budget before anyone sees one result. Write a `sweep` Skill that runs the sample, reads it, and hands the Architect its links. Write a rulebook rule with /rulebook:write-rule that asks the Architect before a command that sweeps without the sample.
+
+### Give every recurring step its own Skill, and name it in loop.md
+A step the loop runs every week, such as briefing a worker, verifying, shipping, proving a migration, running an eval, or a sweep, gets a Skill in the repository's `.claude/skills/`. loop.md names that Skill at the stage that runs it, so the step runs the same way every tick.
 
 ### Write each stage's outcome into the queue entry
 Template:
@@ -48,10 +56,12 @@ Template:
 
 ## 3. Write the tick
 
-### Write the hook that forces loop.md into every tick
-A cron tick reaches the session as a prompt. On a `Loop tick` or `Loop retro` prompt, the hook puts all of loop.md and tick.py's output into the context. Every other prompt gets nothing from it.
-
-- loop.md's first step: on the first tick, create the crons with `CronCreate`, prompt `Loop tick` every 30 minutes and `Loop retro` every 4 hours.
+### Start the two schedules once, from the Orchestrator's session in the repository
+`cmod board schedules --channel loops` shows whether they exist. A session that has them makes none.
+Template:
+  thread=$(cmod board post loops "Loop for <repository>" --label wake=$CLAUDE_CODE_SESSION_ID --json | jq -r .id)
+  cmod board schedule "$thread" --every 30m --run "echo 'Loop tick'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
+  cmod board schedule "$thread" --every 4h --run "echo 'Loop retro'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
 
 ### Hand out work only when a worker is free
 - Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
@@ -60,7 +70,7 @@ A cron tick reaches the session as a prompt. On a `Loop tick` or `Loop retro` pr
 - A worker gets its brief and nothing else, and replies only `DONE` or `BLOCKED`, as /orchestrate's task.md Process says. The Architect's messages reach the Orchestrator alone, and Intake turns them into queue items.
 
 ### Write tick.py to print a short status report within 50 seconds
-It reads queue.md, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because the hook waits on it. A lane is idle when its worker's session is not running and its lane holds an open item. A lane whose worker shows no new message for 30 minutes while running is stalled. The hook shows its `STAGES` line to the Architect on every tick.
+It reads queue.md, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because each tick waits on it. A lane is idle when its worker's session is not running and its lane holds an open item. A lane whose worker shows no new message for 30 minutes while running is stalled. Its `STAGES` line shows in the loop's Board thread on every tick.
 Template:
   LANES:
     <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min
@@ -77,4 +87,4 @@ Template for a lane line in queue.md:
 
 ## 4. Prove the loop
 
-Start a new session in the repository and type `Loop tick`. Its context holds all of loop.md and tick.py's output, and it creates both crons. Then type any other message, and its context gets nothing from the loop. Then watch an item move a stage, and run the Verify stage on a built item and open its Evidence.
+Start the schedules, restart the session with `cmod sessions restart`, and confirm the next tick still arrives holding the last line of loop.md and fresh tick.py output. Then watch an item move a stage, and run the Verify stage on a built item and open its Evidence.
