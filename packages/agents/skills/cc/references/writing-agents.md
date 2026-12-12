@@ -10,12 +10,14 @@ The Process for writing `agents/<agent>.md`: frontmatter, one Frame, and that Fr
 
 ## 2. Write the frontmatter
 
-- `name` matches the filename, and `description` is the only trigger: what the Agent does, then "Use when…".
+- `name` matches the filename and holds no `:`, which Claude Code reserves for plugin names. `description` is the only trigger: what the Agent does, then "Use when…".
 - `model` names the category, `opus`, `sonnet`, `haiku`, or `fable`, because a pinned version goes stale on the next release and the category already resolves to the long-context variant.
-- `effort` sets a dispatched Agent's effort. A session running as the Agent takes it from `modelSettings.<model>.effortLevel` in `settings.json`.
+- `effort` sets a dispatched Agent's effort, and an Agent tool call's `effort` parameter overrides it. Without either, a Subagent on a model other than the session's does not take the session's level. A session running as the Agent takes it from `modelSettings.<model>.effortLevel` in `settings.json`.
+- `omitClaudeMd: true` starts the Subagent without the user and project Claude.md files, so it loses the global Principles. Set it only on an Agent whose dispatch Prompt carries everything it needs.
+- `autoCompactWindow` lowers the Subagent's auto-compact window, to no less than 100,000 tokens. It never raises the window.
 
 ### Leave `skills:` out
-Every Skill loads when its description matches the Task. A preload costs Context on every dispatch.
+Every Skill loads when its description matches the Task. A preload injects each listed Skill's whole body on every dispatch.
 
 Template:
   ```yaml

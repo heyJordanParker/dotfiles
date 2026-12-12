@@ -5,7 +5,6 @@ export default defineConfig({
   plugins: { global: './rules' },
   files: [
     '**/CLAUDE.md',
-    '**/Claude.md',
     '**/AGENTS.md',
     '**/Agents.md',
     '**/Domain.md',

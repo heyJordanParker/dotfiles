@@ -27,7 +27,7 @@ A near-duplicate Skill is the existing Skill's missing step.
 
 The reader is a current Claude model. It already knows software engineering, its tools, and how to plan, search, and check its work. A Prompt carries our Processes, our names, our paths, and the corrections to the Agent's Disposition. Keep it short and DRY: each thing said once, in the one Prompt that owns it.
 
-- A Process or Principle another Skill owns is named by its command at the step it governs, as in /precedent, and never restated. Never name a `disable-model-invocation` Skill, because an Agent's call to it falls through to whatever Claude ships under that name.
+- A Process or Principle another Skill owns is named by its command at the step it governs, as in /precedent, and never restated. Never name a `disable-model-invocation` Skill as a step, because Claude Code refuses an Agent's call to it and tells the Agent to ask the Architect to run it.
 - A line a script, a lint, or a test can check becomes that check through /rulebook:write-rule, and the line goes.
 - A line the code already shows goes.
 - Two Prompts that rule on one point: keep the newer and delete the other.
@@ -74,8 +74,8 @@ The failure picks the form:
 
 ## References
 
-- Building or restructuring a Skill → building-skills.md
-- Documenting a folder for Agents → claude-md.md
-- Making the Harness react to an event → automating-with-hooks.md
-- Giving one Agent a Frame → writing-agents.md
-- Shipping this setup to another repo → plugins-marketplace.md
+- A Skill that must load, trigger, and run its steps the way you wrote them: `SKILL.md` files → building-skills.md
+- An Agent that must run with the right Frame, tools, model, and Context: `agents/<agent>.md` files → writing-agents.md
+- A Rule that must hold at an event, whatever the Agent decides: Hook modules → automating-with-hooks.md
+- A folder whose Agents must get its WHY and Facts: `Claude.md` files → claude-md.md
+- Another repository that must get this setup: the plugin manifest and marketplace → plugins-marketplace.md

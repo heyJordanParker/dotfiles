@@ -1,1 +1,1 @@
-../../../.claude/Claude.md
+../../../.claude/CLAUDE.md

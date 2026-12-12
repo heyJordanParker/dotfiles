@@ -4,7 +4,7 @@ approval_policy = "never"
 personality = "pragmatic"
 
 # Codex reads our nested Claude.md hierarchy natively, so no parallel AGENTS.md is needed
-project_doc_fallback_filenames = ["Claude.md"]
+project_doc_fallback_filenames = ["CLAUDE.md"]
 
 notify = ["/Users/jordan/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
 service_tier = "default"

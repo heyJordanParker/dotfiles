@@ -29,7 +29,7 @@ A Fact one Process consumes goes on that Skill's step, not here.
 
 ## 3. Push it to the deepest folder it applies to
 
-A deep file inherits every Claude.md above it.
+A deep file inherits every Claude.md above it. Those from the session's starting folder upward load at launch. A subfolder's Claude.md loads once the Agent reads, writes, or edits a file in that subfolder.
 
 ### Never repeat a parent Claude.md
 The chain loads together, so duplication reads as emphasis while doubling the staleness
@@ -41,6 +41,9 @@ Example: "Agents source of truth: `packages/agents/agents/<name>.md`."
 Never: "Agents were moved from `packages/claude/agents/` to `packages/agents/agents/`."
 
 ## 4. Fill the Template
+
+### Name the file `CLAUDE.md`
+Claude Code reads no other spelling on a case-sensitive filesystem, such as Linux.
 
 Template:
   # Checkout
