@@ -4,6 +4,7 @@ model: sonnet
 allowed-tools: Read, Grep, Glob
 files:
   - "**/CLAUDE.md"
+  - "**/Claude.md"
 runs: manual
 timeout: 600000
 ---

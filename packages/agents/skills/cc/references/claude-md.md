@@ -42,9 +42,6 @@ Never: "Agents were moved from `packages/claude/agents/` to `packages/agents/age
 
 ## 4. Fill the Template
 
-### Name the file `CLAUDE.md`
-Claude Code reads no other spelling on a case-sensitive filesystem, such as Linux.
-
 Template:
   # Checkout
 

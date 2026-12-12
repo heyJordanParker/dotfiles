@@ -1,5 +1,6 @@
 ---
 paths:
+  - "**/Claude.md"
   - "**/CLAUDE.md"
   - "**/Domain.md"
   - "**/SKILL.md"
