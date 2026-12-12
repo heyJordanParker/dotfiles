@@ -44,11 +44,5 @@ rm() {
   trash "${args[@]}"
 }
 
-# Claude Code refuses bypassPermissions as root unless the machine declares itself a sandbox
-(( EUID == 0 )) && export IS_SANDBOX=1
-
-# Rust tools that rustup installs
-[[ -r "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
-
 # Machine-local secrets (untracked), among them the 1Password service-account token setup.sh asks for
 [[ -r "$HOME/.config/zsh/secrets.env" ]] && source "$HOME/.config/zsh/secrets.env"
