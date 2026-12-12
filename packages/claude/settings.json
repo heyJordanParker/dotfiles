@@ -301,7 +301,8 @@
     "mattpocock-skills@claude-plugins-official": true,
     "pstack@pstack-claude": true,
     "modes@modes": true,
-    "cmod@modes": true
+    "cmod@modes": true,
+    "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
     "context7-marketplace": {
@@ -356,6 +357,13 @@
       "source": {
         "source": "github",
         "repo": "heyJordanParker/claude-modes"
+      },
+      "autoUpdate": true
+    },
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
       },
       "autoUpdate": true
     }
