@@ -61,10 +61,6 @@ Also invoked as `/talents:<name>`:
 - **copy-shaping-dir**: copy the current shaping directory path to the clipboard
 - **copy-transcript-path**: copy the current conversation transcript path to the clipboard
 
-### Tracer
-
-Code intelligence lives in its own repository, [tracer](https://github.com/heyJordanParker/tracer): the `trace` program and the mod that wires it into Claude Code. Its README covers installing both.
-
 ### Agents
 
 The marketplace install ships only skills and commands, never agents. To use the agents in `packages/agents/agents/`, copy the files you want into your own `~/.claude/agents/` or `<repo>/.claude/agents/`:
@@ -81,7 +77,7 @@ The split worth knowing:
 - **explorer**: in-codebase architectural mapping ("where is X used", "how does Y work end-to-end")
 - **researcher**: external research (library docs, APIs, framework references, web lookups)
 
-No agent preloads a Skill: each Skill loads when its description matches the work. The agents use [tracer](https://github.com/heyJordanParker/tracer)'s trace Skill, [agent-browser](https://github.com/vercel-labs/agent-browser) for browsers, and [impeccable](https://github.com/pbakaus/impeccable) for frontend design, so install those plugins first.
+No agent preloads a Skill: each Skill loads when its description matches the work. The agents use [agent-browser](https://github.com/vercel-labs/agent-browser) for browsers, and [impeccable](https://github.com/pbakaus/impeccable) for frontend design, so install those plugins first.
 
 ### Safe Delete
 
@@ -130,7 +126,7 @@ git clone https://github.com/heyJordanParker/dotfiles.git <path>
 cd <path> && ./setup.sh
 ```
 
-Either way installs Homebrew, the packages from `Brewfile` and `Brewfile.macos` or `Brewfile.linux`, Claude Code, bun, and the tracer and rulebook mods, links the configs, and signs in to GitHub, Cloudflare, and 1Password. On Linux it runs as root or as a user with sudo, and as root it runs Homebrew as a `linuxbrew` account.
+Either way installs Homebrew, the packages from `Brewfile` and `Brewfile.macos` or `Brewfile.linux`, Claude Code, bun, and the rulebook mod, links the configs, and signs in to GitHub, Cloudflare, and 1Password. On Linux it runs as root or as a user with sudo, and as root it runs Homebrew as a `linuxbrew` account.
 
 ### Manual Usage
 

@@ -29,8 +29,8 @@ brew "hcloud"
 brew "anomalyco/tap/opencode"
 brew "go"
 brew "rust"
-brew "rustup"                   # the toolchain tracer builds with, and its linux targets
-brew "zig"                      # linux cross toolchain for tracer's release builds
+brew "rustup"                   # the toolchain rulebook builds with, and its linux targets
+brew "zig"                      # linux cross toolchain for rulebook's release builds
 brew "git-delta"
 brew "modem-dev/tap/hunk"
 brew "ast-grep"

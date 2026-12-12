@@ -8,7 +8,7 @@ description: "Write one test that states a Capability the app has and goes red w
 - A test states one Capability the app has, and fails when the app stops doing it.
 
 ## 1. Read what the test will call
-Run `trace callers` on the code under test and `trace read` on one caller, to see the call the app makes. Read the test file beside it for the setup it already uses.
+Search for the callers of the code under test and read one caller, to see the call the app makes. Read the test file beside it for the setup it already uses.
 
 IF the code does not exist yet:
 ### Write the test against the call and expected result the change requires

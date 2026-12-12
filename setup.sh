@@ -116,16 +116,16 @@ install_tools() {
     [ -n "$pkg" ] && bun add -g --trust "$pkg"
   done < "$DOTFILES_DIR/packages/bun/globals"
 
-  echo "==> Installing the Rust toolchain tracer builds with..."
-  # tracer builds through rustup's stable cargo, and its releases cross-compile the
+  echo "==> Installing the Rust toolchain rulebook builds with..."
+  # rulebook builds through rustup's stable cargo, and its releases cross-compile the
   # Linux files with cargo-zigbuild (zig comes from the Brewfile).
   export PATH="$HOMEBREW_PREFIX/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
   rustup default stable >/dev/null
   rustup target add x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu >/dev/null
   cargo install cargo-zigbuild --locked >/dev/null
 
-  echo "==> Linking the tracer (code intelligence) and rulebook (Prompt lint) mods..."
-  for mod in tracer rulebook; do
+  echo "==> Linking the rulebook (Prompt lint) mod..."
+  for mod in rulebook; do
     if [ ! -d "$PROJECTS_FOLDER/$mod" ]; then
       git clone "https://github.com/heyJordanParker/$mod.git" "$PROJECTS_FOLDER/$mod"
     fi

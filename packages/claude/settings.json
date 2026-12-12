@@ -284,9 +284,7 @@
     "skill-creator@claude-plugins-official": true,
     "dent@getdent": true,
     "cmod@cmod": true,
-    "tracer@Developer-linked": true,
     "cmod@Developer-linked": true,
-    "tracer@inline": false,
     "oneclaude@Developer-linked": true,
     "oneclaude@inline": false,
     "inbox@Developer-linked": true,
@@ -368,6 +366,7 @@
       "autoUpdate": true
     }
   },
+  "viewMode": "focus",
   "feedbackDrafts": "off",
   "alwaysThinkingEnabled": true,
   "modelSettings": {
@@ -392,11 +391,6 @@
   "promptSuggestionEnabled": false,
   "agent": "cto",
   "pluginConfigs": {
-    "tracer@Developer-linked": {
-      "options": {
-        "tracerOnly": true
-      }
-    },
     "totalrecall@Developer-linked": {
       "options": {
         "agents": ""
@@ -405,7 +399,6 @@
   },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
-  "viewMode": "focus",
   "skipDangerousModePermissionPrompt": true,
   "fileCheckpointingEnabled": false,
   "remoteControlAtStartup": true,

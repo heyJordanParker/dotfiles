@@ -8,7 +8,7 @@ description: Find every option that solves a Problem, so the one you propose is 
 ## 1. Write every option
 
 ### Write every option as one line before you understand any
-An option stays one line until every option is written. Sources: the patterns in this repo (/trace), the system's Precedent (/precedent), and the Architect's words.
+An option stays one line until every option is written. Sources: the patterns in this repo, the system's Precedent (/precedent), and the Architect's words.
 
 ## 2. Understand every option
 

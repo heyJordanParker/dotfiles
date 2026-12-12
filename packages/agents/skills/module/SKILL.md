@@ -11,11 +11,11 @@ description: Write or update a Module's Module.md, its Public API and the Module
 
 ## 1. List the Public API
 
-Run `trace api <folder>` and `trace usages --path <folder>`. Each entry point code outside the folder calls is one line, with what a caller gets from it.
+Search the code outside the folder for what it imports and calls from inside it. Each entry point code outside the folder calls is one line, with what a caller gets from it.
 
 ## 2. List the Modules it depends on
 
-Run `trace dependencies --path <folder>`. Each Module it imports from is one line, linked to that Module's `Module.md`, with what this Module uses from it.
+Read the folder's imports. Each Module it imports from is one line, linked to that Module's `Module.md`, with what this Module uses from it.
 
 IF the Module it depends on has no Module.md:
 ### Write that Module's Module.md first
@@ -40,7 +40,7 @@ Template:
 Never: the Modules that use this one, a file tree, or how an entry point works inside.
 
 ### Find the Modules that use it from their Module.md
-Run `trace grep '<folder>/Module.md' -g '**/Module.md'`. Each match is a Module that depends on this one.
+Search every `Module.md` for `<folder>/Module.md`. Each match is a Module that depends on this one.
 
 ## 4. Import it in the Module's root CLAUDE.md
 

@@ -19,7 +19,7 @@ Several candidates: ask the Architect which one.
 
 ## 1. Interview the repository, not the Architect
 
-Answer each question with /trace and the repository's docs. Ask the Architect only what the code cannot show.
+Answer each question from the code and the repository's docs. Ask the Architect only what the code cannot show.
 
 - Surface: what the User touches, as a web UI, CLI, TUI, desktop app, API, mobile app, or library. Pick the primary one and note the rest.
 - Run: the repository's own documented dev command, with its ports, env vars, seed data, and auth.
@@ -73,7 +73,7 @@ The Evidence from step 4 goes in the report.
 Edit only the verification Skill's own folder: its SKILL.md, `features/`, and its scripts. Never edit product code.
 
 1. Index: read `features/README.md` and list its sibling files. Fix missing, extra, duplicate, and dead entries.
-2. Source: for each feature file, explain from the source how the Capability works, with /trace, and record drift with file citations and one live recipe. Never drive the app or edit files in this step.
+2. Source: for each feature file, explain from the source how the Capability works, and record drift with file citations and one live recipe. Never drive the app or edit files in this step.
 3. Reconcile: merge the recipes into as few app states as practical. Spot-check cited drift. Search recent commits for User-facing surfaces the map lacks, and name a concrete source path before calling one missing.
 4. Live: drive every Capability at least once, even when the source looks clean, with the launch model the Skill's Launch section names.
 5. Triage: a wrong or missing User description is doc drift, so fix the map. Working behavior the harness cannot drive is a harness gap, so fix the harness and re-drive it live. Broken app behavior is a product gap, so report it to the Architect and keep it out of the map.

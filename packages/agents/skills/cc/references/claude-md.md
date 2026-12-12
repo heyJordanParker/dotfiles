@@ -57,5 +57,5 @@ Template:
   - Checkout stays one page, because each extra step loses buyers.
   - `npm run stripe:listen` forwards Stripe's webhooks to the local app.
 
-Never: a file tree (tracer shows structure at runtime), Rules (rules files), a Process
+Never: a file tree (the Agent lists the tree itself), Rules (rules files), a Process
 (Skills), vocabulary (Domain.md), or Decisions inline (docs/architecture/decisions/).

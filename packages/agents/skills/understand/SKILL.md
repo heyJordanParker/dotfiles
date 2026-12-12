@@ -8,12 +8,11 @@ description: Deep research of the systems behind a change. Name the systems, sho
 - The next Agent acts on how the system works and why it was built that way.
 - The Process is read-only; its one written file is the report in step 6.
 - Your own reads produce the understanding; a Subagent's summary does not.
-- Every read, search, and listing in this Process runs on trace commands.
 
 ## 1. Name the systems
 
 ### List each system before reading any implementation
-From the tree itself, meaning `trace stats`, `trace tree`, and the entry points, list each system the task touches: its owner module, its one-sentence job, the modules it calls, and the modules that call it. A system you cannot describe this way is not yet safe to read deeply.
+From the tree itself, meaning the folder layout and the entry points, list each system the task touches: its owner module, its one-sentence job, the modules it calls, and the modules that call it. A system you cannot describe this way is not yet safe to read deeply.
 Never: opening the file the task names and reading outward from it.
 
 ### Verify the task's premise
@@ -24,7 +23,7 @@ When code and documentation disagree, the code is authoritative. Architecture.md
 
 ## 2. Show the architecture
 
-For each named system, show its shape: the public surface (`trace structure`), what depends on it (`trace usages`), what it depends on (`trace dependencies`), and where its boundary with each neighbor sits.
+For each named system, show its shape: the public surface, what depends on it, what it depends on, and where its boundary with each neighbor sits.
 
 ### Show each system as an annotated file tree
 One tree per system, drawn with /show-me: each file with a role note under nine words, contracts and boundaries named in the notes.
@@ -41,8 +40,8 @@ Scan the subjects for the commits that changed the system's design.
 
 Template:
   ```bash
-  trace history <module-path>
-  trace blame <file> [<symbol>]
+  git log --oneline -- <module-path>
+  git blame <file>
   ```
 
 ### 3.2 Read those commits' bodies
@@ -50,7 +49,7 @@ Read the full body of each design-changing commit alone. The subject says what c
 
 Template:
   ```bash
-  trace history --commit <commit>
+  git show --stat <commit>
   ```
 
 ### 3.3 Build the decision timeline
@@ -61,7 +60,7 @@ From the timeline: how old the design is, how many times it was reshaped, and wh
 
 ## 4. Trace the code
 
-Only now read the implementation behind the task with `trace read`: whole files, the full call chain, every branch on the path. Ground every claim about behavior in a line you read this pass.
+Only now read the implementation behind the task: whole files, the full call chain, every branch on the path. Ground every claim about behavior in a line you read this pass.
 
 ### Fill no blank with a plausible guess
 Close missing understanding with another read, or list it as an open question. Never infer it.

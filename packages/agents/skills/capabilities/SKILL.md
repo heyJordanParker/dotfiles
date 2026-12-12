@@ -15,7 +15,7 @@ Example: `core/`, a library mods import, serves "a mod author".
 
 ## 2. List each Capability from the code
 
-Read the Module's entry points with `trace api <folder>`, and its routes, commands, and screens. Write one line for each thing a User can do through them.
+Read the Module's entry points, and its routes, commands, and screens. Write one line for each thing a User can do through them.
 
 ### Write each line as the User doing one thing
 Template:

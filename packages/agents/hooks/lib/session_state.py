@@ -267,8 +267,8 @@ def own_session_id():
     explicit hook write) → CODEX_THREAD_ID → CLAUDE_CODE_SESSION_ID. The
     innermost harness session wins over the outer, so a codex run nested under a
     Claude launcher keys on its own thread, not the launcher's. The single
-    own-session resolution point for our Python tooling; the tracer reads the
-    same three-name order. Empty string when nothing is set."""
+    own-session resolution point for our Python tooling. Empty string when
+    nothing is set."""
     return (os.environ.get("AGENT_SESSION_ID")
             or os.environ.get("CODEX_THREAD_ID")
             or os.environ.get("CLAUDE_CODE_SESSION_ID")

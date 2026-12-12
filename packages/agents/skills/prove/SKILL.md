@@ -12,7 +12,7 @@ description: Prove work is done by running it the way the User does, and write t
 ## 1. List what the change reached
 
 ### List every claim, then every consumer of your diff
-Each Verification item, each "fixed", and each "passes" is a claim. Run `trace diff --symbols` on your own files, `trace callers` on each changed symbol, and `trace grep` on each name you removed, across code, docs, scripts, and Hooks. Each consumer joins the list.
+Each Verification item, each "fixed", and each "passes" is a claim. Read `git diff` of your own files, then search for each changed symbol's callers and for each name you removed, across code, docs, scripts, and Hooks. Each consumer joins the list.
 
 ### Give every deleted Capability a new home
 Name what each deleted or replaced file did and where that lives now. A Capability with no new home is a defect you fix now.

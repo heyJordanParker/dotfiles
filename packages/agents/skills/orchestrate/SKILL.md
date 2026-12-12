@@ -25,7 +25,7 @@ Run the task.md Verification yourself, run the repository's checks, and open rep
 Never: reading a diff for bugs, a Subagent dispatched to re-verify completed work, or a suite run before every Task has landed.
 
 ### Compare the Architecture a return added with architecture.md
-`trace diff --symbols` lists the files and public members the return added, changed, and removed. Each one architecture.md does not name goes back, or proves the line wrong, and you correct the line before any fix dispatch. A fix that narrows the problem goes back with its root cause named.
+`git diff --stat` lists the files the return changed, and `git diff` shows the public members it added, changed, and removed. Each one architecture.md does not name goes back, or proves the line wrong, and you correct the line before any fix dispatch. A fix that narrows the problem goes back with its root cause named.
 
 IF a finding contradicts what the Architect reported:
 ### Re-dispatch deeper until a Subagent reproduces the Architect's outcome

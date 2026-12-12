@@ -1,6 +1,6 @@
 ---
 name: critical-path
-description: Measure the blast radius of a risky change, and wait for the Architect before actions outside the repository. Use before editing a file whose facts show `imported_by` of 20 or more or a `complexity_rank` of `critical`, and before any push, pull-request operation, deploy, production or shared-infrastructure change, or third-party upload.
+description: Measure the blast radius of a risky change, and wait for the Architect before actions outside the repository. Use before editing a file that 20 or more files import, and before any push, pull-request operation, deploy, production or shared-infrastructure change, or third-party upload.
 ---
 
 # Critical Path
@@ -10,10 +10,10 @@ description: Measure the blast radius of a risky change, and wait for the Archit
 
 ## 1. Measure the blast radius
 
-Use /trace to measure callers and complexity for what you are changing. Read the nearest CLAUDE.md for the boundary it protects.
+Search for every caller and importer of what you are changing. Read the nearest CLAUDE.md for the boundary it protects.
 
-### Treat a widely imported or critically complex file as Critical Path
-A file with `imported_by` of 20 or more or a `complexity_rank` of `critical` requires this Skill before editing.
+### Treat a widely imported file as Critical Path
+A file that 20 or more files import requires this Skill before editing.
 
 ## 2. Leave every action outside the repository for the Architect's go-ahead
 

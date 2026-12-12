@@ -17,7 +17,7 @@ Write one sentence when the only difference is the input.
 Never: a sentence about a step inside the app.
 
 ## 2. Add the Capabilities the app already has here and must keep
-Run `trace structure` on the files the change touches, then `trace callers` on what they expose. Every caller is using a Capability. Write it as a sentence too.
+Read what the files the change touches expose, then search for the callers of each. Every caller is using a Capability. Write it as a sentence too.
 
 IF the change removes a Capability:
 ### Leave it out and mark its test for deletion
