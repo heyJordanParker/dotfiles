@@ -120,9 +120,15 @@ timeout = 60
 [[hooks.SessionStart]]
 [[hooks.SessionStart.hooks]]
 type = "command"
+command = "moshi-hook codex-hook"
+[[hooks.SessionStart.hooks]]
+type = "command"
 command = "python3 ~/.agents/hooks/record_session_event.py"
 
 [[hooks.Stop]]
+[[hooks.Stop.hooks]]
+type = "command"
+command = "moshi-hook codex-hook"
 [[hooks.Stop.hooks]]
 type = "command"
 command = "rulebook hook Stop --harness codex"
@@ -133,6 +139,9 @@ timeout = 600
 type = "command"
 command = "python3 ~/.agents/hooks/classify_intent.py"
 timeout = 60
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "moshi-hook codex-hook"
 
 [marketplaces.openai-bundled]
 source_type = "local"

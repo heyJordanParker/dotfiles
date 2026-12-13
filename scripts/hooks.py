@@ -130,7 +130,14 @@ RUNNER = "combine_hooks"
 # Programs wired from a BINDING of their own, keyed by the command that runs them.
 # Codex checks its tool calls, results, and replies against the rulebook rules
 # through `rulebook hook`; Claude Code reaches the same rules through the rulebook mod.
+# Codex reports its sessions to Moshi through `moshi-hook codex-hook`, never on
+# PermissionRequest, where auto_approve_permissions answers alone.
 PROGRAMS = {
+    "moshi-hook codex-hook": {
+        "events": {"SessionStart": [], "Stop": [], "UserPromptSubmit": []},
+        "harness": "codex",
+        "standalone": True,
+    },
     "rulebook hook PreToolUse --harness codex": {
         "events": {"PreToolUse": ["Bash", "Write", "Edit", "MultiEdit", "NotebookEdit",
                                   "Agent", "Workflow", "RemoteTrigger"]},

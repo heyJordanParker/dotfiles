@@ -130,3 +130,14 @@ def test_shipped_bindings_only_name_events_their_harness_fires():
             invalid.extend((module, "codex", event) for event in events - hooks.CODEX_EVENT.keys())
 
     assert invalid == []
+
+
+def test_only_auto_approve_answers_permission_requests():
+    """Pins phone pushes for requests auto-approve already allowed: Claude Code runs every PermissionRequest hook at once."""
+    settings = json.loads(CLAUDE_SETTINGS.read_text())
+    claude = [hook["command"] for group in settings["hooks"]["PermissionRequest"] for hook in group["hooks"]]
+    codex = [line for line in hooks.render_codex(CODEX_CONFIG.read_text(), hooks.read_bindings(HOOKS_DIR)).split("[[hooks.")
+             if line.startswith("PermissionRequest.hooks]]")]
+
+    assert claude == ["python3 ~/.agents/hooks/auto_approve_permissions.py"]
+    assert len(codex) == 1 and "auto_approve_permissions.py" in codex[0]

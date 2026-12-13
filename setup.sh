@@ -218,6 +218,10 @@ link_dotfiles() {
 sign_in() {
   gh auth status &>/dev/null || gh auth login
   cf auth whoami &>/dev/null || cf auth login
+  if moshi-hook status | grep -q '^status: *unpaired'; then
+    read -rp "Moshi pairing token (iPhone app, Settings > Integrations): " moshi_token
+    moshi-hook pair --token "$moshi_token"
+  fi
   local secrets="$HOME/.config/zsh/secrets.env"
   [ -f "$secrets" ] && source "$secrets"
   if [ -z "${OP_SERVICE_ACCOUNT_TOKEN:-}" ]; then
