@@ -2,6 +2,7 @@
 brew "trash"
 brew "tw93/tap/mole"
 brew "m-cli"
+brew "peekaboo"                 # captures app windows without showing them
 brew "bash"                     # macOS ships bash 3.2
 
 # Window Management

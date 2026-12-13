@@ -28,7 +28,7 @@ Example: "POSTed `{email: a@b.co}` to `/api/v1/form-submit`; got 200; redirect t
 Never: "build succeeds", "types check", "logic is sound", or a confidence level in place of a run.
 
 ### Run every Critical Path the change reaches through the verify Skill
-Screenshot each step the User takes, numbered in order, into the Evidence directory. A repository without `.claude/skills/verify/` gets one from /create-verification first.
+Screenshot each step the User takes, numbered in order, into the Evidence directory, through /test-app or /test-website so no window reaches the Architect's screen. A repository without `.claude/skills/verify/` gets one from /create-verification first.
 
 ### Look at every screenshot against the claim it backs
 A screenshot that shows the failure kills the claim. Fix the work.
