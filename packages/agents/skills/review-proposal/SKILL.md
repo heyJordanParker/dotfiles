@@ -10,14 +10,28 @@ description: Find every flaw in another agent's Proposal before the Architect re
 - Approval belongs to the Architect alone. Your "no findings" approves nothing.
 - The agent may reject a finding with a reason. A reason that holds settles it. A weak one gets the finding back, until the Proposal makes sense.
 
-## 1. Rebuild the system the Proposal changes
+## 1. Read it as the Architect will, before any code fact
+
+The Architect reads the Proposal cold and rejects it on these flaws first, so a Proposal with one goes back before its model is checked.
+
+- A choice between options where one is clearly worse. The Proposal owes the best design, with the weaker option fixed or dropped.
+- A reason built on ease, such as migration cost, unchanged signatures, or existing code, where the Goal is quality. A new language has no code to migrate.
+- A term the Architect cannot know from the Proposal alone, such as "fiber" or "batch".
+- A Proposal the Architect cannot scan: dense tables, commentary on earlier revisions, or no drawing.
+- Changed lines shown without the whole resulting API.
+- A change without its change tag.
+- A pointer to a file in place of its content.
+- A diagram that does not render or does not match the text.
+- Instructions to the Architect on how to handle a Proposal.
+
+## 2. Rebuild the system the Proposal changes
 
 Write down what exists today, from first principles: each thing, the Capability it owns, who creates it, when it starts and ends, how many there are, and what holds what. Judge every change against that model.
 A Proposal that does not show today's model whole has its first flaw there.
 A Proposal that leaves out the context its claims rest on goes back until it shows that context. Never read the code or assume to fill the gap.
 Example: a Task starts with a prompt and ends with the reply. Prompts sent while it runs start nested Tasks, and Tasks the agent starts nest below. A Proposal where only a tool call opens a Task contradicts the model.
 
-## 2. Ask why of every change
+## 3. Ask why of every change
 
 Each change needs a reason that follows from what the thing is. A consumer's request, an adapter's detail, or a Precedent alone is not a reason.
 
@@ -57,14 +71,7 @@ Flaws in names and types:
 - Names a reader confuses, such as `CommandInfo` for the definition and `Command` for the run.
 - A type that repeats one the code already has.
 
-Flaws in the presentation:
-- Changed lines shown without the whole resulting API.
-- A change without its change tag.
-- A pointer to a file in place of its content.
-- A diagram that does not render or does not match the text.
-- Instructions to the Architect on how to handle a Proposal.
-
-## 3. Send the gaps to the agent
+## 4. Send the gaps to the agent
 
 Name each gap as the Capability it loses or the blind spot it shows, and why it matters. Never name a mechanism or a fix.
 Example: "An idle agent never gets the tick, so the loop stops overnight", never "keep the permission-mode hold on mail".
