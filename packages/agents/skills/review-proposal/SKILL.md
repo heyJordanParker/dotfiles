@@ -12,6 +12,10 @@ description: Find every flaw in another agent's Proposal before the Architect re
 
 ## 1. Read it as the Architect will, before any code fact
 
+### Reject a wrong Precedent before any other check
+The Precedent must be the leading system for this Problem among the peers the project names, such as the languages PHP# compares itself to. A wrong Precedent rejects the whole Proposal, with that one finding and no list of detail gaps, because every detail follows from it.
+Example: a PHP# concurrency Proposal copies Python's asyncio TaskGroup, where PHP# names C#, TypeScript, and Rust as its peers.
+
 The Architect reads the Proposal cold and rejects it on these flaws first, so a Proposal with one goes back before its model is checked.
 
 - A choice between options where one is clearly worse. The Proposal owes the best design, with the weaker option fixed or dropped.
