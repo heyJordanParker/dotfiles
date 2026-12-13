@@ -366,20 +366,22 @@
       "effortLevel": "medium"
     },
     "opus": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 600000
     },
     "claude-opus-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 600000
     },
     "claude-opus-5-5": {
-      "effortLevel": "low",
+      "effortLevel": "high",
       "autoCompactWindow": 600000
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
     }
   },
-  "autoCompactWindow": 700000,
+  "autoCompactWindow": 400000,
   "promptSuggestionEnabled": false,
   "agent": "cto",
   "pluginConfigs": {
