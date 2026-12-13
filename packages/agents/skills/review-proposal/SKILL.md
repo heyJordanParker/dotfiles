@@ -10,11 +10,16 @@ description: Find every flaw in another agent's Proposal before the Architect re
 - Approval belongs to the Architect alone. Your "no findings" approves nothing.
 - The agent may reject a finding with a reason. A reason that holds settles it. A weak one gets the finding back, until the Proposal makes sense.
 
-## 1. Read it as the Architect will, before any code fact
+## 1. Ask whether to do it at all, before any detail
 
-### Reject a wrong Precedent before any other check
-The Precedent must be the leading system for this Problem among the peers the project names, such as the languages PHP# compares itself to. A wrong Precedent rejects the whole Proposal, with that one finding and no list of detail gaps, because every detail follows from it.
-Example: a PHP# concurrency Proposal copies Python's asyncio TaskGroup, where PHP# names C#, TypeScript, and Rust as its peers.
+Ask these three questions in order. A no on any one rejects the whole Proposal with that one finding and no list of detail gaps, because every detail follows from it. The later steps run only after all three pass.
+
+1. Should we do this at all? The Problem is real, and solving it is worth its cost to the Users.
+2. Is this the right direction? The Solution moves the product toward its Goal, not around the Problem.
+3. Does it copy a strong Precedent? The Precedent is the leading system for this Problem among the peers the project names, such as the languages PHP# compares itself to.
+   Example: a PHP# concurrency Proposal copies Python's asyncio TaskGroup, where PHP# names C#, TypeScript, and Rust as its peers.
+
+## 2. Read it as the Architect will, before any code fact
 
 The Architect reads the Proposal cold and rejects it on these flaws first, so a Proposal with one goes back before its model is checked.
 
@@ -28,14 +33,14 @@ The Architect reads the Proposal cold and rejects it on these flaws first, so a 
 - A diagram that does not render or does not match the text.
 - Instructions to the Architect on how to handle a Proposal.
 
-## 2. Rebuild the system the Proposal changes
+## 3. Rebuild the system the Proposal changes
 
 Write down what exists today, from first principles: each thing, the Capability it owns, who creates it, when it starts and ends, how many there are, and what holds what. Judge every change against that model.
 A Proposal that does not show today's model whole has its first flaw there.
 A Proposal that leaves out the context its claims rest on goes back until it shows that context. Never read the code or assume to fill the gap.
 Example: a Task starts with a prompt and ends with the reply. Prompts sent while it runs start nested Tasks, and Tasks the agent starts nest below. A Proposal where only a tool call opens a Task contradicts the model.
 
-## 3. Ask why of every change
+## 4. Ask why of every change
 
 Each change needs a reason that follows from what the thing is. A consumer's request, an adapter's detail, or a Precedent alone is not a reason.
 
@@ -75,7 +80,7 @@ Flaws in names and types:
 - Names a reader confuses, such as `CommandInfo` for the definition and `Command` for the run.
 - A type that repeats one the code already has.
 
-## 4. Send the gaps to the agent
+## 5. Send the gaps to the agent
 
 Name each gap as the Capability it loses or the blind spot it shows, and why it matters. Never name a mechanism or a fix.
 Example: "An idle agent never gets the tick, so the loop stops overnight", never "keep the permission-mode hold on mail".
