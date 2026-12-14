@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:16px sans-serif}.f{height:1300px;background:linear-gradient(#eef,#fee)}iframe{display:block;width:100%;height:422px;border:0}button{display:block;width:100%;height:60px;margin:20px 0 600px}</style></head><body>
+<h1>Checkout</h1><div class="f">Contact fields</div>
+<iframe id="card" title="Secure payment input frame"></iframe>
+<button id="buy">Complete Purchase</button>
+<script>
+window.__pressed=0;window.__events=[];
+document.getElementById('card').src='http://127.0.0.1:'+location.search.slice(1)+'/frame.html';
+const b=document.getElementById('buy');
+['pointerdown','click'].forEach(t=>b.addEventListener(t,()=>{window.__events.push(t);if(t==='click')window.__pressed++}));
+// Each frame takes 40 ms to draw, as a busy checkout does, so a press sent right after a scroll meets the frame drawn before it.
+(function slow(){const t=performance.now();while(performance.now()-t<40){}requestAnimationFrame(slow)})();
+addEventListener('message',e=>{if(e.data==='grow')document.getElementById('card').style.height='757px'});
+</script></body></html>

@@ -1,0 +1,102 @@
+#!/bin/bash
+# Keeps the tools agents drive current, as Homebrew's `brew autoupdate` keeps brew packages current.
+#   tools-autoupdate        updates every package in packages/bun/globals to its latest release, then agent-browser's Chrome
+#   tools-autoupdate start  schedules that update daily at 04:00, through launchd on macOS or a systemd timer on Linux, then runs it once
+set -euo pipefail
+
+dotfiles="$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)"
+export PATH="$HOME/.bun/bin:$HOME/.local/bin:$PATH"
+label="com.parkerlabs.tools-autoupdate"
+
+update() {
+  # A new agent-browser restarts the browser of every open session, which loses that agent's page.
+  if command -v agent-browser >/dev/null && agent-browser session list 2>/dev/null | grep -q '^Active sessions'; then
+    echo "==> $(date '+%Y-%m-%d %H:%M') Skipping the update: agent-browser sessions are open."
+    agent-browser session list
+    return
+  fi
+  echo "==> $(date '+%Y-%m-%d %H:%M') Updating bun global packages..."
+  while read -r pkg; do
+    [ -n "$pkg" ] && bun add -g --trust "$pkg@latest"
+  done < "$dotfiles/packages/bun/globals"
+
+  case "$(uname -s)/$(uname -m)" in
+    Darwin/*) agent-browser install ;;
+    Linux/x86_64) if [ "$(id -u)" = 0 ]; then agent-browser install --with-deps; else agent-browser install; fi ;;
+    *) echo "==> Skipping agent-browser's Chrome: Chrome for Testing has no $(uname -s) $(uname -m) build." ;;
+  esac
+  echo "==> agent-browser $(agent-browser --version | awk '{print $2}')"
+}
+
+start_launchd() {
+  local plist="$HOME/Library/LaunchAgents/$label.plist"
+  mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
+  cat > "$plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>$label</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$HOME/.local/bin/tools-autoupdate</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>4</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>$HOME/Library/Logs/tools-autoupdate.log</string>
+  <key>StandardErrorPath</key>
+  <string>$HOME/Library/Logs/tools-autoupdate.log</string>
+</dict>
+</plist>
+PLIST
+  launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$plist"
+  echo "==> launchd runs tools-autoupdate daily at 04:00 ($plist)"
+}
+
+start_systemd() {
+  local units="$HOME/.config/systemd/user"
+  mkdir -p "$units"
+  cat > "$units/tools-autoupdate.service" <<UNIT
+[Unit]
+Description=Update the tools agents drive
+
+[Service]
+Type=oneshot
+ExecStart=$HOME/.local/bin/tools-autoupdate
+UNIT
+  cat > "$units/tools-autoupdate.timer" <<UNIT
+[Unit]
+Description=Update the tools agents drive daily
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+UNIT
+  loginctl enable-linger "$(id -un)"
+  systemctl --user daemon-reload
+  systemctl --user enable --now tools-autoupdate.timer
+  echo "==> systemd runs tools-autoupdate daily at 04:00 ($units/tools-autoupdate.timer)"
+}
+
+case "${1:-}" in
+  "") update ;;
+  start)
+    if [ "$(uname -s)" = Darwin ]; then start_launchd
+    elif [ -d /run/systemd/system ]; then start_systemd
+    else echo "==> No launchd or systemd runs here, so nothing schedules tools-autoupdate."
+    fi
+    update
+    ;;
+  *) echo "Usage: tools-autoupdate [start]" >&2; exit 2 ;;
+esac

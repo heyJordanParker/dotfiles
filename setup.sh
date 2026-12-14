@@ -111,10 +111,8 @@ install_tools() {
     curl -fsSL https://bun.sh/install | SHELL=/bin/sh bash
   fi
 
-  echo "==> Installing bun global packages..."
-  while read -r pkg; do
-    [ -n "$pkg" ] && bun add -g --trust "$pkg"
-  done < "$DOTFILES_DIR/packages/bun/globals"
+  echo "==> Installing bun global packages and agent-browser's Chrome, and updating them daily..."
+  "$DOTFILES_DIR/packages/bin/tools-autoupdate" start
 
   echo "==> Installing the Rust toolchain rulebook builds with..."
   # rulebook builds through rustup's stable cargo, and its releases cross-compile the
@@ -167,9 +165,6 @@ PLIST
   printf '#!/bin/sh\nexec /Applications/OrbStack.app/Contents/MacOS/xbin/docker "$@"\n' > /Applications/Docker.app/Contents/Resources/bin/docker
   chmod +x /Applications/Docker.app/Contents/Resources/bin/docker
 
-  echo "==> Installing agent-browser's Chrome..."
-  agent-browser install
-
   echo "==> Starting moshi (mobile terminal for agent sessions)..."
   brew services start moshi-hook
   moshi-hook host enable-ssh
@@ -185,12 +180,6 @@ linux_system() {
   if ! command -v tailscale &>/dev/null; then
     echo "==> Installing Tailscale..."
     curl -fsSL https://tailscale.com/install.sh | as_root sh
-  fi
-  if [ "$(uname -m)" = x86_64 ]; then
-    echo "==> Installing agent-browser's Chrome and its system libraries..."
-    agent-browser install --with-deps
-  else
-    echo "==> Skipping agent-browser's Chrome: Chrome for Testing has no Linux $(uname -m) build."
   fi
   if [ -d /run/systemd/system ]; then
     echo "==> Starting moshi (mobile terminal for agent sessions)..."
