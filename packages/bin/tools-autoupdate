@@ -21,8 +21,7 @@ update() {
   done < "$dotfiles/packages/bun/globals"
 
   case "$(uname -s)/$(uname -m)" in
-    Darwin/*) agent-browser install ;;
-    Linux/x86_64) if [ "$(id -u)" = 0 ]; then agent-browser install --with-deps; else agent-browser install; fi ;;
+    Darwin/* | Linux/x86_64) agent-browser install ;;
     *) echo "==> Skipping agent-browser's Chrome: Chrome for Testing has no $(uname -s) $(uname -m) build." ;;
   esac
   echo "==> agent-browser $(agent-browser --version | awk '{print $2}')"

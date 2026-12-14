@@ -181,6 +181,10 @@ linux_system() {
     echo "==> Installing Tailscale..."
     curl -fsSL https://tailscale.com/install.sh | as_root sh
   fi
+  if [ "$(uname -m)" = x86_64 ]; then
+    echo "==> Installing Chrome's system libraries for agent-browser..."
+    agent-browser install --with-deps
+  fi
   if [ -d /run/systemd/system ]; then
     echo "==> Starting moshi (mobile terminal for agent sessions)..."
     moshi-hook service install
