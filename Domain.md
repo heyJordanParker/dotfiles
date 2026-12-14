@@ -94,6 +94,9 @@ _Avoid_: clever, sophisticated, clean
 
 **Harness**: The program that runs an Agent, looping Prompts, tool calls, and results until the work is done. Claude Code and Codex are Harnesses.
 
+**Client**: The app a person runs agents inside, such as T3 Code, Herdr, or Rex. A Client drives one or more Harnesses, and cmod works with any Client.
+_Avoid_: host, frontend, UI wrapper
+
 **Hook**: Automation the Harness runs at fixed points in the Agent's run, such as a tool call or the end of a turn.
 
 **Proposal**: The Agent's Solutions to the Problems that block a Goal, each shown with the Capabilities and UX it changes, for the Architect to approve before Execution.
