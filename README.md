@@ -51,7 +51,7 @@ Invoked as `/talents:<name>`:
 - **understand**: deep research of the systems behind a change, written up for another agent
 - **write-test**: write one test that goes red when the app loses a Capability
 
-Principles load on their own when their moment comes, and the global CLAUDE.md indexes them: `principle-no-creativity`, `principle-one-system-precedent`, `principle-own-the-outcome`, `principle-good-architecture-deletes`, `principle-one-way`, `principle-solve-the-root-cause`, `principle-code-sets-the-pattern`, `principle-zero-trust`, `principle-prove-by-running`, and `principle-need-to-know`.
+Principles load on their own when their moment comes, and the global CLAUDE.md indexes them: `principle-work-backwards`, `principle-no-creativity`, `principle-make-it-obvious`, `principle-one-system-precedent`, `principle-own-the-outcome`, `principle-good-architecture-deletes`, `principle-five-step-algorithm`, `principle-api-first`, `principle-only-excellent-ux`, `principle-dont-break-userspace`, `principle-one-way`, `principle-solve-the-root-cause`, `principle-code-sets-the-pattern`, `principle-zero-trust`, `principle-prove-by-running`, and `principle-need-to-know`.
 
 ### Commands
 
