@@ -15,7 +15,6 @@ Requires [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
 
 Invoked as `/talents:<name>`:
 
-- **architecture**: present architectural options with their tradeoffs
 - **build**: build mode, where the agent does every edit and run itself, with no subagents
 - **capabilities**: write a Module's Capabilities.md, what the Module lets its Users do, one per line
 - **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and CLAUDE.md
