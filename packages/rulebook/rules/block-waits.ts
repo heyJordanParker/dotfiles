@@ -64,6 +64,7 @@ export default defineRule({
     '**/{test,tests,spec,__tests__,e2e,cypress}/**',
     '@command',
   ],
+  failurePolicy: 'fail',
   create(context) {
     const { ast, text } = context.sourceCode
     if ('commands' in ast && polls(text.replace(DATA, '""$3'))) context.report({ node: ast })

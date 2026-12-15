@@ -11,6 +11,8 @@ export default defineRule({
   description: "Don't check out files from git.",
   message: 'Undo specific lines with the Edit tool. To prove a failure is pre-existing, report the command and its red output instead.',
   files: ['@command'],
+  failurePolicy: 'fail',
+  matchConditions: [{ name: 'names-checkout', expression: (context) => context.sourceCode.text.includes('checkout') }],
   create(context) {
     const { sourceCode } = context
     if (shellOf(context)?.commands.length === 0 && /git\s+checkout/.test(sourceCode.text)) context.report({ node: sourceCode.ast })
