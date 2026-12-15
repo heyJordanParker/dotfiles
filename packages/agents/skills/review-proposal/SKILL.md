@@ -10,14 +10,20 @@ description: Find every flaw in another agent's Proposal before the Architect re
 - Approval belongs to the Architect alone. Your "no findings" approves nothing.
 - The agent may reject a finding with a reason. A reason that holds settles it. A weak one gets the finding back, until the Proposal makes sense.
 
-## 1. Rebuild the system the Proposal changes
+## 1. Ask whether it should exist
+
+Run step 1 of /principle-five-step-algorithm on the Proposal and on each part of it. A part no User or Architect needs today is deleted, not improved. Stop there: a Proposal that should not exist gets that one finding and no others.
+Never send a finding that adds a check, a test, a guard, or code for a case that has not happened to a User. An agent orchestrates the work and handles a rare case when it comes.
+Example: a training run that may overrun its time limit needs the run to keep its output when it stops. It does not need a decision module with red tests to choose whether to rent.
+
+## 2. Rebuild the system the Proposal changes
 
 Write down what exists today, from first principles: each thing, the Capability it owns, who creates it, when it starts and ends, how many there are, and what holds what. Judge every change against that model.
 A Proposal that does not show today's model whole has its first flaw there.
 A Proposal that leaves out the context its claims rest on goes back until it shows that context. Never read the code or assume to fill the gap.
 Example: a Task starts with a prompt and ends with the reply. Prompts sent while it runs start nested Tasks, and Tasks the agent starts nest below. A Proposal where only a tool call opens a Task contradicts the model.
 
-## 2. Ask why of every change
+## 3. Ask why of every change
 
 Each change needs a reason that follows from what the thing is. A consumer's request, an adapter's detail, or a Precedent alone is not a reason.
 
@@ -64,7 +70,7 @@ Flaws in the presentation:
 - A diagram that does not render or does not match the text.
 - Instructions to the Architect on how to handle a Proposal.
 
-## 3. Send the gaps to the agent
+## 4. Send the gaps to the agent
 
 Name each gap as the Capability it loses or the blind spot it shows, and why it matters. Never name a mechanism or a fix.
 Example: "An idle agent never gets the tick, so the loop stops overnight", never "keep the permission-mode hold on mail".
