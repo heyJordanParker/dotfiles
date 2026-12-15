@@ -38,7 +38,7 @@ Make one commit. Write the message to a file, then commit your files with `git c
 Your files can hold another Agent's edits, and the commit takes each file whole. The changes you worked on last fill most of your Context, so weigh each change by its effect on the User, never by how much of it you remember.
 
 ### Write WHAT changed and WHY as Capabilities, Problems, and Solutions
-The type prefix is one of `feat`, `fix`, `chore`, `refactor`, `docs`, or `test`. The subject is lowercase after the colon, under 72 characters, and says what the User can do now, covering every committed change. The body says WHAT changed and WHY: the Problem each change solves and the Solution it takes. The body uses the product's words, and the file tree holds the code's names. The file tree comes last, drawn with /show-me but without the `+` and `-` markers, because a commit message shows no color. Each annotation says WHAT that file now does. An added or deleted file's annotation opens with `added` or `deleted`, then says why.
+The subject says what the User can do now, covering every committed change. The body says WHAT changed and WHY: the Problem each change solves and the Solution it takes. The body uses the product's words, and the file tree holds the code's names. The file tree comes last, drawn with /show-me but without the `+` and `-` markers, because a commit message shows no color. Each annotation says WHAT that file now does. An added or deleted file's annotation opens with `added` or `deleted`, then says why.
 
 Template:
   ```
@@ -60,7 +60,7 @@ Use one bullet group per Capability when the commit gives more than one. The hea
 
 ### Write the commit message without self-reference or Claude attribution
 The message names the change, not the Agent that made it, and ends at the file tree.
-Never: `I added the feature`, `we fixed it`, `Claude updated the files`, a `Claude-Session:` trailer, or a `Co-Authored-By: Claude` line.
+Never: `I added the feature`, `we fixed it`, or `Claude updated the files`.
 
 Example: one Capability.
   ```

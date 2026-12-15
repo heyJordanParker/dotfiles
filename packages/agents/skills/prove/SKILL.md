@@ -42,7 +42,7 @@ IF a run you made is over the limit /optimize sets for it:
 
 ### Keep the Task open while any gate you ran is red
 Fix it, or report it unfinished with the command and its red output. The Orchestrator decides whether a failure came before the change.
-Never: "unrelated", "existing failure", "was broken before", or progress reported as a pass.
+Never: progress reported as a pass.
 Never: produce a before state, because the tree holds other Agents' uncommitted work.
 
 ### Write report.md in the Evidence directory

@@ -16,12 +16,12 @@ Pick the smallest drawing that proves the idea. The sentence above it states the
 ### Diff every change
 Put `+` or `-` as the first character of each added or removed row, in trees, step lists, and code alike. Mark an item edited in place with a `*` suffix.
 
-### Keep drawings vertical and under 100 columns
-The terminal wraps long lines and breaks things placed side by side. Flow every drawing top to bottom, one item per row, with room after each row for a `<-` note.
+### Keep drawings vertical
+The terminal breaks things placed side by side. Flow every drawing top to bottom, one item per row, with room after each row for a `<-` note.
 Never: Mermaid, which the terminal shows as source, two boxes on one row, or labels in a column beside their values.
 
 ### Draw data that is a table as one table
-Numbers the Architect compares across rows, such as counts per repository, are one table in a code block with no language. Keep every row on one line under 100 columns, and draw everything else as a tree or prose.
+Numbers the Architect compares across rows, such as counts per repository, are one table in a code block with no language. Keep every row on one line, and draw everything else as a tree or prose.
 Never: a table for information that is not rows of numbers, or one table after another.
 
 ## 2. Draw Public APIs and Module shape as an annotated file tree

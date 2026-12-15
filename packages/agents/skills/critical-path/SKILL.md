@@ -14,7 +14,7 @@ Search for every caller and importer of what you are changing. Read the nearest 
 ### Wait for the Architect before a push, a pull request, a deploy, a production or shared-infrastructure change, or a third-party upload
 
 ### Never bypass safety checks
-Never: `--no-verify` or `--no-gpg-sign` to get past a guard.
+Never: `--no-gpg-sign` to get past a guard.
 
 ### Find the root cause of an obstacle instead of deleting it
 Unfamiliar files, branches, and locks are another Agent's work in progress until you trace them.
