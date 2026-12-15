@@ -5,7 +5,8 @@ description: Find every flaw in another agent's Proposal before the Architect re
 
 # Review a Proposal
 
-- The agent owns its code and its Architecture. Read the Proposal, never the agent's code.
+- A review judges and never designs. It finds the gaps and Problems in the Proposal and reports them. It never offers a Solution, adds a requirement, or prescribes a step, because the agent owns its code and its Architecture and designs every fix.
+- Read the Proposal, never the agent's code.
 - Review only the newest revision. A revision the Architect already corrected is the agent's to fix.
 - Approval belongs to the Architect alone. Your "no findings" approves nothing.
 - The agent may reject a finding with a reason. A reason that holds settles it. A weak one gets the finding back, until the Proposal makes sense.
@@ -36,6 +37,7 @@ Flaws in the model:
 - One thing recorded in two places.
 - A new kind that is only a property of an existing kind.
 - An old field kept beside its replacement.
+- A tool, a Process, or an Architecture built for one situation, such as one path, one machine, or one checkout. Ours run in every situation they meet.
 
 Flaws in the reasoning:
 - A claim that rests on assertion alone, with no measurement, code fact, or Precedent behind it.
@@ -72,6 +74,6 @@ Flaws in the presentation:
 
 ## 4. Send the gaps to the agent
 
-Name each gap as the Capability it loses or the blind spot it shows, and why it matters. Never name a mechanism or a fix.
+Name each gap as the Capability it loses or the blind spot it shows, and why it matters.
 Example: "An idle agent never gets the tick, so the loop stops overnight", never "keep the permission-mode hold on mail".
 Send the Architect nothing: no copies, no rounds, no commentary.
