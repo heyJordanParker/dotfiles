@@ -71,7 +71,7 @@ An order to load such a Skill fails at the Skill tool's gate. A second use of a 
 
 ## 5. Verify the Hook
 
-- `uv run pytest tests/hooks` runs the Hook tests, and `test_crash_contract.py` covers every new Hook on malformed input.
+- `test_crash_contract.py` covers every new Hook on malformed input.
 - Claude Code reloads its settings when they change. `/hooks` shows what is registered, and `claude --debug` shows each run.
 
 ### Make Hooks independent

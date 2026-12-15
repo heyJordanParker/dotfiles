@@ -102,5 +102,5 @@ Template:
   What research turned up that the task did not ask about: stale docs, divergences from industry precedent with no recorded reason, latent defects, asymmetries between paths that should match. Each traced to the code that shows it.
 
   ## Invariants and open questions
-  The conditions that must stay true, each traced to code or a commit and verified this pass. Then every question research could not close, as a question — never a guess.
+  The conditions that must stay true, each traced to code or a commit and verified this pass. Then every question research could not close, as a question, never a guess.
   ```

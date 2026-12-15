@@ -40,7 +40,7 @@ Template:
 
 ### Open every level with its main idea
 The reply, each group, and each paragraph start with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks Users.
-Never: meta commentary, an index, "see above", a table of words, a pile of bullets, or telling the Architect to approve, reply, or answer.
+Never: meta commentary, an index, a table of words, a pile of bullets, or telling the Architect to approve, reply, or answer.
 
 ### Write a section only when it holds something
 Never: a section that says "nothing", "none", or "not yet".

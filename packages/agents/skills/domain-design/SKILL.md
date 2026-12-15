@@ -42,7 +42,7 @@ Template:
     _Avoid_: {the words it replaces}
 
 ### One word wins
-Put replaced words under `_Avoid_`. Project-specific terms go in `Domain.md`; general programming concepts stay out even when the project uses them heavily. Group terms under subheadings when natural clusters emerge.
+Put replaced words under `_Avoid_`. Domain.md says once, under its title: "An _Avoid_ line lists synonyms that must never name the term above it. The words keep their ordinary meanings everywhere else." Project-specific terms go in `Domain.md`; general programming concepts stay out even when the project uses them heavily. Group terms under subheadings when natural clusters emerge.
 
 ### Keep implementation details out
 `Domain.md` holds the project's language, not implementation decisions.
@@ -55,4 +55,4 @@ Template:
     docs/architecture/decisions/000N-<the-decision>.md
 
     # {The Decision}
-    {One to three sentences: situation, choice, and WHY — plus measured scores when an experiment produced them.}
+    {One to three sentences: situation, choice, and WHY, plus measured scores when an experiment produced them.}

@@ -14,7 +14,7 @@ description: Write a repository its own verification Skill at `.claude/skills/ve
 
 IF the repository already has `.claude/skills/verify/` or another project Skill with launch, drive, and feature-map sections:
 ### Maintain it by step 6, and skip steps 1 to 5
-Several candidates: ask the Architect which one.
+Several candidates: maintain the one the code runs most.
 
 ## 1. Interview the repository, not the Architect
 
@@ -22,7 +22,7 @@ Answer each question from the code and the repository's docs. Ask the Architect 
 
 - Surface: what the User touches, as a web UI, CLI, TUI, desktop app, API, mobile app, or library. Pick the primary one and note the rest.
 - Run: the repository's own documented dev command, with its ports, env vars, seed data, and auth.
-- Drive: the harness the repository already has (test specs, expect scripts, PTY helpers, curl-able endpoints, a debug port). Otherwise /test-website for web, agent-browser for Electron, /test-app for Mac apps, CLI, and TUI, and HTTP for services.
+- Drive: the harness the repository already has (test specs, expect scripts, PTY helpers, curl-able endpoints, a debug port). Otherwise /test-website for web and Electron, /test-app for Mac apps, CLI, and TUI, and HTTP for services.
 - Observe: the Evidence the app yields, as screenshots, terminal transcripts, response bodies, logs, exit codes, and database state.
 - Isolate: whether two instances run side by side on separate ports, data folders, and profiles.
 - Time: the wall-clock seconds of the full test suite, one focused test, each check run before a commit, launch to ready, and a deploy.

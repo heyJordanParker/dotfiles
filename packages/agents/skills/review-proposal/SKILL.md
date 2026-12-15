@@ -33,7 +33,7 @@ Flaws in the model:
 - A redesign of a core system before the Proposal shows that system.
 - Two things that own one Capability, such as a new Process beside the existing Harness.
 - Data on a thing that does not own it, such as a result held in a Note, or every new field stacked on Prompt.
-- A message between Tasks modeled as a Prompt. A Prompt is an instruction for an AI.
+- A message between Tasks modeled as a Prompt. A Prompt is an instruction for an Agent.
 - One thing recorded in two places.
 - A new kind that is only a property of an existing kind.
 - An old field kept beside its replacement.

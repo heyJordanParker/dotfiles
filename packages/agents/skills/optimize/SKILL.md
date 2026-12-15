@@ -16,6 +16,5 @@ Fast means Jakob Nielsen's response-time limits, for whoever waits:
 
 ## 3. Fix the limiter in Brendan Gregg's order: don't do it, do it less, do it cheaper
 Change whatever the limiter lives in, the Architecture included, such as a file, a Public API, or a database shape.
-Never: a cache, batching, deferred work, more threads, more workers, or more hardware. They hide the work.
 
 ## 4. Measure again, and repeat from step 2 until the run is under its limit

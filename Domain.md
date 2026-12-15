@@ -2,6 +2,8 @@
 
 The shared vocabulary for shaping how AI Agents behave.
 
+An _Avoid_ line lists synonyms that must never name the term above it. The words keep their ordinary meanings everywhere else.
+
 ## Philosophy
 
 **WHO**: Strategic question. The people a product serves, so the Agent works from their perspective instead of guessing from the code.

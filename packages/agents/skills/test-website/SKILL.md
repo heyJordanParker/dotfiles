@@ -32,8 +32,7 @@ IF agent-browser reports an action done and the site never received it:
 1. Prove where the action went: an in-page listener for `pointerdown`, `click`, and `submit`, and `document.elementFromPoint` at the press point.
 2. Run `agent-browser upgrade` and run the action again.
 3. When the latest release still loses it, fix it in this Skill, with a check in `checks/<name>/run.sh` that fails on the error before the fix and passes after it.
-A project's Skill keeps only its product's steps. `checks/press-after-scroll/run.sh` is the example: agent-browser 0.43.0 lost a press it scrolled to, and 0.44.0 fixed it.
-Never: a robot workaround in a project's Skill.
+A project's Skill keeps only its product's steps. Never: a robot workaround in a project's Skill.
 
 ## 3. Stop what this run started
 

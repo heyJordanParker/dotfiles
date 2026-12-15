@@ -42,22 +42,22 @@ Template:
 
 IF the upstream repository cannot be cloned or updated:
 ### Label repo-grounding as blocked
-Use GitHub or dated official docs as the next rung and explicitly label any unverified current claim.
+Use GitHub or dated official docs as the next rung, and drop any current claim neither one grounds.
 
 ## 4. Verify the exact version, date, or commit
 
 Read the code and history for the version in question before trusting a secondary source.
 
 ### Attach a ground marker to every current claim
-Every current claim carries one of: version, release tag, commit hash, release date, documentation date, or explicit `unverified` label.
+Every current claim carries one of: version, release tag, commit hash, release date, or documentation date.
 Example: `As of tag v1.2.3 (2026-06-14), the option is read in src/config.ts.`
 Never: `Currently the library supports this` with no version, date, or commit.
 
 ### Treat contradictions as findings
 When source, docs, issues, and search results disagree, report the contradiction and the grounding behind each side. Do not hide the mismatch to make the answer cleaner.
 
-### Keep unverified claims labeled
-If a claim cannot be tied to a repo commit, tag, release, or dated official doc, call it unverified and do not use it as the basis for a Decision.
+### Drop a claim you cannot ground
+If a claim cannot be tied to a repo commit, tag, release, or dated official doc, leave it out of the answer.
 
 ## 5. Qualify adoption claims
 
@@ -69,7 +69,7 @@ Never: make a niche experiment look established because a blog post is enthusias
 
 ## 6. Report the answer and the option you would pick
 
-Return the answer in its smallest shape: the answer, grounded Evidence, contradictions, unverified claims, the adoption signal when it matters, and the option you would pick.
+Return the answer in its smallest shape: the answer, grounded Evidence, contradictions, the adoption signal when it matters, and the option you would pick.
 
 Template:
   ```markdown
@@ -80,9 +80,6 @@ Template:
 
   Contradictions:
   - <source A says X; source B says Y; which one is closer to ground truth>
-
-  Unverified:
-  - <claim that remains unverified, or "None">
 
   Adoption signal:
   - <signal, date observed, and limitation>

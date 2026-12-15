@@ -105,7 +105,7 @@ Template:
 Open with `## Big Changes`, one to three sentences naming the Architectural shifts. Then write one `## Component (NEW/MODIFIED)` section per component with public methods, signatures, wiring, `Builds on:`, `Uses:`, and `Registered:` when dependency injection applies.
 
 ### Stay at the interface level
-Architecture covers files, public APIs, and database. Internal transforms stay out unless they are the public contract under review.
+Architecture covers files, public APIs, and database. Internal transforms stay out unless they are the Public API under review.
 
 ### Name what every component builds on
 `Builds on:` names the existing component or full path this follows. If none exists, show the research that proves it.

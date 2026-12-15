@@ -5,7 +5,6 @@ description: Prove work is done by running it the way the User does, and write t
 
 # Prove
 
-- Prove each claim with /principle-prove-by-running.
 - Every claim in a report is false until its Evidence exists, and the report is written from the Evidence.
 - The repository's verify Skill at `.claude/skills/verify/` launches the app and drives each Critical Path. /create-verification writes it when a repository has none.
 
