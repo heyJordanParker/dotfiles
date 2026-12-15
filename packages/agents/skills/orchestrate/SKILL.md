@@ -18,7 +18,7 @@ Template:
   Decision: <the Architecture file it changes>
   Precedent: <the one established system it copies>
   First principles: <why it holds for this product: its Users, its costs, and the Capability it keeps>
-Never: a task.md that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second surface added so the Architect's words and the working system can both be true.
+Never: a task.md that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second path added so the Architect's words and the working system can both be true.
 
 ### Judge a return by running it
 Run the task.md Verification yourself, run the repository's checks, and open report.md's screenshots. /prove sets the bar for "done". A failed item goes back to the same Subagent, named. Evidence for a reported symptom shows the reporter's own page. A work item moves to fixed only with the Evidence path that proves it.
@@ -41,7 +41,7 @@ Template:
 
 ## 2. Model the change before any dispatch
 
-Name the mechanism, every consumer it reaches (caller, boot path, render surface), and the expected effect on each. Make every Decision the change needs: the contract, the boundary, the data shape.
+Name the mechanism, every consumer it reaches (caller, boot path, rendered page), and the expected effect on each. Make every Decision the change needs: the Public API, the Module split, the data shape.
 
 IF the work executes a Plan file:
 ### Check the Plan before any dispatch
@@ -50,8 +50,8 @@ The Plan exists, is Architect-approved, and has Slices with acceptance criteria 
 ### Write architecture.md before the first building dispatch
 Write docs/agents/<YYYYMMDD>-<task-slug>/architecture.md with /show-me: the files, public members, data shapes, and dependency directions the system has once the change lands.
 
-### Turn each boundary in architecture.md into a check
-Write each dependency direction and Module boundary as a rulebook rule with /rulebook:write-rule, as ArchUnit tests do, so the repository's checks refuse a diff that breaks it.
+### Turn each dependency direction in architecture.md into a check
+Write each dependency direction and each Module's Public API as a rulebook rule with /rulebook:write-rule, as ArchUnit tests do, so the repository's checks refuse a diff that breaks it.
 
 ## 3. Dispatch through task.md
 
@@ -62,7 +62,7 @@ Template:
   <what the User experiences and needs>
 
   Business:
-  <WHY it matters, your decisions, boundaries, limitations>
+  <WHY it matters, your decisions, what is out of scope, limitations>
 
   Goal:
   <the deliverable: an annotated file tree of the files and public members it adds or changes>
@@ -93,7 +93,7 @@ IF the Task fixes a bug:
 ### Dispatch one Subagent per independent track
 Tracks are independent when they share no file. Send independent tracks in one message, and sequence a dispatch only when it needs another's output. The system's Owner gets every symptom in it in its founding dispatch.
 
-IF a second Subagent is running on the surface you are about to correct:
+IF a second Subagent is running on the code you are about to correct:
 ### Stop it before sending the correction
 
 ## 4. Resume and recover
@@ -101,18 +101,18 @@ IF a second Subagent is running on the surface you are about to correct:
 ### Keep the backlog yourself, and hand an Owner work only when it is free
 Work that arrives while an Owner is busy goes into the Queue of its next task.md, never into a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
 
-### Message an Owner only at a task boundary, with the task.md path
-A boundary is the founding dispatch, the resume after the Owner returns, or a verification failure. The Queue carries everything for that Owner at once. An Owner with no report.md is still working. Resume it early only when a plan change invalidated its Goal, with `GOAL INVALIDATED` as the first Queue line.
+### Message an Owner only at the start or end of a Task, with the task.md path
+Those moments are the founding dispatch, the resume after the Owner returns, or a verification failure. The Queue carries everything for that Owner at once. An Owner with no report.md is still working. Resume it early only when a plan change invalidated its Goal, with `GOAL INVALIDATED` as the first Queue line.
 
 ### Read an Owner's reply as DONE or BLOCKED
 Anything else it sends is progress you did not ask for: answer nothing, and judge the work once it says DONE.
 
 ### Resume only to finish or correct the founding Task
-`cmod sessions send <id> <task.md path>` resumes a Subagent. A new finding, failure, or changed Goal founds a fresh Task. `cmod sessions read tasks` lists every Subagent this session dispatched.
+`cmod sessions send <id> <task.md path>` resumes a Subagent. A new finding, failure, or changed Goal founds a fresh Task. `cmod sessions read subagents` lists every Subagent this session dispatched.
 
 IF one Subagent has failed three fix attempts on one bug:
 ### Dispatch a debugger to capture the failing artifact
 
 ## 5. Prove the changeset with /prove before presenting it
 
-Run the end gate once every Task has landed: the full suite, the repository's checks, and every Critical Path the changeset reaches through the repository's verify Skill. Propose one Solution where the product vision could pick either, and name the other in one line.
+Run /prove's end gate once every Task has landed. Propose one Solution where the product vision could pick either, and name the other in one line.

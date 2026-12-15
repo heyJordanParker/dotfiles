@@ -11,7 +11,7 @@ description: Implement an approved change one Capability at a time, each test wr
 
 ## 3. Run that one test and watch it fail
 
-IF the test takes longer than 1 s:
+IF the test runs past the limit /optimize sets:
 ### Make it fast with /optimize before you write the code
 
 ### Read the failure against the test's own check

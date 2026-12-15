@@ -17,8 +17,8 @@ Template:
 ## 2. Challenge language against `Domain.md`
 
 IF a term conflicts with `Domain.md`:
-### Ask which meaning survives before writing
-Call out both meanings and ask the Architect which one survives.
+### Propose the meaning that survives before writing
+Call out both meanings, and propose the one the code supports.
 
 IF a term is vague or overloaded:
 ### Propose the precise project word

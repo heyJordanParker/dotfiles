@@ -9,7 +9,6 @@ user-invocable: false
 Software lives only while Users value it enough to pay for it. Work that starts from the code serves no one by accident. So every Proposal, Plan, and build starts from a concrete User and what they get, as Amazon's Working Backwards does.
 
 - Name a concrete User, such as "a coach who sells a course through Dent". "The user" names no one.
-- Answer who the customer is.
 - Answer what their Problem or opportunity is.
 - Answer what the most important benefit is.
 - Answer how you know what they need, with Evidence, never a guess.

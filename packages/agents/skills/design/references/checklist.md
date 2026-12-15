@@ -71,7 +71,6 @@ Run after all design work. Every item is yes or no.
 - [ ] Semantic HTML is used: button, not div; proper heading hierarchy.
 - [ ] All inputs have labels; `aria-label` exists when the visual label is missing.
 - [ ] APCA contrast passes: Lc 75 for body text, Lc 60 for other text, Lc 45 for large headings and interface elements.
-- [ ] All sizes are in `rem`.
 - [ ] Every `:hover` Rule is gated with `@media (hover: hover) and (pointer: fine)`.
 - [ ] Mobile inputs use at least `1rem` text, and browser zoom is never disabled.
 - [ ] Sticky and fixed elements never cover a focus ring, and they respect `env(safe-area-inset-*)`.

@@ -5,12 +5,11 @@ description: Write a repository its own verification Skill at `.claude/skills/ve
 
 # Create verification
 
-- Adapted from pstack's create-verification-skill and maintain-verification-skill (MIT License, Copyright 2026 Lauren Tan, Michael Denyer).
 - The generated Skill lives at `.claude/skills/verify/` in the target repository. In a monorepo it lives in the package the work touches.
 - A project Skill named `verify` replaces Claude Code's bundled `/verify`, which only the User can invoke, so every Prompt that names `/verify` calls the project one.
 - The generated Skill is read cold, mid-Task, by an Agent that has never seen the app.
 - The feature map is `.claude/skills/verify/features/`: a README index and one file per Capability.
-- Browsers are driven only through headless agent-browser, or `ardia browse` for sites that need the Architect's logins. A rulebook rule refuses every other browser driver.
+- Browsers are driven only through headless agent-browser, or `ardia browse` for sites that need the Architect's logins.
 - Past sessions are read only through `cmod sessions search` and `cmod sessions read`.
 
 IF the repository already has `.claude/skills/verify/` or another project Skill with launch, drive, and feature-map sections:
@@ -48,7 +47,7 @@ Write `.claude/skills/verify/SKILL.md` with `name: verify` and a `description` t
 - Helpers: every script the Skill ships is executable, and the Skill body shows its invocation.
 - Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it.
 
-### Hold the full test suite under 2 minutes, always
+### Hold the full test suite under the limit /optimize sets, always
 An Agent improves only as fast as its feedback loop, so a command over its budget is a defect. Name the root cause of its time and fix it there: delete a test that proves no Capability, and share a browser, model, or booted app across tests instead of starting one per test.
 Never: blaming the machine's load, skipping work to meet a budget, raising a budget to match today's time, or CI on every push for a product with no Users yet.
 

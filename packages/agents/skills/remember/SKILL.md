@@ -5,7 +5,7 @@ description: Turn a correction from the Architect into a change that stops every
 
 # Remember
 
-- It copies pstack's /correct: find whether a mistake repeats, fix it at the highest level that works, and prove the fix fails on the real mistake.
+- Find whether a mistake repeats, fix it at the highest level that works, and prove the fix fails on the real mistake.
 - An agent sees only the files it opened, copies the nearest example, and takes the shortest path. A change that only a careful agent obeys holds for nobody.
 
 ## 1. Find the mistake's history and the instructions behind it

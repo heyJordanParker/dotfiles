@@ -91,9 +91,9 @@ Template:
 
 ## 5. Update the issue
 
-Use `gh issue edit` when the body, title, labels, or state changes. Every edit gets a `gh issue comment` stating WHAT changed and WHY. Body rewrites go through step 3 before editing.
+Use `gh issue edit` when the body, title, labels, or state changes. Body rewrites go through step 3 before editing.
 
-### Add a change comment for every edit
+### Add a `gh issue comment` stating WHAT changed and WHY for every edit
 The comment makes the changed issue self-contained for the next Agent.
 
 Template:

@@ -1,7 +1,6 @@
 ---
 paths:
   - "**/docs/plans/*.md"
-  - "**/docs/shaping/*/V*-plan.md"
 ---
 
 A Plan turns Goals into Solutions an Agent can execute. It opens with a Frame written as a

@@ -34,14 +34,4 @@ Never cut validation at trust boundaries, security, error handling that prevents
 
 Find every caller, test, fixture, config, and export the change touches, and update each one. Fix a bug once, in the shared code. New non-trivial logic, such as a branch, a loop, a parser, money, or security, gets one small test that fails when it breaks.
 
-## 5. Review your diff in six groups
-
-Read the diff and the code it touches, then check each group in order:
-1. Bug: a wrong result, a crash, a missed edge case such as empty, zero, or time zones, or a caller the change breaks.
-2. Risk: injection, secrets, unchecked User input, swallowed errors, or writes in the wrong order.
-3. Scale: check-then-write races, lists that only grow, a query per item, or per-process state that must be shared.
-4. Missing test: risky new logic with no test that fails when it breaks.
-5. Speed: a large slowdown at the project's real load.
-6. Lean: dead code, a helper the repo already has, an abstraction with one implementation, or near-copies that must change together.
-
-Fix each finding that has a concrete failing case before you report the work done.
+## 5. Prove it with /prove

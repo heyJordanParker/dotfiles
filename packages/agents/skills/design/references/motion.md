@@ -5,9 +5,9 @@
 
 ## 1. Choose duration by interaction size
 
-### Keep ordinary user interface animation under 300ms
-Use 100-150ms for micro-interactions such as button press, icon swap, and hover; 150-250ms for tooltips, dropdowns, focus, and popovers; 200-300ms for modals, drawers, and large surfaces.
-Example: hover 200ms, active press 0-50ms, focus 150ms, modal open or close 300ms, page transition 200ms, toast appear 200ms, toast dismiss 150ms.
+### Time small interactions at 100-200ms and surfaces at 200-400ms
+Hover, press, focus, and icon swaps take 100-200ms. Opening, closing, and swapping tooltips, dropdowns, popovers, modals, drawers, and large surfaces take 200-400ms.
+Example: hover 150ms, press 100ms, focus 150ms, modal open or close 300ms, toast appear 200ms, toast dismiss 150ms.
 
 ### Scale duration with size and travel
 Small elements up to 20rem use base durations. Medium containers from 20rem to 30rem use 1.2 times base. Large surfaces at 30rem or more use 1.3 to 1.5 times base. Longer travel earns longer duration; a 4px nudge and a 400px slide should not share timing.
@@ -141,7 +141,7 @@ Example:
     from { transform: translateY(8px); filter: blur(5px); opacity: 0; }
   }
   .animate-enter {
-    animation: enter 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    animation: enter 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
     animation-delay: calc(var(--delay, 0ms) * var(--stagger, 0));
   }
   ```

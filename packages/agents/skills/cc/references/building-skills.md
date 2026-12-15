@@ -38,7 +38,7 @@ The Skill listing cuts a description at 1,536 characters, so the use case comes 
 
 ## 3. Add only the frontmatter keys the Skill needs
 
-<https://code.claude.com/docs/en/skills> holds the current keys. `disable-model-invocation: true` makes the Skill the Architect's alone and drops it from the listing. A Skill that edits code, runs a pipeline, or starts a server is the Architect's to fire, so it sets that key.
+<https://code.claude.com/docs/en/skills> holds the current keys. `disable-model-invocation: true` makes the Skill the Architect's alone and drops it from the listing.
 
 Three more keys change where and how the Skill runs:
 - `paths` lists globs, relative to the session's primary working directory. The Skill activates only when the Agent reads, edits, or writes a matching file.

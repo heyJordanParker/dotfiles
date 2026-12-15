@@ -5,20 +5,13 @@ description: Measure the blast radius of a risky change, and wait for the Archit
 
 # Critical Path
 
-- Mistakes here lose Users and revenue directly.
-- Everything in the repository and on this machine is yours to change, because git and a restart undo it. Only what leaves the repository waits for the Architect.
-
 ## 1. Measure the blast radius
 
-Search for every caller and importer of what you are changing. Read the nearest CLAUDE.md for the boundary it protects.
-
-### Treat a widely imported file as Critical Path
-A file that 20 or more files import requires this Skill before editing.
+Search for every caller and importer of what you are changing. Read the nearest CLAUDE.md for what it protects.
 
 ## 2. Leave every action outside the repository for the Architect's go-ahead
 
 ### Wait for the Architect before a push, a pull request, a deploy, a production or shared-infrastructure change, or a third-party upload
-Approval covers the action it named, in the Context it was given.
 
 ### Never bypass safety checks
 Never: `--no-verify` or `--no-gpg-sign` to get past a guard.

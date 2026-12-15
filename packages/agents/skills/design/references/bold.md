@@ -32,7 +32,7 @@ Use asymmetry, overlap, diagonal flow, grid-breaking elements, generous negative
 Never: predictable component patterns that make the page look interchangeable.
 
 ### Orchestrate motion and texture
-Prefer one orchestrated page load over scattered micro-interactions. Use staggered reveals, scroll-triggered moments, surprising hover states, gradient meshes, noise, geometric patterns, layered transparencies, dramatic shadows, custom cursors, or grain overlays only when they support the direction.
+Prefer one orchestrated page load over scattered micro-interactions. Use staggered reveals, surprising hover states, gradient meshes, noise, geometric patterns, layered transparencies, custom cursors, or grain overlays only when they support the direction.
 Never: cookie-cutter modern effects detached from the concept.
 
 ## 3. Match implementation effort to the aesthetic

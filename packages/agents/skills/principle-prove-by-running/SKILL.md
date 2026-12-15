@@ -8,9 +8,7 @@ user-invocable: false
 
 Nothing you built is done until you run it and see the result. Reading code proves nothing, and no Agent reviews code.
 
-- Run the test by name, then its file, then the full suite once at the end.
-- Run every Critical Path the change reaches through the repository's verify Skill, and look at every screenshot.
-- Report what you observed, with the command and its result.
+- Run the code the User runs, through the path the User takes, never a stand-in.
 - /prove runs the Process.
 
 Related: principle-zero-trust, principle-own-the-outcome.

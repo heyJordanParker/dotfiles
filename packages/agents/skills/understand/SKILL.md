@@ -12,7 +12,7 @@ description: Deep research of the systems behind a change. Name the systems, sho
 ## 1. Name the systems
 
 ### List each system before reading any implementation
-From the tree itself, meaning the folder layout and the entry points, list each system the task touches: its owner module, its one-sentence job, the modules it calls, and the modules that call it. A system you cannot describe this way is not yet safe to read deeply.
+From the tree itself, meaning the folder layout and the entry points, list each system the task touches: its owner Module, its one-sentence job, the Modules it calls, and the Modules that call it. A system you cannot describe this way is not yet safe to read deeply.
 Never: opening the file the task names and reading outward from it.
 
 ### Verify the task's premise
@@ -23,13 +23,13 @@ When code and documentation disagree, the code is authoritative. Architecture.md
 
 ## 2. Show the architecture
 
-For each named system, show its shape: the public surface, what depends on it, what it depends on, and where its boundary with each neighbor sits.
+For each named system, show its shape: its Public API, what depends on it, and what it depends on.
 
 ### Show each system as an annotated file tree
-One tree per system, drawn with /show-me: each file with a role note under nine words, contracts and boundaries named in the notes.
+One tree per system, drawn with /show-me: each file with a role note under nine words, each Public API named in the notes.
 
-### Name the contracts between systems
-For each pair of systems that touch, draw the contract with /show-me: an arrow labeled with the call, and the box that owns the data.
+### Name the calls between systems
+For each pair of systems that touch, draw the call with /show-me: an arrow labeled with the call, and the box that owns the data.
 
 ## 3. Read the history
 
@@ -56,7 +56,7 @@ Template:
 Order the design-changing commits into a timeline: date, commit id, the design decision it made, and the Problem that forced it. Record every rejected design by name. A design the history rejected must not return through the next change.
 
 ### 3.4 State each system's maturity
-From the timeline: how old the design is, how many times it was reshaped, and whether it has held since the last reshaping. A design that survived many reshapings constrains future changes more than a new design does; a design one commit old is open to a contract-change proposal. The implementing agent calibrates how freely it may propose changes from this.
+From the timeline: how old the design is, how many times it was reshaped, and whether it has held since the last reshaping. A design that survived many reshapings constrains future changes more than a new design does; a design one commit old is open to a Proposal that changes its Public API. The implementing agent calibrates how freely it may propose changes from this.
 
 ## 4. Trace the code
 
@@ -90,7 +90,7 @@ Template:
   What it does for the User and the business. No file names.
 
   ## The architecture
-  The annotated file trees, the contracts between systems, and the boundaries. What owns what.
+  The annotated file trees and the calls between systems. What owns what.
 
   ## How it came to be
   The decision timeline: date, commit, decision, forcing Problem. The rejected designs. Each system's maturity: age, reshapings survived, and what that licenses the implementing agent to touch.

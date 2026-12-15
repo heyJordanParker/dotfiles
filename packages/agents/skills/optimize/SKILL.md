@@ -11,10 +11,8 @@ Fast means Jakob Nielsen's response-time limits, for whoever waits:
 - 10 s for what runs once per iteration, such as the full suite, a build, CI, or a User's longest Process.
 
 ## 1. Measure the whole run the way its waiter sees it with /benchmark
-Take the median of 5 runs.
 
 ## 2. Name the limiter from the measurement
-Never: a limiter named from reading the code.
 
 ## 3. Fix the limiter in Brendan Gregg's order: don't do it, do it less, do it cheaper
 Change whatever the limiter lives in, the Architecture included, such as a file, a Public API, or a database shape.

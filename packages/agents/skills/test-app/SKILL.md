@@ -46,7 +46,3 @@ Template:
 - `wait` matches literal text.
 - `tuistory snapshot -s <run-name> --trim` prints the screen as text for a check that needs no image.
 - Claude Code launches as `claude`. Its banner, prompt box, and status line with each plugin's widgets render in the screenshot.
-
-## 3. Look at every screenshot
-
-Open each PNG and check that it shows the state your claim names. /prove judges the Evidence.

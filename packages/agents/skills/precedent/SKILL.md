@@ -5,7 +5,7 @@ description: Copy a whole system from one established, modern system Agents alre
 
 # Precedent
 
-- We build without creativity. An invented design is a guess that later Agents copy, and a design mixed from several systems has no whole to check against.
+- Copy one system whole with /principle-one-system-precedent.
 - A Precedent covers a system, such as a job queue, an auth flow, a plugin API, or a CLI. It never covers one feature, or one Problem inside a system.
 
 ## 1. Name the system the work belongs to

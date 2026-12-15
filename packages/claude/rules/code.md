@@ -33,9 +33,7 @@ migration, then delete the old path.
 Never: a shim for an old field or state, a re-export of a removed type, an
 unused variable renamed to `_x`, or a `// removed for X` comment.
 
-### Verify by running what changed and what it reaches with /principle-prove-by-running
-Run the migration, the code, the tests, and the User-facing Critical Path
-your change reaches. The baseline works until Evidence shows otherwise.
+### Verify by running what changed and what it reaches with /prove
 
 IF adding error handling, try/catch blocks, or recovery logic in development:
 ### Fail fast in development
@@ -44,8 +42,3 @@ Every error stops with a clear message. Never catch silently.
 IF adding error handling, try/catch blocks, or recovery logic in production:
 ### Log production errors and degrade only non-critical features
 Log everything in production. Non-critical features degrade gracefully.
-
-IF 20 or more files import the file you are changing, or the next action leaves the
-repository, such as a push, a deploy, or a production change:
-### Run /critical-path first
-Run /critical-path before editing or taking the action.

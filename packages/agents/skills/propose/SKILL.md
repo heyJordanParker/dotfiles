@@ -11,16 +11,16 @@ description: Write a Proposal the Architect can approve or correct, naming the f
 
 ## 1. Route every decision
 
-- Architecture: new or removed APIs, module boundaries, contracts, schema changes, files, packages, the names these carry, a convention replaced: copy the system's Precedent with /precedent, and find options with /discover only for what the Precedent leaves open. Decide it, and show it in the Proposal.
+- Architecture: new or removed APIs, Modules and their Public APIs, schema changes, files, packages, the names these carry, a convention replaced: copy the system's Precedent with /precedent, and find options with /discover only for what the Precedent leaves open. Decide it, and show it in the Proposal.
 - Convention: naming style, error handling, sync versus async, injection style: apply the repo's existing pattern.
 - Implementation: control flow, data structures, queries, error text. Decide it yourself and continue. Stop only when a wrong call would invalidate the work ahead.
 
 ## 2. Research until the Proposal is specific
 
-Check every claim with /principle-zero-trust. Use /understand to research the systems behind the change. Run what can be run here: the command, the API call, the page. Reuse an existing surface before creating one, name every noun the way the project names it, and stay inside every boundary the CLAUDE.md files and the Architect set. Each Solution names the Precedent it copies, found with /precedent.
+Check every claim with /principle-zero-trust. Use /understand to research the systems behind the change. Run what can be run here: the command, the API call, the page. Reuse an existing Public API before creating one, name every noun the way the project names it, and stay inside every limit the CLAUDE.md files and the Architect set. Each Solution names the Precedent it copies, found with /precedent.
 
-### List the Capabilities of every app the change touches before you choose a Solution
-Read the `Capabilities.md` of each Module the change reaches, and of its neighbors: each Module its `Module.md` depends on, and each Module whose `Module.md` depends on it. A Solution that rebuilds a listed Capability, or copies data a neighbor already holds, is wrong.
+### List the Capabilities of every Module the change reaches and of its neighbors, as /precedent's step 1 does, before you choose a Solution
+A Solution that rebuilds a listed Capability, or copies data a neighbor already holds, is wrong.
 
 ## 3. Order the Problems with /principle-work-backwards
 

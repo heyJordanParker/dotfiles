@@ -8,7 +8,6 @@ description: Design UI components, page styling, CSS Architecture, and interacti
 - Good design is as little design as possible: fewer colors, fewer words, less clutter.
 - Minimal mode is the default for admin surfaces, utilities, dashboards, and dense product work. Bold mode is for landing and marketing surfaces that must be distinctive and memorable.
 - Every visual choice serves the User. A default that appears whatever the subject is not a choice.
-- /impeccable:impeccable runs critiques, audits, and polish passes. Where its defaults differ from this Skill, this Skill wins.
 
 ## 1. Plan the surface before code
 

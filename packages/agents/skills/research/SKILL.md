@@ -12,9 +12,9 @@ description: Research current library, API, framework, service, and vendor behav
 
 State the external system, the claim being tested, the version or date the answer depends on, and the local codebase detail that matters.
 
-### Keep in-repo trace scoped to the local anchor
-Use `trace` only to learn how the current codebase uses the external system: installed version, enabled option, import path, call site, or runtime constraint.
-Never: use `trace` as the source for the external library's current behavior.
+### Read the codebase only for the local anchor
+Read it to learn how the codebase uses the external system: installed version, enabled option, import path, call site, or runtime constraint.
+Never: the codebase as the source for the external library's current behavior.
 
 ## 2. Use the source-of-truth ladder
 
@@ -36,7 +36,7 @@ Read the upstream source through /references before trusting search results abou
 Template:
   ```bash
   git -C <reference> fetch --unshallow --tags
-  trace -C <reference> history --commit HEAD
+  git -C <reference> log -1
   git -C <reference> tag --sort=-creatordate
   ```
 
@@ -76,7 +76,7 @@ Template:
   Answer: <direct answer>
 
   Grounding:
-  - <claim> — <repo/tag/commit/date or dated official doc>
+  - <claim>: <repo/tag/commit/date or dated official doc>
 
   Contradictions:
   - <source A says X; source B says Y; which one is closer to ground truth>
@@ -90,11 +90,3 @@ Template:
   Recommendation:
   - <the option you would pick and why, with your confidence>
   ```
-
-## 7. Verify before final answer
-
-### Check that no current claim rests on search alone
-Before answering, confirm every current claim traces to a repo commit, tag, release, or dated official doc, or is labeled unverified.
-
-### Check that the source ladder was respected
-Confirm the answer did not treat web search, blogs, AI summaries, or community posts as ground truth for current behavior.

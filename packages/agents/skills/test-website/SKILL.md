@@ -6,7 +6,7 @@ description: Run a website and screenshot it through headless agent-browser, wit
 # Test website
 
 - The Architect works on this screen while Agents test, so a browser window that appears or takes focus interrupts the Architect.
-- The agent-browser Skill holds every agent-browser command. This Skill holds the run around it.
+- `agent-browser skills get core` prints every agent-browser command. This Skill holds the run around it.
 - A Mac app or a terminal program goes through /test-app.
 
 ## 1. Start the site on a port this run owns
@@ -42,8 +42,3 @@ Template:
   kill "$server"
   lsof -nP -iTCP:"$port" -sTCP:LISTEN || echo "port $port free"
 A port still listening is a leftover. Find the child process that holds it, and stop it.
-Never: `pkill` or `killall` by name, which stops other Agents' servers.
-
-## 4. Look at every screenshot
-
-Open each PNG and check that it shows the state your claim names. /prove judges the Evidence.
