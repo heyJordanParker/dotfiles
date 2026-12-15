@@ -15,6 +15,7 @@ Requires [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
 
 Invoked as `/talents:<name>`:
 
+- **board**: track a piece of work as one thread in its project's Board channel, from triage to release
 - **build**: build mode, where the agent does every edit and run itself, with no subagents
 - **capabilities**: write a Module's Capabilities.md, what the Module lets its Users do, one per line
 - **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and CLAUDE.md
@@ -26,7 +27,6 @@ Invoked as `/talents:<name>`:
 - **design**: UI components, styling, CSS architecture, and interaction decisions
 - **discover**: find every option that solves a problem before proposing one
 - **domain-design**: build a project's Domain.md and record its Decisions
-- **gh-issue**: create GitHub issues that carry the problem, the WHY, and the systems it crosses
 - **handoff**: compact the conversation into a handoff document for another agent
 - **modeling**: turn a shaped change into a database schema, UX flows, and architecture
 - **module**: write a Module's Module.md, its Public API and the Modules it depends on

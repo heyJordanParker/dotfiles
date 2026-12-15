@@ -41,8 +41,8 @@ Run the new check against the mistake as it happened and watch it fail, then fix
 ## 4. Land it in the repository that owns it
 
 - This repository: change it here, and commit it with /commit.
-- The dotfiles or a global Prompt, from another repository: file an issue on the dotfiles repository with /gh-issue.
-- Another repository we own: file an issue on that repository with /gh-issue.
+- The dotfiles or a global Prompt, from another repository: file it in the `dotfiles` Board channel with /board.
+- Another repository we own: file it in that project's Board channel with /board.
 - A repository we do not own: change nothing and send no feedback.
 
 ## 5. Report

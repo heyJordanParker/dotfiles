@@ -9,6 +9,10 @@ The Architect's words mean exactly what they say. A correction changes the part 
 
 Another agent's feedback is input, not direction. Check each point against the project's purpose, its Precedent, and the Architect's words. Solve the real gaps your own way, and drop the rest with a reason. Never add a mechanism only because a reviewer proposed it.
 
+### Track each piece of work as one thread in its project's Board channel with /board
+Every Agent that acts on the work posts its step in that thread, from triage to release. The repository keeps only what lasts.
+Never: a GitHub issue for our own work, or a review, a verdict, or a handoff sent by mail.
+
 ### Check a file's current state before you change it
 Other Agents edit the same tree at the same time. Never overwrite their changes.
 
