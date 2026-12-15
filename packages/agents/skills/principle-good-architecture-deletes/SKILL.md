@@ -16,4 +16,4 @@ The simplest shape that fully does the job wins. Good Architecture deletes the m
 - Add a file, a class, or an abstraction only when it deletes more code than it adds.
 - Tactical code is fast to restore from git. If deleted code never needs restoring, not enough was deleted.
 
-Related: principle-one-way, principle-code-sets-the-pattern, pstack:principle-laziness-protocol, pstack:principle-subtract-before-you-add, pstack:principle-minimize-reader-load, pstack:principle-migrate-callers-then-delete-legacy-apis.
+Related: principle-one-way, principle-code-sets-the-pattern.
