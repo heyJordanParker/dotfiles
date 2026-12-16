@@ -286,8 +286,8 @@
     "agent-browser@agent-browser": true,
     "mattpocock-skills@claude-plugins-official": true,
     "pstack@pstack-claude": true,
-    "modes@modes": true,
-    "cmod@modes": true,
+    "roles@roles": true,
+    "cmod@roles": true,
     "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
@@ -339,10 +339,10 @@
       },
       "autoUpdate": true
     },
-    "modes": {
+    "roles": {
       "source": {
         "source": "github",
-        "repo": "heyJordanParker/claude-modes"
+        "repo": "heyJordanParker/claude-roles"
       },
       "autoUpdate": true
     },

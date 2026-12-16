@@ -11,7 +11,7 @@
         "meta+0": "command:cmod--sidebar",
         "meta+m": "command:cmod--settings",
         "meta+h": "command:cmod--history",
-        "shift+tab": "command:modes--cycle",
+        "shift+tab": "command:roles--cycle",
         "shift+up": null,
         "shift+down": null,
         "ctrl+x ctrl+=": null,
