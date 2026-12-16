@@ -39,7 +39,7 @@ Never: a step the Agent takes unprompted, such as "read the file first", "run th
 
 - A Principle holds strategy: what to weigh, and when. Its tactics go in the Process Skill that owns them, and the Principle names that Skill.
 - A Prompt in another repository belongs to that project's owner session: send it the finding.
-- An Agent's INSTRUCTIONS.md holds one Frame and its Principles. A Process is a Skill, and Rules live in a rules file loaded by glob.
+- An Agent's instructions hold one Frame and its Principles. A Process is a Skill, and Rules live in a rules file loaded by glob.
 - The frontmatter description is the only trigger. It says what the Prompt does and when to use it, with no path and no Process, and the body has no trigger section.
 - A Skill is one Process, and each step carries only the blocks that correct it.
 - A Principle every Agent shares is a `principle-<name>` Skill, indexed in the global CLAUDE.md. Extend an existing one first.
@@ -75,7 +75,7 @@ The failure picks the form:
 ## References
 
 - A Skill that must load, trigger, and run its steps the way you wrote them: `SKILL.md` files → building-skills.md
-- An Agent that must run with the right Frame, tools, model, and Context: `agents/<agent>/` folders → writing-agents.md
+- An Agent that must run with the right Frame, tools, model, and Context: its frontmatter and instructions → writing-agents.md
 - A Rule that must hold at an event, whatever the Agent decides: Hook modules → automating-with-hooks.md
 - A folder whose Agents must get its WHY and Facts: `CLAUDE.md` files → claude-md.md
 - Another repository that must get this setup: the plugin manifest and marketplace → plugins-marketplace.md
