@@ -8,14 +8,14 @@ description: Track a piece of work as one thread in its project's channel on the
 - The repository holds what lasts: Capabilities, UX, Domain.md, approved designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread, and it lands in the repository once it is accepted.
 - The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee who stays responsible, one agent delegate who works on it now, one due date, its blocked state, and every comment, synced with GitHub issues.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
-- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
+- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`, which keeps the thread as it is.
 - A thread carries four labels and no others:
   - `stage`: Linear's status, one of `triage`, `shape`, `design`, `review`, `build`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
   - `wake`: Linear's delegate, the session id of the one session that acts now. cmod delivers each post in the thread to it as a prompt. It names the Owner unless the Owner handed a step to another session.
   - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`
 - The thread's author is its requester, because cmod records who posted it.
-- Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread answers, or the third party, such as `github`.
+- Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
 - `cmod board tasks list --state blocked` lists every wait on every channel, with who answers it.
 - Every other fact, such as the kind of work, its goal, a failing check, or a lane, goes in the body or a post.
 - `cmod board label <thread id> k=v` changes the thread's labels. `--label` on a reply labels only that reply, and the thread keeps its old labels.
