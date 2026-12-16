@@ -19,7 +19,7 @@ Read the repository's CLAUDE.md, its Critical Paths, and its verify Skill. Find 
 
 IF the repository has no `.claude/skills/verify/`:
 ### Write one with /create-verification first
-The build stage runs it, so the loop cannot prove anything without it.
+The verify stage runs it, so the loop cannot prove anything without it.
 
 ## 2. Write the stages into loop.md
 
@@ -28,16 +28,17 @@ An Agent can skip loading a Skill, and a tick it runs from memory runs the wrong
 
 Each item holds one /board stage, and each stage ends in one named outcome posted in its thread:
 
-1. **triage.** The item is filed in the project's channel with /board, as the problem the User sees, with its source. Its own Subagent reproduces the problem and ends it in one outcome:
-   - `brief`: the root cause, the Solution, the files, and the acceptance check. The item moves to design.
-   - `wontfix`, or no source: the reason. The thread is canceled.
+1. **triage.** The item is filed in the project's channel with /board, as the problem the User sees, with its source, and triaged with /plan-work. Its own Subagent reproduces the problem and ends it in one outcome:
+   - `brief`: the root cause, the Solution, the files, and the acceptance check. The item moves to backlog, and to todo when the Orchestrator pulls it.
+   - `wontfix`, no source, or a duplicate: the reason. The thread is canceled.
    - `needs-info`: the one question, as the thread's blocked state with kind `jordan`.
    - `proposal`: a Capability or UX change, as the thread's blocked state with kind `jordan`, asking for the Architect's approval.
-2. **design.** The brief is committed as `docs/designs/<YYYYMMDD>-<item>.md`. The item moves to build when its lane's worker is free.
-3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one. The verify Skill runs each item's Critical Path and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run stays in build with the run.
-4. **release.** The Orchestrator runs the repository's ship command under /critical-path, and completes the thread with the commit and its Evidence.
-5. **Sweep**, inside build. A change that reaches existing data at scale, such as a re-tag, a recapture, a backfill, a data migration, or a list publish, runs on a sample of at most 20 items first. The Architect spot-checks that sample through its links, and the rest runs only after he answers.
-6. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding is filed at triage.
+2. **design.** The brief is committed as `docs/designs/<YYYYMMDD>-<item>.md`, and goes to Jarvis at `review` as /plan-work says. The Orchestrator moves a lane's next brief to todo only while that lane's `review` slot is free.
+3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one.
+4. **verify.** The Orchestrator runs the verify Skill on each item's Critical Path and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to build with the run.
+5. **release.** The Orchestrator runs the repository's ship command under /critical-path, and completes the thread with the commit and its Evidence.
+6. **Sweep**, inside build. A change that reaches existing data at scale, such as a re-tag, a recapture, a backfill, a data migration, or a list publish, runs on a sample of at most 20 items first. The Architect spot-checks that sample through its links, and the rest runs only after he answers.
+7. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding is filed at triage.
 
 ### Gate every sweep on the Architect's spot check
 The Orchestrator misjudges what good output looks like, and a sweep can spend a day and a budget before anyone sees one result. Write a `sweep` Skill that runs the sample, reads it, and hands the Architect its links. Write a rulebook rule with /rulebook:write-rule that asks the Architect before a command that sweeps without the sample.
@@ -63,7 +64,7 @@ Template:
 ### Hand out work only when a worker is free
 - Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
 - Each worker owns a lane of paths, listed under `## Lanes` in loop.md, and triage routes each brief to the lane that owns its paths.
-- New items wait at design until their lane is idle. The tick hands a worker its batch by setting `wake` on each thread to it with /board.
+- An accepted brief stays at `review` with `wake` on the Orchestrator until its lane's `build` slot is free, as /plan-work says. Each lane holds one brief in `review` and one batch in `build`. The tick hands a worker its batch by setting `wake` on each thread to it with /board.
 - A worker gets its brief and nothing else, and posts only `DONE` or `BLOCKED` in the thread, with `wake` set back to the Orchestrator, as /orchestrate's task.md Process says. The Architect's messages reach the Orchestrator alone, and it files each one at triage.
 
 ### Write tick.py to print a short status report within 50 seconds
@@ -71,7 +72,7 @@ It reads `cmod board tasks list <channel> --json`, `cmod sessions read state <id
 Template:
   LANES:
     <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min
-  STAGES: triage <n>  design <n>  build <n>  release <n>
+  STAGES: triage <n>  backlog <n>  todo <n>  design <n>  review <n>  build <n>  verify <n>  release <n>
   RED: <each failing CI run or verify run, with its item>
   ACT FIRST: <each idle or stalled lane, each red run, each lane two owners hold>
 

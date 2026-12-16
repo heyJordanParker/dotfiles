@@ -1,0 +1,10 @@
+description: Label a Board thread with cmod board label, never a reply.
+message: cmod board reply --label labels only the reply, so the thread keeps its old stage. Run cmod board label <thread id> k=v, then reply.
+files: ['@command']
+command: ['cmod board reply --label']
+valid:
+  - cmod board label abc-1 stage=build
+  - cmod board reply abc-1 "Design accepted."
+invalid:
+  - cmod board reply abc-1 "Accepted." --label stage=build
+  - cmod board reply --label stage=review abc-1 "Ready."

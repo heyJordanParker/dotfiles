@@ -1,0 +1,48 @@
+---
+name: plan-work
+description: Take on work the way Linear's issue workflow does. File new work to its Owner's triage without interrupting anyone, triage and order it into the backlog, pull it into todo only when you have room, design it, and hand the design to Jarvis for review. Use when new work reaches you from anyone, in chat or on the Board, when a thread of yours moves to todo, and when a thread you own is released or goes to review.
+---
+
+# Plan Work
+
+- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and `release` is completed.
+- Triage and backlog threads carry no `wake` and no `due`, so they wake nobody. Moving a thread to `todo` sets both, which wakes its Owner. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting.
+- Each builder holds at most one thread in `build` or `verify` and one in `review`. A builder is the Owner when it works alone, or each worker lane of a loop.
+- The backlog is ordered oldest first, as `cmod board tasks list` returns it. The project manager owns the flow and reorders it.
+- Jarvis triages every design before build with its /triage: Decline, Duplicate, Review, or Accept. Only a design that adds, changes, or removes a Capability, changes another project's Public API or stored data, or spends money gets a full review. Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`.
+- A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
+
+## 1. File new work at triage, and keep working
+
+IF new work reaches you while you work, from the Architect in chat, another agent, or a check you ran:
+### File it at triage in its Owner's channel with /board, and answer with the thread id
+Never: switch to the new work mid-thread, keep a request only in your Context, or set `wake` or `due` on it.
+
+## 2. Pull when a thread of yours moves to todo, is released, or goes to review
+
+### Triage every thread at triage first
+`cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` lists every ask another project addressed to you. Each ends in one outcome, posted in its thread:
+- No source: `cmod board tasks cancel <id> "no source"`. Work starts only from the Architect's request or a Capability Users had and lost.
+- A duplicate: post what it adds in the thread it duplicates, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
+- An ask from another project that you take: file your own thread for it at triage in your channel, and post that thread's id in the ask.
+- Accepted: `cmod board label <id> stage=backlog`.
+Never: work an Agent found worth doing, a redesign nobody asked for, or a source written as a paraphrase.
+
+### Cancel each backlog thread whose source no longer holds
+
+### Take the next thread when you have room
+With a `todo` thread of yours, take it. With none, and a free `review` slot, move your oldest backlog thread with `cmod board label <id> stage=todo wake=$CLAUDE_CODE_SESSION_ID due=<when it ships>`.
+
+## 3. Design it, and hand the design to Jarvis
+
+Label it `stage=design`. Post the design in the thread: the Solution, the Capabilities and UX it changes, and the command and result that verify it.
+
+### Hand it over with `stage=review wake=<jarvis's session id>`, then post "Design ready for review."
+
+### Act on Jarvis's verdict when it wakes you
+- Decline or Duplicate: cancel the thread with Jarvis's reason.
+- Accept, or Review ending accepted: set `wake` back to yourself. It stays at `review`, accepted, until your `build` slot is free, then moves to `stage=build` under /board.
+- Not accepted: `stage=design`, revise it, and hand it back.
+
+IF the verdict says the design goes to the Architect, because it changes a Capability or the UX beyond his words, or spends money:
+### Block it on him with the question per /board, and build only after his yes
