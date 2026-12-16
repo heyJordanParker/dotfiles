@@ -37,16 +37,26 @@ Never: the change to make in place of the Problem, a line number, a pasted code 
 Template:
   <the Problem in the User's words>
 
+  Source: <the Architect's exact message, quoted and tagged as his, or the Capability Users lost and the thread or run that shows it>
   Problem: <what the system does today, who it hurts, what it costs>
   Why: <the intent, in the Architect's words>
   Systems: <each system by its durable name, and how they interact today>
   Constraints: <what must keep working, and each rejected option with its reason>
   Done when: <each outcome that is true for the User once the work ships>
 
+### Cancel work with no source at triage
+Work starts only from a request of the Architect's or from a Capability Users had and lost. Work with neither is cancelled before shaping, with `cmod board tasks cancel <thread id> "no source"`.
+Never: work an Agent found worth doing, a redesign nobody asked for, or a source written as a paraphrase.
+
 ## 3. Post every message about the work in its thread
 
 The triage call, a dispatch, the shaping, the design draft, a report, each review verdict, the Evidence, and the release each go in as `cmod board reply <thread id> --file <file>`. Each post wakes the Owner, so nothing about the work needs mail.
 Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the answer is in thread X" sent with `cmod sessions send` or SendMessage.
+
+### Quote the Architect's exact words wherever a post relays them, tagged as his
+Template:
+  > <his words, unchanged>
+  > <cite>Jordan, <MM-DD></cite>
 
 ### Move the stage on the thread, then post what moved it
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted. Done is three green full runs."`
@@ -62,7 +72,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask that project's Orchestrator in the thread where the work came up, and block your thread on its answer
-That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. Set `wake` on your thread to it, post what you need, then `cmod board tasks block <your thread id> "<what you need from it>" --kind <its channel>`. The two of you discuss it in your thread. If it takes the work, it files and triages the work in its own channel and posts that thread's id in yours. When the work ships, it sets `wake` on your thread back to you and posts the release there, and you unblock your thread.
+That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. Set `wake` on your thread to it, post what you need and its source, then `cmod board tasks block <your thread id> "<what you need from it>" --kind <its channel>`. The two of you discuss it in your thread. If it takes the work, it files and triages the work in its own channel and posts that thread's id in yours. When the work ships, it sets `wake` on your thread back to you and posts the release there, and you unblock your thread.
 Never: a thread filed in another project's channel, a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF the work waits on the Architect:
