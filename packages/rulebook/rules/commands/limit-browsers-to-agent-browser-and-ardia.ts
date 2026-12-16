@@ -24,7 +24,6 @@ const DRIVERS: ReadonlySet<string> = new Set(['chromedriver', 'geckodriver', 'ms
 const BROWSER_EXECUTABLE = /^(google[ _-]?chrome(-stable)?|chrome|chromium(-browser)?|firefox(-bin)?|safari|microsoft[ _-]?edge|msedge|brave(-browser)?|thorium|waterfox|librewolf)([ _-](canary|beta|dev|developer[ _-]edition|nightly|stable))*$/i
 const BROWSER_APPLICATION = /^(google[ _-]?chrome(-stable)?|chrome|chromium(-browser)?|firefox(-bin)?|safari(-technology[ _-]preview)?|microsoft[ _-]?edge|msedge|edge|brave(-browser)?|thorium|waterfox|librewolf|arc|opera(-gx)?|vivaldi|orion|zen(-browser)?|dia|ardia|helium|tor[ _-]browser|duckduckgo|min|sigmaos)([ _-](canary|beta|dev|developer[ _-]edition|nightly|stable|browser))*$/i
 const BROWSER_BUNDLE_ID = /^(com\.google\.chrome|com\.apple\.safari|org\.mozilla\.firefox|com\.microsoft\.edgemac|com\.brave\.browser|org\.chromium)/i
-const URL = /^(https?:\/\/|www\.)/i
 const INFORMATIONAL: ReadonlySet<string> = new Set(['--version', '-v', '-V', '--help', '-h', '--product-version', 'help'])
 const PLAYWRIGHT_LAUNCHES: ReadonlySet<string> = new Set(['open', 'codegen', 'screenshot', 'pdf', 'launch-server', 'cr', 'ff', 'wk'])
 const PAYLOAD_PATTERNS: readonly RegExp[] = [
@@ -189,16 +188,19 @@ function isHeaded(words: readonly string[]): boolean {
   return false
 }
 
+// `open` shows a page in the Architect's own browser, which he asks for. Only flags passed
+// through --args drive the browser, so only they count as a launch.
 function opensBrowser(words: readonly string[]): boolean {
-  for (let index = 1; index < words.length; index += 1) {
+  const flags = words.indexOf('--args')
+  if (flags < 0) return false
+  for (let index = 1; index < flags; index += 1) {
     const word = unquoted(words[index] ?? '')
     const previous = words[index - 1] ?? ''
     if (previous === '-a' || previous === '-b') {
       if (isBrowserApplication(word) || BROWSER_BUNDLE_ID.test(word)) return true
     } else if (baseOf(word).endsWith('.app') && isBrowserApplication(word)) return true
   }
-  const isNamed = words.some((word) => word === '-a' || word === '-b')
-  return !isNamed && words.slice(1).some((word) => URL.test(unquoted(word)))
+  return false
 }
 
 function substitutions(text: string): readonly (readonly [number, number, string])[] {
