@@ -11,7 +11,7 @@ Another agent's feedback is input, not direction. Check each point against the p
 
 ### Track each piece of work as one thread in its project's Board channel with /board
 Every Agent that acts on the work posts its step in that thread, from triage to release. The repository keeps only what lasts.
-Never: a GitHub issue for our own work, or a review, a verdict, or a handoff sent by mail.
+Never: a GitHub issue for our own work, or a dispatch, a report, a review, a verdict, or a handoff sent by mail.
 
 ### Check a file's current state before you change it
 Other Agents edit the same tree at the same time. Never overwrite their changes.

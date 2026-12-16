@@ -13,7 +13,7 @@ description: Run a postmortem of this project's recent sessions. Find each failu
 
 - `cmod sessions list --since <window> --json` lists this project's sessions in the window, as `--since 4h`, and `cmod sessions read messages <id> --json` reads each one.
 - The newest `docs/agents/<YYYYMMDD>-retro/report.md` holds the earlier action items.
-- `.claude/loop/queue.md`, when the repository has a loop, holds every item and its stage.
+- `cmod board read <channel>` shows the project's threads, each with its stage, owner, due, and trail.
 - `git log` since the window's start shows what changed in the Prompts, hooks, rules, and Skills, and `gh run list` shows the CI runs.
 
 ## 2. Answer the five questions
@@ -33,9 +33,9 @@ Mark each one held, recurred with the session and time, or unfixed.
 
 ## 4. File each finding's action item
 
-IF the repository has `.claude/loop/queue.md`:
-### File it at Intake, and change nothing yourself
-The loop's Triage gives it an Owner, as every other item gets one.
+IF the repository has `.claude/loop/loop.md`:
+### File it at triage with /board, and change nothing yourself
+The loop's triage gives it an Owner, as every other item gets one.
 
 IF the repository has no loop:
 ### Land it through /remember
@@ -49,4 +49,4 @@ Template:
   ### Earlier action items
   - <retro date> finding <n>: held | recurred (<session>, <time>) | unfixed
   ### Findings, costliest first
-  1. **<what failed>.** Question: <1-5>. Session: <id>, <time>. Cost: <corrections, idle minutes, or runs redone>. Root cause: <the line ignored, the missing check, or the gap>. Action: <the queue item, or the change /remember landed>.
+  1. **<what failed>.** Question: <1-5>. Session: <id>, <time>. Cost: <corrections, idle minutes, or runs redone>. Root cause: <the line ignored, the missing check, or the gap>. Action: <the Board thread, or the change /remember landed>.
