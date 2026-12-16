@@ -79,7 +79,7 @@ Template:
   1. Read every file marked * in the Architecture block
   2. Implement against the Goal, one file at a time
   3. Use /prove before you report done, writing report.md beside task.md
-  4. Post once in Board thread <thread id>, when you finish or are blocked: `DONE <report.md path>` or `BLOCKED <the one thing you need>`, and hand the thread back to <the Orchestrator's session id> with /board
+  4. Post once in Board thread <thread id>, when you finish or are blocked: `DONE <report.md path>` or `BLOCKED <the one thing you need>`, and set its `wake` back to <the Orchestrator's session id> with /board
 
   Queue:
 

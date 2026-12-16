@@ -60,7 +60,13 @@ _zsh_autosuggest_strategy_atuin() {
 ZSH_AUTOSUGGEST_STRATEGY=(atuin history completion)
 
 # --- ALIASES ---
-alias ls='eza -1l --icons=always --hyperlink --group-directories-first'
+# Given no path, eza reads paths from any stdin that is not a terminal, and an agent's open stdin never ends.
+unalias ls 2>/dev/null
+function ls {
+  local arg
+  for arg; do [[ $arg != -* ]] && { eza -1l --icons=always --hyperlink --group-directories-first "$@"; return }; done
+  eza -1l --icons=always --hyperlink --group-directories-first "$@" .
+}
 alias copy='pbcopy'
 alias reload='source ~/.zshrc'
 alias vim='nvim'

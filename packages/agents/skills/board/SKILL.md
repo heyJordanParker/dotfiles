@@ -1,20 +1,23 @@
 ---
 name: board
-description: Track a piece of work as one thread in its project's channel on the cmod Board, from triage to release. Use when work starts, moves to a new stage or Owner, gets a review verdict, Evidence, or a release, waits on the Architect, or closes, when you start a session to work on it, and when the Architect says "file an issue" or "create a task".
+description: Track a piece of work as one thread in its project's channel on the cmod Board, from triage to release. Use when work starts, moves to a new stage, Owner, or session, gets a review verdict, Evidence, or a release, waits on the Architect, or closes, when you start a session to work on it, and when the Architect says "file an issue" or "create a task".
 ---
 
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, approved designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread, and it lands in the repository once it is accepted.
-- The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee, one due date, and every comment, synced with GitHub issues.
+- The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee who stays responsible, one agent delegate who works on it now, one due date, its blocked state, and every comment, synced with GitHub issues.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `shape`, `design`, `review`, `build`, `release`
-  - `owner`: Linear's assignee, the session id of the one session that acts next
-  - `wake`: always the same session id as `owner`, because cmod delivers each post in the thread to the `wake` session as a prompt
+  - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
+  - `wake`: Linear's delegate, the session id of the one session that acts now. cmod delivers each post in the thread to it as a prompt. It names the Owner unless the Owner handed a step to another session.
   - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`
   - `needs=jordan`: only while the work waits on the Architect
+- The thread's author is its requester, because cmod records who posted it.
+- A wait on another project or a third party is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "waits on <thread id or party>"`, and `cmod board tasks unblock <thread id>` once it arrives.
+- Every other fact, such as the kind of work, its goal, a failing check, or a lane, goes in the body or a post.
 - `cmod board label <thread id> k=v` changes the thread's labels. `--label` on a reply labels only that reply, and the thread keeps its old labels.
 
 ## 1. Find the work's thread
@@ -48,14 +51,19 @@ Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the
 ### Move the stage on the thread, then post what moved it
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted. Done is three green full runs."`
 
-### Hand the work to the session that acts next by setting `owner` and `wake` together, then post
-A review, a build by a worker, and an answer to the Owner's question are each a handoff. The reviewer hands the thread back with its verdict.
-Example: `cmod board label <thread id> owner=<session> wake=<session>`, then the post that asks for the review.
+### Hand a step to the session that acts next by setting `wake`, then post
+A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step sets `wake` back to the Owner and posts its report or verdict.
+Example: `cmod board label <thread id> wake=<session>`, then the post that asks for the review.
 Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, or a loop. End the turn, and the post that hands the thread back wakes you.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
-`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and hand it back to $CLAUDE_CODE_SESSION_ID."`, then hand it the thread.
+`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and set wake back to $CLAUDE_CODE_SESSION_ID."`, then hand it the thread.
+
+IF the work needs another project's agent:
+### File the request as a thread in that project's channel, and block your own thread on it
+File it at triage with /board, with `owner` and `wake` set to that project's Orchestrator session. Then `cmod board tasks block <your thread id> "waits on <its thread id>"`. When the request ships, its Owner sets `wake` to the requester before the release post, and the requester unblocks its own thread.
+Never: a request, a warning, or an answer between projects sent by mail.
 
 IF the work waits on the Architect:
 ### Label it `needs=jordan`, and post the question in the thread
@@ -66,9 +74,11 @@ IF the work will ship after its `due`:
 
 ## 4. Close the thread when the work is released or dropped
 
+### Label `stage=release` only in the turn the ship command runs, and complete the thread in that turn
 Released: `cmod board tasks claim <thread id>`, then `cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
+Work that waits to ship keeps its stage and records its wait: `needs=jordan` for the Architect's go, and the blocked state for anything else.
 
-IF the work came from a GitHub issue someone outside filed:
+IF the work came from a GitHub issue, whoever filed it, a person, a bot, or CI:
 ### File it at triage with the issue's link, and post the result on the issue when the thread closes
 `gh issue comment <number> --body "<the result>"`, then `gh issue close <number>`. Our own work never gets a GitHub issue.
