@@ -9,14 +9,14 @@ description: Track a piece of work as one thread in its project's channel on the
 - The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee who stays responsible, one agent delegate who works on it now, one due date, its blocked state, and every comment, synced with GitHub issues.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
-- A thread carries five labels and no others:
+- A thread carries four labels and no others:
   - `stage`: Linear's status, one of `triage`, `shape`, `design`, `review`, `build`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
   - `wake`: Linear's delegate, the session id of the one session that acts now. cmod delivers each post in the thread to it as a prompt. It names the Owner unless the Owner handed a step to another session.
   - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`
-  - `needs=jordan`: only while the work waits on the Architect
 - The thread's author is its requester, because cmod records who posted it.
-- A wait on another project or a third party is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "waits on <thread id or party>"`, and `cmod board tasks unblock <thread id>` once it arrives.
+- Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread answers, or the third party, such as `github`.
+- `cmod board tasks list --state blocked` lists every wait on every channel, with who answers it.
 - Every other fact, such as the kind of work, its goal, a failing check, or a lane, goes in the body or a post.
 - `cmod board label <thread id> k=v` changes the thread's labels. `--label` on a reply labels only that reply, and the thread keeps its old labels.
 
@@ -62,12 +62,12 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### File the request as a thread in that project's channel, and block your own thread on it
-File it at triage with /board, with `owner` and `wake` set to that project's Orchestrator session. Then `cmod board tasks block <your thread id> "waits on <its thread id>"`. When the request ships, its Owner sets `wake` to the requester before the release post, and the requester unblocks its own thread.
+That project's Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. File the request at triage with /board, with `owner` and `wake` set to that Orchestrator. Then `cmod board tasks block <your thread id> "waits on <its thread id>" --kind <its channel>`. When the request ships, its Owner sets `wake` to the requester before the release post, and the requester unblocks its own thread.
 Never: a request, a warning, or an answer between projects sent by mail.
 
 IF the work waits on the Architect:
-### Label it `needs=jordan`, and post the question in the thread
-Ask it so the Architect answers from the question alone. His answer wakes the Owner. Remove the label with `cmod board label <thread id> --unset needs` once it arrives.
+### Block it on him, and post the question in the thread
+`cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer wakes the Owner, who unblocks the thread.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
@@ -77,7 +77,7 @@ IF the work will ship after its `due`:
 ### Label `stage=release` only in the turn the ship command runs, and complete the thread in that turn
 Released: `cmod board tasks claim <thread id>`, then `cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
-Work that waits to ship keeps its stage and records its wait: `needs=jordan` for the Architect's go, and the blocked state for anything else.
+Work that waits to ship keeps its stage and its blocked state.
 
 IF the work came from a GitHub issue, whoever filed it, a person, a bot, or CI:
 ### File it at triage with the issue's link, and post the result on the issue when the thread closes
