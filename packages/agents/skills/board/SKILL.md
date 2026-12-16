@@ -61,9 +61,9 @@ IF you start a session to work on the thread:
 `cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and set wake back to $CLAUDE_CODE_SESSION_ID."`, then hand it the thread.
 
 IF the work needs another project's agent:
-### File the request as a thread in that project's channel, and block your own thread on it
-That project's Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. File the request at triage with /board, with `owner` and `wake` set to that Orchestrator. Then `cmod board tasks block <your thread id> "waits on <its thread id>" --kind <its channel>`. When the request ships, its Owner sets `wake` to the requester before the release post, and the requester unblocks its own thread.
-Never: a request, a warning, or an answer between projects sent by mail.
+### Ask that project's Orchestrator in the thread where the work came up, and block your thread on its answer
+That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. Set `wake` on your thread to it, post what you need, then `cmod board tasks block <your thread id> "<what you need from it>" --kind <its channel>`. The two of you discuss it in your thread. If it takes the work, it files and triages the work in its own channel and posts that thread's id in yours. When the work ships, it sets `wake` on your thread back to you and posts the release there, and you unblock your thread.
+Never: a thread filed in another project's channel, a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF the work waits on the Architect:
 ### Block it on him, and post the question in the thread
