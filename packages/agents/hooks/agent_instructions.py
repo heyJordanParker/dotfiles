@@ -30,6 +30,8 @@ PREAMBLE = ("Agent instructions are shown below. Be sure to adhere to these inst
             "IMPORTANT: These instructions OVERRIDE any default behavior and you MUST follow "
             "them exactly as written.")
 
+LIMIT = 9_500
+
 MAX_DEPTH = 4
 
 IMPORT = re.compile(r"(?:^|\s)@((?:[^\s\\]|\\ )+)")
@@ -109,11 +111,15 @@ def body_of(name, files):
     limit = feedback.CONTEXT_LIMIT - feedback.width(feedback.wrap(NAME, ""))
     blocks = ["Contents of %s (%s's instructions):\n\n%s" % (path, name, text) for path, text in files]
     reads = ["Read %s now: it is part of your instructions and did not fit here." % path for path, _ in files]
+    total = sum(feedback.width(text) for _, text in files)
+    cut = [] if total < LIMIT else [
+        "Your instructions hold {:,} characters. A session start shows them whole only under {:,}, "
+        "so cut them under {:,} with /agent-instructions.".format(total, LIMIT, LIMIT)]
     for shown in range(len(files), -1, -1):
-        body = "\n\n".join([PREAMBLE] + blocks[:shown] + reads[shown:])
+        body = "\n\n".join([PREAMBLE] + blocks[:shown] + reads[shown:] + (cut if shown < len(files) else []))
         if feedback.width(body) <= limit:
             return body
-    return "\n\n".join([PREAMBLE] + reads)
+    return "\n\n".join([PREAMBLE] + reads + cut)
 
 
 def main():

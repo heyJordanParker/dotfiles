@@ -117,6 +117,22 @@ def test_files_past_what_a_hook_shows_whole_are_named_for_the_agent_to_read(home
     assert "Read %s now" % (folder / "big.md") in text
 
 
+def test_instructions_the_edit_check_allows_arrive_whole(home, monkeypatch, capsys):
+    text = "Run the sync script. It restows every package.\n"
+    body = (text * agent_instructions.LIMIT)[: agent_instructions.LIMIT - 1]
+    folder = agent(home / "project" / ".claude" / "agents", "project-manager", body)
+    shown = run(monkeypatch, capsys, {"hook_event_name": "SessionStart", "source": "startup", "agent_type": "project-manager"})["additionalContext"]
+    assert feedback.width(shown) <= feedback.CONTEXT_LIMIT
+    assert contents(folder / "INSTRUCTIONS.md", "project-manager") + "\n\n" + body.rstrip("\n") in shown
+
+
+def test_instructions_past_the_limit_tell_the_agent_how_far_to_cut_them(home, monkeypatch, capsys):
+    folder = agent(home / "project" / ".claude" / "agents", "project-manager", "P" * 9_897)
+    shown = run(monkeypatch, capsys, {"hook_event_name": "SessionStart", "source": "startup", "agent_type": "project-manager"})["additionalContext"]
+    assert "Read %s now" % (folder / "INSTRUCTIONS.md") in shown
+    assert "Your instructions hold 9,897 characters. A session start shows them whole only under 9,500, so cut them under 9,500 with /agent-instructions." in shown
+
+
 def test_a_folder_agents_definition_governs_it_as_a_flat_file_does(home):
     from lib import agent_definition
     folder = agent(home / "project" / ".claude" / "agents", "pm", "PM.\n")

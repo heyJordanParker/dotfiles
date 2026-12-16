@@ -17,7 +17,7 @@ export default defineConfig({
     '**/commands/**/*.md',
     '**/skills/**/*.md',
   ],
-  tests: ['tests/*.md'],
+  tests: ['tests/*.md', 'tests/agents/*/INSTRUCTIONS.md'],
   timeout: 60_000,
   messages: { spawn: { tools: ['Agent', 'Workflow', 'RemoteTrigger', '*spawn_agent'] } },
 })
