@@ -4,7 +4,6 @@ description: Use for frontend implementation, such as building UI components, wr
 color: magenta
 model: opus
 effort: high
-mode: build
 permissionMode: acceptEdits
 ---
 

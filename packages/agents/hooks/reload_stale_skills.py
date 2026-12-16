@@ -34,14 +34,12 @@ arrival, which is what resets the distance.
 """
 
 import json
+import os
 import re
 import sys
 
-from classify_intent import (_skill_disables_model_invocation, blank_spans, directive,
-                             forced_commands, skill_file, skills_directive, typed_skills)
 from lib import feedback, frontmatter, transcript
 from lib.event import field, read_event
-from lib.session_mode import is_dispatched, resolve, state
 
 BINDING = {
     "events": {"UserPromptSubmit": [], "PostToolBatch": [], "SessionStart": ["compact"]},
@@ -58,8 +56,101 @@ COMPACT_PREAMBLE = ("### Use the Skills the compaction cut\n"
 
 _LEADING_COUNT = re.compile(r"\d+")
 
-GOVERNED = {"propose", "orchestrate", "build"}
+SKILLS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills")
+_COMMANDS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "commands")
 
+# A skill token counts only when its slash follows start-or-whitespace, so a name
+# embedded in a path (.../skills/architecture) never matches.
+_SKILL_TOKEN = re.compile(r"(?:^|\s)/([a-z][a-z0-9-]*)")
+
+_FENCED_SPAN = re.compile(r"```.*?```", re.DOTALL)
+# Inline delimiters pair only within one line, so a stray unpaired backtick or
+# quote can never swallow a command typed on a later line.
+_INLINE_SPAN = re.compile(r"`[^`\n]*`|\"[^\"\n]*\"")
+
+# Spans blank to a non-whitespace filler: blanking to spaces would manufacture a
+# whitespace-preceded token out of a glued path ("see`x`/commit").
+_SPAN_FILLER = "#"
+
+
+def _fill(match):
+    return "".join("\n" if ch == "\n" else _SPAN_FILLER for ch in match.group(0))
+
+
+def blank_spans(prompt):
+    """`prompt` with its code and quoted spans blanked, which discuss a Skill rather than type it."""
+    return _INLINE_SPAN.sub(_fill, _FENCED_SPAN.sub(_fill, prompt))
+
+
+def _available_skills():
+    names = set()
+    for directory, suffix in ((SKILLS_DIR, None), (_COMMANDS_DIR, ".md")):
+        try:
+            entries = os.listdir(directory)
+        except OSError:
+            continue
+        for entry in entries:
+            if suffix is None:
+                if os.path.isdir(os.path.join(directory, entry)):
+                    names.add(entry)
+            elif entry.endswith(suffix):
+                names.add(entry[:-len(suffix)])
+    return names
+
+
+def skill_file(name):
+    """The SKILL.md the harness loads for /<name>.
+
+    A personal Skill wins over a project's own one of the same name, as it does in
+    Claude Code, and a project ships its Skills under `.claude/skills` in the folder
+    the harness names as `CLAUDE_PROJECT_DIR`.
+    """
+    personal = os.path.join(SKILLS_DIR, name, "SKILL.md")
+    project = os.environ.get("CLAUDE_PROJECT_DIR", "")
+    if os.path.isfile(personal) or not project:
+        return personal
+    return os.path.join(project, ".claude", "skills", name, "SKILL.md")
+
+
+def _skill_disables_model_invocation(name):
+    """True when the Skill's SKILL.md sets `disable-model-invocation: true`.
+
+    The Skill tool refuses such a Skill, so an order to use it dead-ends.
+    """
+    try:
+        with open(skill_file(name), encoding="utf-8") as fh:
+            declared = frontmatter.declared(fh.read(), "disable-model-invocation")
+    except OSError:
+        return False
+    return (declared or "").lower() == "true"
+
+
+def typed_skills(prompt):
+    available = _available_skills()
+    found = []
+    seen = set()
+    for match in _SKILL_TOKEN.finditer(prompt):
+        token = "/" + match.group(1)
+        if match.group(1) not in available or token in seen:
+            continue
+        seen.add(token)
+        if _skill_disables_model_invocation(match.group(1)):
+            continue
+        found.append(token)
+    return found
+
+
+def skills_directive(skills):
+    """The order that puts the agent back on a Skill.
+
+    The Skill is named the way every Prompt in this repository names one, `/<name>`.
+    A second use answers `instructions unchanged` rather than the text, which is the
+    harness saying the Process is still in the conversation: what the order buys is
+    the agent going back to it, not the bytes arriving twice.
+    """
+    contract = "its contract governs" if len(skills) == 1 else "their contracts govern"
+    return ("Use %s now, before anything else, so %s this turn."
+            % (", ".join(skills), contract))
 
 def reload_every(name):
     """The Skill's distance in turns, or 0 when it is never named again.
@@ -94,29 +185,22 @@ def chars_after(recs):
 
 
 def named_this_turn(prompt):
-    """The Skills classify_intent is already ordering on this same event.
+    """The Skills the architect typed in this prompt.
 
-    Both hooks fire on one UserPromptSubmit and the architect's typed /<name>
-    expands into the conversation after it, so without this a Skill he just typed
-    is ordered twice in one turn. A machine-authored prompt names nothing here:
-    classify_intent returns on it before ordering anything.
+    His typed /<name> expands into the conversation after this hook runs, so
+    without this a Skill he just typed is ordered twice in one turn. A
+    machine-authored prompt names nothing.
     """
     if not prompt or transcript.harness_authored(prompt):
         return set()
-    scanned = blank_spans(prompt)
-    forced_state, forced_mode, _ = forced_commands(scanned)
-    named = {token.lstrip("/") for token in typed_skills(scanned)}
-    for forced in (forced_state, forced_mode):
-        if forced:
-            named.add(forced)
-    return named
+    return {token.lstrip("/") for token in typed_skills(blank_spans(prompt))}
 
 
-def overdue(recs, skip, governing):
+def overdue(recs, skip):
     after = chars_after(recs)
     out = []
     for name, index in transcript.skill_arrivals(recs).items():
-        if name in skip or (name in GOVERNED and name not in governing):
+        if name in skip:
             continue
         turns = reload_every(name)
         if turns and after[index] >= turns * TURN_CHARS:
@@ -148,24 +232,12 @@ def reload_directive(skills):
             % ", ".join(skills))
 
 
-def compact_order(event, session_id, recs):
-    """Every Skill in use, named again in one block after a compaction.
-
-    The mode and state Skills ride `classify_intent.directive`, read off session
-    state the way the gates read it, so a mode Skill the agent never happened to
-    use is still named, transcript or no transcript; every other in-use Skill
-    follows in one order.
-    """
-    mode = resolve(event, session_id)
-    governing_state = state(event)
-    body = directive(governing_state, mode, mode)
-    rest = [name for name in in_use(recs)
-            if name not in (governing_state, mode)]
-    parts = [part for part in (body, reload_directive(["/" + n for n in rest]) if rest else "")
-             if part]
-    if parts:
+def compact_order(recs):
+    """Every Skill in use, named again in one block after a compaction."""
+    names = in_use(recs)
+    if names:
         feedback.context("reload_stale_skills", "SessionStart",
-                         COMPACT_PREAMBLE + "\n\n" + "\n\n".join(parts))
+                         COMPACT_PREAMBLE + "\n\n" + reload_directive(["/" + n for n in names]))
     return 0
 
 
@@ -175,7 +247,7 @@ def main():
     # A dispatched agent gets its Skills at dispatch, and its Process is the one its
     # founding prompt named, not the session's.
     session_id = field(event, "session_id", "")
-    if not session_id or is_dispatched(event):
+    if not session_id or field(event, "agent_id", ""):
         return 0
 
     hook = field(event, "hook_event_name", "")
@@ -184,13 +256,12 @@ def main():
     if hook == "SessionStart":
         if field(event, "source", "") != "compact":
             return 0
-        return compact_order(event, session_id, recs)
+        return compact_order(recs)
 
     # No readable transcript is no measurement, and unmeasured is not overdue.
     if not recs:
         return 0
-    due = overdue(recs, named_this_turn(field(event, "prompt", "")),
-                  {resolve(event, session_id), state(event)})
+    due = overdue(recs, named_this_turn(field(event, "prompt", "")))
     if due:
         feedback.context("reload_stale_skills", hook, skills_directive(due))
     return 0

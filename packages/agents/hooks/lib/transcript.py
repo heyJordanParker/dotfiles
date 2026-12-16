@@ -242,8 +242,8 @@ def ordered_skills(record):
 
     The harness stores a hook's context as an `attachment` record with the text
     under `attachment.content`, one string per hook. Only the refresher's own tag
-    counts: classify_intent orders Skills too, and those are a typed command
-    expanding in the same turn, which `skill_arrivals` already sees.
+    counts. A typed command expands in the same turn, which `skill_arrivals`
+    already sees.
     """
     if record.get("type") != "attachment":
         return []

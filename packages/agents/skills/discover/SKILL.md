@@ -13,7 +13,7 @@ An option stays one line until every option is written. Sources: the patterns in
 ## 2. Understand every option
 
 ### Give every option the same depth
-For each option, trace the files it touches, the callers it changes, and the pattern it builds on. For an external option, read a dated source. Find its failures the way /propose step 5 attacks a Solution.
+For each option, trace the files it touches, the callers it changes, and the pattern it builds on. For an external option, read a dated source. Find its failures: a premise the code contradicts, a Capability it removes, a requirement it relaxes, and a simpler shape that meets the same requirements.
 
 ## 3. Rank and pick
 

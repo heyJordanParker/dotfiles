@@ -114,16 +114,6 @@
             "timeout": 5
           }
         ]
-      },
-      {
-        "matcher": "ExitPlanMode",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.agents/hooks/transition_state_after_plan.py",
-            "timeout": 5
-          }
-        ]
       }
     ],
     "PreToolUse": [
@@ -199,14 +189,6 @@
         ]
       },
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.agents/hooks/record_session_event.py"
-          }
-        ]
-      },
-      {
         "matcher": "compact",
         "hooks": [
           {
@@ -247,11 +229,6 @@
       },
       {
         "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.agents/hooks/classify_intent.py",
-            "timeout": 60
-          },
           {
             "type": "command",
             "command": "python3 ~/.agents/hooks/reload_stale_skills.py"

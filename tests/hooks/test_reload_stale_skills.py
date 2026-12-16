@@ -47,11 +47,9 @@ def _ordered(text, hook_name="PostToolBatch"):
         "content": ["<reload_stale_skills_agent>\n%s\n</reload_stale_skills_agent>" % text]}}
 
 
-def _run(monkeypatch, payload, budgets, mode="build", state="execute", user_only=()):
+def _run(monkeypatch, payload, budgets, user_only=()):
     monkeypatch.setattr(hook, "reload_every", lambda name: budgets.get(name, 0))
     monkeypatch.setattr(hook, "_skill_disables_model_invocation", lambda name: name in user_only)
-    monkeypatch.setattr(hook, "resolve", lambda event, session_id=None: mode)
-    monkeypatch.setattr(hook, "state", lambda event: state)
     monkeypatch.setattr(hook, "read_event", lambda: payload)
     captured = {}
     monkeypatch.setattr(hook.feedback, "context",
@@ -111,8 +109,7 @@ def test_a_tool_batch_is_measured_like_a_prompt(monkeypatch, write_transcript):
 def test_a_machine_authored_prompt_is_measured(monkeypatch, write_transcript, prompt):
     """A task notification or a SendMessage delivery opens most turns of a long
     session; skipping them left the hook blind for the whole run. A Skill named
-    inside one is not a typed Skill: classify_intent never classifies the prompt,
-    so nothing else orders it this turn."""
+    inside one is not a typed Skill, so nothing else orders it this turn."""
     path = write_transcript([_typed("5-whys"), _assistant("x" * (5 * TURN))])
     _, text, _ = _run(monkeypatch, _payload(path, prompt), {"5-whys": 5})
     assert text.startswith("Use /5-whys now")
@@ -152,12 +149,6 @@ def test_an_ignored_order_is_repeated_after_another_distance(monkeypatch, write_
     assert text.startswith("Use /5-whys now")
 
 
-def test_a_mode_the_session_left_is_not_ordered(monkeypatch, write_transcript):
-    path = write_transcript([_used("orchestrate"), _assistant("x" * (20 * TURN))])
-    _, text, _ = _run(monkeypatch, _batch(path), {"orchestrate": 20}, mode="build")
-    assert text is None
-
-
 def test_each_skill_is_measured_against_its_own_number(monkeypatch, write_transcript):
     """One conversation, two Skills used together: only the tighter one is due."""
     path = write_transcript([_typed("5-whys"), _typed("review"),
@@ -186,23 +177,21 @@ def test_a_compaction_puts_every_skill_out_of_distance_reach(monkeypatch, write_
 
 def test_a_compaction_names_every_skill_in_use(monkeypatch, write_transcript):
     """At SessionStart:compact the boundary is not written yet, so the whole window
-    that just closed is the in-use set: the mode and state Skills off session state,
-    then every Skill typed or used, whatever its reload-every."""
+    that just closed is the in-use set: every Skill typed or used, whatever its
+    reload-every."""
     path = write_transcript([_typed("naming"), _used("review"), _assistant("x" * TURN)])
-    _, text, event = _run(monkeypatch, _compact(path), {}, mode="orchestrate", state="execute")
+    _, text, event = _run(monkeypatch, _compact(path), {})
     assert event == "SessionStart"
     assert text.startswith("### Use the Skills the compaction cut")
-    assert "Use /orchestrate now." in text
     assert ("Use /naming, /review now to load them again, and follow each one when its "
             "work comes up.") in text
 
 
-def test_a_compaction_names_the_mode_and_state_skills_once(monkeypatch, write_transcript):
-    """The agent used /orchestrate itself, and session state names it too: one
-    block, each named once."""
+def test_a_compaction_names_each_skill_once(monkeypatch, write_transcript):
+    """Two Skills in use: one block, each named once."""
     path = write_transcript([_used("orchestrate"), _used("review"),
                              _assistant("x" * TURN)])
-    _, text, _ = _run(monkeypatch, _compact(path), {}, mode="orchestrate", state="execute")
+    _, text, _ = _run(monkeypatch, _compact(path), {})
     assert text.count("/orchestrate") == 1
     assert text.count("/review") == 1
 
@@ -213,7 +202,7 @@ def test_a_compaction_order_counts_a_use_but_not_an_earlier_order(monkeypatch, w
     path = write_transcript([_summary(),
                              _ordered("Use /naming now.", "SessionStart"),
                              _used("review"), _assistant("x" * TURN)])
-    _, text, _ = _run(monkeypatch, _compact(path), {}, mode="build", state="execute")
+    _, text, _ = _run(monkeypatch, _compact(path), {})
     assert "/review" in text
     assert "/naming" not in text
 
@@ -222,7 +211,7 @@ def test_a_compaction_in_the_previous_window_is_not_in_use(monkeypatch, write_tr
     path = write_transcript([_typed("naming"),
                              _summary(),
                              _used("review"), _assistant("x" * TURN)])
-    _, text, _ = _run(monkeypatch, _compact(path), {}, mode="build", state="execute")
+    _, text, _ = _run(monkeypatch, _compact(path), {})
     assert "/review" in text
     assert "/naming" not in text
 
@@ -236,11 +225,10 @@ def test_a_compaction_never_orders_a_skill_the_agent_cannot_use(monkeypatch, wri
     assert "/handoff" not in text
 
 
-def test_a_compaction_with_no_transcript_still_names_the_mode_and_state(monkeypatch):
-    """The gates keep enforcing both axes whether or not the file was flushed."""
-    _, text, _ = _run(monkeypatch, _compact("/no/such/transcript.jsonl"), {},
-                      mode="orchestrate", state="execute")
-    assert "Use /orchestrate now." in text
+def test_a_compaction_with_no_transcript_names_nothing(monkeypatch):
+    """No records is no Skill in use."""
+    _, text, _ = _run(monkeypatch, _compact("/no/such/transcript.jsonl"), {})
+    assert text is None
 
 
 def test_an_order_counts_only_what_it_ordered(monkeypatch, write_transcript):
@@ -269,8 +257,7 @@ def test_a_skill_with_no_number_is_never_named_by_distance(monkeypatch, write_tr
 
 
 def test_a_skill_named_this_turn_is_not_ordered_twice(monkeypatch, write_transcript):
-    """classify_intent already emits the order for a typed Skill on this event, and
-    the harness expands it after this hook runs."""
+    """The harness expands a Skill typed in this prompt after this hook runs."""
     path = write_transcript([_typed("5-whys"), _assistant("x" * (9 * TURN))])
     monkeypatch.setattr(hook, "typed_skills", lambda scanned: ["/5-whys"])
     _, text, _ = _run(monkeypatch, _payload(path, "run /5-whys on this"), {"5-whys": 5})

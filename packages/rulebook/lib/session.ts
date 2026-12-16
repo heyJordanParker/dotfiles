@@ -1,15 +1,7 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { Call } from '@cmodjs/rulebook'
-
-export type Mode = 'orchestrate' | 'build'
-
-export type Stage = 'propose' | 'execute'
-
-const MODES: readonly string[] = ['orchestrate', 'build']
-
-const STAGES: readonly string[] = ['propose', 'execute']
 
 const SESSION_ID = /^[A-Za-z0-9_][A-Za-z0-9_-]*$/
 
@@ -17,26 +9,8 @@ const KEY = /^([A-Za-z_][\w-]*):\s?(.*)$/
 
 const WRITE_TOOLS: readonly string[] = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit']
 
-export function ownerSession(call: Call): string {
-  return call.session ?? ''
-}
-
 export function isDispatched(call: Call): boolean {
   return call.agentId !== undefined
-}
-
-export function sessionState(session: string): Readonly<Record<string, unknown>> {
-  if (!SESSION_ID.test(session)) return {}
-  const root = join(process.env.CLAUDE_DATA_ROOT || join(homedir(), '.claude'), 'sessions')
-  const own = join(root, session)
-  const folder = isFolder(own) ? own : subagentFolders(root, session).find(isFolder)
-  if (folder === undefined) return {}
-  try {
-    const state: unknown = JSON.parse(readFileSync(join(folder, 'state.json'), 'utf8'))
-    return typeof state === 'object' && state !== null && !Array.isArray(state) ? (state as Record<string, unknown>) : {}
-  } catch {
-    return {}
-  }
 }
 
 export function agentName(call: Call): string {
@@ -79,37 +53,6 @@ export function declaresNoWriteTool(path: string): boolean {
   return named.length > 0 && !named.some((tool) => WRITE_TOOLS.includes(tool))
 }
 
-export function declaredMode(call: Call): Mode {
-  const path = definitionPath(call, agentName(call))
-  if (path === '') return 'build'
-  try {
-    const mode = declaration(path, 'mode')
-    return mode !== undefined && MODES.includes(mode) ? (mode as Mode) : 'build'
-  } catch {
-    return 'build'
-  }
-}
-
-export function mode(call: Call): Mode {
-  const declared = declaredMode(call)
-  const session = ownerSession(call)
-  if (session === '') return declared
-  const typed = sessionState(session).mode
-  return typeof typed === 'string' && MODES.includes(typed) ? (typed as Mode) : declared
-}
-
-export function maySpawn(call: Call): boolean {
-  if (isDispatched(call)) return declaredMode(call) === 'orchestrate'
-  if (agentName(call) !== '' || sessionState(ownerSession(call)).mode_typed) return mode(call) === 'orchestrate'
-  return true
-}
-
-export function stage(call: Call): Stage {
-  const value = sessionState(ownerSession(call)).state
-  if (typeof value === 'string' && STAGES.includes(value)) return value as Stage
-  return isDispatched(call) ? 'execute' : 'propose'
-}
-
 function startedAs(call: Call, named: string): string {
   if (isFile(definitionPath(call, named))) return ''
   for (const record of startRecords(call, named)) {
@@ -126,10 +69,6 @@ function startRecords(call: Call, named: string): readonly string[] {
   if (call.transcriptPath?.endsWith('.jsonl') === true) return matches(join(call.transcriptPath.slice(0, -'.jsonl'.length), 'subagents'), name)
   if (call.session === undefined || !SESSION_ID.test(call.session)) return []
   return matches(join(configFolder(), 'projects'), `*/${call.session}/subagents/${name}`)
-}
-
-function subagentFolders(root: string, session: string): readonly string[] {
-  return isFolder(root) ? readdirSync(root, { withFileTypes: true }).filter((owner) => owner.isDirectory()).map((owner) => join(root, owner.name, 'subagents', session)).sort() : []
 }
 
 function matches(folder: string, glob: string): string[] {

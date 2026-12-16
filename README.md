@@ -16,7 +16,6 @@ Requires [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
 Invoked as `/talents:<name>`:
 
 - **board**: track a piece of work as one thread in its project's Board channel, from triage to release
-- **build**: build mode, where the agent does every edit and run itself, with no subagents
 - **capabilities**: write a Module's Capabilities.md, what the Module lets its Users do, one per line
 - **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and CLAUDE.md
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
@@ -31,12 +30,11 @@ Invoked as `/talents:<name>`:
 - **modeling**: turn a shaped change into a database schema, UX flows, and architecture
 - **module**: write a Module's Module.md, its Public API and the Modules it depends on
 - **naming**: name a code identifier, or review the names code already has
-- **orchestrate**: orchestrate mode, where the agent decides every change, dispatches subagents through task.md, and judges what returns
+- **orchestrate**: run work through subagents: the agent decides every change, dispatches subagents through task.md, and judges what returns
 - **plan-tests**: list the tests a change needs before any code is written
 - **pragmatic-engineering**: keep engineering boring and complete
 - **precedent**: copy a whole system from one established, modern system instead of designing it
 - **present**: present proposals and findings so the reader can act on them
-- **propose**: the contract for proposing turns, with researched Solutions and their code, ordered by dependency
 - **prove**: prove work is done by running it the way the User does, and write the Evidence
 - **rank**: score a set of options and order them
 - **references**: read another project's source code from a local copy, ours or a third party's

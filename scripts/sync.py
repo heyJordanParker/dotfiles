@@ -17,7 +17,6 @@ sys.path.insert(0, os.path.join(PACKAGES, "agents", "hooks"))
 
 import hooks  # noqa: E402
 import stow  # noqa: E402
-from lib.session_state import clear_stale_locks, migrate_sessions  # noqa: E402
 
 
 def remove_retired_mcp_servers():
@@ -33,9 +32,7 @@ def remove_retired_mcp_servers():
 
 def main():
     stow.restow(PACKAGES)
-    migrate_sessions()
     remove_retired_mcp_servers()
-    clear_stale_locks()
     hooks.generate(
         os.path.join(PACKAGES, "agents", "hooks"),
         os.path.join(PACKAGES, "claude", "settings.json"),

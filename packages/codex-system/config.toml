@@ -121,9 +121,6 @@ timeout = 60
 [[hooks.SessionStart.hooks]]
 type = "command"
 command = "moshi-hook codex-hook"
-[[hooks.SessionStart.hooks]]
-type = "command"
-command = "python3 ~/.agents/hooks/record_session_event.py"
 
 [[hooks.Stop]]
 [[hooks.Stop.hooks]]
@@ -135,10 +132,6 @@ command = "rulebook hook Stop --harness codex"
 timeout = 600
 
 [[hooks.UserPromptSubmit]]
-[[hooks.UserPromptSubmit.hooks]]
-type = "command"
-command = "python3 ~/.agents/hooks/classify_intent.py"
-timeout = 60
 [[hooks.UserPromptSubmit.hooks]]
 type = "command"
 command = "moshi-hook codex-hook"

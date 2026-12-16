@@ -81,19 +81,3 @@ def _started_as(event, named):
         if isinstance(started, str) and started:
             return started
     return ""
-
-
-def owner_session(event):
-    """The id of the session whose proposing/executing mode governs this run.
-
-    Claude main: itself. Claude subagent: the parent (the payload session_id
-    already carries the parent UUID). Codex launched by Claude: the launching
-    Claude session, inherited in the environment. Standalone run (no launcher):
-    its own session, itself a main session the classifier gives a mode.
-
-    The place hooks resolve the governing session through (the launcher's mode)
-    never the env var directly. Distinct from session_state.own_session_id, which
-    resolves a process's own session for output keying (and prefers the inner
-    CODEX_THREAD_ID over the launcher's CLAUDE_CODE_SESSION_ID).
-    """
-    return os.environ.get("CLAUDE_CODE_SESSION_ID") or field(event, "session_id", "")

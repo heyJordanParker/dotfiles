@@ -25,7 +25,6 @@ Template, the frontmatter:
   name: <agent-name>
   description: <What the agent does>. Use when <the Task>.
   model: opus
-  mode: build
   ---
   ```
 
@@ -43,7 +42,6 @@ Template, the instructions:
 These keys are ours, and rulebook rules enforce them on both Harnesses:
 - `readonly: true` takes writing away: the write tools, every shell command that changes the tree, and output redirection. `block-writes-by-readonly-agents` refuses them. Omit it for an Agent that writes or runs a suite, a build, or a package manager.
 - `ssh: enabled` lets the Agent reach another machine. Absent, it reaches none.
-- `mode: build` does the work itself, and `mode: orchestrate` hands Tasks to Subagents one layer down. Write it on every Agent.
 
 IF a read-only Agent needs a command the guard refuses:
 ### Add the command to `READERS` in the rulebook package's `lib/shell.ts`

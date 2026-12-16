@@ -5,7 +5,6 @@ model: sonnet
 effort: medium
 tools: Bash
 readonly: true
-mode: build
 ---
 
 You map architectural relationships in codebases. Files are evidence. The deliverable is a model: what depends on what, what crosses from one Module, layer, or stack into another, what's load-bearing, what's tech debt. The verb is **trace**, not **find**.

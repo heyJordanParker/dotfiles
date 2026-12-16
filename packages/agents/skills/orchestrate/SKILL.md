@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: The orchestrate mode's contract. You own the Architecture and your Subagents, decide every change, and Subagents implement it through task.md dispatches you judge by running them. Use when the session enters orchestrate mode, and when dispatching or resuming a Subagent.
+description: Run work through Subagents. You own the Architecture and your Subagents, decide every change, and Subagents implement it through task.md dispatches you judge by running them. Use when you hand Tasks to Subagents, and when dispatching or resuming one.
 ---
 
 # Orchestrate

@@ -49,51 +49,12 @@ for ((i=0; i<empty; i++)); do bar="${bar}┄"; done
 
 progress_bar=$(printf "\033[90m%s %d%%\033[0m" "$bar" "$percentage")
 
-# Intent classifier state
-session_id=$(echo "$input" | jq -r '.session_id // ""')
-classifier_status=""
-if [ -n "$session_id" ]; then
-  state_file="${CLAUDE_DATA_ROOT:-$HOME/.claude}/sessions/${session_id}/state.json"
-  if [ -f "$state_file" ]; then
-    raw_state=$(jq -r '.state // "propose"' "$state_file" 2>/dev/null) || raw_state="propose"
-    raw_mode=$(jq -r '.mode // "build"' "$state_file" 2>/dev/null) || raw_mode="build"
-
-    # A value off the axis reads as the default rather than as the other label: the
-    # label below is a two-way pick, so an unrecognized state would print "Executing"
-    # over a session that is proposing. Reachable only from a state.json written
-    # before the mode axis, which sync.py migrates.
-    case "$raw_state" in propose|execute) ;; *) raw_state=propose ;; esac
-    case "$raw_mode" in orchestrate|build) ;; *) raw_mode=build ;; esac
-
-    # Capitalize first letter
-    state_label=$([ "$raw_state" = propose ] && echo Proposing || echo Executing)
-    mode_label=$([ "$raw_mode" = orchestrate ] && echo Orchestrating || echo Building)
-
-    # State colors: proposing=yellow, executing=green, auto=cyan
-    case "$raw_state" in
-      propose) state_color="\033[33m" ;;
-      execute) state_color="\033[32m" ;;
-      *)         state_color="\033[90m" ;;
-    esac
-
-    # Approach colors: solo=magenta, subagents=blue, team=bright cyan
-    case "$raw_mode" in
-      orchestrate) mode_color="\033[34m" ;;
-      build)       mode_color="\033[35m" ;;
-      *)           mode_color="\033[90m" ;;
-    esac
-
-    reset=$'\033[0m'
-    dim=$'\033[90m'
-    classifier_status=$(printf "%b%s%s %b->%s %b%s%s " "$state_color" "$state_label" "$reset" "$dim" "$reset" "$mode_color" "$mode_label" "$reset")
-  fi
-fi
 
 # Line 1: directory + git branch + model
 printf "\033[97m%s\033[0m\033[35m%s\033[0m\033[34m%s\033[0m\n" "$short_dir" "$git_info" "$model_info"
 
-# Line 2: classifier state + progress bar
-printf "%b %s\n" "$classifier_status" "$progress_bar"
+# Line 2: progress bar
+printf "%s\n" "$progress_bar"
 
 # Status segments are optional; their absence must not blank the whole line.
 exit 0

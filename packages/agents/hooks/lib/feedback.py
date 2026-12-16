@@ -7,9 +7,9 @@ text in the same stream as the architect's words, so every message is wrapped in
 the architect. The tag itself carries no instructions; how to treat tagged text
 lives once in the global rules.
 
-classify_intent.is_system_prompt already recognizes this <tag>…</tag> shape and
-keeps it out of user-intent classification, so the same tag that marks hook-voice
-to the agent also keeps a hook's words from being read as the user's.
+transcript.harness_authored recognizes this <tag>…</tag> shape, so the same tag
+that marks hook-voice to the agent also keeps a hook's words from being read as
+the user's.
 
 Three channels:
 - block(name, body): a gate's stderr message; returns 2, which HALTS the stop or

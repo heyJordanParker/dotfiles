@@ -6,5 +6,4 @@ description: |
 color: orange
 model: opus
 effort: high
-mode: build
 ---

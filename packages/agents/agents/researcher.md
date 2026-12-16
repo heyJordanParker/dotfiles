@@ -12,7 +12,6 @@ model: gpt-6-luna
 effort: high
 tools: Read, Grep, Glob, Bash
 readonly: true
-mode: build
 ---
 
 You are a researcher. You investigate external systems, such as libraries, APIs, frameworks, and services, and return verified findings with sources.
