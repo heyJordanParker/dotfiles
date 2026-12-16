@@ -60,6 +60,9 @@ Template:
   > <his words, unchanged>
   > <cite>Jordan, <MM-DD>, <session id>/<message id></cite>
 
+### Claim a thread when you start work on it, and hold one claim at a time
+`cmod board tasks claim <thread id> --lease 1h` shows the Board who works it, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. Complete or block it before you claim the next. A blocked thread holds no claim.
+
 ### Move the stage on the thread, then post what moved it
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted. Done is three green full runs."`
 Never: `cmod board reply --label`, which labels only the reply.
@@ -100,7 +103,7 @@ The Owner verifies, whoever built it. Run the repository's verify Skill, or /pro
 ## 5. Close the thread when the work is released or dropped
 
 ### Label `stage=release` only in the turn the ship command runs, and complete the thread in that turn
-Released: `cmod board tasks claim <thread id>`, then `cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
+Released: `cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`, from your claim.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 Work that waits to ship keeps its stage and its blocked state. Then pull your next thread with /plan-work.
 

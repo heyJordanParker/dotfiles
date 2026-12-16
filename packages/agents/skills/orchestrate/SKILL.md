@@ -76,12 +76,11 @@ Template:
   * path/to/file.ext, why it is in scope
 
   Process:
-  1. Read every file marked * in the Architecture block
-  2. Implement against the Goal, one file at a time
-  3. Use /prove before you report done, writing report.md beside task.md
-  4. Post once in Board thread <thread id>, when you finish or are blocked: `DONE <report.md path>` or `BLOCKED <the one thing you need>`, and set its `wake` back to <the Orchestrator's session id> with /board
-
-  Queue:
+  1. Claim Board thread <thread id> with /board before anything else
+  2. Read every file marked * in the Architecture block
+  3. Implement against the Goal, one file at a time
+  4. Use /prove before you report done, writing report.md beside task.md
+  5. Post once in the thread, when you finish or are blocked: `DONE <report.md path>` or `BLOCKED <the one thing you need>`, set its `wake` back to <the Orchestrator's session id>, and complete or block the thread with /board
 
 ### Make Verification a command with its expected result
 Example: "`npm test --grep payment` passes"; "timeout after 30s shows 'Payment timed out'".
@@ -98,11 +97,11 @@ IF a second Subagent is running on the code you are about to correct:
 
 ## 4. Resume and recover
 
-### Keep the backlog yourself, and hand an Owner work only when it is free
-Work that arrives while an Owner is busy goes into the Queue of its next task.md, never into a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
+### File work that arrives while an Owner is busy as a backlog thread with /plan-work
+An Owner holds one claimed thread at a time, and its next work waits on the Board, never in a task.md or a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
 
 ### Hand an Owner its Task's Board thread only at the start or end of a Task, with the task.md path
-Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the founding dispatch, the resume after the Owner returns, or a verification failure. The Queue carries everything for that Owner at once. An Owner with no report.md is still working. Resume it early only when a plan change invalidated its Goal, with `GOAL INVALIDATED` as the first Queue line.
+Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the founding dispatch, the resume after the Owner returns, or a verification failure. An Owner with no report.md is still working. Resume it early only when a plan change invalidated its Goal, with `GOAL INVALIDATED` as the first line of its task.md.
 
 ### Read an Owner's post as DONE or BLOCKED
 Anything else it posts is progress you did not ask for: answer nothing, and judge the work once it says DONE.

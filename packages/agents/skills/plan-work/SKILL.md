@@ -35,13 +35,14 @@ With a `todo` thread of yours, take it. With none, and a free `review` slot, mov
 
 ## 3. Design it, and hand the design to Jarvis
 
-Label it `stage=design`. Post the design in the thread: the Solution, the Capabilities and UX it changes, and the command and result that verify it.
+Claim it with /board and label it `stage=design`. Post the design in the thread: the Solution, the Capabilities and UX it changes, and the command and result that verify it.
 
 ### Hand it over with `stage=review wake=<jarvis's session id>`, then post "Design ready for review."
+Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs`, which releases your claim, so you can pull your next thread.
 
-### Act on Jarvis's verdict when it wakes you
+### Act on Jarvis's verdict when it wakes you, after `cmod board tasks unblock <thread id>`
 - Decline or Duplicate: cancel the thread with Jarvis's reason.
-- Accept, or Review ending accepted: set `wake` back to yourself. It stays at `review`, accepted, until your `build` slot is free, then moves to `stage=build` under /board.
+- Accept, or Review ending accepted: set `wake` back to yourself. It stays at `review`, accepted, until your `build` slot is free. Then claim it again and move it to `stage=build` under /board.
 - Not accepted: `stage=design`, revise it, and hand it back.
 
 IF the verdict says the design goes to the Architect, because it changes a Capability or the UX beyond his words, or spends money:
