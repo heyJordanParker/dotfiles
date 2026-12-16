@@ -35,7 +35,7 @@ Each item holds one stage, and each stage ends in one named outcome:
    - `proposal`: a Capability or UX change, committed as `docs/designs/<YYYYMMDD>-<item>.md`. The item waits for the Architect's approval.
 3. **Build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one.
 4. **Verify.** The verify Skill runs the item's Critical Path and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to Build with the run.
-5. **Ship.** The repository's ship command runs. A push or a deploy runs only under the standing approval the Architect gave this loop, written in loop.md.
+5. **Ship.** The Orchestrator runs the repository's ship command under /critical-path.
 6. **Sweep.** A change that reaches existing data at scale, such as a re-tag, a recapture, a backfill, a data migration, or a list publish, runs on a sample of at most 20 items first. The Architect spot-checks that sample through its links, and the rest runs only after he answers.
 7. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding enters the queue at Intake.
 

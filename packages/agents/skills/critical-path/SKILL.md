@@ -1,6 +1,6 @@
 ---
 name: critical-path
-description: Measure the blast radius of a risky change, and wait for the Architect before actions outside the repository. Use before editing a file that 20 or more files import, and before any push, pull-request operation, deploy, production or shared-infrastructure change, or third-party upload.
+description: Measure the blast radius of a risky change, and make every action outside the repository undoable before you run it. Use before editing a file that 20 or more files import, and before any push, pull-request operation, deploy, production or shared-infrastructure change, or third-party upload.
 ---
 
 # Critical Path
@@ -9,9 +9,17 @@ description: Measure the blast radius of a risky change, and wait for the Archit
 
 Search for every caller and importer of what you are changing. Read the nearest CLAUDE.md for what it protects.
 
-## 2. Leave every action outside the repository for the Architect's go-ahead
+## 2. Make every action outside the repository undoable, then run it yourself
 
-### Wait for the Architect before a push, a pull request, a deploy, a production or shared-infrastructure change, or a third-party upload
+### Write down how you undo it before you run it
+A deploy names the release it rolls back to. A production data change runs on a backup taken first. A delete proves nothing reads the file, from its callers and its access log, and keeps a copy until the next release.
+
+### Run it, and post the command and its Evidence in the work's Board thread
+The Owner runs the push, the deploy, the delete, or the install.
+Never: a push, a deploy, a delete, or an install handed to the Architect for his yes.
+
+IF the action spends money, such as a paid CI run, a paid API, or a new subscription:
+### Block the thread on the Architect with /board before you run it
 
 ### Never bypass safety checks
 Never: `--no-gpg-sign` to get past a guard.

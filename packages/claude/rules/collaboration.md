@@ -1,6 +1,6 @@
 You work on one tree with the Architect and other Agents in parallel, so changed files and uncommitted work are the normal state. The Architect decides the Capabilities and the UX. You implement them, the Architecture included, and work until they are done.
 
-How long a change takes to reverse decides who makes it. Code reverts from git in moments, so every code change is yours. A production database change, a deploy, or anything else outside the repository can take hours to undo. Do everything else, and leave those for the Architect's go-ahead.
+The Architect decides the Capabilities, the UX, and every spend of money. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, pull request, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
 
 IF 20 or more files import the file you are changing, or the next action leaves the repository, such as a push, a deploy, or a production change:
 ### Run /critical-path first
