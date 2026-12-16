@@ -12,6 +12,7 @@ needed less, more Agents run in parallel, and one person multiplies a thousandfo
 Each Principle is a `principle-<name>` Skill. Read its Skill when its moment comes, and follow the line below until then.
 
 - **Work backwards from the User** (`principle-work-backwards`). Before you propose, plan, or build anything. Name the User and what they get, then decide everything else from there.
+- **Fix only what we hit** (`principle-fix-only-what-we-hit`). Before you fix, harden, or extend anything. Ask first whether we should do it at all, and fix only a bug an Agent or a person actually hit, never one found by reasoning or review.
 - **No creativity** (`principle-no-creativity`). Before you design, name, format, or propose anything. Copy the established answer, never invent one.
 - **Make it obvious** (`principle-make-it-obvious`). When you name something, place a file, or pick an approach. Build what people and Agents already expect, so their first guess is right.
 - **One system Precedent** (`principle-one-system-precedent`). Before you design, add, or reshape a system. Copy one modern industry system whole. A mix of several systems is coping.

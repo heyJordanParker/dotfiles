@@ -73,7 +73,7 @@ Example: `cmod board label <thread id> wake=<session>`, then the post that asks 
 Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, or a loop. End the turn, and the post that hands the thread back wakes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
-The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict, so review rounds can be counted. The first review lists every gap. A later review checks only those gaps and the lines changed since. A gap found later is filed at triage as its own thread, never another round.
+The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict, so review rounds can be counted. The first review lists every gap: a requirement the work misses, or a failure someone hit, never a case nobody ran, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
