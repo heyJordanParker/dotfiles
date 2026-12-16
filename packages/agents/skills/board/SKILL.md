@@ -81,7 +81,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It finds the ask when it next pulls work, answers in the ask's thread, and files its own work in its own channel.
+That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, with no wake, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It finds the ask when it next pulls work, answers in the ask's thread, and files its own work in its own channel.
 Never: a thread filed in another project's channel, a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
@@ -102,8 +102,8 @@ The Owner verifies, whoever built it. Run the repository's verify Skill, or /pro
 
 ## 5. Close the thread when the work is released or dropped
 
-### Label `stage=release` only in the turn the ship command runs, and complete the thread in that turn
-Released: `cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`, from your claim.
+### Release the thread in the turn the ship command runs
+Released, from your claim: `cmod board label <thread id> stage=release && cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 Work that waits to ship keeps its stage and its blocked state. Then pull your next thread with /plan-work.
 
