@@ -47,10 +47,16 @@ export function agentName(call: Call): string {
 export function definitionPath(call: Call, name: string): string {
   if (name === '') return ''
   for (let folder = call.cwd; ; folder = dirname(folder)) {
-    const local = join(folder, '.claude', 'agents', `${name}.md`)
-    if (isFile(local)) return local
-    if (dirname(folder) === folder) return join(configFolder(), 'agents', `${name}.md`)
+    const local = definedIn(join(folder, '.claude', 'agents'), name)
+    if (local !== '') return local
+    if (dirname(folder) === folder) break
   }
+  const agents = join(configFolder(), 'agents')
+  return definedIn(agents, name) || join(agents, `${name}.md`)
+}
+
+function definedIn(agents: string, name: string): string {
+  return [join(agents, `${name}.md`), join(agents, name, 'AGENT.md')].find(isFile) ?? ''
 }
 
 export function isReadonly(path: string): boolean {

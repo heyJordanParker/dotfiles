@@ -190,6 +190,15 @@
         ]
       },
       {
+        "matcher": "startup|clear|compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.agents/hooks/agent_instructions.py"
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",
@@ -256,6 +265,16 @@
           {
             "type": "command",
             "command": "python3 ~/.agents/hooks/reload_stale_skills.py"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.agents/hooks/agent_instructions.py"
           }
         ]
       }

@@ -12,6 +12,8 @@ export default defineConfig({
     '**/Precedent.md',
     '**/rules/**/*.md',
     '**/agents/*.md',
+    '**/.claude/agents/*/*.md',
+    '**/agents/agents/*/*.md',
     '**/commands/**/*.md',
     '**/skills/**/*.md',
   ],

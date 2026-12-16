@@ -16,17 +16,24 @@ def definition_path(name):
     A name resolves the way Claude Code resolves it: the project's own
     .claude/agents/ first, then the *active* config root, because a profile
     carries its own agents/ directory and a name means whichever file that root
-    holds.
+    holds. In each, an agent is `<name>.md` or the folder `<name>/AGENT.md`.
     """
     if not name:
         return ""
     project = os.environ.get("CLAUDE_PROJECT_DIR")
     if project:
-        local = os.path.join(project, ".claude", "agents", name + ".md")
-        if os.path.isfile(local):
+        local = _defined_in(os.path.join(project, ".claude", "agents"), name)
+        if local:
             return local
-    root = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
-    return os.path.join(root, "agents", name + ".md")
+    root = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "agents")
+    return _defined_in(root, name) or os.path.join(root, name + ".md")
+
+
+def _defined_in(agents, name):
+    for path in (os.path.join(agents, name + ".md"), os.path.join(agents, name, "AGENT.md")):
+        if os.path.isfile(path):
+            return path
+    return ""
 
 
 def declaration(path, key):
