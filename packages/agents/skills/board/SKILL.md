@@ -51,6 +51,7 @@ Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thr
 ### Hand the work to the session that acts next by setting `owner` and `wake` together, then post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. The reviewer hands the thread back with its verdict.
 Example: `cmod board label <thread id> owner=<session> wake=<session>`, then the post that asks for the review.
+Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, or a loop. End the turn, and the post that hands the thread back wakes you.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
