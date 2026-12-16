@@ -37,7 +37,7 @@ Never: the change to make in place of the Problem, a line number, a pasted code 
 Template:
   <the Problem in the User's words>
 
-  Source: <the Architect's exact message, quoted and tagged as his, or the Capability Users lost and the thread or run that shows it>
+  Source: <the Architect's exact message, quoted and cited as step 3 says, or the Capability Users lost and the thread or run that shows it>
   Problem: <what the system does today, who it hurts, what it costs>
   Why: <the intent, in the Architect's words>
   Systems: <each system by its durable name, and how they interact today>
@@ -53,10 +53,11 @@ Never: work an Agent found worth doing, a redesign nobody asked for, or a source
 The triage call, a dispatch, the shaping, the design draft, a report, each review verdict, the Evidence, and the release each go in as `cmod board reply <thread id> --file <file>`. Each post wakes the Owner, so nothing about the work needs mail.
 Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the answer is in thread X" sent with `cmod sessions send` or SendMessage.
 
-### Quote the Architect's exact words wherever a post relays them, tagged as his
+### Quote the Architect's exact words wherever a post relays them, cited by the message he typed them in
+`cmod sessions search "<his words>" --every-project` finds the message. Quote anyone else, a request another agent relayed included, under that agent's own name.
 Template:
   > <his words, unchanged>
-  > <cite>Jordan, <MM-DD></cite>
+  > <cite>Jordan, <MM-DD>, <session id>/<message id></cite>
 
 ### Move the stage on the thread, then post what moved it
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted. Done is three green full runs."`
