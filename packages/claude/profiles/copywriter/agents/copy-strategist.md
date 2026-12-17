@@ -6,6 +6,7 @@ description: |
   fan the options inside the picked strategy, then write the three plan files (Reader.md, Brief.md,
   Proof.md). Returns the strategies and the plan grounded in the research records. Proposes; the owner picks.
 color: blue
+icon: flag
 model: opus
 effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit, Task

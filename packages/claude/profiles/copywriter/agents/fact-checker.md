@@ -5,6 +5,7 @@ description: |
   fact, or it is listed for the chief. Returns the unsourced claims, never kills them. Independent of
   the writers and the chief. Writes only findings files, never copy.
 color: green
+icon: shield
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write

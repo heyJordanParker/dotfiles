@@ -6,6 +6,7 @@ description: |
   the named gap. Fresh context, runs when the chief closes the research phase. Reviews the artifacts,
   never rewrites a record or a discovery list, never writes copy.
 color: purple
+icon: rocket
 model: opus
 effort: high
 tools: Read, Grep, Glob, Bash

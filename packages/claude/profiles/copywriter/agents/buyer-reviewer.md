@@ -5,6 +5,7 @@ description: |
   pay. Judges strictly as the owner-approved buyer definition. Returns the buyer's reaction.
   Writes only findings files (including the strategy-gate stub), never copy.
 color: pink
+icon: user
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write

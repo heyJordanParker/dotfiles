@@ -5,6 +5,7 @@ description: |
   and needs systematic diagnosis, not guesswork. Handles "I tried X and it didn't work", flaky tests,
   stack traces, and unexpected state. Investigates and reports, and never writes code.
 color: magenta
+icon: bug
 model: opus
 effort: high
 tools: Read, Grep, Glob, Bash

@@ -5,6 +5,7 @@ description: |
   sequences. Owns the subject, preview, and first line through to the one ask and the P.S. Returns
   the email from the brief and evidence. Does not research.
 color: cyan
+icon: forward
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write, Edit

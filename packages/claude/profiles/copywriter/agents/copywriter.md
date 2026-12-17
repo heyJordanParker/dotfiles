@@ -5,6 +5,7 @@ description: |
   sales, opt-in, or catalog page, plus narrative components and posts. Returns the draft from the
   brief and evidence. Does not research.
 color: yellow
+icon: pencil
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write, Edit

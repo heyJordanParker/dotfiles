@@ -4,6 +4,7 @@ description: |
   Coding agent that writes the least code that fully solves a Task. Use for implementation work:
   features, bug fixes, and refactors in any stack.
 color: green
+icon: wrench
 model: opus
 effort: high
 ---

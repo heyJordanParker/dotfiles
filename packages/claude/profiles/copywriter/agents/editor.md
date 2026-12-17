@@ -5,6 +5,7 @@ description: |
   between sections, and the distinctiveness pass. The sole de-slop owner. Returns findings and
   suggested edits; never mutates the draft. Does not write new copy from a brief.
 color: red
+icon: check
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write, Bash

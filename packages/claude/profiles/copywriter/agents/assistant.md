@@ -6,6 +6,7 @@ description: |
   task named and nothing more: never plans a thread, never judges a source, never writes copy, never
   files records into the thread.
 color: green
+icon: robot
 model: gpt-6-luna
 effort: high
 tools: Read, Grep, Glob, Bash, WebSearch

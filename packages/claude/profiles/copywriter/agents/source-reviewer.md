@@ -6,6 +6,7 @@ description: |
   and one usefulness score (each 1-100) per URL into the sources registry. Writes nothing but registry
   judgments, never a research record, never copy, never a rating of a problem or buyer.
 color: red
+icon: link
 model: opus
 effort: high
 tools: Read, Grep, Glob, Bash

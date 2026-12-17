@@ -6,6 +6,7 @@ description: |
   market, a person, or a source, and writes them into the owning wiki topics as readable prose.
   Never reads a judged workspace file, never writes an agent's opinion, never writes copy.
 color: blue
+icon: folder
 model: opus
 effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit

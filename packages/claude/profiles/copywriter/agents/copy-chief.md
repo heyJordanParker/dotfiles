@@ -6,6 +6,7 @@ description: |
   judged root files, dispatches the strategy stage and the review rounds, resolves findings, and makes
   the final "will this sell" call. Talk to it for any copy job, large or small.
 color: red
+icon: star
 model: opus
 effort: high
 skills: setup, start, market-research, product-research, strategy, write, review-copy, record-decision, ideate, learn

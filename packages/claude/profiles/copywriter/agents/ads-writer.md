@@ -5,6 +5,7 @@ description: |
   Owns the ad's hook and body and the VSL's script. Returns the piece from the brief and evidence.
   Does not research.
 color: orange
+icon: bolt
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write, Edit

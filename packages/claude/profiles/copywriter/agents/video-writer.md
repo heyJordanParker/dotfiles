@@ -4,6 +4,7 @@ description: |
   Writes content video scripts, the YouTube and explainer scripts that teach or tell rather than
   pitch, from the brief and evidence. Use when a piece is a content video script.
 color: yellow
+icon: play
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write, Edit

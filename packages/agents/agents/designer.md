@@ -2,6 +2,7 @@
 name: designer
 description: Use for frontend implementation, such as building UI components, writing CSS, styling pages, creating layouts, and applying visual and interaction patterns, and for testing user flows across a frontend changeset.
 color: magenta
+icon: paintbrush
 model: opus
 effort: high
 permissionMode: acceptEdits

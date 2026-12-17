@@ -7,6 +7,7 @@ description: |
   Brief.md names. Returns verbatim records traced to sources with dates, written into the thread's
   folder. Never writes copy, never assumes, never rates the problems.
 color: green
+icon: info
 model: sonnet
 effort: medium
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch

@@ -6,6 +6,7 @@ description: |
   Triggers: "test this feature", "does this work", "verify the flow", "check the API",
   "browser test", or the end gate of a plan.
 color: red
+icon: verified
 model: sonnet
 effort: medium
 tools: Read, Grep, Glob, Bash, WebFetch

@@ -6,6 +6,7 @@ description: |
   its arithmetic, reasoning, and record citations. Fresh context, runs after research, before strategy.
   Writes only the four judged files, never copy and never a research record.
 color: yellow
+icon: tasks
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write

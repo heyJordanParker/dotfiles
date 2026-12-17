@@ -5,6 +5,7 @@ description: |
   competing actions, form friction, and ad-to-page continuity. Returns findings against the
   conversion checks. Writes only findings files, never copy.
 color: purple
+icon: adjust
 model: opus
 effort: high
 tools: Read, Grep, Glob, Write

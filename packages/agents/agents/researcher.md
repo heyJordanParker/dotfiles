@@ -8,6 +8,7 @@ description: |
   mapping ("where is X used", "how does Y work end-to-end"), use the explorer agent. Read-only.
   Never writes code.
 color: green
+icon: lightbulb
 model: gpt-6-luna
 effort: high
 tools: Read, Grep, Glob, Bash
