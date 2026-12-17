@@ -58,16 +58,14 @@ _Avoid_: SOP, workflow
 
 **Task**: The work the Agent does to reach a verifiable result, one step toward the Goal.
 
-**Slice**: Vertical group of work that cuts through every layer and ends in something demo-able. Slices with no dependency between them run in parallel.
+**Slice**: Vertical group of huge work that cuts through every layer and ends in a releasable version of the product. Slices with no dependency between them run in parallel.
 _Avoid_: wave, phase, milestone, batch
 
-**Shaping**: The Architect and an Agent discussing a rough form of the deliverable, to surface the requirements and boundaries Execution must respect.
-
-**Modeling**: Turning the chosen shape into the database, the UX, and the Architecture of the change. Every later decision is made against the model.
+**Shaping**: The Orchestrator's discovery before the Plan: the requirements, boundaries, and competing shapes of the deliverable, settled by a fit check.
 
 **Affordance**: A thing the Agent may act on. UI Affordances are what the User sees and uses. Code Affordances are the files, APIs, and database changes behind them.
 
-**Slicing**: Breaking the modeled change into Slices that are executed and verified separately.
+**Slicing**: Breaking huge work into Slices during build, each released and verified separately.
 
 **Review**: The Architect examining and correcting the work, presented following the Problem Hierarchy.
 
@@ -103,7 +101,7 @@ _Avoid_: host, frontend, UI wrapper
 
 **Proposal**: The Agent's Solutions to the Problems that block a Goal, each shown with the Capabilities and UX it changes, for the Architect to approve before Execution.
 
-**Plan**: The contract for reaching a Goal, kept in a file.
+**Plan**: The contract for one piece of work, kept in a file: Shape Up's pitch, holding the Capabilities, the UX, and the Architecture the build runs from.
 _Avoid_: roadmap, spec
 
 **Decision**: An Architectural choice recorded because it is hard to reverse, not obvious from the code, and a real trade-off, so it is never relitigated.

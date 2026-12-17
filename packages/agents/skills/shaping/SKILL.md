@@ -1,28 +1,33 @@
 ---
 name: shaping
-description: "Collaborative Shaping with the Architect: capture requirements, boundaries, shapes, fit checks, research unknown mechanics, and transition to Modeling then Slicing. Use when the Architect asks to shape, scope, compare approaches, or turn a rough idea into a modeled change."
+description: "Shape a piece of work before it is built, as Shape Up does: requirements, boundaries, competing shapes, a fit check, and research on unknown mechanics, ending in the Plan. Use at a thread's design stage, and when the Architect asks to shape, scope, or compare approaches."
 ---
 
 # Shaping
 
-- Shaping defines the Problem and compares shapes before Execution.
-- Shaping is the first part of `Shaping → Modeling → Slicing`.
+- Shaping copies Ryan Singer's Shape Up. It defines the Problem and compares shapes before Execution, and it ends in the Plan, Shape Up's pitch, which the build runs from.
+- The Orchestrator shapes alone, and the Architect reviews only what changes a Capability he did not request or the UX. Shaping is where Agents fight their own tunnel vision: every option gets a fair sketch before one wins.
 - Requirements, boundaries, and shapes can change each other in any order; every checkpoint shows the current state of all three.
 - `CURRENT` is the reserved shape name for the existing system.
 
-## 1. Start from the Architect's entry point
+## 1. Start from the thread's source
 
-### Offer the two valid starts
-Start from requirements when the Architect describes pain and wants shapes to emerge. Start from a shape when the Architect sketches a path and requirements need to be extracted.
-Example: "from R" means describe the pain first. "from S" means sketch a shape first.
+### Start from the request or from the shape it names
+Start from requirements when the source describes pain. Start from a shape when the source sketches a path, and extract the requirements it implies.
+
+### Ask the three discovery questions before any shape is chosen
+- Does the work add something, remove something, refactor, or rewrite? Removal and refactoring often beat adding, per /principle-good-architecture-deletes.
+- Which one system Precedent does each shape copy, found with /precedent?
+- Which project owns the Capability, this one or another? A Capability another project owns is asked of its Orchestrator, per /board.
 
 ### Match the energy level
-Broad refactor energy earns broader Architecture options. Careful adjustment energy stays focused. When cutting scope, the remaining shape must still beat what Users have now.
+A request for a broad change earns broader Architecture options. A careful adjustment stays focused. When cutting scope, the remaining shape must still beat what Users have now.
 
 ## 2. Maintain requirements as R
 
-### R states what is needed
-Use `R0, R1...` for the Problem space. R is negotiated with the Architect, never auto-filled by you. R says what must be true, not which shape satisfies it.
+### R states what is needed, and each R names its source
+Use `R0, R1...` for the Problem space. Each R traces to the thread's source or to a logical consequence of it, and names which. R says what must be true, not which shape satisfies it.
+Never: an R nobody asked for, or a number with no measured baseline.
 
 ### Keep top-level R readable
 Use no more than nine top-level Rs. Group overflow as `R3.1`, `R3.2`.
@@ -45,12 +50,12 @@ Never: keep it simple; do not break anything.
 
 IF an R conflicts with an X:
 ### Surface the conflict instead of dropping either side
-Stop and renegotiate. Do not silently remove the R or boundary.
+Go back to the source: the R or the X that does not trace to it goes. When both trace to it, the conflict is a question for the requester, asked in the thread.
 
 ## 4. Maintain shapes as S
 
-### Shapes are mutually exclusive approaches
-Use `A`, `B`, and `C` for approaches where the Architect picks one. Give each shape a short title that captures the approach.
+### Shapes are mutually exclusive approaches, each sketched by its own Agent
+Use `A`, `B`, and `C` for approaches, and give each a short title that captures the approach. Dispatch one fresh Subagent per shape with the frame and R, so no shape is a straw man written by the shape's rival.
 Example: `C: Two data sources with hybrid pagination`.
 
 ### Components combine within a shape
@@ -97,7 +102,7 @@ Use ✅ or ❌ only in shape columns. Put short explanations in a minimal Notes 
 A flagged unknown means the WHAT is described but the HOW is not. The shape is ❌ until the unknown is researched and cleared by a Decision.
 Never: mark ⚠️ as passing.
 
-IF the Architect asks for a macro fit check:
+IF the work spans several Modules or projects:
 ### Mark each top-level R twice per shape
 Addressed is ✅, ⚠️, or ❌ for whether a part speaks to the R. Answered is ✅ or ❌ for whether its HOW is traced. A Gaps table under it names each missing part and its sub-Rs.
 
@@ -116,26 +121,29 @@ Acceptance says what you will be able to describe after research. The Decision c
 Example: we can describe how Users set their language.
 Never: whether this is a blocker.
 
-## 8. Surface every checkpoint
+## 8. Keep every checkpoint in shaping.md
 
 ### Show the full current state
-After any iteration that changes R, X, shapes, fit checks, or Modeling, present requirements and statuses, boundaries, outstanding Decisions, and what changed.
+After any iteration that changes R, X, shapes, or fit checks, update requirements and statuses, boundaries, outstanding Decisions, and what changed.
 
 ### Mark changed cells
 Use 🟡 on every table cell that changed since the previous checkpoint. Show every R, every shape part including sub-parts, and every alternative.
 
-## 9. Transition to Modeling and Slicing
-
-### Keep Prompt levels consistent
-Shaping Prompt holds R, X, shapes, and fit checks. Slices Prompt holds Slice definitions. Slice Plans hold implementation detail. A change at any level ripples both ways; update every affected level in the same operation.
+## 9. Write the Plan from the selected shape
 
 IF a shape is selected and the fit check passed:
-### Invoke `/modeling`
-Model the selected shape into Affordances before Slicing.
+### Write the Plan in `docs/plans/`, in the shape plan-quality.md gives
+The Plan is Shape Up's pitch: the Problem, the Capability lines and UX lines the work adds, changes, or removes, the Architecture (its Precedent, data, Public API, and what it deletes), the rabbit holes cleared, the no-gos, and Verification run the way its User uses it. Agents talk in code by default, so the Plan names Capabilities and UX, and code appears only in its Architecture section.
 
-IF Modeling is complete:
-### Invoke `/slicing`
-Break the modeled change into vertical Slices. Every Slice ends in demo-able functionality.
+### Land the system before the UX
+Order the Plan so the whole system, front end included, lands first and the UX lands last. The UX waits on the Architect's review, so nothing else stalls behind it.
+
+IF the work is huge, beyond one Orchestrator's build:
+### Cut it with /slicing during build
+
+IF a Capability change turns up that the source did not request:
+### File it as its own thread at triage with /plan-work
+The work in motion goes on without it.
 
 ## References
 

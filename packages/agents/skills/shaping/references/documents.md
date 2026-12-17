@@ -1,6 +1,6 @@
 # Shaping documents
 
-Every file for a feature lives in `docs/shaping/[feature]/`. `/modeling` writes `affordances.md` and `/slicing` writes `slices.md` and the Slice Plans beside them.
+Every shaping file for a feature lives in `docs/shaping/[feature]/`. The Plan it ends in lives in `docs/plans/`.
 
 ## 1. Capture the source in `frame.md`
 

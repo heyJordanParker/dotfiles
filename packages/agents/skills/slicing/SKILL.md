@@ -1,102 +1,49 @@
 ---
 name: slicing
-description: Turns a shaped and modeled change into vertical Slices with acceptance criteria and Verification requirements. Each Slice ends in demo-able functionality. The Plan becomes an immutable contract. Use after Modeling, or when the Architect asks to slice a modeled change.
+description: Cut huge work into Slices during build, each a releasable version of the product, as Shape Up's scopes are found while building. Use only when a Plan's work is too big for one Orchestrator's build, never for ordinary work.
 ---
 
 # Slicing
 
-- Slicing turns a shaped and modeled change into vertical Slices and self-contained Plan files.
-- Slicing is the third part of `Shaping → Modeling → Slicing`.
-- Input is `docs/shaping/[feature]/shaping.md`, optional `frame.md`, and `affordances.md`.
-- Output is `slices.md`, one `V*-plan.md` per Slice, and symlinks into `~/.claude/plans/` for Plan mode.
+- Slicing copies Shape Up's scopes: the builders find them while building, after one piece works end to end, and each scope is finished and releasable on its own.
+- Most work is one Slice. Every extra Slice adds a review and a release, and a Slice that cannot ship delivers nothing to the User, so cut only work too big to build and verify at once.
+- The Slices live in the Plan's `## Slices` section, so the work keeps one document.
 
-## 1. Read the modeled change
+## 1. Build one piece end to end before cutting
 
-### Read every source before slicing
-Read `frame.md` for WHY when present, `shaping.md` for requirements, boundaries, selected shape parts, and scope, and `affordances.md` for Affordances, stores, Wires Out, and Returns To.
+### Get the core mechanism working through every layer first
+Build the smallest path that proves the Plan's core mechanism, from data through the UI, then cut the rest along what that build showed.
 
-### Resolve open flags first
-A remaining ⚠️ means Slicing is not ready. Resolve it with research or the Architect before writing Slices.
+## 2. Cut vertical Slices with /principle-work-backwards
 
-### Read referenced code before proposing file changes
-Read the existing code named by the Modeling artifact before deciding create or modify paths.
+### Each Slice is a releasable version of the product
+A Slice groups data, logic, and interface into a version a User could receive. The system Slices land before the UX Slice, as the Plan's landing order says.
+Example: search returns filtered results through the API and the existing page.
+Never: a Slice of only data models, only an API, or only styling.
 
-## 2. Break the change into vertical Slices with /principle-work-backwards
+### Keep a Slice's UX behind a feature flag until it meets /principle-only-excellent-ux
 
-### A Slice ends in demo-able functionality
-A Slice groups User Interface, logic, and data into a working increment. Do not create horizontal layers.
-Example: core fetch plus basic render.
-Never: set up all data models.
+### Name each Slice by what a User can do once it ships
+Each Slice names the Plan's requirements it satisfies and the outcome a User sees.
 
-### V1 proves the core mechanism
-V1 is the smallest demo-able Slice that proves the core mechanism. Later Slices layer one more mechanism each.
+## 3. Give each Slice its Verification
 
-### Keep a Slice's UX behind a feature flag
-Keep a Slice's UX behind a feature flag until it meets `principle-only-excellent-ux`.
+### Verify each Slice the way its User uses it, with /prove
+Use the narrowest run that reaches the Slice's diff. Full suites run once, after every Slice lands.
 
-### Keep Slice count under nine
-Combine related mechanisms when the work would exceed nine Slices.
+### Name what each Slice must not break
+Each Slice names the existing behavior it reaches and the run that shows it still works.
 
-### Assign each Affordance where it first matters
-Every Affordance belongs to the Slice where it is first needed. A wire to a later Slice is a stub until that later Slice is built.
+## 4. Write the Slices into the Plan
 
-### Size by demo coherence
-Merge a Slice with only one or two Affordances and no real demo. Split a Slice with fifteen or more Affordances or multiple unrelated Critical Paths.
+Template:
+  ## Slices
 
-### State the coverage
-Each Slice names the Shaping parts it implements, the Rs it satisfies, and the demo statement.
-Example: `Type "dharma" and results filter live`.
+  ### V1: <what a User can do once it ships>
+  Satisfies: <the Plan's requirements>
+  Changes: <the files and Public API it adds or changes>
+  Verification: <the command or User path, and its expected result>
+  Must not break: <the existing behavior, and the run that shows it>
 
-## 3. Explore the codebase per Slice
-
-### Read every file the Slice will modify
-For each Slice, identify patterns to reuse, Modules to reuse, existing behavior that could regress, and exact create and modify paths.
-
-### Record searches that found nothing to build on
-When a Slice introduces a pattern the repo does not have yet, record the locations searched. That search becomes the Evidence the `Builds on` field cites.
-
-## 4. Generate acceptance criteria
-
-### Functional criteria prove the demo
-Name the end-to-end behavior, expected output, and edge, empty, and error cases.
-
-### Regression criteria protect existing behavior
-Name the existing behavior, file, and how to verify it still works. Use an existing suite when it exists; otherwise name the manual Verification.
-
-### Dependency audit criteria prevent duplicates
-State the Module and method verified before use, and the locations checked for an existing Capability before introducing a new one.
-Example: verified `SearchService` exposes `run()` before using it; checked `admin/search` and `app/search` for existing pagination.
-
-### Out-of-scope criteria protect scope
-Name the area, pattern, dependency, or Public API the Slice must not touch.
-
-## 5. Generate Verification requirements
-
-### Verification states HOW each criterion is proven
-Name the Agent, test command, browser check, API call, or observable result for each acceptance criterion.
-
-### Each Slice proves its own diff with /prove
-Use the narrowest run that reaches the diff. Full suites and test categories run once, as the end gate after every Slice lands, never per Slice or per Subagent.
-
-## 6. Write `slices.md` and `V*-plan.md`
-
-Use the Templates Reference. Then create one symlink per Plan in `~/.claude/plans/`.
-
-### The Plan fixes the scope, the Capabilities, and the UX
-Changing any of them takes the Architect's approval. Everything else, the Architecture included, is the executing Agent's call, recorded in the Slice completion summary. Announce this when the Plan is done.
-
-## 7. Verify before presenting
-
-- Every R has a satisfying Slice, and an R with none is reported, never hidden.
-- Every Slice carries the four acceptance categories and a Verification for each criterion.
-- Every created or modified file names the behavior that could regress and how it is checked.
-- Every Architectural pick names what it builds on, or the search proving nothing exists.
-- No ⚠️ survives into the Plan.
-
-## 8. Present the Plan
-
-Present the full requirements table with the Slice satisfying each R, the boundaries confirmed respected, outstanding Decisions, and any R with no satisfying Slice.
-
-## References
-
-- Writing `slices.md` and each `V*-plan.md` → [templates.md](references/templates.md)
+### Report a requirement no Slice satisfies
+A requirement with no Slice is reported in the thread, never hidden.

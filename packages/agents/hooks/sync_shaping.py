@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shaping/modeling ripple-check reminder on .md writes."""
+"""Shaping ripple-check reminder on .md writes."""
 
 import os
 import sys
@@ -16,17 +16,8 @@ BINDING = {
 SHAPING_MSG = """Shaping ripple check:
 - Changed Requirements? → update Fit Check + any Gaps, Open Questions by Part
 - Changed Shape (A, B...) Parts? → update Fit Check + any Gaps, Open Questions by Part
-- Changed Boundaries? → check if modeling artifacts + plan still respect them
-- Updated a Mermaid diagram? → Affordance tables are the source of truth. Update tables FIRST, then render
+- Changed Boundaries? → check the Plan still respects them
 - Changed Work Streams Detail? → update Work Streams Mermaid"""
-
-MODELING_MSG = """Modeling sync check:
-- Updated affordances.md? → Re-render the 3-section presentation (DB Schema, UX, Architecture). Keep affordances.md structure complete (all UI, Code, Data Store tables with full wiring)
-- Updated the presentation? → Verify every affordance from affordances.md appears in exactly one section. Update affordances.md if new affordances were discovered during presentation
-- Changed a model/type/architecture? → Update BOTH affordances.md tables AND the shaping doc's parts table
-- Changed the shaping doc's parts? → Check if affordances.md + presentation need updating
-- Added/removed a boundary in shaping doc? → Check if modeling artifacts respect it"""
-
 
 def main():
     event = read_event()
@@ -45,8 +36,6 @@ def main():
         return 0
     if any(line.startswith("shaping: true") for line in header):
         return feedback.context("sync_shaping", "PostToolUse", SHAPING_MSG)
-    if any(line.startswith("modeling: true") for line in header):
-        return feedback.context("sync_shaping", "PostToolUse", MODELING_MSG)
     return 0
 
 

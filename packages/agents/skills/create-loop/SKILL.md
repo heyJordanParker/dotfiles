@@ -11,7 +11,7 @@ description: Write a repository its own work loop, a Process that moves each ite
 - Each tick is one prompt: `Loop tick` or `Loop retro`, then all of loop.md, then tick.py's output. The schedule runs that command fresh at each send, so an edit to loop.md reaches the next tick, and the Agent never chooses to load it.
 - The schedules belong to the Orchestrator's session. They survive its restarts, move with it to another computer, and skip a send while the last one still waits unread.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
-- Designs live in the repository's tracked `docs/designs/`, as Kubernetes keeps its design proposals in its own repository. The design stage commits an item's brief there before any worker sees it.
+- Each item's Plan lives in the repository's tracked `docs/plans/`, as Kubernetes keeps its design proposals in its own repository. The design stage shapes it with /shaping and commits it there before any worker sees it.
 
 ## 1. Learn what the loop serves
 
@@ -33,7 +33,7 @@ Each item holds one /board stage, and each stage ends in one named outcome poste
    - `wontfix`, no source, or a duplicate: the reason. The thread is canceled.
    - `needs-info`: the one question, as the thread's blocked state with kind `jordan`.
    - `proposal`: a Capability or UX change, as the thread's blocked state with kind `jordan`, asking for the Architect's approval.
-2. **design.** The brief is committed as `docs/designs/<YYYYMMDD>-<item>.md`, and goes to Jarvis at `review` as /plan-work says. The Orchestrator moves a lane's next brief to todo only while that lane's `review` slot is free.
+2. **design.** /shaping writes the item's Plan, committed as `docs/plans/<item>-V1.md`, and it goes to Jarvis at `review` as /plan-work says. The Orchestrator moves a lane's next brief to todo only while that lane's `review` slot is free.
 3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one in its own checkout.
 4. **verify.** The Orchestrator runs the verify Skill on each item's Critical Path in the worker's checkout and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to build with the run.
 5. **release.** The worker rebases each verified item on the latest main and pushes it, as /orchestrate says. The Orchestrator runs the repository's ship command under /critical-path, and completes the thread with the commit and its Evidence.
@@ -49,7 +49,7 @@ A step the loop runs every week, such as briefing a worker, verifying, shipping,
 ### Post each stage's outcome in the item's thread
 Template:
   <stage>: <outcome>
-  Design: docs/designs/<YYYYMMDD>-<item>.md
+  Plan: docs/plans/<item>-V1.md
   Evidence: <docs/agents path, or the commit and its run>
 
 ## 3. Write the tick

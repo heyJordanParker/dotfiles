@@ -17,7 +17,6 @@ description: Track a piece of work as one thread in its project's channel on the
   - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`, set when the thread moves to `todo`
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
-- The thread's author is its requester, because cmod records who posted it.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
 - `cmod board tasks list --state blocked` lists every wait, with who answers it.
 - Every other fact, such as the kind of work, a failing check, or a lane, goes in the body or a post.
@@ -46,9 +45,8 @@ Template:
   Constraints: <what must keep working, and each rejected option with its reason>
   Done when: <each outcome that is true for the User once the work ships>
 
-### Cancel work with no source at triage
-Work starts only from a request of the Architect's or from a Capability Users had and lost. Work with neither is cancelled before shaping, with `cmod board tasks cancel <thread id> "no source"`.
-Never: work an Agent found worth doing, a redesign nobody asked for, or a source written as a paraphrase.
+### Triage work with no source with /plan-work
+Work starts only from a request of the Architect's or from a Capability Users had and lost.
 
 ## 3. Post every message about the work in its thread
 
@@ -88,9 +86,10 @@ IF your thread waits on another agent's thread:
 ### Follow that thread, and ping it every hour until your thread is unblocked
 `cmod board inbox follow <its thread id>`, then `cmod board schedule <its thread id> "<what you wait on, and since when>" --every 1h`. When it ships, unblock your thread and `cmod board schedule cancel <schedule>`.
 
-IF the work waits on the Architect for a Capability, the UX, or money:
+IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
 ### Block it on him, and post the question in the thread
 `cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer wakes the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
+A Capability change waits before build, with how it helps Users or the Architecture. A UX change, a new screen, flow step, interaction, or layout, waits until the system lands.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn

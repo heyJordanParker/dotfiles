@@ -45,7 +45,10 @@ Name the mechanism, every consumer it reaches (caller, boot path, rendered page)
 
 IF the work executes a Plan file:
 ### Check the Plan before any dispatch
-The Plan exists, is Architect-approved, and has Slices with acceptance criteria and WHY. You change its Architecture yourself, written into the Plan file. Its Capabilities and UX change only with the Architect's approval.
+The Plan exists and Jarvis accepted it. A Capability change the Architect did not request waits on his answer before build, and the UX lands last and waits on his review. Huge work is cut with /slicing as you build. You change its Architecture yourself, written into the Plan file.
+
+IF a Capability change turns up that the Plan does not hold:
+### File it as its own thread at triage with /plan-work, and build the Plan without it
 
 ### Write architecture.md before the first building dispatch
 Write docs/agents/<YYYYMMDD>-<task-slug>/architecture.md with /show-me: the files, public members, data shapes, and dependency directions the system has once the change lands.

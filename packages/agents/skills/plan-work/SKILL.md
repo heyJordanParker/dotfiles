@@ -23,6 +23,7 @@ Never: switch to the new work mid-thread, keep a request only in your Context, o
 ### Triage every thread at triage first
 `cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` lists every ask another project addressed to you. Each ends in one outcome, posted in its thread:
 - No source: `cmod board tasks cancel <id> "no source"`. Work starts only from the Architect's request or a Capability Users had and lost.
+- A Capability change found inside other work: it goes to the Architect, blocked with kind `jordan` and a question that says how it improves Users' lives or the Architecture. His answer gives it a source, or cancels it.
 - A duplicate: post what it adds in the thread it duplicates, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
 - An ask from another project that you take: file your own thread for it at triage in your channel, and post that thread's id in the ask.
 - Accepted: `cmod board label <id> stage=backlog`, plus `goal=<goal thread id>` when it serves an open Goal.
@@ -35,7 +36,7 @@ With a `todo` thread of yours, take it. With none, and a free `review` slot, mov
 
 ## 3. Design it, and hand the design to Jarvis
 
-Claim it with /board and label it `stage=design`. Post the design in the thread: the Solution, the Capabilities and UX it changes, and the command and result that verify it.
+Claim it with /board and label it `stage=design`. Shape it with /shaping, and post the Plan it ends in as the thread's design.
 
 ### Hand it over with `stage=review wake=<jarvis's session id>`, then post "Design ready for review."
 Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs`, which releases your claim, so you can pull your next thread.
