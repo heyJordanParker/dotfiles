@@ -13,7 +13,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - A thread carries six labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
-  - `wake`: Linear's delegate, the session id of the one session that acts now. cmod delivers each post in the thread to it as a prompt. Triage and backlog threads carry none. Moving a thread to `todo` sets it to the Owner, and after that it names the Owner unless the Owner handed a step to another session.
+  - `wake`: Linear's delegate, the session id of the one session that acts now. cmod delivers each post in the thread to it as a prompt. Triage and backlog threads carry none. Queued work waits at `todo` with `wake` on the Owner. Once a session claims the thread, `wake` names that session until it hands a step to another one.
   - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`, set when the thread moves to `todo`
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
