@@ -4,16 +4,16 @@ import { absolutePath } from '../../lib/shell.ts'
 
 const CITE = /<cite>\s*Jordan\b([^<]*)<\/cite>/g
 
-const SOURCE = /^,\s*\d\d-\d\d,\s*([0-9a-f-]{36})\/([0-9a-f-]{36})\s*$/
+const SOURCE = /^,\s*\d\d-\d\d(?:,\s*([0-9a-f-]{36})\/([0-9a-f-]{36}))?\s*$/
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
-type Message = { id?: string; text?: string; from?: { type?: string } }
+type Message = { id?: string; type?: string; text?: string; from?: { type?: string } }
 
 export default defineRule({
-  description: "Quote Jordan on the Board only from his own message, cited by its session and message id.",
-  message: 'Cite each quote as <cite>Jordan, MM-DD, <session id>/<message id></cite>, naming the message where Jordan typed those exact words. Quote anyone else by their own name.',
-  fix: 'cmod sessions search "<his words>" --every-project finds the message, and its line names the session and message id.',
+  description: "Quote Jordan on the Board only with words he typed, posted in the turn he typed them.",
+  message: 'Quote Jordan only with words he typed in this turn, cited as <cite>Jordan, MM-DD</cite>. Quote anyone else by their own name.',
+  fix: 'Post his words to the thread in the turn he types them. Words from an earlier session take <cite>Jordan, MM-DD, <session id>/<message id></cite>.',
   files: ['@command'],
   create(context) {
     return {
@@ -21,7 +21,8 @@ export default defineRule({
         if (command.program !== 'cmod' || command.args[0] !== 'board') return
         if (!BOARD_WRITES.some((words) => words.every((word, index) => command.args[index + 1] === word))) return
         const folder = absolutePath(command.folder, context.call?.cwd ?? context.root)
-        if (textOf(command.args, folder).some((block) => !checks(block))) context.report({ node: command })
+        const session = context.call?.session ?? ''
+        if (textOf(command.args, folder).some((block) => !checks(block, session))) context.report({ node: command })
       },
     }
   },
@@ -47,14 +48,15 @@ function read(path: string): string {
   }
 }
 
-function checks(text: string): boolean {
+function checks(text: string, session: string): boolean {
   const lines = text.split('\n')
   for (let index = 0; index < lines.length; index++) {
     for (const match of (lines[index] ?? '').matchAll(CITE)) {
       const source = SOURCE.exec(match[1] ?? '')
       if (source === null) return false
       const quote = quotedAbove(lines, index)
-      if (!saidBy(source[1] ?? '', source[2] ?? '', quote)) return false
+      const said = source[1] === undefined ? saidThisTurn(session) : saidIn(source[1], source[2] ?? '')
+      if (!quote.every((line) => line.split(/\s*\.\.\.\s*/).every((part) => said.includes(squash(part))))) return false
     }
   }
   return true
@@ -70,12 +72,19 @@ function quotedAbove(lines: readonly string[], cite: number): string[] {
   return quote
 }
 
-function saidBy(session: string, id: string, quote: readonly string[]): boolean {
+function saidThisTurn(session: string): string {
+  const [last] = (json(['cmod', 'sessions', 'read', 'turns', session, '--last', '1', '--json']) as { prompt?: { id?: string } }[] | undefined) ?? []
+  const turn = last?.prompt?.id
+  if (session === '' || turn === undefined || startedBySession(session, turn)) return ''
+  const messages = json(['cmod', 'sessions', 'read', 'messages', session, '--turn', turn, '--json']) as Message[] | undefined
+  return squash((messages ?? []).filter((each) => each.type === 'prompt' && each.from?.type === 'person').map((each) => each.text ?? '').join(' '))
+}
+
+function saidIn(session: string, id: string): string {
   const messages = json(['cmod', 'sessions', 'read', 'messages', session, '--json', '--around', id, '-C', '1']) as Message[] | undefined
   const message = messages?.find((each) => each.id === id)
-  if (message?.from?.type !== 'person' || startedBySession(session, id)) return false
-  const said = squash(message.text ?? '')
-  return quote.every((line) => line.split(/\s*\.\.\.\s*/).every((part) => said.includes(squash(part))))
+  if (message?.from?.type !== 'person' || startedBySession(session, id)) return ''
+  return squash(message.text ?? '')
 }
 
 function startedBySession(session: string, id: string): boolean {

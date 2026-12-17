@@ -55,11 +55,11 @@ Never: work an Agent found worth doing, a redesign nobody asked for, or a source
 The triage call, a dispatch, the shaping, the design draft, a report, each review verdict, the Evidence, and the release each go in as `cmod board reply <thread id> --file <file>`. Each post wakes the session `wake` names, so nothing about the work needs mail.
 Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the answer is in thread X" sent with `cmod sessions send` or SendMessage.
 
-### Quote the Architect's exact words wherever a post relays them, cited by the message he typed them in
-`cmod sessions search "<his words>" --every-project` finds the message. Quote anyone else, a request another agent relayed included, under that agent's own name.
+### Put the Architect's exact words in the thread in the turn he types them
+Quote anyone else, a request another agent relayed included, under that agent's own name.
 Template:
   > <his words, unchanged>
-  > <cite>Jordan, <MM-DD>, <session id>/<message id></cite>
+  > <cite>Jordan, <MM-DD></cite>
 
 ### Claim a thread when you start work on it, and hold one claim at a time
 `cmod board tasks claim <thread id> --lease 1h` shows the Board who works it, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. Complete or block it before you claim the next. A blocked thread holds no claim.
