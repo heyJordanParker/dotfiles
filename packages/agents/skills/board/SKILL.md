@@ -6,20 +6,19 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, approved designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread, and it lands in the repository once it is accepted.
-- The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee who stays responsible, one agent delegate who works on it now, one due date, its blocked state, and every comment, synced with GitHub issues.
+- The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee who stays responsible, one due date, its blocked state, and every comment, synced with GitHub issues. As in Linear, a session subscribes to a thread it posts in, is @mentioned in, or follows, and hears every later post.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`.
-- A thread carries six labels and no others:
+- A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
-  - `wake`: Linear's delegate, the session id of the one session that acts now. cmod delivers each post in the thread to it as a prompt. Triage and backlog threads carry none. Queued work waits at `todo` with `wake` on the Owner. Once a session claims the thread, `wake` names that session until it hands a step to another one.
-  - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`, set when the thread moves to `todo`
+  - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread and starts it
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
+- A session's handle is the first 8 characters of its session id, shown beside each post it writes. A post with `@<handle>` reaches that session and resumes it when it has ended, which only an @mention or a task assigned to it does. A handle names only a session that has used the Board, so reach any other with `@person+<its full session id>`.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
 - `cmod board tasks list --state blocked` lists every wait, with who answers it.
-- Every other fact, such as the kind of work, a failing check, or a lane, goes in the body or a post.
 - `cmod board label <thread id> k=v` changes the thread's labels, and the Board keeps each change with its time.
 
 ## 1. Find the work's thread
@@ -29,7 +28,7 @@ description: Track a piece of work as one thread in its project's channel on the
 ## 2. File new work at triage, without waking its Owner
 
 Template:
-  cmod board tasks create <channel> "$(cat <body file>)" \
+  cmod board tasks create <channel> "<body>" \
     --label stage=triage --label owner=<the Owner's session id>
 
 ### Write a body that stays true while the tree changes
@@ -50,7 +49,8 @@ Work starts only from a request of the Architect's or from a Capability Users ha
 
 ## 3. Post every message about the work in its thread
 
-The triage call, a dispatch, the shaping, the design draft, a report, each review verdict, the Evidence, and the release each go in as `cmod board reply <thread id> --file <file>`. Each post wakes the session `wake` names, so nothing about the work needs mail.
+The triage call, a dispatch, the shaping, the design draft, a report, each review verdict, the Evidence, and the release each go in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Each post reaches every session subscribed to the thread, so nothing about the work needs mail.
+Never: a temporary file for a post's text, or a `timeout` around a Board command.
 Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the answer is in thread X" sent with `cmod sessions send` or SendMessage.
 
 ### Put the Architect's exact words in the thread in the turn he types them
@@ -65,30 +65,30 @@ Template:
 ### Move the stage on the thread, then post what moved it
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted. Done is three green full runs."`
 
-### Hand a step to the session that acts next by setting `wake`, then post
-A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step sets `wake` back to the Owner and posts its report or verdict.
-Example: `cmod board label <thread id> wake=<session>`, then the post that asks for the review.
-Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, or a loop. End the turn, and the post that hands the thread back wakes you.
+### Hand a step to the session that acts next by @mentioning it in the post
+A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict. A scheduled post @mentions the session it is for, so it resumes that session when it has ended.
+Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
+Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
 The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict, so review rounds can be counted. The first review lists every gap: a requirement the work misses, or a failure someone hit, never a case nobody ran, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
-`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and set wake back to $CLAUDE_CODE_SESSION_ID."`, then hand it the thread.
+`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then hand it the thread.
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, with no wake, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It finds the ask when it next pulls work, answers in the ask's thread, and files its own work in its own channel.
+That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It finds the ask when it next pulls work, answers in the ask's thread, and files its own work in its own channel.
 Never: a thread filed in another project's channel, a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
 ### Follow that thread, and ping it every hour until your thread is unblocked
-`cmod board inbox follow <its thread id>`, then `cmod board schedule <its thread id> "<what you wait on, and since when>" --every 1h`. When it ships, unblock your thread and `cmod board schedule cancel <schedule>`.
+`cmod board inbox follow <its thread id>`, then `cmod board schedule <its thread id> "@<its Owner's handle> <what you wait on, and since when>" --every 1h`. When it ships, unblock your thread and `cmod board schedule cancel <schedule>`.
 
 IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
 ### Block it on him, and post the question in the thread
-`cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer wakes the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
+`cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer reaches the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
 A Capability change waits before build, with how it helps Users or the Architecture. A UX change, a new screen, flow step, interaction, or layout, waits until the system lands.
 
 IF the work will ship after its `due`:

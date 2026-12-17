@@ -7,7 +7,7 @@ description: Write a repository its own work loop, a Process that moves each ite
 
 - The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro. Its tick is a cmod Board schedule, which copies Kubernetes CronJob with `concurrencyPolicy: Forbid`.
 - The loop is two files in the target repository's `.claude/loop/`: `loop.md`, the Process each tick follows and its lanes, and `tick.py`, which computes the loop's state so no tick judges it from text.
-- Each item is one thread in the project's Board channel, through /board. Its `stage` label is its column on the Kanban board, its `owner` is the Orchestrator, and its `wake` is the session that acts on it now.
+- Each item is one thread in the project's Board channel, through /board. Its `stage` label is its column on the Kanban board, and its `owner` is the Orchestrator. A post reaches the session that acts next by @mentioning it, as /board says.
 - Each tick is one prompt: `Loop tick` or `Loop retro`, then all of loop.md, then tick.py's output. The schedule runs that command fresh at each send, so an edit to loop.md reaches the next tick, and the Agent never chooses to load it.
 - The schedules belong to the Orchestrator's session. They survive its restarts, move with it to another computer, and skip a send while the last one still waits unread.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
@@ -57,18 +57,18 @@ Template:
 ### Start the two schedules once, from the Orchestrator's session in the repository
 `cmod board schedules --channel loops` shows whether they exist. A session that has them makes none.
 Template:
-  thread=$(cmod board post loops "Loop for <repository>" --label wake=$CLAUDE_CODE_SESSION_ID --json | jq -r .id)
-  cmod board schedule "$thread" --every 30m --run "echo 'Loop tick'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
-  cmod board schedule "$thread" --every 4h --run "echo 'Loop retro'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
+  thread=$(cmod board post loops "Loop for <repository>" --json | jq -r .id)
+  cmod board schedule "$thread" --every 30m --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop tick'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
+  cmod board schedule "$thread" --every 4h --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop retro'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
 
 ### Hand out work only when a worker is free
 - Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
 - Each worker owns a lane of paths, listed under `## Lanes` in loop.md, and triage routes each brief to the lane that owns its paths.
-- An accepted brief stays at `review` with `wake` on the Orchestrator until its lane's `build` slot is free, as /plan-work says. Each lane holds one brief in `review` and one batch in `build`. The tick hands a worker its batch by setting `wake` on each thread to it with /board.
-- A worker gets its brief and nothing else, and posts only `DONE` or `BLOCKED` in the thread, with `wake` set back to the Orchestrator, as /orchestrate's task.md Process says. The Architect's messages reach the Orchestrator alone, and it files each one at triage.
+- An accepted brief stays at `review` until its lane's `build` slot is free, as /plan-work says. Each lane holds one brief in `review` and one batch in `build`. The tick hands a worker its batch with a post in each thread that @mentions the worker.
+- A worker gets its brief and nothing else, and posts only `DONE` or `BLOCKED` in the thread, @mentioning the Orchestrator, as /orchestrate's task.md Process says. The Architect's messages reach the Orchestrator alone, and it files each one at triage.
 
 ### Write tick.py to print a short status report within 50 seconds
-It reads `cmod board tasks list <channel> --json`, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because each tick waits on it. A lane is idle when its worker's session is not running and it is the `wake` of an open thread. A lane whose worker shows no new message for 30 minutes while running is stalled. Its `STAGES` line shows in the loop's Board thread on every tick.
+It reads `cmod board tasks list <channel> --json`, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because each tick waits on it. A lane is idle when its worker's session is not running and an open thread's last post @mentions it. A lane whose worker shows no new message for 30 minutes while running is stalled. Its `STAGES` line shows in the loop's Board thread on every tick.
 Template:
   LANES:
     <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min

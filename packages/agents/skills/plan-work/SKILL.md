@@ -6,7 +6,7 @@ description: Take on work the way Linear's issue workflow does. File new work to
 # Plan Work
 
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and `release` is completed.
-- Triage and backlog threads carry no `wake` and no `due`, so they wake nobody. Moving a thread to `todo` sets both, which wakes its Owner. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting.
+- Triage, backlog, and todo threads carry no `due`, and filing or ordering them @mentions nobody, so they interrupt nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it claims the thread and starts it. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting.
 - Each builder holds at most one thread in `build` or `verify` and one in `review`. A builder is the Owner when it works alone, or each worker lane of a loop.
 - The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
 - Jarvis triages every design before build with its /triage: Decline, Duplicate, Review, or Accept. Only a design that adds, changes, or removes a Capability, changes another project's Public API or stored data, or spends money gets a full review. Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`.
@@ -16,7 +16,7 @@ description: Take on work the way Linear's issue workflow does. File new work to
 
 IF new work reaches you while you work, from the Architect in chat, another agent, or a check you ran:
 ### File it at triage in its Owner's channel with /board, and answer with the thread id
-Never: switch to the new work mid-thread, keep a request only in your Context, or set `wake` or `due` on it.
+Never: switch to the new work mid-thread, keep a request only in your Context, or set `due` on it.
 
 ## 2. Pull when a thread of yours moves to todo, is released, or goes to review
 
@@ -32,18 +32,18 @@ Never: work an Agent found worth doing, a redesign nobody asked for, or a source
 ### Cancel each backlog thread whose source no longer holds
 
 ### Take the next thread when you have room
-With a `todo` thread of yours, take it. With none, and a free `review` slot, move your first backlog thread in that order with `cmod board label <id> stage=todo wake=$CLAUDE_CODE_SESSION_ID due=<when it ships>`.
+With a `todo` thread of yours, take it. With none, and a free `review` slot, move your first backlog thread in that order to `todo`, then claim it and set `due=<when it ships>`.
 
 ## 3. Design it, and hand the design to Jarvis
 
 Claim it with /board and label it `stage=design`. Shape it with /shaping, and post the Plan it ends in as the thread's design.
 
-### Hand it over with `stage=review wake=<jarvis's session id>`, then post "Design ready for review."
+### Hand it over with `stage=review`, then post "@<jarvis's handle> Design ready for review."
 Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs`, which releases your claim, so you can pull your next thread.
 
-### Act on Jarvis's verdict when it wakes you, after `cmod board tasks unblock <thread id>`
+### Act on Jarvis's verdict when its @mention resumes you, after `cmod board tasks unblock <thread id>`
 - Decline or Duplicate: cancel the thread with Jarvis's reason.
-- Accept, or Review ending accepted: set `wake` back to yourself. It stays at `review`, accepted, until your `build` slot is free. Then claim it again and move it to `stage=build` under /board.
+- Accept, or Review ending accepted: it stays at `review`, accepted, until your `build` slot is free. Then claim it again and move it to `stage=build` under /board.
 - Not accepted: `stage=design`, revise it, and hand it back.
 
 IF the verdict says the design goes to the Architect, because it changes a Capability or the UX beyond his words, or spends money:
