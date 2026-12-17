@@ -33,28 +33,7 @@ if [ "$model" != "null" ]; then
   model_info=" 󰧑 $clean_model"
 fi
 
-compact_window=$(jq -r '.autoCompactWindow | numbers' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" 2>/dev/null)
-percentage=$(echo "$input" | jq -r --argjson setting "${compact_window:-null}" '
-  .context_window as $c | (([$c.context_window_size, $setting] | map(numbers) | min) - 33000) as $threshold |
-  ($c.current_usage // {}) | ((.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0)) * 100 / $threshold | floor | [., 100] | min
-')
-
-# Create progress bar (10 chars wide)
-bar_width=10
-filled=$((percentage * bar_width / 100))
-empty=$((bar_width - filled))
-bar=""
-for ((i=0; i<filled; i++)); do bar="${bar}━"; done
-for ((i=0; i<empty; i++)); do bar="${bar}┄"; done
-
-progress_bar=$(printf "\033[90m%s %d%%\033[0m" "$bar" "$percentage")
-
-
-# Line 1: directory + git branch + model
 printf "\033[97m%s\033[0m\033[35m%s\033[0m\033[34m%s\033[0m\n" "$short_dir" "$git_info" "$model_info"
-
-# Line 2: progress bar
-printf "%s\n" "$progress_bar"
 
 # Status segments are optional; their absence must not blank the whole line.
 exit 0
