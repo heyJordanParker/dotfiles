@@ -83,8 +83,9 @@ That Orchestrator is the `owner` of the open threads `cmod board tasks list <its
 Never: a thread filed in another project's channel, a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
-### Follow that thread, and ping it every hour until your thread is unblocked
-`cmod board inbox follow <its thread id>`, then `cmod board schedule <its thread id> "@<its Owner's handle> <what you wait on, and since when>" --every 1h`. When it ships, unblock your thread and `cmod board schedule cancel <schedule>`.
+### Follow that thread, and unblock yours when it ships
+`cmod board inbox follow <its thread id>`. Each new post in it reaches you.
+Never: a schedule that pings the thread you wait on.
 
 IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
 ### Block it on him, and post the question in the thread
