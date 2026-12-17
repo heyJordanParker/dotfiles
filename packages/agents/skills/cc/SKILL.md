@@ -8,9 +8,17 @@ description: Write and fix Claude Code Prompts. Use when building, editing, or c
 - Every file under `packages/agents/` is a Prompt.
 - After a compaction the Harness restores each used Skill up to 5,000 tokens, newest first, and stops at 25,000 tokens across all of them. A long Skill loses its tail.
 
-## 1. Name the gap
+## 1. Name the gap and the thinking behind it
 
 Say what the Agent does by default and what the Architect wants instead. A correction you just received is one incident. Write a line only when the Agent would fail the same way again without it.
+
+### Find the principle behind the Architect's words before you write
+His words show what he wants and why. Work out the philosophy, the Principle, and the reasoning that would make an Agent reach his answer on its own, and write that, in the Prompt's own words.
+Never: his words quoted in a Prompt, or his example written down as the Rule.
+
+IF the change reaches more than one Prompt:
+### Design the whole set of Prompts before you write any one
+Name each Prompt that changes, what each one owns, and how the work moves through them, then write them.
 
 IF fixing an existing Prompt:
 ### Work out what each line corrects before you change it
@@ -71,6 +79,9 @@ The failure picks the form:
 - Must never happen, such as a destructive action or an Architect boundary: a rulebook rule or a Hook.
 
 ## 7. Audit the changed Prompts with /prompt-audit
+
+## 8. Run the changed Prompts in a fresh claude-opus-5-5 session
+Give it only the Prompts and the task they govern. It passes when it does the task the way the Architect intends, with nothing in its answer he would call wrong.
 
 ## References
 
