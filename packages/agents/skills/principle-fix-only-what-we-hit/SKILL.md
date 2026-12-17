@@ -12,5 +12,6 @@ Tokens and time are finite, and the core apps come first. Every edge case fixed 
 2. A bug found by reasoning, by a review, or by a test you imagined is not hit. Write nothing for it, and leave it off the Board.
 3. Keep a fix to the failure that was hit. Never widen it to cover the cases around it.
 4. Never expand the scope of a Task yourself. Work the Architect did not ask for waits until he asks for it, or until someone hits it.
+5. Work the Architect asked for is never subject to this Principle. His request counts as hit, so it always gets built, whole.
 
 Related: principle-five-step-algorithm, principle-solve-the-root-cause.
