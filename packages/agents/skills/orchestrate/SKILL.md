@@ -21,7 +21,7 @@ Template:
 Never: a task.md that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second path added so the Architect's words and the working system can both be true.
 
 ### Judge a return by running it
-Run the task.md Verification yourself, run the repository's checks, and open report.md's screenshots. /prove sets the bar for "done". A failed item goes back to the same Subagent, named. Evidence for a reported symptom shows the reporter's own page. A work item moves to fixed only with the Evidence path that proves it.
+Run the task.md Verification yourself in the Subagent's own checkout, run the repository's checks, and open report.md's screenshots. /prove sets the bar for "done". A failed item goes back to the same Subagent, named. When every item passes, post `ACCEPTED` in its thread with `wake` set to the Subagent, which lands it on main. Evidence for a reported symptom shows the reporter's own page. A work item moves to fixed only with the Evidence path that proves it.
 Never: reading a diff for bugs, a Subagent dispatched to re-verify completed work, or a suite run before every Task has landed.
 
 ### Compare the Architecture a return added with architecture.md
@@ -77,10 +77,16 @@ Template:
 
   Process:
   1. Claim Board thread <thread id> with /board before anything else
-  2. Read every file marked * in the Architecture block
-  3. Implement against the Goal, one file at a time
-  4. Use /prove before you report done, writing report.md beside task.md
-  5. Post once in the thread, when you finish or are blocked: `DONE <report.md path>` or `BLOCKED <the one thing you need>`, set its `wake` back to <the Orchestrator's session id>, and complete or block the thread with /board
+  2. `git clone <the repository's origin> "$PROJECTS_FOLDER/<repository>-<thread id>"`, and work and commit only in that checkout
+  3. Read every file marked * in the Architecture block
+  4. Implement against the Goal, one file at a time
+  5. Use /prove before you report done, writing report.md beside task.md
+  6. Post once in the thread, when you finish or are blocked: `DONE <report.md path>` or `BLOCKED <the one thing you need>`, and set its `wake` back to <the Orchestrator's session id>
+  7. When the Orchestrator posts `ACCEPTED`, run `git pull --rebase`. A conflict: fix it in your checkout, /prove again, and post `DONE` again. Clean: `git push`, post the commit, and release the thread with /board
+
+### Land our own code on main by rebase and push, as trunk-based development does
+Each Subagent builds in its own checkout, you verify it there, and it rebases on the latest main and pushes. A conflict surfaces in its checkout, never on main.
+Never: a pull request for our own work.
 
 ### Make Verification a command with its expected result
 Example: "`npm test --grep payment` passes"; "timeout after 30s shows 'Payment timed out'".

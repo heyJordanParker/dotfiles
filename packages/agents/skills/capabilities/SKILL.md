@@ -5,7 +5,7 @@ description: Write or update a Module's Capabilities.md, the list of what the Mo
 
 # Capabilities
 
-- `Capabilities.md` sits in a Module's root folder, and the root CLAUDE.md imports it with `@Capabilities.md`.
+- `Capabilities.md` sits in the repository root, for the whole app, and in each Module's root folder. The CLAUDE.md in the same folder imports it with `@Capabilities.md`, so a deeper folder inherits every one above it.
 - Agents read it before they choose a Solution, so a Capability missing from it gets rebuilt beside the one that exists.
 
 ## 1. Name the Module's Users
@@ -27,7 +27,7 @@ Template:
 Example: `- A mod author can keep a mod's secrets out of its files.`
 Never: a method, route or entry point name, a line about how the code works, such as "Wraps the Stripe SDK", or two Capabilities joined in one line.
 
-## 3. Import it in the Module's root CLAUDE.md
+## 3. Import it in the CLAUDE.md beside it
 
 Add `@Capabilities.md` on its own line under the WHY.
 

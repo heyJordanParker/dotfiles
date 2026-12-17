@@ -13,7 +13,7 @@ The Architect-approved architecture for the prompt system: agents, skills, hooks
 - **`packages/agents/hooks/<module>.py`**: per-turn and at-action Rules. Deterministic Hook = one Rule, is the Rule; LLM Hook = that event's Rules batched, with a prose fallback. Every Hook fails open, because `scripts/hooks.py` writes no `onFailure`.
 - **`packages/rulebook/rules/<rule>`**: one Rule rulebook checks on every write, reply, command, and commit, written with /rulebook:write-rule. A Rule that refuses something checkable, such as a word, a command, or a file's shape, lives here, and its prose is cut.
 - **`CLAUDE.md`**: the folder's WHY, the Principles every Agent working under it shares (the global CLAUDE.md indexes them, and each lives in its `principle-<name>` Skill), the Facts that save research in that folder, and the references the WHY rests on: its Decisions (`docs/architecture/decisions/`), a Design.md. Never Rules, Process, vocabulary, or inline Decisions. A Principle says how to think and holds in every situation, and it may be phrased as an instruction; a Rule names one specific action in one specific situation, and it lives in a rules file, a Hook, or a Skill step.
-- **`Domain.md`**: the domain's words, nothing else.
+- **`Domain.md`**: the domain's words, nothing else. The repository root holds the project's, and a Module's root holds the words only it uses.
 
 ## Structure shows the Problem Hierarchy
 
@@ -33,6 +33,7 @@ Skills depend on Rules freely. A Skill names a Rule, builds on it, and is writte
 4. **Evidence**: `docs/agents/<YYYYMMDD>-<task-slug>/`: one directory per Evidence record, report.md plus screenshots beside it. It is scoped to the Task, not to a plan. An Agent producing Evidence off a Proposal or a bare Prompt writes to the same place with the same shape. When a plan, Slice, or Skill step demands Evidence, it names the expected directory.
 5. **Session state**: sessions root, `<id>/state.json`, Subagents nested.
 6. **Module files**: each Module's root folder holds three small files, and the Module's root CLAUDE.md imports each with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder. Each has one Skill that writes it and keeps it current. `Module.md` (/module) lists the Module's Public API and the Modules it depends on, one direction only. `Capabilities.md` (/capabilities) lists what the Module lets its Users do, one Capability per line. `Precedent.md` (/precedent) names the one Precedent the Module copies, with each deviation and the Capability it serves. No file outside a Module records any of the three.
+7. **Hierarchical files**: `Domain.md`, `Capabilities.md`, and `UX.md` sit in the repository root and in each Module's root folder, and the CLAUDE.md in the same folder imports each, so a deeper folder inherits every one above it.
 
 ## One home per block
 
@@ -47,8 +48,8 @@ A block has exactly one home. Every other Prompt that needs it names that home i
 | Condition | the glob for a whole rules file; inline on any Rule; on a Skill step; or a rules-file line naming a Skill |
 | Process | Skill / Command / Reference, named by every step that needs it |
 | WHY | folder's CLAUDE.md, loading its references |
-| Public API and dependencies, Capabilities, Precedent | `Module.md`, `Capabilities.md`, and `Precedent.md` in the Module's root folder, imported by its root CLAUDE.md |
-| domain language | Domain.md |
+| Public API and dependencies, Precedent | `Module.md` and `Precedent.md` in the Module's root folder, imported by its root CLAUDE.md |
+| Capabilities, domain language, UX | `Capabilities.md`, `Domain.md`, and `UX.md` in the repository root and each Module's root folder, imported by the CLAUDE.md beside each |
 | Decision | docs/architecture/decisions/ |
 | Shaping, Plans | docs/shaping/<feature>/, docs/plans/ |
 | Evidence | docs/agents/<YYYYMMDD>-<task-slug>/ |

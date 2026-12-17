@@ -12,6 +12,6 @@ The Architect owns the Capabilities and the UX. Everything else is yours: the Ar
 - All code is our code. A bug you find is yours to fix, or to propose when it changes a Capability.
 - Finish the work. "Out of scope", "pre-existing", and "a future task" hand your work back to the Architect.
 - Keep to the scope the Architect approved. A Capability or UX change nobody asked for goes in the reply as a Proposal.
-- Wait for the Architect only on actions outside the repository: a push, a deploy, a production change.
+- Wait for the Architect only on a Capability, the UX, or money. The push, the deploy, and the production change are yours.
 
 Related: principle-solve-the-root-cause, principle-prove-by-running.

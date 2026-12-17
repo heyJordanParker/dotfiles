@@ -34,9 +34,9 @@ Each item holds one /board stage, and each stage ends in one named outcome poste
    - `needs-info`: the one question, as the thread's blocked state with kind `jordan`.
    - `proposal`: a Capability or UX change, as the thread's blocked state with kind `jordan`, asking for the Architect's approval.
 2. **design.** The brief is committed as `docs/designs/<YYYYMMDD>-<item>.md`, and goes to Jarvis at `review` as /plan-work says. The Orchestrator moves a lane's next brief to todo only while that lane's `review` slot is free.
-3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one.
-4. **verify.** The Orchestrator runs the verify Skill on each item's Critical Path and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to build with the run.
-5. **release.** The Orchestrator runs the repository's ship command under /critical-path, and completes the thread with the commit and its Evidence.
+3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one in its own checkout.
+4. **verify.** The Orchestrator runs the verify Skill on each item's Critical Path in the worker's checkout and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to build with the run.
+5. **release.** The worker rebases each verified item on the latest main and pushes it, as /orchestrate says. The Orchestrator runs the repository's ship command under /critical-path, and completes the thread with the commit and its Evidence.
 6. **Sweep**, inside build. A change that reaches existing data at scale, such as a re-tag, a recapture, a backfill, a data migration, or a list publish, runs on a sample of at most 20 items first. The Architect spot-checks that sample through its links, and the rest runs only after he answers.
 7. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding is filed at triage.
 

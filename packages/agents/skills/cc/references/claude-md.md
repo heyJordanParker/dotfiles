@@ -15,6 +15,10 @@ IF the folder is a Module's root:
 ### Import the Module's three files
 /module writes `Module.md`, /capabilities writes `Capabilities.md`, and /precedent writes `Precedent.md`, each beside the CLAUDE.md. The CLAUDE.md imports them under its WHY with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder.
 
+IF the folder holds a `Domain.md`, a `Capabilities.md`, or a `UX.md`:
+### Import each from the CLAUDE.md beside it
+The repository root and each Module's root hold their own, and a deeper folder inherits every one above it, as the CLAUDE.md chain does.
+
 ## 2. Collect the Facts
 
 Plain sentences, one per line. A Fact is what an Agent cannot learn from the code. Most

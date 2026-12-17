@@ -9,7 +9,7 @@ One Process keeps the project's language and Decisions precise while Shaping or 
 
 ## 1. Use the right home
 
-Project language lives in the repo-root `Domain.md`, and the repo-root CLAUDE.md loads it. Decisions live in `docs/architecture/decisions/`. Create either only when there is something to write.
+Project language lives in the repo-root `Domain.md`, and a word only one Module uses lives in that Module's root `Domain.md`. The CLAUDE.md in the same folder imports each with `@Domain.md`, so a deeper folder inherits every one above it. Decisions live in `docs/architecture/decisions/`. Create either only when there is something to write.
 
 Template:
   - @Domain.md contains the domain language.
@@ -34,7 +34,7 @@ When the Architect states how something works, read the code and surface any con
 
 ## 5. Update `Domain.md` when a term resolves
 
-Write the term immediately at the repo root.
+Write the term immediately, in the repo-root `Domain.md`, or in a Module's when only that Module uses it.
 
 Template:
     **Term**:
