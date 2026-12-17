@@ -47,7 +47,8 @@ def _ordered(text, hook_name="PostToolBatch"):
         "content": ["<reload_stale_skills_agent>\n%s\n</reload_stale_skills_agent>" % text]}}
 
 
-def _run(monkeypatch, payload, budgets, user_only=()):
+def _run(monkeypatch, payload, budgets, user_only=(), recall=False):
+    monkeypatch.setattr(hook, "recall_is_on", lambda session_id: recall)
     monkeypatch.setattr(hook, "reload_every", lambda name: budgets.get(name, 0))
     monkeypatch.setattr(hook, "_skill_disables_model_invocation", lambda name: name in user_only)
     monkeypatch.setattr(hook, "read_event", lambda: payload)
@@ -185,6 +186,14 @@ def test_a_compaction_names_every_skill_in_use(monkeypatch, write_transcript):
     assert text.startswith("### Use the Skills the compaction cut")
     assert ("Use /naming, /review now to load them again, and follow each one when its "
             "work comes up.") in text
+
+
+def test_a_recall_compaction_names_nothing(monkeypatch, write_transcript):
+    """totalrecall rebuilds every request from its own view, so a recall session
+    held no earlier Skill text before the compaction and lost none in it."""
+    path = write_transcript([_typed("naming"), _used("review"), _assistant("x" * TURN)])
+    _, text, _ = _run(monkeypatch, _compact(path), {}, recall=True)
+    assert text is None
 
 
 def test_a_compaction_names_each_skill_once(monkeypatch, write_transcript):

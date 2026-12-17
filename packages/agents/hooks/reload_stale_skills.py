@@ -36,6 +36,7 @@ arrival, which is what resets the distance.
 import json
 import os
 import re
+import subprocess
 import sys
 
 from lib import feedback, frontmatter, transcript
@@ -232,8 +233,29 @@ def reload_directive(skills):
             % ", ".join(skills))
 
 
-def compact_order(recs):
+def recall_is_on(session_id):
+    """Whether totalrecall rebuilds this session's every request from its own view.
+
+    Such a request holds no Skill text from an earlier turn on either side of a
+    compaction, so nothing was cut. totalrecall alone resolves recall and writes
+    the answer to the session's metadata as `totalrecall.status`, the way a
+    Kubernetes controller alone writes `.status`. `cmod sessions read state` reads
+    it from this computer's history store without reaching cmod serve.
+    """
+    try:
+        state = json.loads(subprocess.run(
+            ["cmod", "sessions", "read", "state", session_id, "--json"],
+            capture_output=True, text=True, timeout=1, check=True).stdout)
+        status = state["metadata"]["metadata"]["totalrecall"]["status"]
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        return False
+    return status != "off"
+
+
+def compact_order(recs, session_id):
     """Every Skill in use, named again in one block after a compaction."""
+    if recall_is_on(session_id):
+        return 0
     names = in_use(recs)
     if names:
         feedback.context("reload_stale_skills", "SessionStart",
@@ -256,7 +278,7 @@ def main():
     if hook == "SessionStart":
         if field(event, "source", "") != "compact":
             return 0
-        return compact_order(recs)
+        return compact_order(recs, session_id)
 
     # No readable transcript is no measurement, and unmeasured is not overdue.
     if not recs:
