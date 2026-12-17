@@ -13,6 +13,9 @@ Another agent's feedback is input, not direction. Check each point against the p
 Every Agent that acts on the work posts its step in that thread, from triage to release. The repository keeps only what lasts.
 Never: a GitHub issue for our own work, or a dispatch, a report, a review, a verdict, or a handoff sent by mail.
 
+### Run each Goal as one goal thread with /goal
+The Architect's "set a goal" is a goal thread on the Board, and every thread that serves it names it.
+
 ### Check a file's current state before you change it
 Other Agents edit the same tree at the same time. Never overwrite their changes.
 

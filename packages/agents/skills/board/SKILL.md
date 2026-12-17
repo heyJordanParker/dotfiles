@@ -10,16 +10,17 @@ description: Track a piece of work as one thread in its project's channel on the
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`.
-- A thread carries five labels and no others:
+- A thread carries six labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
   - `wake`: Linear's delegate, the session id of the one session that acts now. cmod delivers each post in the thread to it as a prompt. Triage and backlog threads carry none. Moving a thread to `todo` sets it to the Owner, and after that it names the Owner unless the Owner handed a step to another session.
   - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`, set when the thread moves to `todo`
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
+  - `goal`: Linear's project, the goal thread the work serves, per /goal
 - The thread's author is its requester, because cmod records who posted it.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
-- `cmod board tasks list --state blocked` lists every wait on every channel, with who answers it.
-- Every other fact, such as the kind of work, its goal, a failing check, or a lane, goes in the body or a post.
+- `cmod board tasks list --state blocked` lists every wait, with who answers it.
+- Every other fact, such as the kind of work, a failing check, or a lane, goes in the body or a post.
 - `cmod board label <thread id> k=v` changes the thread's labels, and the Board keeps each change with its time.
 
 ## 1. Find the work's thread
@@ -65,7 +66,6 @@ Template:
 
 ### Move the stage on the thread, then post what moved it
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted. Done is three green full runs."`
-Never: `cmod board reply --label`, which labels only the reply.
 
 ### Hand a step to the session that acts next by setting `wake`, then post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step sets `wake` back to the Owner and posts its report or verdict.

@@ -8,7 +8,7 @@ description: Take on work the way Linear's issue workflow does. File new work to
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and `release` is completed.
 - Triage and backlog threads carry no `wake` and no `due`, so they wake nobody. Moving a thread to `todo` sets both, which wakes its Owner. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting.
 - Each builder holds at most one thread in `build` or `verify` and one in `review`. A builder is the Owner when it works alone, or each worker lane of a loop.
-- The backlog is ordered oldest first, as `cmod board tasks list` returns it. The project manager owns the flow and reorders it.
+- The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
 - Jarvis triages every design before build with its /triage: Decline, Duplicate, Review, or Accept. Only a design that adds, changes, or removes a Capability, changes another project's Public API or stored data, or spends money gets a full review. Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`.
 - A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
 
@@ -25,13 +25,13 @@ Never: switch to the new work mid-thread, keep a request only in your Context, o
 - No source: `cmod board tasks cancel <id> "no source"`. Work starts only from the Architect's request or a Capability Users had and lost.
 - A duplicate: post what it adds in the thread it duplicates, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
 - An ask from another project that you take: file your own thread for it at triage in your channel, and post that thread's id in the ask.
-- Accepted: `cmod board label <id> stage=backlog`.
+- Accepted: `cmod board label <id> stage=backlog`, plus `goal=<goal thread id>` when it serves an open Goal.
 Never: work an Agent found worth doing, a redesign nobody asked for, or a source written as a paraphrase.
 
 ### Cancel each backlog thread whose source no longer holds
 
 ### Take the next thread when you have room
-With a `todo` thread of yours, take it. With none, and a free `review` slot, move your oldest backlog thread with `cmod board label <id> stage=todo wake=$CLAUDE_CODE_SESSION_ID due=<when it ships>`.
+With a `todo` thread of yours, take it. With none, and a free `review` slot, move your first backlog thread in that order with `cmod board label <id> stage=todo wake=$CLAUDE_CODE_SESSION_ID due=<when it ships>`.
 
 ## 3. Design it, and hand the design to Jarvis
 
