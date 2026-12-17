@@ -9,7 +9,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee who stays responsible, one agent delegate who works on it now, one due date, its blocked state, and every comment, synced with GitHub issues.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
-- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`, which keeps the thread as it is.
+- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`.
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
@@ -20,7 +20,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
 - `cmod board tasks list --state blocked` lists every wait on every channel, with who answers it.
 - Every other fact, such as the kind of work, its goal, a failing check, or a lane, goes in the body or a post.
-- `cmod board label <thread id> k=v` changes the thread's labels, and the Board records each change with its time, so the stage history is the thread's.
+- `cmod board label <thread id> k=v` changes the thread's labels, and the Board keeps each change with its time.
 
 ## 1. Find the work's thread
 
@@ -88,9 +88,9 @@ IF your thread waits on another agent's thread:
 ### Follow that thread, and ping it every hour until your thread is unblocked
 `cmod board inbox follow <its thread id>`, then `cmod board schedule <its thread id> "<what you wait on, and since when>" --every 1h`. When it ships, unblock your thread and `cmod board schedule cancel <schedule>`.
 
-IF the work waits on the Architect:
+IF the work waits on the Architect for a Capability, the UX, or money:
 ### Block it on him, and post the question in the thread
-`cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer wakes the Owner, who unblocks the thread.
+`cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer wakes the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
