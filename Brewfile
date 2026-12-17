@@ -34,6 +34,7 @@ brew "zig"                      # linux cross toolchain for rulebook's release b
 brew "git-delta"
 brew "modem-dev/tap/hunk"
 brew "ast-grep"
+brew "qltysh/tap/qlty"            # code smells for /architecture-review
 brew "scc"
 brew "universal-ctags"
 brew "ripgrep"
