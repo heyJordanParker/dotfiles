@@ -7,7 +7,12 @@ description: Draw Public APIs, Module shape, Prompt changes, Architecture, Capab
 
 - The Architect reviews Capabilities and UX, never code, and scans a reply instead of reading it word for word.
 - This Skill owns every drawing in a reply. communication.md owns its sentences, and /present owns its structure when it holds a Proposal or a report.
-- Every drawing lives in the reply, in a code block the terminal renders. This Skill writes no files.
+- Every drawing in a terminal reply lives in the reply, in a code block the terminal renders.
+
+IF the drawing goes into a Board post:
+### Draw it as an HTML page attached to the post
+The Architect reads the Board in the browser app, where box characters and code-block trees read terribly. Write the drawing as one self-contained HTML page in /tmp, send it with `cmod board reply <id> "<text>" --attach <path>`, and state its main idea in the post's text. A tree in the text becomes a nested list.
+Never: box-drawing characters, an ASCII tree, or a file path in place of the drawing.
 
 ## 1. Draw each idea under the sentence that states it
 
