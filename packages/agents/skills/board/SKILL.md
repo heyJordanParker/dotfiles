@@ -6,17 +6,17 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, approved designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread, and it lands in the repository once it is accepted.
-- The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee who stays responsible, one due date, its blocked state, and every comment, synced with GitHub issues. As in Linear, a session subscribes to a thread it posts in, is @mentioned in, or follows, and hears every later post.
+- The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee, one due date, its blocked state, and every comment. As in Linear, a session subscribes to a thread it posts in, is @mentioned in, or follows, and hears every later post.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`.
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
-  - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread and starts it
+  - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
-- A session's handle is the first 8 characters of its session id, shown beside each post it writes. A post with `@<handle>` reaches that session and resumes it when it has ended, which only an @mention or a task assigned to it does. A handle names only a session that has used the Board, so reach any other with `@person+<its full session id>`.
+- A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches that session and resumes it when it has ended, which only an @mention or a task assigned to it does. A handle names only a session that has used the Board, so reach any other with `@person+<its full session id>`.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
 - `cmod board tasks list --state blocked` lists every wait, with who answers it.
 - `cmod board label <thread id> k=v` changes the thread's labels, and the Board keeps each change with its time.
@@ -49,7 +49,7 @@ Work starts only from a request of the Architect's or from a Capability Users ha
 
 ## 3. Post every message about the work in its thread
 
-The triage call, a dispatch, the shaping, the design draft, a report, each review verdict, the Evidence, and the release each go in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Each post reaches every session subscribed to the thread, so nothing about the work needs mail.
+The triage call, a dispatch, the shaping, the design draft, a report, each review verdict, the Evidence, and the release each go in as `cmod board reply <thread id> "<text>"`, the text passed as the argument.
 Never: a temporary file for a post's text, or a `timeout` around a Board command.
 Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the answer is in thread X" sent with `cmod sessions send` or SendMessage.
 
@@ -59,11 +59,14 @@ Template:
   > <his words, unchanged>
   > <cite>Jordan, <MM-DD></cite>
 
-### Claim a thread when you start work on it, and hold one claim at a time
-`cmod board tasks claim <thread id> --lease 1h` shows the Board who works it, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. Complete or block it before you claim the next. A blocked thread holds no claim.
+### Claim a thread in the command that moves its stage to work, and hold one claim at a time
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. Complete or block it before you claim the next. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim.
+
+### After you answer a post, go back to your claimed work in the same turn
+End the turn only when that work is released or blocked.
 
 ### Move the stage on the thread, then post what moved it
-Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted. Done is three green full runs."`
+Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted."`
 
 ### Hand a step to the session that acts next by @mentioning it in the post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict. A scheduled post @mentions the session it is for, so it resumes that session when it has ended.
@@ -91,6 +94,7 @@ IF the work adds a Capability the Architect did not request, changes the UX, or 
 ### Block it on him, and post the question in the thread
 `cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer reaches the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
 A Capability change waits before build, with how it helps Users or the Architecture. A UX change, a new screen, flow step, interaction, or layout, waits until the system lands.
+Never: a block on him after a refused or interrupted command. That is no decision of his, so run the work again another way. Releasing approved work never waits on him.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn

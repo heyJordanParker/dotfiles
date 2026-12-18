@@ -32,11 +32,11 @@ Never: work an Agent found worth doing, a redesign nobody asked for, or a source
 ### Cancel each backlog thread whose source no longer holds
 
 ### Take the next thread when you have room
-With a `todo` thread of yours, take it. With none, and a free `review` slot, move your first backlog thread in that order to `todo`, then claim it and set `due=<when it ships>`.
+With a `todo` thread of yours, take it. With none, and a free `review` slot, move your first backlog thread in that order to `todo`, and take it.
 
 ## 3. Design it, and hand the design to Jarvis
 
-Claim it with /board and label it `stage=design`. Shape it with /shaping, and post the Plan it ends in as the thread's design.
+Claim it and label it `stage=design` in one command with /board, and set `due=<when it ships>`. Shape it with /shaping, and post the Plan it ends in as the thread's design.
 
 ### Hand it over with `stage=review`, then post "@<jarvis's handle> Design ready for review."
 Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs`, which releases your claim, so you can pull your next thread.
