@@ -6,7 +6,7 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, approved designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread, and it lands in the repository once it is accepted.
-- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session subscribes to a thread it posts in, is @mentioned in, or follows, and hears every later post.
+- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears every later post in a thread it posts in, is @mentioned in, or follows.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`.
@@ -81,7 +81,7 @@ The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=re
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
-`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then hand it the thread. It claims the thread in its first command, and you hold no claim on it. End every session you start, thread or not, with `cmod sessions end <id>` in the turn its report reaches you.
+`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`. It claims the thread in its first command, and you hold none. End every session you start, thread or not, with `cmod sessions end <id>` in the turn its report reaches you.
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
