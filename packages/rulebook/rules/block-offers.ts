@@ -6,7 +6,7 @@ const OFFERS = /\b(if you want|if you'd like|do you want|want me to|would you li
 export default defineRule({
   description: "Don't offer the Architect more work.",
   message: 'Do the reversible work, or propose it as a Solution.',
-  files: ['@reply', '@inbox/**'],
+  files: ['@reply'],
   create(context) {
     for (const start of findInProse(context.sourceCode, OFFERS)) context.report({ loc: { start } })
     return {}

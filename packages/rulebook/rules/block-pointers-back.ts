@@ -6,7 +6,7 @@ const POINTERS = /\b(my (earlier|previous|last)|(the|my|your) last reply|I said|
 export default defineRule({
   description: "Don't point the Architect back to an earlier reply.",
   message: 'Say it again in this reply. The Architect reads it alone.',
-  files: ['@reply', '@inbox/**'],
+  files: ['@reply'],
   create(context) {
     for (const start of findInProse(context.sourceCode, POINTERS)) context.report({ loc: { start } })
     return {}

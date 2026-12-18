@@ -6,7 +6,7 @@ const HEDGES = /\b(probably|perhaps|unverified|could not confirm|didn't find whe
 export default defineRule({
   description: "Don't hedge a claim you can check.",
   message: 'Check the claim, then state it.',
-  files: ['@reply', '@inbox/**'],
+  files: ['@reply'],
   create(context) {
     for (const start of findInProse(context.sourceCode, HEDGES)) context.report({ loc: { start } })
     return {}

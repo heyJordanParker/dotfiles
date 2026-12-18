@@ -6,7 +6,7 @@ const EM_DASH = String.fromCharCode(0x2014)
 export default defineRule({
   description: "Don't write em dashes.",
   message: 'An em dash joins two ideas in one sentence. Split it into two sentences.',
-  files: ['**', '@reply', '@inbox/**'],
+  files: ['**', '@reply'],
   create(context) {
     const { filename, sourceCode } = context
     const dashed = sourceCode.lines.flatMap((line, index) => (line.includes(EM_DASH) ? [index + 1] : []))

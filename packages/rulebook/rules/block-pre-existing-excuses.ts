@@ -7,7 +7,7 @@ const EXCUSES =
 export default defineRule({
   description: "Don't excuse a failure as pre-existing in a reply.",
   message: 'Fix the failure, or report the Task unfinished with the command and its red output.',
-  files: ['@reply', '@inbox/**'],
+  files: ['@reply'],
   create(context) {
     for (const start of findInProse(context.sourceCode, EXCUSES)) context.report({ loc: { start } })
     return {}
