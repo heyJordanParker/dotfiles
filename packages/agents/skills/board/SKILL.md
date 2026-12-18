@@ -74,7 +74,7 @@ Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thr
 ### Hand a step to the session that acts next by @mentioning it in the post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict. A scheduled post @mentions the session it is for.
 Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
-Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, ScheduleWakeup, or a loop. End the turn, and the post that @mentions you resumes you.
+Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, ScheduleWakeup, CronCreate, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
 The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict. The first review lists every gap: a requirement the work misses, or a failure someone hit, never a case nobody ran, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.

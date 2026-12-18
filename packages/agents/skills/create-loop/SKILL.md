@@ -80,7 +80,7 @@ Template for a lane line in loop.md:
   - <lane>: session <id> | files: <globs>
 - Build holds one batch per worker, and the loop runs at most 4 workers.
 - A worker lives as long as its lane. The tick resumes it with its next batch instead of starting a new one.
-- Each tick ends with a report: the item count per stage, each red check with its action, and each question waiting for the Architect.
+- A tick that changes a stage, a run, or a question ends with a report: the item count per stage, each red check with its action, and each question waiting for the Architect. A tick that changes nothing posts nothing.
 - A correction from the Architect goes through /remember in the turn it arrives.
 
 ## 4. Prove the loop
