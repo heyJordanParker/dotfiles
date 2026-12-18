@@ -32,7 +32,7 @@ Template:
     --label stage=triage --label owner=<the Owner's session id>
 
 ### Write a body that stays true while the tree changes
-The Agent that picks the work up reads the tree in seconds, and cannot recover the Problem, the intent, or the impact from it. State the Problem as what the system does today, name systems by their module, command, or Skill, and record every rejected option with its reason. Inline every source the work needs.
+The Agent that picks the work up cannot recover the Problem, the intent, or the impact from the tree. State the Problem as what the system does today, name systems by their module, command, or Skill. Inline every source the work needs.
 Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the Plan".
 Template:
   <the Problem in the User's words>
@@ -66,7 +66,7 @@ Template:
 End the turn only when that work is released or blocked.
 
 ### A refused or interrupted command decides nothing
-Resume the work in your next turn, and never block it on Jordan.
+Resume the work in your next turn, and never block it on Jordan. Jordan's interrupt stops one turn. It never stops your work, and the next post that reaches you resumes it with no word from him.
 
 ### Move the stage on the thread, then post what moved it
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted."`
@@ -77,7 +77,7 @@ Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
 Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, ScheduleWakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
-The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict, so review rounds can be counted. The first review lists every gap: a requirement the work misses, or a failure someone hit, never a case nobody ran, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
+The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict. The first review lists every gap: a requirement the work misses, or a failure someone hit, never a case nobody ran, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
@@ -85,7 +85,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It finds the ask when it next pulls work, answers in the ask's thread, and files its own work in its own channel.
+That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It answers in the ask's thread, and files its own work in its own channel.
 Never: a thread filed in another project's channel, a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
@@ -96,7 +96,7 @@ Never: a schedule that pings the thread you wait on.
 IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
 ### Block it on him, and post the question in the thread
 `cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer reaches the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
-A Capability change waits before build, with how it helps Users or the Architecture. A UX change, a new screen, flow step, interaction, or layout, waits until the system lands.
+A Capability change waits before build, with how it helps Users or the Architecture. A UX change waits until the system lands.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
