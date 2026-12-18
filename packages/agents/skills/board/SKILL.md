@@ -6,7 +6,7 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, approved designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread, and it lands in the repository once it is accepted.
-- The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee, one due date, its blocked state, and every comment. As in Linear, a session subscribes to a thread it posts in, is @mentioned in, or follows, and hears every later post.
+- The thread copies a Linear issue whole: one record per piece of work, with its status, one assignee, one due date, its blocked state, and every comment. A session subscribes to a thread it posts in, is @mentioned in, or follows, and hears every later post.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`.
@@ -60,7 +60,7 @@ Template:
   > <cite>Jordan, <MM-DD></cite>
 
 ### Claim a thread in the command that moves its stage to work, and hold one claim at a time
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. When a worker builds, the thread waits at todo, and the worker moves it to build in its own claim command.
 
 ### After you answer a post, go back to your claimed work in the same turn
 End the turn only when that work is released or blocked.
@@ -72,7 +72,7 @@ Resume the work in your next turn, and never block it on Jordan. Jordan's interr
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted."`
 
 ### Hand a step to the session that acts next by @mentioning it in the post
-A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict. A scheduled post @mentions the session it is for, so it resumes that session when it has ended.
+A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict. A scheduled post @mentions the session it is for.
 Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
 Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, ScheduleWakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
