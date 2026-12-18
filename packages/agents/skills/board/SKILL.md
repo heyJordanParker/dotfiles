@@ -9,11 +9,11 @@ description: Track a piece of work as one thread in its project's channel on the
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears every later post in a thread it posts in, is @mentioned in, or follows.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
-- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A thread that began as a plain post becomes a task with `cmod board tasks create <thread id>`.
+- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A plain post becomes a task with `cmod board tasks create <its id>`.
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
-  - `due`: Linear's due date, when the work ships, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
+  - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches that session and resumes it when it has ended. A handle names only a session that has used the Board, so reach any other with `@person+<its full session id>`.
@@ -86,7 +86,7 @@ IF you start a session to work on the thread:
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
 That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It answers in the ask's thread, and files its own work in its own channel.
-Never: a thread filed in another project's channel, a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
+Never: a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
 ### Follow that thread, and unblock yours when it ships

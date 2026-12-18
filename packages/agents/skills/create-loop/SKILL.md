@@ -57,7 +57,7 @@ Template:
 ### Start the two schedules once, from the Orchestrator's session in the repository
 `cmod board schedules --channel loops` shows whether they exist. A session that has them makes none.
 Template:
-  thread=$(cmod board post loops "Loop for <repository>" --json | jq -r .id)
+  thread=$(cmod board post loops "Loop for <repository>" --label owner=$CLAUDE_CODE_SESSION_ID --json | jq -r .id)
   cmod board schedule "$thread" --every 30m --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop tick'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
   cmod board schedule "$thread" --every 4h --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop retro'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
 
