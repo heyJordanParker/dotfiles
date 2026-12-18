@@ -94,9 +94,9 @@ IF your thread waits on another agent's thread:
 
 IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
 ### Block it on him, and post the design in the thread
-`cmod board tasks block <thread id> "<the question>" --kind jordan`, and post the whole design in the thread, drawn with /present and /show-me, so he decides from the thread alone. His answer reaches the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
-Never: a file path in place of the design.
-A Capability change waits before build, with how it helps Users or the Architecture. A UX change waits until the system lands.
+`cmod board tasks block <thread id> "<the question>" --kind jordan`, and post the whole design in the thread, drawn with /present and /show-me. His answer unblocks it, and holds until the work changes what he answered. A design or a public interface goes to Jarvis's review instead.
+Never: a file path in place of the design, or a question about a fix for a lost Capability or a step every release repeats.
+A Capability change waits before build, a UX change until the system lands.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn

@@ -16,6 +16,11 @@ Example: "the job queue", never "retrying a failed upload".
 ### List what the system and its neighbors already do
 Read the `Capabilities.md` of the system's Module and of its neighbors: each Module its `Module.md` depends on, and each Module whose `Module.md` depends on it. The Precedent covers only the Capabilities none of them has.
 
+### Find where our own projects already do it, and copy that shape
+Search this project and its sibling projects for the same thing done before. Copy its names, folders, and Process, unless the work exists to change that shape, and then say so in the thread. Name both Precedents in the Proposal: the system's, and ours, or the search that found none.
+Example: a mod that publishes an npm package copies rulebook's `engine/` folder, its `@cmodjs/` name, and its `.github/workflows/release.yml`.
+Never: a second way beside the one our code already has.
+
 ## 2. Use the Module's Precedent.md
 
 The Module's root folder holds `Precedent.md`, and its root CLAUDE.md imports it. A recorded Precedent governs.
