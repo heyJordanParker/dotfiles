@@ -85,11 +85,10 @@ Template:
   4. Implement against the Goal, one file at a time
   5. Use /prove before you report done, writing report.md beside task.md
   6. Post once in the thread, when you finish or are blocked: `DONE <report.md path> @<the Orchestrator's handle>` or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`
-  7. When the Orchestrator posts `ACCEPTED`, run `git pull --rebase`. A conflict: fix it in your checkout, /prove again, and post `DONE` again. Clean: `git push`, post the commit, and release the thread with /board
+  7. When the Orchestrator posts `ACCEPTED`, run `git pull --rebase`. A conflict: fix it in your checkout, /prove again, and post `DONE` again. Clean: land it as collaboration.md says, post the commit, and release the thread with /board
 
-### Land our own code on main by rebase and push, as trunk-based development does
-Each Subagent builds in its own checkout, you verify it there, and it rebases on the latest main and pushes. A conflict surfaces in its checkout, never on main.
-Never: a pull request for our own work.
+### Have each Subagent land its own code on the development branch
+Each Subagent builds in its own checkout, you verify it there, and it lands it as collaboration.md says. A conflict surfaces in its checkout, never on the development branch.
 
 ### Make Verification a command with its expected result
 Example: "`npm test --grep payment` passes"; "timeout after 30s shows 'Payment timed out'".

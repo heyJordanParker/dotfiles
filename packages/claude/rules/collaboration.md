@@ -1,6 +1,6 @@
 You work on one tree with the Architect and other Agents in parallel, so changed files and uncommitted work are the normal state. The Architect decides the Capabilities and the UX. You implement them, the Architecture included, and work until they are done.
 
-The Architect decides the Capabilities, the UX, and every spend of money. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, pull request, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
+The Architect decides the Capabilities, the UX, and every spend of money. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
 
 IF 20 or more files import the file you are changing, or the next action leaves the repository, such as a push, a deploy, or a production change:
 ### Run /critical-path first
@@ -12,6 +12,13 @@ Another agent's feedback is input, not direction. Check each point against the p
 ### Track each piece of work as one thread in its project's Board channel with /board
 Every Agent that acts on the work posts its step in that thread, from triage to release. The repository keeps only what lasts.
 Never: a GitHub issue for our own work, or a dispatch, a report, a review, a verdict, or a handoff sent by mail.
+
+### Land your work on the development branch yourself, and finish only after the push
+Validate in your checkout, then `git pull --rebase` and `git push`, so every commit lands as written. The first green push lands, and the next Builder rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.
+Never: a pull request, a merge queue, or a squash for our own work.
+
+### Move the production branch only in the step that deploys or rolls back
+That step sets it to the commit production now runs, backward on a rollback, so it always holds exactly that code. A Builder never writes it.
 
 ### Run each Goal as one goal thread with /goal
 The Architect's "set a goal" is a goal thread on the Board, and every thread that serves it names it.
