@@ -61,6 +61,10 @@ Template:
   cmod board schedule "$thread" --every 30m --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop tick'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
   cmod board schedule "$thread" --every 4h --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop retro'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
 
+IF every item waits on another project:
+### Pause the tick, and follow the blocker
+`cmod board schedule pause <the tick's schedule>`, then follow the blocker's thread per /board. Resume it with `cmod board schedule resume <the tick's schedule>` when the blocker's post wakes you.
+
 ### Hand out work only when a worker is free
 - Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
 - Each worker owns a lane of paths, listed under `## Lanes` in loop.md, and triage routes each brief to the lane that owns its paths.
