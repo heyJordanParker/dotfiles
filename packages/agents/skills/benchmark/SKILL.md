@@ -21,3 +21,4 @@ description: Find what limits the speed of slow work, with Brendan Gregg's bench
 "Why not double?" is answered by a profile or a counter, never by reading the code.
 
 ## 3. Report the median, the range, the run count, and the limiter
+Browser app edit test, reverted by the next commit.
