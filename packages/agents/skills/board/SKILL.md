@@ -60,10 +60,13 @@ Template:
   > <cite>Jordan, <MM-DD></cite>
 
 ### Claim a thread in the command that moves its stage to work, and hold one claim at a time
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. Complete or block it before you claim the next. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim.
 
 ### After you answer a post, go back to your claimed work in the same turn
 End the turn only when that work is released or blocked.
+
+### A refused or interrupted command decides nothing
+Resume the work in your next turn, and never block it on Jordan.
 
 ### Move the stage on the thread, then post what moved it
 Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted."`
@@ -71,14 +74,14 @@ Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thr
 ### Hand a step to the session that acts next by @mentioning it in the post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict. A scheduled post @mentions the session it is for, so it resumes that session when it has ended.
 Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
-Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, or a loop. End the turn, and the post that @mentions you resumes you.
+Never: wait for the answer with `cmod sessions wait`, `cmod board wait`, ScheduleWakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
 The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict, so review rounds can be counted. The first review lists every gap: a requirement the work misses, or a failure someone hit, never a case nobody ran, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
-`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then hand it the thread.
+`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then hand it the thread. End it with `cmod sessions end <id>` once its report is in the thread.
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
@@ -94,7 +97,6 @@ IF the work adds a Capability the Architect did not request, changes the UX, or 
 ### Block it on him, and post the question in the thread
 `cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer reaches the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
 A Capability change waits before build, with how it helps Users or the Architecture. A UX change, a new screen, flow step, interaction, or layout, waits until the system lands.
-Never: a block on him after a refused or interrupted command. That is no decision of his, so run the work again another way. Releasing approved work never waits on him.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
