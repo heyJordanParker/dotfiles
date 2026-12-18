@@ -94,8 +94,9 @@ IF your thread waits on another agent's thread:
 Never: a schedule that pings the thread you wait on.
 
 IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
-### Block it on him, and post the question in the thread
-`cmod board tasks block <thread id> "<the question>" --kind jordan`. Ask it so the Architect answers from the question alone. His answer reaches the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
+### Block it on him, and post the design in the thread
+`cmod board tasks block <thread id> "<the question>" --kind jordan`, and post the whole design in the thread, drawn with /present and /show-me, so he decides from the thread alone. His answer reaches the Owner, who unblocks the thread. A design or a public interface goes to Jarvis's review instead.
+Never: a file path in place of the design.
 A Capability change waits before build, with how it helps Users or the Architecture. A UX change waits until the system lands.
 
 IF the work will ship after its `due`:
@@ -111,8 +112,8 @@ The Owner verifies, whoever built it. Run the repository's verify Skill, or /pro
 ### Release the thread in the turn the ship command runs
 Released, from your claim: `cmod board label <thread id> stage=release && cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
-Work that waits to ship keeps its stage and its blocked state. Then pull your next thread with /plan-work.
+Work that waits to ship keeps its stage and its blocked state.
 
 IF the work came from a GitHub issue, whoever filed it, a person, a bot, or CI:
 ### File it at triage with the issue's link, and post the result on the issue when the thread closes
-`gh issue comment <number> --body "<the result>"`, then `gh issue close <number>`. Our own work never gets a GitHub issue.
+`gh issue comment <number> --body "<the result>"`, then `gh issue close <number>`.
