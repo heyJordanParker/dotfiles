@@ -17,7 +17,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches and resumes that session. Reach any other session with `@person+<its full session id>`.
-- Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
+- Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, another project's channel, or the third party, such as `github`.
 - A wait on a CI run also starts `gh run watch <run> --exit-status; cmod board reply <thread id> "Run <run> exited $?. @<owner handle>"` in the background, so the run's end wakes the Owner.
 
 ## 1. Find the work's thread
@@ -58,10 +58,10 @@ Template:
   > <cite>Jordan, <MM-DD></cite>
 
 ### Claim a thread in the command that moves its stage to work, and hold one claim at a time
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h && cmod board inbox follow <thread id>`, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. A worker moves the thread from todo to build in its own claim command.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h && cmod board inbox follow <thread id>`, and A claim renews itself while your session runs, so work your project still runs keeps it across turns. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. A worker moves the thread from todo to build in its own claim command.
 
 ### After you answer a post, go back to your claimed work in the same turn
-End the turn only when that work is released or blocked. A post that needs nothing from you ends the turn with `cmod board inbox unfollow <thread id>`. An @mention still reaches you.
+A post that needs nothing from you ends the turn with `cmod board inbox unfollow <thread id>`. An @mention still reaches you.
 
 ### A refused or interrupted command decides nothing
 Resume the work in your next turn, and never block it on Jordan. Jordan's interrupt stops one turn. It never stops your work, and the next post that reaches you resumes it with no word from him.
