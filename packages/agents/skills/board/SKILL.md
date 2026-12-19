@@ -94,8 +94,8 @@ IF your thread waits on another agent's thread:
 
 IF the work is Jordan's to decide in roles.md:
 ### Block it on him, and post the design in the thread
-`cmod board tasks block <thread id> "<what the design changes>: <the id of its post>" --kind jordan`, and post the whole design in that post, drawn with /present. The design is the question. His answer unblocks it, and holds until the work changes what he answered.
-Never: a file path in place of the design, a reminder to approve, such as "Approve it, or name what to change?", or a question about a fix for a lost Capability or a step every release repeats.
+`cmod board tasks block <thread id> "Your question is in <the id of its post>" --kind jordan`, with the whole design in that post, drawn with /present. The block is its only pointer. His answer unblocks it, and holds until the work changes what he answered.
+Never: another post that tags him with the question, its options, or a summary, a file path in place of the design, or a question about a fix for a lost Capability or a step every release repeats.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
