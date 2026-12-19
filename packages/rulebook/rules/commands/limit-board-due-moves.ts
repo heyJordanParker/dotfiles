@@ -4,7 +4,7 @@ type LabelChange = { label: string; value: string | null }
 
 export default defineRule({
   description: "Move a thread's due at most twice.",
-  message: 'This due already moved twice. The second move for one cause files the cause as its own thread and blocks on it, as /board says.',
+  message: 'Move a due only while the Board shows it moved fewer than twice. The second move for one cause files the cause as its own thread and blocks on it, as /board says.',
   fix: 'cmod board tasks create <your channel> "<the cause>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID, then cmod board tasks block <thread id> "waits on <its id>" --kind <who answers>',
   files: ['@command'],
   create(context) {
@@ -19,7 +19,7 @@ export default defineRule({
         const due = words.find((word) => word.startsWith('due='))?.slice('due='.length)
         if (!due) return
         const dues = dueValues(thread, named)
-        if (dues && dues.length >= 3 && dues.at(-1) !== due) context.report({ node: command })
+        if (dues === undefined || (dues.length >= 3 && dues.at(-1) !== due)) context.report({ node: command })
       },
     }
   },
@@ -29,7 +29,8 @@ function dueValues(thread: string, board: string[]): string[] | undefined {
   const read = Bun.spawnSync(['cmod', 'board', ...board, 'read', thread, '--json'], { stdout: 'pipe', stderr: 'ignore' })
   if (read.exitCode !== 0) return undefined
   try {
-    const changes = (JSON.parse(read.stdout.toString()).labelChanges ?? []) as LabelChange[]
+    const changes = JSON.parse(read.stdout.toString()).labelChanges as LabelChange[] | undefined
+    if (!Array.isArray(changes)) return undefined
     return changes.filter((change) => change.label === 'due' && change.value !== null).map((change) => change.value as string)
   } catch {
     return undefined
