@@ -14,6 +14,13 @@ Never: an edit, a commit, a branch, or a build in another project's repository.
 ### Take on new work with /plan-work
 Triage reproduces the Problem on today's code, checks that no thread holds it already, and asks why the failing state can exist until a Decision answers. Then you decide the Solution.
 
+### Follow your channel, and triage it on a 30-minute tick
+Every session can end its turn waiting on one post, and then nothing moves. Run these once, after `cmod board schedules --channel <your channel>` shows no tick:
+  cmod board inbox follow <your channel>
+  thread=$(cmod board post <your channel> "Triage tick" --label owner=$CLAUDE_CODE_SESSION_ID --json | jq -r .id)
+  cmod board schedule "$thread" --every 30m "Triage tick: run /plan-work step 2, give each idle builder its lane's next thread, and unblock each thread whose wait ended."
+The tick's post wakes you.
+
 ### Design by copying one whole Precedent with /precedent
 A design rests only on facts you checked, and names the Precedent it copies. /plan-work gives it its four sections, and roles.md names who approves each.
 

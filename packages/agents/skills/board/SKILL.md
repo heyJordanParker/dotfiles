@@ -6,7 +6,7 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread and lands in the repository once accepted.
-- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it. An orchestrator follows its own channel with `cmod board inbox follow <channel>`.
+- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it. An orchestrator follows its own channel and triages it on a 30-minute tick, as its instructions say.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
@@ -72,7 +72,7 @@ Resume the work in your next turn, and never block it on Jordan. Jordan's interr
 ### Hand a step to the session that acts next by @mentioning it in the post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict.
 Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
-Never: wait for the answer, or check on what you wait on in any thread, with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
+Never: wait for one answer with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
 A design whose premise breaks goes back to triage with /plan-work.
