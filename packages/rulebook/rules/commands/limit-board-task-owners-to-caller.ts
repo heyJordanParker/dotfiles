@@ -3,7 +3,7 @@ import { defineRule } from '@cmodjs/rulebook'
 const SELF = new Set(['$CLAUDE_CODE_SESSION_ID', '${CLAUDE_CODE_SESSION_ID}'])
 
 export default defineRule({
-  description: 'Own every Board task you file, except in how-we-work.',
+  description: 'Own every Board task you file, except as the project manager in how-we-work.',
   message: 'A task you file is yours. The session that builds it gets it with --for, and the owner stays on you.',
   fix: 'cmod board tasks create <your channel> "<what you need, and its source>" --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>',
   files: ['@command'],
@@ -11,7 +11,8 @@ export default defineRule({
     return {
       Command(command) {
         const [board, tasks, create, channel] = command.args
-        if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || create !== 'create' || channel === 'how-we-work') return
+        if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || create !== 'create') return
+        if (channel === 'how-we-work' && context.call?.agentType === 'project-manager') return
         const session = context.call?.session
         if (!session) return
         const owners = command.args.flatMap((word, index, words) => {

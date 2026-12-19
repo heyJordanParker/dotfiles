@@ -18,12 +18,11 @@ description: Track a piece of work as one thread in its project's channel on the
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches and resumes that session. A handle names only a session that has used the Board, so reach any other with `@person+<its full session id>`.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
-- `cmod board tasks list --state blocked` lists every wait.
-- `cmod board label <thread id> k=v` changes the thread's labels.
+- A wait on a CI run also starts `gh run watch <run> --exit-status; cmod board reply <thread id> "Run <run> exited $?. @<owner handle>"` in the background, so the run's end wakes the Owner.
 
 ## 1. Find the work's thread
 
-`cmod board read <channel> --text "<words>"` finds it. One piece of work keeps one thread for its whole life.
+`cmod board read <channel> --text "<words>"` finds it.
 
 ## 2. File new work at triage, without waking its Owner
 
