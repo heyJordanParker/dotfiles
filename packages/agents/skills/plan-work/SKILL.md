@@ -38,6 +38,13 @@ With a `todo` thread of yours, take it. With none, and a free `review` slot, mov
 
 Claim it and label it `stage=design` in one command with /board, and set `due=<when it ships>`. Shape it with /shaping, and post the Plan it ends in as the thread's design, with the one system it copies, picked by you with /precedent.
 
+### Open the design post with its UX changes
+The first line is `UX changes:`, then each thing a User sees or does differently, measured against the project's Capabilities.md and every feature already built to be used on purpose, such as a command a person runs. With none, it reads `UX changes: none`.
+
+IF the design lists a UX change:
+### Block it on the Architect before review or build
+`cmod board tasks block <thread id> "<what the UX change is>: <the id of the design post>" --kind jordan`. Only his approving post in the thread unblocks it. Jarvis's acceptance approves the design, never the UX change.
+
 ### Hand it over with `stage=review`, then post "@<jarvis's handle> Design ready for review."
 Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs`, which releases your claim, so you can pull your next thread.
 
@@ -46,7 +53,7 @@ Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parke
 - Accept, or Review ending accepted: it stays at `review`, accepted, until your `build` slot is free. Then claim it again and move it to `stage=build` under /board.
 - Not accepted: `stage=design`, revise it, and hand it back.
 
-IF the verdict says the design goes to the Architect, because it changes a Capability or the UX beyond his words, or spends money:
+IF the verdict says the design goes to the Architect, because it changes a Capability beyond his words, or spends money:
 ### Block it on him with the question per /board, and build only after his yes
 
 ## 4. Retriage a design whose premise broke
