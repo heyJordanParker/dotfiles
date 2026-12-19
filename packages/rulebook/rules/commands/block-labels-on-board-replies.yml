@@ -3,7 +3,7 @@ message: cmod board reply --label labels only the reply, so the thread keeps its
 files: ['@command']
 command: ['cmod board reply --label']
 valid:
-  - cmod board label abc-1 stage=build
+  - cmod board label abc-1 stage=build && cmod board tasks claim abc-1 --lease 1h
   - cmod board reply abc-1 "Design accepted."
 invalid:
   - cmod board reply abc-1 "Accepted." --label stage=build
