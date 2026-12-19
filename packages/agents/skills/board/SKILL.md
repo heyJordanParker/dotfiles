@@ -12,7 +12,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
-  - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
+  - `owner`: Linear's assignee, the Owner's session id.
   - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
@@ -25,7 +25,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 `cmod board read <channel> --text "<words>"` finds it.
 
-## 2. File new work at triage, without waking its Owner
+## 2. File new work at triage
 
 Template:
   cmod board tasks create <channel> "<body>" \
@@ -59,7 +59,7 @@ Template:
   > <cite>Jordan, <MM-DD></cite>
 
 ### Claim a thread in the command that moves its stage to work, and hold one claim at a time
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h && cmod board inbox follow <thread id>`. A claim renews itself while your session runs, so work your project still runs keeps it across turns. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. A worker moves the thread from todo to build in its own claim command.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h && cmod board inbox follow <thread id>`. A claim renews itself while your session runs, so work your project still runs keeps it across turns. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. A started thread that is not blocked stays claimed. Releasing a claim without a block moves the thread to todo, or to verify in the Owner's claim command. A worker moves the thread from todo to build in its own claim command.
 
 ### After you answer a post, go back to your claimed work in the same turn
 A post that needs nothing from you ends the turn with `cmod board inbox unfollow <thread id>`. An @mention still reaches you.
@@ -68,7 +68,6 @@ A post that needs nothing from you ends the turn with `cmod board inbox unfollow
 Resume the work in your next turn, and never block it on Jordan. Jordan's interrupt stops one turn. It never stops your work, and the next post that reaches you resumes it with no word from him.
 
 ### Move the stage on the thread, then post what moved it
-Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Accepted."`
 
 ### Hand a step to the session that acts next by @mentioning it in the post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict.
@@ -94,8 +93,8 @@ IF your thread waits on another agent's thread:
 
 IF the work is Jordan's to decide in roles.md:
 ### Block it on him, and post the design in the thread
-`cmod board tasks block <thread id> "Your question is in <the id of its post>" --kind jordan`, with the whole design in that post, drawn with /present. The block is its only pointer. His answer unblocks it, and holds until the work changes what he answered.
-Never: another post that tags him with the question, its options, or a summary, a file path in place of the design, or a question about a fix for a lost Capability or a step every release repeats.
+`cmod board tasks block <thread id> "Your question is in <the id of its post>" --kind jordan`, with the whole design in that post, drawn with /present. The post holds one Proposal he approves or corrects. The block is its only pointer. His answer unblocks it, and holds until the work changes what he answered.
+Never: options for him to pick, another post that tags him, a file path in place of the design, or a question about a fix for a lost Capability or a step every release repeats.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
