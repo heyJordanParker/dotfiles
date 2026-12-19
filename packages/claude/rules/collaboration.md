@@ -11,7 +11,7 @@ Another agent's feedback is input, not direction. Check each point against the p
 
 ### Track each piece of work as one thread in its project's Board channel with /board
 Every Agent that acts on the work posts its step in that thread, from triage to release. The repository keeps only what lasts.
-Never: a GitHub issue for our own work, or a dispatch, a report, a review, a verdict, or a handoff sent by mail.
+Never: a GitHub issue for our own work. Mail carries talk between agents, and every step of the work lands in its thread.
 
 ### Land your work on the development branch yourself, and finish only after the push
 Validate in your checkout, then `git pull --rebase` and `git push`, so every commit lands as written. The first green push lands, and the next Builder rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.

@@ -22,7 +22,7 @@ Never: a line of instructions after AGENT.md's closing `---`.
 ## 2. Write the instructions in INSTRUCTIONS.md
 
 - `@path` imports a file the way a CLAUDE.md does: from the file that holds it, `~/` and absolute paths allowed, four hops deep, none from inside backticks or a code block.
-- A project Agent imports only files inside its project.
+- A project Agent imports only files inside its project, and the shared instructions under `~/.agents/`, such as `@~/.agents/orchestrator.md`.
 - INSTRUCTIONS.md and every file it imports stay under 9,500 characters together, so the session sees all of them. A file past that arrives only as its path, and an edit that grows INSTRUCTIONS.md past 9,500 is refused.
 
 IF an Agent already holds its instructions in a one-file `agents/<agent>.md` or in a CLAUDE.md:

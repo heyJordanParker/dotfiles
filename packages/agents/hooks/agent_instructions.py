@@ -90,12 +90,20 @@ def resolve(target, beside):
     return target if os.path.isabs(target) else os.path.join(beside, target)
 
 
+def within(path, root):
+    return os.path.realpath(path).startswith(os.path.realpath(root) + os.sep)
+
+
+def shared(path):
+    return os.path.abspath(path).startswith(os.path.join(os.path.expanduser("~"), ".agents") + os.sep)
+
+
 def files_from(path, project, depth=0, seen=None):
     seen = set() if seen is None else seen
     real = os.path.realpath(path)
     if real in seen or not os.path.isfile(path):
         return []
-    if project and not real.startswith(os.path.realpath(project) + os.sep):
+    if project and not within(path, project) and not shared(path):
         return []
     seen.add(real)
     with open(path, encoding="utf-8") as fh:

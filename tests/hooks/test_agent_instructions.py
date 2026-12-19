@@ -92,6 +92,14 @@ def test_a_project_agent_never_imports_a_file_outside_its_project(home, monkeypa
     assert "OUTSIDE" not in text
 
 
+def test_a_project_agent_imports_the_shared_instructions_under_dot_agents(home, monkeypatch, capsys):
+    (home / ".agents").mkdir()
+    (home / ".agents" / "orchestrator.md").write_text("CORE\n")
+    agent(home / "project" / ".claude" / "agents", "pm", "PM.\n@~/.agents/orchestrator.md\n")
+    text = run(monkeypatch, capsys, {"hook_event_name": "SessionStart", "source": "startup", "agent_type": "pm"})["additionalContext"]
+    assert "CORE" in text
+
+
 def test_a_subagent_reads_its_own_agents_instructions(home, monkeypatch, capsys):
     agent(home / "config" / "agents", "helper", "Help.\n")
     shown = run(monkeypatch, capsys, {"hook_event_name": "SubagentStart", "agent_type": "helper", "agent_id": "a1"})
