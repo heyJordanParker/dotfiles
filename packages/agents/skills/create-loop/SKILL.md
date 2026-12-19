@@ -69,7 +69,7 @@ IF every thread in the loop's channel is blocked:
 - Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
 - Each worker owns a lane of paths, listed under `## Lanes` in loop.md, and triage routes each brief to the lane that owns its paths.
 - An accepted brief stays at `review` until its lane's `build` slot is free, as /plan-work says. Each lane holds one brief in `review` and one batch in `build`. The tick hands a worker its batch with a post in each thread that @mentions the worker.
-- A worker gets its brief and nothing else, and posts only `DONE` or `BLOCKED` in the thread, @mentioning the Orchestrator, as /orchestrate's task.md Process says. The Architect's messages reach the Orchestrator alone, and it files each one at triage.
+- A worker gets its brief and nothing else, and posts only `DONE` or `BLOCKED` in the thread, @mentioning the Orchestrator, as /orchestrate's brief says. The Architect's messages reach the Orchestrator alone, and it files each one at triage.
 
 ### Write tick.py to print a short status report within 50 seconds
 It reads `cmod board tasks list <channel> --json`, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because each tick waits on it. A lane is idle when its worker's session is not running and an open thread's last post @mentions it. A lane whose worker shows no new message for 30 minutes while running is stalled. Its `STAGES` line shows in the loop's Board thread on every tick.
