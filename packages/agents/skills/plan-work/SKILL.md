@@ -36,7 +36,7 @@ With a `todo` thread of yours, take it. With none, and a free `review` slot, mov
 
 ## 3. Design it, and hand the design to Jarvis
 
-Claim it and label it `stage=design` in one command with /board, and set `due=<when it ships>`. Shape it with /shaping, and post the Plan it ends in as the thread's design.
+Claim it and label it `stage=design` in one command with /board, and set `due=<when it ships>`. Shape it with /shaping, and post the Plan it ends in as the thread's design, with the one system it copies, picked by you with /precedent.
 
 ### Hand it over with `stage=review`, then post "@<jarvis's handle> Design ready for review."
 Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs`, which releases your claim, so you can pull your next thread.
