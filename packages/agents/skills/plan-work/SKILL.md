@@ -9,7 +9,7 @@ description: Take on work the way Linear's issue workflow does. File new work to
 - Triage, backlog, and todo threads carry no `due`, and filing or ordering them @mentions nobody, so they interrupt nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it claims the thread and starts it. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
 - Each builder holds at most one thread in `build` or `verify` and one in `review`. A builder is the Owner when it works alone, or each worker lane of a loop.
 - The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
-- Jarvis triages every design before build with its /triage: Decline, Duplicate, Review, or Accept. Only a design that adds, changes, or removes a Capability, changes another project's Public API or stored data, or spends money gets a full review. Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`.
+- Who decides each part of a design is in roles.md. Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`.
 - A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
 
 ## 1. File new work at triage, and keep working
@@ -34,27 +34,31 @@ Never: work an Agent found worth doing, a redesign nobody asked for, or a source
 ### Take the next thread when you have room
 With a `todo` thread of yours, take it. With none, and a free `review` slot, move your first backlog thread in that order to `todo`, and take it.
 
-## 3. Design it, and hand the design to Jarvis
+## 3. Design it, with one section per kind of change
 
 Claim it and label it `stage=design` in one command with /board, and set `due=<when it ships>`. Shape it with /shaping, and post the Plan it ends in as the thread's design, with the one system it copies, picked by you with /precedent.
 
-### Open the design post with its UX changes
-The first line is `UX changes:`, then each thing a User sees or does differently, measured against the project's Capabilities.md and every feature already built to be used on purpose, such as a command a person runs. With none, it reads `UX changes: none`.
+### Give the design post its four sections, in this order
+Each section holds every change of its kind, or `none`, so each decision's Owner finds its part, as roles.md names them. A hand-off to `stage=review` without all four is refused.
+Template:
+  UX changes: <each thing a User sees or does differently, measured against Capabilities.md and every feature already built to be used on purpose, or none>
+  Capability changes: <each Capability added, changed, or removed, or none>
+  API changes: <each Public API, table, or stored data that changes, with the project that owns it, or none>
+  Architecture: <the files, Modules, and data the change adds, moves, or removes>
 
-IF the design lists a UX change:
-### Block it on the Architect before review or build
-`cmod board tasks block <thread id> "<what the UX change is>: <the id of the design post>" --kind jordan`. Only his approving post in the thread unblocks it. Jarvis's acceptance approves the design, never the UX change.
+IF the design lists a UX change or a Capability change:
+### Block it on Jordan before review or build
+`cmod board tasks block <thread id> "<what changes>: <the id of the design post>" --kind jordan`. Only his approving post in the thread unblocks it.
 
-### Hand it over with `stage=review`, then post "@<jarvis's handle> Design ready for review."
-Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs`, which releases your claim, so you can pull your next thread.
+### Hand it to review with `stage=review`, then post "@<jarvis's handle> Design ready for review."
+Jarvis's comments are input you take or drop.
 
-### Act on Jarvis's verdict when its @mention resumes you, after `cmod board tasks unblock <thread id>`
-- Decline or Duplicate: cancel the thread with Jarvis's reason.
-- Accept, or Review ending accepted: it stays at `review`, accepted, until your `build` slot is free. Then claim it again and move it to `stage=build` under /board.
-- Not accepted: `stage=design`, revise it, and hand it back.
+IF the design changes which project owns a Capability, or another project's Public API or stored data:
+### Block it on Jarvis's verdict, and build only after his approval
+`cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs` releases your claim. His approval or his request for changes decides only that part. A request for changes sends the thread back to `stage=design`.
 
-IF the verdict says the design goes to the Architect, because it changes a Capability beyond his words, or spends money:
-### Block it on him with the question per /board, and build only after his yes
+### Move it to build once nothing blocks it and your build slot is free
+Claim it again and move it to `stage=build` under /board.
 
 ## 4. Retriage a design whose premise broke
 

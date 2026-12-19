@@ -15,7 +15,7 @@ Never: an edit, a commit, a branch, or a build in another project's repository.
 Triage reproduces the Problem on today's code, checks that no thread holds it already, and asks why the failing state can exist until a Decision answers. Then you decide the Solution.
 
 ### Design by copying one whole Precedent with /precedent
-A design rests only on facts you checked, and names the Precedent it copies. A design that adds or changes a Public API, a table, or a system goes to jarvis for review before a builder sees it, as /plan-work says.
+A design rests only on facts you checked, and names the Precedent it copies. /plan-work gives it its four sections, and roles.md names who approves each.
 
 ### Brief a builder in the thread's body, and hand it the thread by @mentioning it
 The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.

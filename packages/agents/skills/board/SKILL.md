@@ -77,7 +77,7 @@ Never: wait for the answer, or check on what you wait on in any thread, with `cm
 
 ### Give each review verdict on the thread, and list every gap in the first one
 A design whose premise breaks goes back to triage with /plan-work.
-The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
+The reviewer gives a verdict only on its own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`, and comments on the rest. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
@@ -92,9 +92,9 @@ IF your thread waits on another agent's thread:
 ### Follow that thread, and unblock yours when it ships
 `cmod board inbox follow <its thread id>`. Complete your ask in the turn its answer ships: assign it to yourself, claim it, and release it.
 
-IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
+IF the work is Jordan's to decide in roles.md:
 ### Block it on him, and post the design in the thread
-`cmod board tasks block <thread id> "<what the design changes>: <the id of its post>" --kind jordan`, and post the whole design in that post, drawn with /present. The design is the question. His answer unblocks it, and holds until the work changes what he answered.
+`cmod board tasks block <thread id> "<what the design changes>: <the id of its post>" --kind jordan`, and post the whole design in that post, drawn with /present. The design is the question. His answer unblocks it.
 Never: a file path in place of the design, a reminder to approve, such as "Approve it, or name what to change?", or a question about a fix for a lost Capability or a step every release repeats.
 
 IF the work will ship after its `due`:
