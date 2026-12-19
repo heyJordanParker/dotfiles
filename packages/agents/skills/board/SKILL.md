@@ -6,7 +6,7 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, approved designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread and lands in the repository once accepted.
-- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears every later post in a thread it posts in, is @mentioned in, or follows.
+- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it. An orchestrator follows its own channel with `cmod board inbox follow <channel>`.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
@@ -48,8 +48,7 @@ Work starts only from a request of the Architect's or from a Capability Users ha
 
 ## 3. Post every message about the work in its thread
 
-Each step, from the triage call to the release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`.
-Never: a temporary file for a post's text, or a `timeout` around a Board command.
+Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`.
 Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the answer is in thread X" sent with `cmod sessions send` or SendMessage.
 
 ### Put the Architect's exact words in the thread in the turn he types them
@@ -59,7 +58,7 @@ Template:
   > <cite>Jordan, <MM-DD></cite>
 
 ### Claim a thread in the command that moves its stage to work, and hold one claim at a time
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. When a worker builds, the thread waits at todo, and the worker moves it to build in its own claim command.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h && cmod board inbox follow <thread id>`, and `cmod board tasks renew <thread id> --lease 1h` keeps it past the lease. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. A worker moves the thread from todo to build in its own claim command.
 
 ### After you answer a post, go back to your claimed work in the same turn
 End the turn only when that work is released or blocked. A post that needs nothing from you ends the turn with `cmod board inbox unfollow <thread id>`. An @mention still reaches you.
