@@ -5,7 +5,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 # Board
 
-- The repository holds what lasts: Capabilities, UX, Domain.md, approved designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread and lands in the repository once accepted.
+- The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread and lands in the repository once accepted.
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it. An orchestrator follows its own channel with `cmod board inbox follow <channel>`.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
@@ -31,7 +31,7 @@ Template:
     --label stage=triage --label owner=<the Owner's session id>
 
 ### Write a body that stays true while the tree changes
-State the Problem as what the system does today, name systems by their module, command, or Skill. Inline every source the work needs.
+State the Problem as what the system does today, and inline every source the work needs.
 Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the Plan".
 Template:
   <the Problem in the User's words>
@@ -48,8 +48,8 @@ Work starts only from a request of the Architect's or from a Capability Users ha
 
 ## 3. Post every message about the work in its thread
 
-Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`.
-Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the answer is in thread X" sent with `cmod sessions send` or SendMessage.
+Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`. Acknowledge a post that needs no words, such as a note, a caution, or an approval, with `cmod board react <id> 👍` and no reply.
+Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
 ### Put the Architect's exact words in the thread in the turn he types them
 Quote anyone else, a request another agent relayed included, under that agent's own name.
@@ -67,7 +67,7 @@ End the turn only when that work is released or blocked. A post that needs nothi
 Resume the work in your next turn, and never block it on Jordan. Jordan's interrupt stops one turn. It never stops your work, and the next post that reaches you resumes it with no word from him.
 
 ### Move the stage on the thread, then post what moved it
-Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Design accepted."`
+Example: `cmod board label <thread id> stage=build`, then `cmod board reply <thread id> "Accepted."`
 
 ### Hand a step to the session that acts next by @mentioning it in the post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict.
@@ -112,6 +112,6 @@ The Owner verifies, whoever built it. Run the repository's verify Skill, or /pro
 Released, from your claim: `cmod board label <thread id> stage=release && cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 
-IF the work came from a GitHub issue, whoever filed it, a person, a bot, or CI:
+IF the work came from a GitHub issue, whoever filed it:
 ### File it at triage with the issue's link, and post the result on the issue when the thread closes
 `gh issue comment <number> --body "<the result>"`, then `gh issue close <number>`.
