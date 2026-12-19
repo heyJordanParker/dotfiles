@@ -48,3 +48,10 @@ Then `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parke
 
 IF the verdict says the design goes to the Architect, because it changes a Capability or the UX beyond his words, or spends money:
 ### Block it on him with the question per /board, and build only after his yes
+
+## 4. Retriage a design whose premise broke
+
+IF the Architect's answer or a finding breaks the premise an accepted design rests on:
+### Move it back to triage and replan the whole design
+`cmod board label <thread id> stage=triage --unset verdict`, then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks on it, `--kind <its channel>`, until the new design is accepted. Replan from step 2, and hand the new design to Jarvis as step 3 says.
+Never: the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.

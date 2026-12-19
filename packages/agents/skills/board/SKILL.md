@@ -16,7 +16,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
-- A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches and resumes that session. A handle names only a session that has used the Board, so reach any other with `@person+<its full session id>`.
+- A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches and resumes that session. Reach any other session with `@person+<its full session id>`.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
 - A wait on a CI run also starts `gh run watch <run> --exit-status; cmod board reply <thread id> "Run <run> exited $?. @<owner handle>"` in the background, so the run's end wakes the Owner.
 
@@ -48,7 +48,7 @@ Work starts only from a request of the Architect's or from a Capability Users ha
 
 ## 3. Post every message about the work in its thread
 
-Each step, from the triage call to the release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`, never a new reply.
+Each step, from the triage call to the release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`.
 Never: a temporary file for a post's text, or a `timeout` around a Board command.
 Never: a dispatch, a report, a review, a verdict, a handoff, a question, or "the answer is in thread X" sent with `cmod sessions send` or SendMessage.
 
@@ -76,6 +76,7 @@ Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
 Never: wait for the answer, or check on what you wait on in any thread, with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
+A design whose premise breaks goes back to triage with /plan-work.
 The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
