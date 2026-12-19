@@ -1,9 +1,13 @@
 import { defineRule } from '@cmodjs/rulebook'
 
+const POST = /\bth_[0-9a-z]{8,}(?:-[0-9a-z]+)?\b|\b[0-9a-f]{8}-[0-9a-z]{1,4}\b/
+
+const REMINDER = /\bapprove\b|name what to change/i
+
 export default defineRule({
-  description: 'Block a task on the Architect only with the question he answers.',
-  message: 'Write the reason as the one question the Architect answers, ending in a question mark.',
-  fix: 'cmod board tasks block <id> "May loops track their items as Board threads instead of queue.md?" --kind jordan',
+  description: 'Block a task on the Architect only with the question he answers, or the post that holds his design.',
+  message: 'Write the reason as the one question the Architect answers, ending in a question mark, or as what a design changes and the id of its post. Never a reminder to approve.',
+  fix: 'cmod board tasks block <id> "Images on the Board: th_wdrwmruqo5zs-bal" --kind jordan',
   files: ['@command'],
   create(context) {
     return {
@@ -21,7 +25,8 @@ export default defineRule({
           else if (!word.startsWith('--')) positional.push(word)
         }
         const reason = positional[1] ?? ''
-        if (kind === 'jordan' && !reason.trimEnd().endsWith('?')) context.report({ node: command })
+        if (kind !== 'jordan') return
+        if (REMINDER.test(reason) || !(reason.trimEnd().endsWith('?') || POST.test(reason))) context.report({ node: command })
       },
     }
   },

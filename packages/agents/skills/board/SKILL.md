@@ -9,7 +9,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears every later post in a thread it posts in, is @mentioned in, or follows.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
-- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work. A plain post becomes a task with `cmod board tasks create <its id>`.
+- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `owner`: Linear's assignee, the Owner's session id. The Owner decides the work and answers for it from triage to release.
@@ -93,8 +93,8 @@ IF your thread waits on another agent's thread:
 
 IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
 ### Block it on him, and post the design in the thread
-`cmod board tasks block <thread id> "<the question>" --kind jordan`, and post the whole design in the thread, drawn with /present and /show-me. His answer unblocks it, and holds until the work changes what he answered. A design or a public interface goes to Jarvis's review instead.
-Never: a file path in place of the design, or a question about a fix for a lost Capability or a step every release repeats.
+`cmod board tasks block <thread id> "<what the design changes>: <the id of its post>" --kind jordan`, and post the whole design in that post, drawn with /present and /show-me. The design is the question. His answer unblocks it, and holds until the work changes what he answered. A design or a public interface goes to Jarvis's review instead.
+Never: a file path in place of the design, a reminder to approve, such as "Approve it, or name what to change?", or a question about a fix for a lost Capability or a step every release repeats.
 A Capability change waits before build, a UX change until the system lands.
 
 IF the work will ship after its `due`:
@@ -111,7 +111,6 @@ The Owner verifies, whoever built it. Run the repository's verify Skill, or /pro
 ### Release the thread in the turn the ship command runs
 Released, from your claim: `cmod board label <thread id> stage=release && cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
-Work that waits to ship keeps its stage and its blocked state.
 
 IF the work came from a GitHub issue, whoever filed it, a person, a bot, or CI:
 ### File it at triage with the issue's link, and post the result on the issue when the thread closes
