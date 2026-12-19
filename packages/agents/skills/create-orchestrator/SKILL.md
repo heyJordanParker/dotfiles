@@ -61,7 +61,7 @@ Run /agent-instructions' check with `<project>-orchestrator`. The output holds a
 
 IF a session already orchestrates the project:
 ### Resume it once as the agent
-`cmod sessions update <session> --title <project>-orchestrator`, then resume it as /agent-instructions step 5 says.
+`cmod sessions update <session> --title <project>-orchestrator --agent-type <project>-orchestrator`, then `cmod sessions restart <session>`, so it resumes as the agent and receives its instructions.
 
 IF no session orchestrates the project:
 ### Start one as the agent
