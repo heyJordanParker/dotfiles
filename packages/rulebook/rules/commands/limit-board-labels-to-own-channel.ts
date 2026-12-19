@@ -1,9 +1,9 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { projectChannel, SHARED_CHANNELS, threadChannel } from '../../lib/board.ts'
+import { boardReader, isAssignee, projectChannel, readThread, SHARED_CHANNELS } from '../../lib/board.ts'
 import { absolutePath } from '../../lib/shell.ts'
 
 export default defineRule({
-  description: "Label only threads in your own project's channel or how-we-work, except a reviewer's verdict and the project manager's flow.",
+  description: "Label only threads in your own project's channel or how-we-work, except a reviewer's verdict, the project manager's flow, and the task you are assigned.",
   message: "Another project's thread belongs to its Orchestrator, who sets its stage, owner, due, and every other label.",
   fix: 'cmod board reply <thread id> "@<its owner handle> <what should change, and why>"',
   files: ['@command'],
@@ -19,8 +19,10 @@ export default defineRule({
         if (set.length > 0 && set.every((word) => word.startsWith('verdict='))) return
         const own = projectChannel(absolutePath(command.folder, context.call?.cwd ?? context.root))
         if (own === undefined) return
-        const channel = threadChannel(thread, named)
-        if (channel !== undefined && channel !== own && !SHARED_CHANNELS.has(channel)) context.report({ node: command })
+        const read = readThread(thread, named)
+        const channel = read?.channel
+        if (read === undefined || channel === undefined || channel === own || SHARED_CHANNELS.has(channel)) return
+        if (!isAssignee(read, boardReader(context.call?.session, named))) context.report({ node: command })
       },
     }
   },

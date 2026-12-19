@@ -5,6 +5,12 @@ const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 
 export const SHARED_CHANNELS: ReadonlySet<string> = new Set(['how-we-work', 'loops'])
 
+export type Thread = {
+  readonly channel?: string
+  readonly labels?: Readonly<Record<string, string>>
+  readonly task?: { readonly for?: string; readonly claim?: { readonly actor?: string } | null } | null
+}
+
 export function projectChannel(folder: string): string | undefined {
   for (let dir = folder; dir !== dirname(dir); dir = dirname(dir)) {
     if (existsSync(join(dir, '.git'))) return basename(dir).replace(THREAD_SUFFIX, '')
@@ -12,11 +18,25 @@ export function projectChannel(folder: string): string | undefined {
   return undefined
 }
 
-export function threadChannel(thread: string, board: readonly string[] = []): string | undefined {
-  const read = Bun.spawnSync(['cmod', 'board', ...board, 'read', thread, '--json'], { stdout: 'pipe', stderr: 'ignore' })
-  if (read.exitCode !== 0) return undefined
+export function readThread(thread: string, board: readonly string[] = []): Thread | undefined {
+  return json(['cmod', 'board', ...board, 'read', thread.replace(/^#/, ''), '--json'])?.message
+}
+
+export function boardReader(session: string | undefined, board: readonly string[] = []): string | undefined {
+  const env = session === undefined ? process.env : { ...process.env, CLAUDE_CODE_SESSION_ID: session }
+  const reader = json(['cmod', 'board', ...board, 'inbox', '--limit', '1', '--json'], env)?.items?.[0]?.reader
+  return typeof reader === 'string' && reader.includes('+') ? reader : undefined
+}
+
+export function isAssignee(thread: Thread, reader: string | undefined): boolean {
+  return reader !== undefined && (thread.task?.for === reader || thread.task?.claim?.actor === reader)
+}
+
+function json(argv: string[], env: Record<string, string | undefined> = process.env): any {
+  const run = Bun.spawnSync(argv, { stdout: 'pipe', stderr: 'ignore', env })
+  if (run.exitCode !== 0) return undefined
   try {
-    return JSON.parse(read.stdout.toString()).message?.channel
+    return JSON.parse(run.stdout.toString())
   } catch {
     return undefined
   }
