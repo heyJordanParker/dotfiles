@@ -61,9 +61,9 @@ Template:
   cmod board schedule "$thread" --every 30m --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop tick'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
   cmod board schedule "$thread" --every 4h --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop retro'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
 
-IF every item waits on another project:
-### Pause the tick, and follow the blocker
-`cmod board schedule pause <the tick's schedule>`, then follow the blocker's thread per /board. Resume it with `cmod board schedule resume <the tick's schedule>` when the blocker's post wakes you.
+IF every thread in the loop's channel is blocked:
+### Pause the tick in that turn, and follow each blocker
+`cmod board schedule pause <the tick's schedule>`, then follow each blocker's thread per /board. Resume it with `cmod board schedule resume <the tick's schedule>` when the blocker's post wakes you.
 
 ### Hand out work only when a worker is free
 - Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
@@ -78,7 +78,7 @@ Template:
     <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min
   STAGES: triage <n>  backlog <n>  todo <n>  design <n>  review <n>  build <n>  verify <n>  release <n>
   RED: <each failing CI run or verify run, with its item>
-  ACT FIRST: <each idle or stalled lane, each red run, each lane two owners hold>
+  ACT FIRST: <each idle or stalled lane, each red run, each lane two owners hold, or pause the tick when every thread is blocked>
 
 Template for a lane line in loop.md:
   - <lane>: session <id> | files: <globs>
