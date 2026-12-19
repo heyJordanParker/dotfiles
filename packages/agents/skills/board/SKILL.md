@@ -16,7 +16,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
-- A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches that session and resumes it when it has ended. A handle names only a session that has used the Board, so reach any other with `@person+<its full session id>`.
+- A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches and resumes that session. A handle names only a session that has used the Board, so reach any other with `@person+<its full session id>`.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, the channel of the project whose thread or run answers, or the third party, such as `github`.
 - `cmod board tasks list --state blocked` lists every wait.
 - `cmod board label <thread id> k=v` changes the thread's labels.
@@ -77,7 +77,7 @@ Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
 Never: wait for the answer, or check on what you wait on in any thread, with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
-The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict. The first review lists every gap: a requirement the work misses, or a failure someone hit, never a case nobody ran, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
+The reviewer sets `cmod board label <thread id> verdict=accepted` or `verdict=rejected` with each verdict. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
@@ -85,7 +85,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It answers in the ask's thread, and files its own work in its own channel.
+That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It answers in the ask's thread.
 Never: a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
@@ -100,6 +100,7 @@ A Capability change waits before build, a UX change until the system lands.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
+The second move for one cause files the cause as its own thread and blocks on it.
 
 ## 4. Verify your own work, then release it
 

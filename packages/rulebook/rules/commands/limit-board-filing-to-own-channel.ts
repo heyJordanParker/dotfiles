@@ -4,7 +4,7 @@ import { defineRule } from '@cmodjs/rulebook'
 import { absolutePath } from '../../lib/shell.ts'
 
 const SHARED = new Set(['how-we-work', 'loops'])
-const MESSAGE_ID = /^[0-9a-f]{8}-/
+const MESSAGE_ID = /^(?:[0-9a-f]{8}-|th_)/
 const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 
 export default defineRule({

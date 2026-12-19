@@ -1,6 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const MESSAGE_ID = /^[0-9a-f]{8}-/
+const MESSAGE_ID = /^(?:[0-9a-f]{8}-|th_)/
 
 export default defineRule({
   description: 'Repeat a Board schedule only on a thread you own.',
