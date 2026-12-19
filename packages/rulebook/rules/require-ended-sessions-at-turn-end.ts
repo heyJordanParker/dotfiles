@@ -1,9 +1,15 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-type Listed = { id: string; parent?: string | null; isRunning?: boolean; lastTurn?: { reason?: string } | null }
+type Listed = {
+  id: string
+  parent?: string | null
+  isRunning?: boolean
+  lastTurn?: { reason?: string } | null
+  process?: { status?: string; hasBackgroundWork?: boolean } | null
+}
 
 export default defineRule({
-  description: 'End a turn only after ending each session you started that has answered.',
+  description: 'End a turn only after ending each session you started that has answered and runs no background work.',
   message: 'A session you started has answered and still runs. Its report reached you, so it only takes empty turns and bounces mail.',
   fix: 'cmod sessions end <its session id>',
   files: ['@reply'],
@@ -18,8 +24,15 @@ export default defineRule({
     } catch {
       return {}
     }
-    const answered = listed.filter((child) => child.parent === session && child.isRunning && child.lastTurn?.reason === 'answered')
-    if (answered.length > 0) report({ node: sourceCode.ast })
+    const finished = listed.filter(
+      (child) =>
+        child.parent === session &&
+        child.isRunning &&
+        child.lastTurn?.reason === 'answered' &&
+        child.process?.status === 'ready' &&
+        child.process.hasBackgroundWork !== true,
+    )
+    if (finished.length > 0) report({ node: sourceCode.ast })
     return {}
   },
 })
