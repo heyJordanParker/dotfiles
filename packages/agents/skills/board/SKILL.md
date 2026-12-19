@@ -16,8 +16,9 @@ description: Track a piece of work as one thread in its project's channel on the
   - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
-- A session's handle is the first 8 characters of its session id. A post with `@<handle>` reaches and resumes that session. Reach any other session with `@person+<its full session id>`.
+- A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, another project's channel, or the third party, such as `github`.
+- A question for Jordan exists only as a block with kind `jordan` in its thread, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
 - A wait on a CI run also starts `gh run watch <run> --exit-status; cmod board reply <thread id> "Run <run> exited $?. @<owner handle>"` in the background, so the run's end wakes the Owner.
 
 ## 1. Find the work's thread
@@ -93,9 +94,8 @@ IF your thread waits on another agent's thread:
 
 IF the work adds a Capability the Architect did not request, changes the UX, or spends money:
 ### Block it on him, and post the design in the thread
-`cmod board tasks block <thread id> "<what the design changes>: <the id of its post>" --kind jordan`, and post the whole design in that post, drawn with /present and /show-me. The design is the question. His answer unblocks it, and holds until the work changes what he answered. A design or a public interface goes to Jarvis's review instead.
+`cmod board tasks block <thread id> "<what the design changes>: <the id of its post>" --kind jordan`, and post the whole design in that post, drawn with /present. The design is the question. His answer unblocks it, and holds until the work changes what he answered.
 Never: a file path in place of the design, a reminder to approve, such as "Approve it, or name what to change?", or a question about a fix for a lost Capability or a step every release repeats.
-A Capability change waits before build, a UX change until the system lands.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
