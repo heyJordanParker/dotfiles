@@ -51,7 +51,7 @@ IF the design lists a UX change or a Capability change:
 `cmod board tasks block <thread id> "<what changes>: <the id of the design post>" --kind jordan`. Only his approving post in the thread unblocks it.
 
 ### Hand it to review with `stage=review`, then post "@<jarvis's handle> Design ready for review."
-Jarvis's comments are input you take or drop.
+Jarvis's comments are input you take or drop, except one that names a UX or Capability change the design missed: add it to its section, and block on Jordan as above.
 
 IF the design changes which project owns a Capability, or another project's Public API or stored data:
 ### Block it on Jarvis's verdict, and build only after his approval
