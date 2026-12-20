@@ -31,6 +31,7 @@ description: Track a piece of work as one thread in its project's channel on the
 ## 3. Post every message about the work in its thread
 
 Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
+A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
 ### Put the Architect's exact words in the thread in the turn he types them
