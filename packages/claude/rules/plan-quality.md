@@ -12,15 +12,18 @@ the User.
 Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. The Plan is drafted in its Board thread and lands here once Jarvis accepts it.
 
 ### Write the Plan in this shape
-Each changes section is a diff of the Module file it changes, or `none`, so each decision's Owner reads its part.
+The Modules section lists every Module the work touches, with its Capabilities and dependencies, so an overlap shows before the build. Each changes section is a diff of the Module file it changes, or `none`, so each decision's Owner reads its part.
 Template:
   # <Plan name>
 
   ## Problem
   <what the system does today, who it hurts, and the thread's Source>
 
-  ## Module changes
-  <the diff of each Module.md the work changes, or none>
+  ## Modules
+  - <each Module the work touches>: <the diff of its Module.md, or no change>
+    - Capabilities: <each of its Capabilities.md lines the work touches>
+    - Depends on: <each Module it uses once the work ships>
+  Overlaps: <each Capability or fact two Modules claim, and the one that owns it now, or none>
 
   ## Capability changes
   <the diff of each Capabilities.md the work changes, or none>

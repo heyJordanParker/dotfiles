@@ -11,7 +11,7 @@ printf '# Sidebar\n\n## Right-click a session\nA menu opens.\n' > bad/UX.md
 printf '# Precedent\n\nsessions copies tmux.\n' | tee good/Precedent.md > bad/Precedent.md
 printf '# WHY\n\nRuns sessions.\n\n@Module.md\n@Capabilities.md\n@UX.md\n@Precedent.md\n' > good/CLAUDE.md
 printf '# WHY\n\nRuns sessions.\n\n@Module.md\n' > bad/CLAUDE.md
-printf '# P\n\n## Problem\nx\n## Module changes\nnone\n## Capability changes\nnone\n## UX changes\nnone\n## Precedent\nx\n## Architecture\nx\n## Verification\nx\n## Done when\nx\n' > good/docs/plans/p.md
+printf '# P\n\n## Problem\nx\n## Modules\nnone\n## Capability changes\nnone\n## UX changes\nnone\n## Precedent\nx\n## Architecture\nx\n## Verification\nx\n## Done when\nx\n' > good/docs/plans/p.md
 printf '# P\n\n## Problem\nx\n## Architecture\nx\n' > bad/docs/plans/p.md
 for k in good bad; do
   echo "$k Module.md: $(r require-module-sections $k/Module.md)"

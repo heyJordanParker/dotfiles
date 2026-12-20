@@ -1,10 +1,10 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const SECTIONS = ['Problem', 'Module changes', 'Capability changes', 'UX changes', 'Precedent', 'Architecture', 'Verification', 'Done when']
+const SECTIONS = ['Problem', 'Modules', 'Capability changes', 'UX changes', 'Precedent', 'Architecture', 'Verification', 'Done when']
 
 export default defineRule({
   description: 'Write a Plan with its eight sections, in order.',
-  message: 'A Plan needs ## Problem, ## Module changes, ## Capability changes, ## UX changes, ## Precedent, ## Architecture, ## Verification, and ## Done when, in that order, each holding its changes or none.',
+  message: 'A Plan needs ## Problem, ## Modules, ## Capability changes, ## UX changes, ## Precedent, ## Architecture, ## Verification, and ## Done when, in that order, each holding its changes or none.',
   files: ['**/docs/plans/*.md'],
   create(context) {
     const { text } = context.sourceCode

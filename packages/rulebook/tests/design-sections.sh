@@ -5,11 +5,11 @@ r() { rulebook check --command="cmod board --board designcheck label $1 stage=re
 none=$(cmod board $B tasks create designcheck "Click moves a session to the clicked Mac. Architecture: anyhost's open path calls move." --json | jq -r .task.id)
 echo "a Plan with no section, as e1c3cf2 shipped: $(r $none)"
 ux=$(cmod board $B tasks create designcheck "Design" --json | jq -r .task.id)
-cmod board $B reply $ux "## Module changes
+cmod board $B reply $ux "## Modules
 none" >/dev/null
 echo "a Plan with only its Module section: $(r $ux)"
 whole=$(cmod board $B tasks create designcheck "Design" --json | jq -r .task.id)
-cmod board $B reply $whole "## Module changes
+cmod board $B reply $whole "## Modules
 none
 ## Capability changes
 none
@@ -21,7 +21,7 @@ echo "a Plan with all four sections: $(r $whole)"
 swapped=$(cmod board $B tasks create designcheck "Design" --json | jq -r .task.id)
 cmod board $B reply $swapped "## Architecture
 x
-## Module changes
+## Modules
 none
 ## Capability changes
 none

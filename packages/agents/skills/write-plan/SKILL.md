@@ -1,6 +1,6 @@
 ---
 name: write-plan
-description: Turn the shape that passed the fit check into the Plan the build runs from, with its Module, Capability, and UX changes written as diffs of the Module's files, and hand it to Jarvis's design review and, when it changes what Users can do or see, to the Architect. Use at a thread's design stage once /shaping has selected a shape.
+description: Turn the shape that passed the fit check into the Plan the build runs from, with every Module it touches listed with its Capabilities and dependencies, and its Capability and UX changes written as diffs of the Module's files, and hand it to Jarvis's design review and, when it changes what Users can do or see, to the Architect. Use at a thread's design stage once /shaping has selected a shape.
 ---
 
 # Write the Plan
@@ -11,6 +11,9 @@ description: Turn the shape that passed the fit check into the Plan the build ru
 ## 1. Write the Plan from the selected shape
 
 Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it ships>`.
+
+### List every Module the work touches in `## Modules`, with its Capabilities and the Modules it depends on
+Read each Module's `Module.md` and `Capabilities.md`. A Capability or a fact that two Modules claim is an overlap. Give it to one Module in the Plan, and name it under `Overlaps`.
 
 ### Write each changes section as a diff of the Module file it changes
 Read the Module's `Module.md`, `Capabilities.md`, and `UX.md`, and write the lines the work adds, changes, or removes as a diff of each. A Module with no such file gets it written with /module, /capabilities, or /ux, as part of the Plan.
