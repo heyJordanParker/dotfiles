@@ -1,5 +1,5 @@
-import { basename, dirname, join } from 'node:path'
-import { existsSync } from 'node:fs'
+import { basename, dirname, join, resolve } from 'node:path'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 
 const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 
@@ -13,9 +13,19 @@ export type Thread = {
 
 export function projectChannel(folder: string): string | undefined {
   for (let dir = folder; dir !== dirname(dir); dir = dirname(dir)) {
-    if (existsSync(join(dir, '.git'))) return basename(dir).replace(THREAD_SUFFIX, '')
+    if (existsSync(join(dir, '.git'))) return basename(worktreeRepository(dir) ?? dir).replace(THREAD_SUFFIX, '')
   }
   return undefined
+}
+
+// A worktree's .git is a file whose gitdir line points at <repository>/.git/worktrees/<name>.
+function worktreeRepository(dir: string): string | undefined {
+  const dotGit = join(dir, '.git')
+  if (!statSync(dotGit).isFile()) return undefined
+  const gitdir = /^gitdir:\s*(.+)$/m.exec(readFileSync(dotGit, 'utf8'))?.[1]?.trim()
+  if (gitdir === undefined) return undefined
+  const match = /^(.*)\/\.git\/worktrees\/[^/]+\/?$/.exec(resolve(dir, gitdir))
+  return match?.[1]
 }
 
 export function readThread(thread: string, board: readonly string[] = []): Thread | undefined {
