@@ -61,7 +61,7 @@ The reviewer gives a verdict only on its own row in roles.md, with `cmod board l
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
-`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`. It claims the thread in its first command, and you hold none. End every session you start with `cmod sessions end <id>` in the turn its report reaches you.
+`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`. It moves the thread to build and claims it in its first command, and you hold none. End every session you start with `cmod sessions end <id>` in the turn its report reaches you.
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it

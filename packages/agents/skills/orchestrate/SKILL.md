@@ -75,7 +75,7 @@ Template:
   * path/to/file.ext, why it is in scope
 
   Process:
-  1. Claim Board thread <thread id> with /board before anything else
+  1. Move Board thread <thread id> to build and claim it with /board before anything else
   2. `git clone <the repository's origin> "$PROJECTS_FOLDER/<repository>-<thread id>"`, and work and commit only in that checkout
   3. Read every file marked * in the Architecture block
   4. Implement against the Goal, one file at a time
