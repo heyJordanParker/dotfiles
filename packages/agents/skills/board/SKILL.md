@@ -6,7 +6,7 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread and lands in the repository once accepted.
-- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it. An orchestrator follows its own channel and triages it on a 30-minute tick, as its instructions say.
+- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
@@ -17,7 +17,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, another project's channel, or the third party, such as `github`.
+- Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, another project's channel, or the third party, such as `github`. A wait on your own project's work holds the thread at todo.
 - A question for Jordan exists only as a block with kind `jordan` in its thread, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
 - A wait on a CI run also starts `gh run watch <run> --exit-status; cmod board reply <thread id> "Run <run> exited $?. @<owner handle>"` in the background, so the run's end wakes the Owner.
 
@@ -49,7 +49,7 @@ Work starts only from a request of the Architect's or from a Capability Users ha
 
 ## 3. Post every message about the work in its thread
 
-Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`. Acknowledge a post that needs no words, such as a note, a caution, or an approval, with `cmod board react <id> thumbs_up` and no reply.
+Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
 ### Put the Architect's exact words in the thread in the turn he types them
@@ -108,6 +108,7 @@ The Owner verifies, whoever built it. Run the repository's verify Skill, or /pro
 ## 5. Close the thread when the work is released or dropped
 
 ### Release the thread in the turn the ship command runs
+Complete a thread only when each Done when line holds, with the command that shows it.
 Released, from your claim: `cmod board label <thread id> stage=release && cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 

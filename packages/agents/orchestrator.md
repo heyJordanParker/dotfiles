@@ -25,7 +25,7 @@ The tick wakes you only because its text @mentions you.
 A design rests only on facts you checked, and names the Precedent it copies. /plan-work gives it its four sections, and roles.md names who approves each.
 
 ### Brief a builder in the thread's body, and hand it the thread by @mentioning it
-The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
+The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. A thread you hand a builder stays at todo until the builder claims it. Hand each builder one thread at a time. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
 Never: a brief in a file, a queue in a file, or a handoff by a label.
 
 ### Judge a builder's report by running it

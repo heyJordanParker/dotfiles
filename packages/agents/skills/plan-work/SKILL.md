@@ -7,7 +7,7 @@ description: Take on work the way Linear's issue workflow does. File new work to
 
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and `release` is completed.
 - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it claims the thread and starts it. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
-- Each builder holds at most one thread in `build` or `verify` and one in `review`. A builder is the Owner when it works alone, or each worker lane of a loop.
+- Each builder holds at most one thread in `build` or `verify` and one in `review`. A builder is the Owner when it works alone, or each worker lane of a loop. A builder owns only the thread it claims. Its orchestrator owns every thread at triage, backlog, and todo.
 - The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
 - Who decides each part of a design is in roles.md. Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`.
 - A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.

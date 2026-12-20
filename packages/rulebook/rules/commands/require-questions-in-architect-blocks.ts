@@ -1,13 +1,11 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const POST = /\bth_[0-9a-z]{8,}(?:-[0-9a-z]+)?\b|\b[0-9a-f]{8}-[0-9a-z]{1,4}\b/
-
-const REMINDER = /\bapprove\b|name what to change/i
+const REASON = /^Your question is in (?:th_[0-9a-z]{8,}(?:-[0-9a-z]+)?|[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}-[0-9a-z]+|[0-9a-f]{8}-[0-9a-z]{1,4})\.?$/
 
 export default defineRule({
-  description: 'Block a task on the Architect only with the question he answers, or the post that holds his design.',
-  message: 'Write the reason as the one question the Architect answers, ending in a question mark, or as what a design changes and the id of its post. Never a reminder to approve.',
-  fix: 'cmod board tasks block <id> "Images on the Board: th_wdrwmruqo5zs-bal" --kind jordan',
+  description: 'Block a task on the Architect only with "Your question is in <post id>".',
+  message: 'The block is only a pointer. The post it names holds his question, with every option he picks from.',
+  fix: 'cmod board tasks block <thread id> "Your question is in <post id>" --kind jordan',
   files: ['@command'],
   create(context) {
     return {
@@ -26,7 +24,7 @@ export default defineRule({
         }
         const reason = positional[1] ?? ''
         if (kind !== 'jordan') return
-        if (REMINDER.test(reason) || !(reason.trimEnd().endsWith('?') || POST.test(reason))) context.report({ node: command })
+        if (!REASON.test(reason.trim())) context.report({ node: command })
       },
     }
   },
