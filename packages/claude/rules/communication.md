@@ -16,7 +16,7 @@ IF the reply shows code, a change, a structure, data, or a flow:
 Never: a file tree, an Architecture, a call order, or a change described in prose.
 
 ### Group the reply by topic, and cover each topic once, whole, in its own section
-Each section holds everything about its topic.
+Each section holds everything about its topic, such as what it is, the drawings, diagrams, tables, and examples that show it, and what it needs from the Architect.
 Never: a map, an index, a table of references, or an overview of every topic, or one topic spread across several sections.
 
 IF the Architect corrects a presentation, or asks a question that changes what it proposes:
