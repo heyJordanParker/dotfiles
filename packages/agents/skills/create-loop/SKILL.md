@@ -33,7 +33,7 @@ Each item holds one /board stage, and each stage ends in one named outcome poste
    - `wontfix`, no source, or a duplicate: the reason. The thread is canceled.
    - `needs-info`: the one question, as the thread's blocked state with kind `jordan`.
    - `proposal`: a Capability or UX change, as the thread's blocked state with kind `jordan`, asking for the Architect's approval.
-2. **design.** /shaping writes the item's Plan, committed as `docs/plans/<item>-V1.md`, and it goes to Jarvis at `review` as /plan-work says. The Orchestrator moves a lane's next brief to todo only while that lane's `review` slot is free.
+2. **design.** /shaping writes the item's Plan, committed as `docs/plans/<item>-V1.md`, and it goes to Jarvis at `review` as /plan-work says. The Orchestrator moves a lane's next brief to todo only while that lane's worker has no brief in `build`.
 3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one in its own checkout.
 4. **verify.** The Orchestrator runs the verify Skill on each item's Critical Path in the worker's checkout and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to build with the run.
 5. **release.** The worker rebases each verified item on the latest main and pushes it, as /orchestrate says. The Orchestrator runs the repository's ship command under /critical-path, and completes the thread with the commit and its Evidence.
@@ -68,7 +68,7 @@ IF every thread in the loop's channel is blocked:
 ### Hand out work only when a worker is free
 - Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
 - Each worker owns a lane of paths, listed under `## Lanes` in loop.md, and triage routes each brief to the lane that owns its paths.
-- An accepted brief stays at `review` until its lane's `build` slot is free, as /plan-work says. Each lane holds one brief in `review` and one batch in `build`. The tick hands a worker its batch with a post in each thread that @mentions the worker.
+- An accepted brief stays at `review` until its lane's worker is free, as /plan-work says. Each lane holds one batch in `build`. The tick hands a worker its batch with a post in each thread that @mentions the worker.
 - A worker gets its brief and nothing else, and posts only `DONE` or `BLOCKED` in the thread, @mentioning the Orchestrator, as /orchestrate's brief says. The Architect's messages reach the Orchestrator alone, and it files each one at triage.
 
 ### Write tick.py to print a short status report within 50 seconds

@@ -7,7 +7,7 @@ description: Take on work the way Linear's issue workflow does. File new work to
 
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and `release` is completed.
 - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it claims the thread and starts it. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
-- Each builder holds at most one thread in `build` or `verify` and one in `review`. A builder is the Owner when it works alone, or each worker lane of a loop. A builder owns only the thread it claims. Its orchestrator owns every thread at triage, backlog, and todo.
+- A project's limit is its builder count: it works at most as many started threads, `design` through `verify`, as its orchestrator's INSTRUCTIONS.md lists builders, and 1 when the orchestrator builds alone. Each builder holds one thread in `build`. A builder is the Owner when it works alone, or each worker lane of a loop. A builder owns only the thread it claims. Its orchestrator owns every thread at triage, backlog, and todo.
 - The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
 - Who decides each part of a design is in roles.md. Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`.
 - A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
@@ -33,7 +33,7 @@ Never: work an Agent found worth doing, a redesign nobody asked for, or a source
 ### Cancel each backlog thread whose source no longer holds
 
 ### Take the next thread when you have room
-With a `todo` thread of yours, take it. With none, and a free `review` slot, move your first backlog thread in that order to `todo`, and take it.
+With a `todo` thread of yours, take it. With none, and fewer started threads than your project's limit, move your first backlog thread in that order to `todo`, and take it.
 
 ## 3. Design it, with one section per kind of change
 
@@ -58,7 +58,7 @@ IF the design changes which project owns a Capability, or another project's Publ
 ### Block it on Jarvis's verdict, and build only after his approval
 `cmod board tasks block <thread id> "waits on Jarvis's review" --kind parkerlabs` releases your claim. His approval or his request for changes decides only that part. A request for changes sends the thread back to `stage=design`.
 
-### Move it to build once nothing blocks it and your build slot is free
+### Move it to build once nothing blocks it and a builder is free
 Claim it again and move it to `stage=build` under /board.
 
 ## 4. Retriage a design whose premise broke
