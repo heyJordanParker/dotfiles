@@ -26,7 +26,7 @@ A request for a broad change earns broader Architecture options. A careful adjus
 ## 2. Maintain requirements as R
 
 ### R states what is needed, and each R names its source
-Use `R0, R1...` for the Problem space. Each R traces to the thread's source or to a logical consequence of it, and names which. R says what must be true, not which shape satisfies it.
+Use `R0, R1...` for the Problem space. Each R names its logical root: the thread's source, a first principle, or the norm of the Precedent it copies. A Precedent saves decisions, never the logic behind them. R says what must be true, not which shape satisfies it.
 Never: an R nobody asked for, or a number with no measured baseline.
 
 ### Keep top-level R readable
@@ -133,7 +133,7 @@ Use 🟡 on every table cell that changed since the previous checkpoint. Show ev
 
 IF a shape is selected and the fit check passed:
 ### Write the Plan in `docs/plans/`, in the shape plan-quality.md gives
-The Plan is Shape Up's pitch: the Problem, the Capability lines and UX lines the work adds, changes, or removes, the Architecture (its Precedent, data, Public API, and what it deletes), the rabbit holes cleared, the no-gos, and Verification run the way its User uses it. Agents talk in code by default, so the Plan names Capabilities and UX, and code appears only in its Architecture section.
+The Plan is Shape Up's pitch: the Problem, the requirements, each with its logical root, the Capability lines and UX lines the work adds, changes, or removes, the Architecture (its Precedent, data, Public API, and what it deletes), the rabbit holes cleared, the no-gos, and Verification run the way its User uses it. Agents talk in code by default, so the Plan names Capabilities and UX, and code appears only in its Architecture section.
 
 ### Land the system before the UX
 Order the Plan so the whole system, front end included, lands first and the UX lands last. The UX waits on the Architect's review, so nothing else stalls behind it.

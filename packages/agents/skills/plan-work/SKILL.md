@@ -39,9 +39,10 @@ With a `todo` thread of yours, take it. With none, move your first backlog threa
 
 Claim it and label it `stage=design` in one command with /board, and set `due=<when it ships>`. Shape it with /shaping, and post the Plan it ends in as the thread's design, with the one system it copies, picked by you with /precedent.
 
-### Give the design post its four sections, in this order
+### Give the design post its requirements, then its four sections, in this order
 Each section holds every change of its kind, or `none`, so each decision's Owner finds its part, as roles.md names them. A hand-off to `stage=review` without all four is refused.
 Template:
+  Requirements: <each requirement with its logical root: the source, a first principle, or the Precedent's norm>
   UX changes: <each thing a User sees or does differently, measured against Capabilities.md and every feature already built to be used on purpose, or none>
   Capability changes: <each Capability added, changed, or removed, or none>
   API changes: <each Public API, table, or stored data that changes, with the project that owns it, or none>

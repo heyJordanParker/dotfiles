@@ -24,7 +24,7 @@ Template:
   Goal: <the outcome, as what the User can do once it is reached>
 
   Source: <the Architect's exact words, quoted and cited>
-  Done when: <each outcome that is true for the User, checked the way the User checks it>
+  Done when: <each outcome that is true for the User, checked the way the User checks it, and a number only beside its measured baseline>
   Threads: <filled in at step 2>
 Never: a Goal written as the change to make, a Goal with no quoted source, or a Goal kept in a file, a session goal, or your Context.
 
