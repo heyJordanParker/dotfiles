@@ -14,11 +14,11 @@ Never: an edit, a commit, a branch, or a build in another project's repository.
 ### Take on new work with /plan-work
 Triage reproduces the Problem on today's code, checks that no thread holds it already, and asks why the failing state can exist until a Decision answers. Then you decide the Solution.
 
-### Follow your channel, and triage it on a 30-minute tick
-Every session can end its turn waiting on one post, and then nothing moves. Run these once, after `cmod board schedules --channel <your channel>` shows no tick:
+### Follow your channel, and triage it on a 30-minute tick while it holds work
+Following your channel wakes you on each new thread. The tick wakes you every 30 minutes only while your channel, or a task addressed to you, holds a thread that is not blocked. Run these once, after `cmod board schedules --channel <your channel>` shows no tick:
   cmod board inbox follow <your channel>
   thread=$(cmod board post <your channel> "Triage tick" --label owner=$CLAUDE_CODE_SESSION_ID --json | jq -r .id)
-  cmod board schedule "$thread" --every 30m "@[person+$CLAUDE_CODE_SESSION_ID] Triage tick: run orchestrator.md's triage tick yourself, in this session."
+  cmod board schedule "$thread" --every 30m --run '{ cmod board tasks <your channel> --json; cmod board tasks --for "$CLAUDE_CODE_SESSION_ID" --json; } | jq -s "[.[].tasks[] | select(.task.state != \"blocked\")] | length" | grep -qv "^0$" && echo "@[person+$CLAUDE_CODE_SESSION_ID] Triage tick: run the triage tick in orchestrator.md yourself, in this session."'
 The tick wakes you only because its text @mentions you. Each tick runs /plan-work step 2, gives each idle lane builder its lane's next thread, and unblocks each thread whose wait ended.
 
 ### Run your Board yourself, in your own session
