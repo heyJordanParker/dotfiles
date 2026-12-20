@@ -1,6 +1,6 @@
 ---
 name: show-me
-description: Draw Public APIs, Module shape, Prompt changes, Architecture, Capabilities, and UX as diffed trees and terminal diagrams, so the Architect understands a reply by scanning it. Use on every reply that explains code, Architecture, a change, a name, or a finding.
+description: Draw one topic's Public API, code or Prompt change, flow, Capability, or UX as a diffed tree or terminal diagram, inside that topic's section of a reply. Use on every reply section that explains code, Architecture, a change, a name, or a finding.
 ---
 
 # Show Me
@@ -8,6 +8,7 @@ description: Draw Public APIs, Module shape, Prompt changes, Architecture, Capab
 - The Architect reviews Capabilities and UX, never code, and scans a reply instead of reading it word for word.
 - This Skill owns every drawing in a reply. communication.md owns its sentences, and /present owns its structure when it holds a Proposal or a report.
 - Every drawing in a terminal reply lives in the reply, in a code block the terminal renders.
+- Each drawing shows one topic, inside that topic's section, as communication.md groups a reply.
 
 IF the drawing goes into a Board post:
 ### Draw it as an HTML page attached to the post
@@ -16,7 +17,8 @@ Never: box-drawing characters, an ASCII tree, or a file path in place of the dra
 
 ## 1. Draw each idea under the sentence that states it
 
-Pick the smallest drawing that proves the idea. The sentence above it states the idea in terms of Users, Capabilities, or maintenance. Draw the full shape around the change, because the unchanged parts are what the Architect judges the change against.
+Pick the smallest drawing that proves the idea. The sentence above it states the idea in terms of Users, Capabilities, or maintenance. Draw the shape around this topic's change, because the unchanged parts are what the Architect judges the change against.
+Never: a map, an index, or an overview drawing of every topic the reply covers.
 
 ### Diff every change
 Put `+` or `-` as the first character of each added or removed row, in trees, step lists, and code alike. Mark an item edited in place with a `*` suffix.
@@ -29,9 +31,9 @@ Never: Mermaid, which the terminal shows as source, two boxes on one row, or lab
 Numbers the Architect compares across rows, such as counts per repository, are one table in a code block with no language. Keep every row on one line, and draw everything else as a tree or prose.
 Never: a table for information that is not rows of numbers, or one table after another.
 
-## 2. Draw Public APIs and Module shape as an annotated file tree
+## 2. Draw a topic's Public API as an annotated file tree
 
-One tree serves one file or many. Start it at a folder named by its path from the session's working folder, so cmod links every file row to its file. List every public method of each file the change reaches, changed or not, plus the other methods the change relies on. A note after `<-`, under nine words, says why the row exists or changed.
+One tree serves one file or many. Start it at a folder named by its path from the session's working folder, so cmod links every file row to its file. List every public method of each file this topic's change reaches, changed or not, plus the other methods the change relies on. A note after `<-`, under nine words, says why the row exists or changed.
 Example:
   Only a team's owner can delete it now, and one `sync()` replaces two grant methods.
   ```diff
@@ -68,8 +70,8 @@ Example:
   ```
 
 IF a Prompt change rewrites more than one section:
-### Show the Capabilities and Principles it changes, then its headings
-Draw what Agents can now do as a Capabilities tree, then diff the Prompt's headings as a tree. Show a smaller Prompt change as its full diff.
+### Show each rewritten section's diff inside its own topic
+Show a smaller Prompt change as its full diff.
 
 ## 4. Draw Architecture, flows, and logic as vertical diagrams
 
@@ -102,33 +104,16 @@ Example:
      └── cancel ──────────> cancelled
   ```
 
-## 5. Map the Capabilities, the Module, and the UX a change touches
+## 5. Draw a Capability or a UX change inside its topic
 
 Agents leave these out, and the Architect designs with them. Each is a tree, so any row can carry a `<-` note.
 
-### Draw the Capabilities with their WHY when a change adds, removes, or changes one
+### Draw the Capability with its WHY when the topic adds, removes, or changes one
 Template:
   ```diff
     Checkout                         <- the Module that owns them
   + ├── retry a failed payment       <- 4% of buyers leave after a decline
     └── pay with a saved card
-  ```
-
-### Draw the Module when a change adds or reshapes one
-Template:
-  ```diff
-    Billing                            <- every payment a buyer makes
-    ├── Capabilities
-    │   ├── charge a buyer
-    │   ├── refund a payment
-  + │   └── retry a failed payment     <- 4% of buyers leave after a decline
-    ├── Public API
-    │   ├── charge(Order): Payment
-  + │   ├── retry(Payment): Payment
-    │   └── refund(Payment): void      <- refunds the whole payment only
-    └── Depends on
-        ├── Orders                     <- reads the order total
-        └── Stripe
   ```
 
 ### Draw the UX as numbered steps when what the User does changes
