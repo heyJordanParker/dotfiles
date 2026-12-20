@@ -50,6 +50,11 @@ Template:
 Take its names, data shapes, Public API, boundaries, and lifecycle. Each deviation gets one line with the Capability our product needs it for.
 Never: an invented mechanism where the Precedent has one, or a part taken from another system.
 
+### Build each feature from the Precedent's generic parts
+Separate mechanism from policy, as Unix does. A feature the Precedent lacks is a use of the parts it already has: a channel, a thread, a general rule, a line of Process. New code is only a mechanism the Precedent has and we lack, built once for every caller.
+Example: Slack has no ideas feature. Ideas are an ordinary channel, and Slack's general rule "you follow threads you start or reply to" is built once in the Board for every thread.
+Never: a command, screen, setting, or code path that serves one channel, one thread, or one feature.
+
 ## 4. Show the mapping
 
 Draw with /show-me each part of the Precedent and the part of ours that copies it, then every deviation.
