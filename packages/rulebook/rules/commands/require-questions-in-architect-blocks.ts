@@ -1,11 +1,11 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const REASON = /^Your question is in (?:th_[0-9a-z]{8,}(?:-[0-9a-z]+)?|[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}-[0-9a-z]+|[0-9a-f]{8}-[0-9a-z]{1,4})\.?$/
+const REASON = /^Your question is in #?(?:th_[0-9a-z]{8,}(?:-[0-9a-z]+)?|[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}-[0-9a-z]+|[0-9a-f]{8}-[0-9a-z]{1,4})\.?$/
 
 export default defineRule({
-  description: 'Block a task on the Architect only with "Your question is in <post id>".',
+  description: 'Block a task on the Architect only with "Your question is in #<post id>".',
   message: 'The block is only a pointer. The post it names holds his question, with every option he picks from.',
-  fix: 'cmod board tasks block <thread id> "Your question is in <post id>" --kind jordan',
+  fix: 'cmod board tasks block <thread id> "Your question is in #<post id>" --kind jordan',
   files: ['@command'],
   create(context) {
     return {

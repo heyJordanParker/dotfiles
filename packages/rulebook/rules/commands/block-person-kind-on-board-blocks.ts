@@ -3,7 +3,7 @@ import { defineRule } from '@cmodjs/rulebook'
 export default defineRule({
   description: 'Block a task on Jordan with --kind jordan, never --kind person.',
   message: 'A block of kind person reaches no Inbox, so Jordan never sees the question.',
-  fix: 'cmod board tasks block <thread id> "Your question is in <post id>" --kind jordan',
+  fix: 'cmod board tasks block <thread id> "Your question is in #<post id>" --kind jordan',
   files: ['@command'],
   create(context) {
     return {
