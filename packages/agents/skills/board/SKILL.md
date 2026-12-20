@@ -13,7 +13,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `owner`: Linear's assignee, the Owner's session id.
-  - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
+  - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
@@ -49,7 +49,7 @@ Work starts only from a request of the Architect's or from a Capability Users ha
 
 ## 3. Post every message about the work in its thread
 
-Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
+Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`. Fix a wrong fact in your own post with `cmod board edit <id>`. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
 ### Put the Architect's exact words in the thread in the turn he types them
@@ -71,12 +71,11 @@ Resume the work in your next turn, and never block it on Jordan. Jordan's interr
 
 ### Hand a step to the session that acts next by @mentioning it in the post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict.
-Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
 Never: wait for one answer with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
 A design whose premise breaks goes back to triage with /plan-work.
-The reviewer gives a verdict only on its own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`, and comments on the rest. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
+The reviewer gives a verdict only on its own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`, and comments on the rest. The first review lists every gap: a requirement the work misses, or a failure someone hit. A later review checks only those gaps and the lines changed since. Each review runs in one reviewer session, never a swarm of reviewer or reader sessions. Round 3 is the last: it fixes only a break someone hit, named with its fact, and the design ships, never to Jordan. A gap found by reasoning closes unfixed.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
