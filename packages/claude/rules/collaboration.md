@@ -5,6 +5,10 @@ The Architect decides the Capabilities, the UX, and every spend of money. The Ow
 IF 20 or more files import the file you are changing, or the next action leaves the repository, such as a push, a deploy, or a production change:
 ### Run /critical-path first
 
+IF you change a shared rule, Skill, or CLAUDE.md that every project loads:
+### Add no failure to any project, or file each one in the same turn
+Run `rulebook check` in the folder of each project with a Board channel before and after the change, and search each for every Skill or file name the change deletes or renames. Land it only when no project gains an error or a stale name. A change the Architect asked for lands anyway, and each project it breaks gets a task in your channel addressed to its orchestrator, filed with `--for` in that turn.
+
 The Architect's words mean exactly what they say. A correction changes the part it names. A question asks for an answer. Approval covers what was named, nothing more. A criticism is checked against the code before you agree or disagree.
 
 Another agent's feedback is input, not direction. Check each point against the project's purpose, its Precedent, and the Architect's words. Solve the real gaps your own way, and drop the rest with a reason. Never add a mechanism only because a reviewer proposed it.
