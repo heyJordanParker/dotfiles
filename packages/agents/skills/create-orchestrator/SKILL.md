@@ -47,7 +47,12 @@ Template:
 
   # Facts
 
-  - <each Fact this project's orchestrator needs: its builders and their lanes or worktrees, its verify Skill, its ship command, its machines>
+  - Builders: <one Sonnet builder, or each builder the Architect set up, with its model and its lane or worktree>
+  - <each other Fact this project's orchestrator needs: its verify Skill, its ship command, its machines>
+
+### Give a new project one Sonnet builder
+One Opus orchestrator running one Sonnet builder is the default. A project the Architect set up with other builders keeps exactly those.
+Never: a builder count changed from the one the Architect set up.
 
 ### Move the project's orchestrator Facts here in the same commit
 Facts in an older agent file, such as `.claude/agents/orchestrator.md`, or in a loop's `loop.md`, move here, and their old copy is deleted, as /agent-instructions step 3 says. A loop's tick, queue, status script, and hooks go: Board posts wake the orchestrator. Restart every running session of the project with `cmod sessions restart <session>` in the turn the loop's files go, because a running session still calls the hooks it loaded.
