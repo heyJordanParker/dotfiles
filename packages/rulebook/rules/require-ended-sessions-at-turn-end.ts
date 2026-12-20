@@ -7,11 +7,14 @@ type Listed = {
   lastTurn?: { reason?: string } | null
   process?: { status?: string; hasBackgroundWork?: boolean } | null
   metadata?: { lane?: unknown } | null
+  task?: unknown
 }
 
 export default defineRule({
-  description: 'End a turn only after ending each session you started that has answered, runs no background work, and holds no lane.',
-  message: 'A session you started has answered and still runs. Its report reached you, so it only takes empty turns and bounces mail.',
+  description:
+    'End a turn only after ending each session you started that has answered, runs no background work, holds no lane, and holds no Board task.',
+  message:
+    'A session you started has answered, still runs, and holds no Board task. Its report reached you, so it only takes empty turns and bounces mail.',
   fix: 'cmod sessions end <its session id>',
   files: ['@reply'],
   create({ call, sourceCode, report }) {
@@ -32,7 +35,8 @@ export default defineRule({
         child.lastTurn?.reason === 'answered' &&
         child.process?.status === 'ready' &&
         child.process.hasBackgroundWork !== true &&
-        child.metadata?.lane === undefined,
+        child.metadata?.lane === undefined &&
+        child.task == null,
     )
     if (finished.length > 0) report({ node: sourceCode.ast })
     return {}
