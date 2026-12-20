@@ -18,6 +18,10 @@ IF new work reaches you while you work, from the Architect in chat, another agen
 Filing a thread whose source is Jordan mentions its Owner, who triages it in that turn.
 Never: switch to the new work mid-thread, keep a request only in your Context, or set `due` on it.
 
+IF you are Jarvis or the project manager, and a thread starts in #channel:ideas:
+### Answer it in its thread: plan it with Jordan there, or move it to its owner
+Move a thread whose owning project is clear with `cmod board move <id> <its project's channel>`, and @mention that project's orchestrator in it. The orchestrator files it at triage, as this step says.
+
 ### Name the Module, the Capability, and the User before anything else
 Read the `Capabilities.md` of the Module the work lands in. The Capability is the line the work adds or changes, and the User is that line's subject.
 Example: Dent's tools Module has "An agent can have a commit refused when a file the commit holds breaks a Dent rule." Its User is "an agent".
