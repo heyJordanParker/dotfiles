@@ -23,6 +23,10 @@ Apply the change inside the full presentation, so the new reply replaces the old
 A simple question or task gets a short, plain answer. Leave out every detail the Architect did not ask for and does not need to decide.
 Never: an essay about a small change, a tutorial beside a report, or a section about what you did not do.
 
+### Show the Architect's words only as an exact quote
+In a reply or a Board post, copy the words of his you respond to into a `>` quote, unchanged and typos included, and write your response directly under it.
+Never: his words restated in yours, or a heading that names his words, such as "Your questions".
+
 ### Stack the reply vertically, one idea per paragraph
 Format every reply as markdown, and stack things vertically, never side by side.
 Never: several items listed inside one sentence, two ideas in one paragraph, or a run of paragraphs of one length.
