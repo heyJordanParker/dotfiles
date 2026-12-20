@@ -49,9 +49,14 @@ Never: a section that says "nothing", "none", or "not yet".
 A group heading names what the User gets. A Module's drawing names its files.
 Never: a group per file or per Problem.
 
-### Recommend one Solution
+### Recommend one Solution for each decision you own
 Research it before the reply, so each group names its Precedent and carries its Evidence.
-Never: options, a list of decisions for the Architect, a question, an unverified claim, or a Problem without its Solution.
+Never: options for a decision you own, a question, an unverified claim, or a Problem without its Solution.
+
+IF the decision is the Architect's, a Capability, the UX, or money:
+### Show every developed option, with your recommendation noted beside its option
+Each option says what it changes for Users.
+Never: a bare yes or no.
 
 ### Mark a peer Agent's words as a quote
 Close the quote with its source in `<cite>`.
