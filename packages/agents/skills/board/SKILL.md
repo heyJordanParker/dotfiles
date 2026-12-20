@@ -41,7 +41,7 @@ Template:
   > <cite>Jordan, <MM-DD></cite>
 
 ### Claim a thread in the command that moves its stage to work, and hold one claim at a time
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h && cmod board inbox follow <thread id>`. A claim renews itself while your session runs, so work your project still runs keeps it across turns. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. A started thread that is not blocked stays claimed. Releasing a claim without a block moves the thread to todo, or to verify in the Owner's claim command. A worker moves the thread from todo to build in its own claim command.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h && cmod board inbox follow <thread id>`. A claim renews itself while your session runs, so work your project still runs keeps it across turns. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. A started thread that is not blocked stays claimed. Releasing a claim without a block moves the thread to todo, or to verify in the Owner's claim command. An expired claim leaves the stage as it is. The owner label says who owns a started thread, and its claim says only that the Owner works it now. A worker moves the thread from todo to build in its own claim command.
 
 ### After you answer a post, go back to your claimed work in the same turn
 A post that needs nothing from you ends the turn with `cmod board inbox unfollow <thread id>`. An @mention still reaches you.

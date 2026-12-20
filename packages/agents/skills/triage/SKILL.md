@@ -57,8 +57,12 @@ Never: work an Agent found worth doing, a redesign nobody asked for, or a source
 
 ### Cancel each backlog thread whose source no longer holds
 
+IF you are your channel's orchestrator, and `cmod sessions list` shows the owner session of a started thread in your channel ended:
+### Take that thread first, and resume it from its last post
+`cmod board tasks claim <thread id> --lease 1h && cmod board label <thread id> owner=$CLAUDE_CODE_SESSION_ID`. The claim comes first, so a refused claim writes no owner label.
+
 ### Take the next thread when a builder is free
-A started thread of yours with no claim comes first: claim it, or move it back to todo. With a `todo` thread of yours, take it. With none, move your first backlog thread in that order to `todo`, and take it. Taking it starts shaping, the Pipeline's next step.
+With a `todo` thread of yours, take it. With none, move your first backlog thread in that order to `todo`, and take it. Taking it starts shaping, the Pipeline's next step.
 
 ## 3. Retriage a design whose premise broke
 
