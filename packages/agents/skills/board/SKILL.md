@@ -9,17 +9,16 @@ description: Track a piece of work as one thread in its project's channel on the
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it.
 - The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
-- Each thread is a Board task, so `cmod board tasks list <channel>` lists the project's open work.
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
-  - `owner`: Linear's assignee, the Owner's session id.
+  - `owner`: the Owner's session id.
   - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
 - Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, another project's channel, or the third party, such as `github`. A wait on your own project's work holds the thread at todo.
 - A question for Jordan exists only as a block with kind `jordan` in its thread, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
-- A wait on a CI run also starts `gh run watch <run> --exit-status; cmod board reply <thread id> "Run <run> exited $?. @<owner handle>"` in the background, so the run's end wakes the Owner.
+- A wait on a CI run also starts `gh run watch <run> --interval 30 >/dev/null 2>&1; s=$(gh run view <run> --json status,conclusion -q '.status+" "+.conclusion'); cmod board reply <thread id> "Run <run>: $s. @<owner handle>"` in the background. `gh run watch` also returns when GitHub's API fails, so a status other than `completed` means the run goes on: start the watch again.
 
 ## 1. Find the work's thread
 
@@ -71,7 +70,6 @@ Resume the work in your next turn, and never block it on Jordan. Jordan's interr
 
 ### Hand a step to the session that acts next by @mentioning it in the post
 A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict.
-Example: `cmod board reply <thread id> "@d784a290 Design ready for review."`
 Never: wait for one answer with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
