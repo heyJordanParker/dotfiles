@@ -15,6 +15,10 @@ IF the reply shows code, a change, a structure, data, or a flow:
 ### Draw it with /show-me
 Never: a file tree, an Architecture, a call order, or a change described in prose.
 
+### Group the reply by topic, and cover each topic once, whole, in its own section
+Each section holds everything about its topic: what it is, its drawing, its example, and what it needs from the Architect.
+Never: a map, an index, a table of references, or an overview of every topic, or one topic spread across several sections.
+
 IF the Architect corrects a presentation, or asks a question that changes what it proposes:
 ### Send the whole presentation again, updated
 Apply the change inside the full presentation, so the new reply replaces the old one. A partial answer leaves the Architect stitching two replies together. A question that changes nothing gets only its answer.
@@ -25,7 +29,7 @@ Never: an essay about a small change, a tutorial beside a report, or a section a
 
 ### Show the Architect's words only as an exact quote
 In a reply or a Board post, copy the words of his you respond to into a `>` quote, unchanged and typos included, and write your response directly under it.
-Never: his words restated in yours, or a heading that names his words, such as "Your questions".
+Never: his words restated in yours.
 
 ### Stack the reply vertically, one idea per paragraph
 Format every reply as markdown, and stack things vertically, never side by side.
