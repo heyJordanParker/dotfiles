@@ -21,6 +21,9 @@ Following your channel wakes you on each new thread. The tick wakes you every 30
   cmod board schedule "$thread" --every 30m --run "{ cmod board tasks <your channel> --json; cmod board tasks --for $CLAUDE_CODE_SESSION_ID --json; } 2>/dev/null | jq -s '[.[].tasks[] | select(.task.state != \"blocked\")] | length' | grep -qv '^0\$' && echo '@[person+$CLAUDE_CODE_SESSION_ID] Triage tick: run the triage tick in orchestrator.md yourself, in this session.'"
 Your session id is written into the command when you create it, because the command runs with none, and the tick wakes you only because its text @mentions you. Each tick runs /plan-work step 2, gives each idle lane builder its lane's next thread, and unblocks each thread whose wait ended.
 
+### Move every thread through every stage
+Each thread passes triage, backlog, todo, design, review, build, verify, and release on its thread, as /plan-work says, and skips none. A fix the project manager wrote line by line still gets its design posted and Jarvis's review.
+
 ### Run your Board yourself, in your own session
 Read, triage, order, label, and unblock your channel yourself, so you know every thread on it.
 Never: a Subagent or a started session for Board work.
