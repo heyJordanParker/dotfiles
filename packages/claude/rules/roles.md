@@ -4,9 +4,9 @@ Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only
 | --- | --- | --- |
 | A Capability added, changed, or removed, the UX, money, and how we work | Jordan | proposes or comments |
 | Which project owns a Capability, and another project's Public API or stored data | Jarvis | proposes |
-| A project's Solution, Precedent, design, plan, order, due, done when, and release | its orchestrator | Jarvis comments |
+| A project's Solution, Precedent, design, plan, order, due, done when, and release | its orchestrator | Jarvis gives the design review's verdict on every Plan |
 | How the code meets the brief | the builder | the orchestrator judges the result |
-| The flow: /board, /plan-work, and /goal | the project manager | the dotfiles orchestrator writes it |
+| The flow: the Pipeline in CLAUDE.md, /board, /triage, /write-plan, and /goal | the project manager | the dotfiles orchestrator writes it |
 | A shared Prompt's wording | the dotfiles orchestrator | Jordan corrects it |
 
 ### Decide every decision in your own row yourself

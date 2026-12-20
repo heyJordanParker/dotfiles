@@ -7,7 +7,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread and lands in the repository once accepted.
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it.
-- The flow copies Linear's issue workflow, as /plan-work says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /plan-work only when it has room.
+- The flow copies Linear's issue workflow, as /triage says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /triage only when it has room. The Pipeline in CLAUDE.md names who runs each stage.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - A thread carries five labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
@@ -24,27 +24,9 @@ description: Track a piece of work as one thread in its project's channel on the
 
 `cmod board read <channel> --text "<words>"` finds it.
 
-## 2. File new work at triage
+## 2. File new work at triage with /triage
 
-Template:
-  cmod board tasks create <channel> "<body>" \
-    --label stage=triage --label owner=<the Owner's session id>
-
-### Write a body that stays true while the tree changes
-State the Problem as what the system does today, and inline every source the work needs.
-Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the Plan".
-Template:
-  <the Problem in the User's words>
-
-  Source: <the Architect's exact message, quoted and cited as step 3 says, or the Capability Users lost and the thread or run that shows it>
-  Problem: <what the system does today, who it hurts, what it costs>
-  Why: <the intent, in the Architect's words>
-  Systems: <each system by its durable name, and how they interact today>
-  Constraints: <what must keep working, and each rejected option with its reason>
-  Done when: <each outcome that is true for the User once the work ships>
-
-### Triage work with no source with /plan-work
-Work starts only from a request of the Architect's or from a Capability Users had and lost.
+/triage writes the thread's body and its labels.
 
 ## 3. Post every message about the work in its thread
 
@@ -73,7 +55,7 @@ A review, a build by a worker, and an answer to the Owner's question are each a 
 Never: wait for one answer with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
-A design whose premise breaks goes back to triage with /plan-work.
+A design whose premise breaks goes back to triage with /triage.
 The reviewer gives a verdict only on its own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`, and comments on the rest. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
@@ -98,10 +80,10 @@ IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
 The second move for one cause files the cause as its own thread and blocks on it.
 
-## 4. Verify your own work, then release it
+## 4. Record the verification on the thread
 
-### Label `stage=verify` and run it the way the User uses it
-The Owner verifies, whoever built it. Run the repository's verify Skill, or /prove where it has none, and post the Evidence. A failed run goes back to `stage=build` with the run.
+### Label `stage=verify`, then post the Evidence
+The Orchestrator verifies, never the Builder, as the Pipeline in CLAUDE.md says. A failed run goes back to `stage=build` with the run.
 
 ## 5. Close the thread when the work is released or dropped
 

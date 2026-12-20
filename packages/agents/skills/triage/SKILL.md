@@ -1,0 +1,64 @@
+---
+name: triage
+description: Take on work the way Linear's triage and issue workflow do. File new work to its Owner's triage with the Module, Capability, and User it concerns, give each triaged thread one outcome, order the backlog, and pull the next thread into todo only when you have room. Use when new work reaches you from anyone, in chat or on the Board, when a thread of yours moves to todo or is filed from Jordan's request, when a thread you own is released or goes to review, and when a design's premise breaks.
+---
+
+# Triage
+
+- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and `release` is completed. The Pipeline in CLAUDE.md names each step after triage.
+- Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it claims the thread and starts it. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
+- A builder is the Owner when it works alone, or each worker lane of a loop. A builder owns only the thread it claims. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
+- The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
+- A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
+
+## 1. File new work at triage, and keep working
+
+IF new work reaches you while you work, from the Architect in chat, another agent, or a check you ran:
+### File it at triage in its Owner's channel, and answer with the thread id
+Filing a thread whose source is Jordan mentions its Owner, who triages it in that turn.
+Never: switch to the new work mid-thread, keep a request only in your Context, or set `due` on it.
+
+### Name the Module, the Capability, and the User before anything else
+Read the `Capabilities.md` of the Module the work lands in. The Capability is the line the work adds or changes, and the User is that line's subject.
+Example: Dent's tools Module has "An agent can have a commit refused when a file the commit holds breaks a Dent rule." Its User is "an agent".
+
+### Write a body that stays true while the tree changes
+State the Problem as what the system does today, and inline every source the work needs.
+Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the Plan".
+Template:
+  cmod board tasks create <channel> "<body>" \
+    --label stage=triage --label owner=<the Owner's session id>
+
+  <the Problem in the User's words>
+
+  Source: <the Architect's exact message, quoted and cited as /board says, or the Capability Users lost and the thread or run that shows it>
+  Problem: <what the system does today, who it hurts, what it costs>
+  Module: <the Module that owns the change, by its folder>
+  Capability: <the Capabilities.md line the work adds or changes>
+  User: <the subject of that line>
+  Why: <the intent, in the Architect's words>
+  Constraints: <what must keep working, and each rejected option with its reason>
+  Done when: <each outcome that is true for the User once the work ships>
+
+## 2. Pull when a thread of yours moves to todo, is filed from Jordan's request, is released, or goes to review
+
+### Triage every thread at triage first
+`cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` lists every ask another project addressed to you. Each ends in one outcome, posted in its thread:
+- No source: `cmod board tasks cancel <id> "no source"`. Work starts only from the Architect's request or a Capability Users had and lost.
+- A Capability change found inside other work: it goes to the Architect, blocked with kind `jordan` and a question that says how it improves Users' lives or the Architecture. His answer gives it a source, or cancels it.
+- A duplicate, an open thread of yours for the same Module and Capability: post what it adds in the thread it duplicates, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
+- An ask from another project that you take: file your own thread for it at triage in your channel, and post that thread's id in the ask.
+- Accepted: `cmod board label <id> stage=backlog`, plus `goal=<goal thread id>` when it serves an open Goal.
+Never: work an Agent found worth doing, a redesign nobody asked for, or a source written as a paraphrase.
+
+### Cancel each backlog thread whose source no longer holds
+
+### Take the next thread when a builder is free
+With a `todo` thread of yours, take it. With none, move your first backlog thread in that order to `todo`, and take it. Taking it starts shaping, the Pipeline's next step.
+
+## 3. Retriage a design whose premise broke
+
+IF the Architect's answer or a finding breaks the premise an accepted design rests on:
+### Move it back to triage and replan the whole design
+`cmod board label <thread id> stage=triage --unset verdict`, then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks on it, `--kind <its channel>`, until the new design is accepted. Replan from step 2, and run every Pipeline step after triage again.
+Never: the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.

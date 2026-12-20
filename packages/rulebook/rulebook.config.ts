@@ -10,6 +10,8 @@ export default defineConfig({
     '**/Module.md',
     '**/Capabilities.md',
     '**/Precedent.md',
+    '**/UX.md',
+    '**/docs/plans/*.md',
     '**/rules/**/*.md',
     '**/agents/*.md',
     '**/.claude/agents/*/*.md',

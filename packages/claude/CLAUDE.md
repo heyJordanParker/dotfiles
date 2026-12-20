@@ -32,6 +32,22 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 - **Prove by running** (`principle-prove-by-running`). Before you call work done. Run it the way the User does and look at the result.
 - **Need to know** (`principle-need-to-know`). When you write a Prompt, a dispatch, a reply, or a doc. Give each reader only the context its own work needs.
 
+# Pipeline
+
+Every piece of work runs these nine steps in order, as one thread in its project's Board channel, recorded with /board. Each step has one owner and one Skill, and hands one output to the next step.
+
+1. **Triage**, at `stage=triage`, then `backlog` and `todo`. The Orchestrator runs /triage. It hands on the thread body: the Problem, its Source, the Module, the Capability, the User, and Done when.
+2. **Shaping**, at `stage=design`. The Orchestrator runs /shaping. It hands on the shape that passed the fit check.
+3. **Design**, at `stage=design`. The Orchestrator runs /write-plan. It hands on the Plan in `docs/plans/`, and a prototype built with /prototype for a meaningful UX change.
+4. **Design review**, at `stage=review`. Jarvis reviews every Plan. It hands on the `verdict` label.
+5. **Proposal**, at `stage=review`. Only when the accepted Plan changes a Capability, a meaningful UX, or the money. The Orchestrator presents it to the Architect with /present and blocks the thread on him. It hands on his correction or approval.
+6. **Build**, at `stage=build`. A Builder builds from the accepted Plan only. It hands on its Proof, written with /prove.
+7. **Proof check**, at `stage=build`. The Architect role checks the Proof against the Plan with /orchestrate. It hands on the accepted Proof, and the Builder lands the code on the development branch, or the thread goes back to build.
+8. **Verify**, at `stage=verify`. The Orchestrator, never the Builder, runs the project's verify Skill against Done when. It hands on Verification Evidence, or the thread back to build.
+9. **Release**, at `stage=release`. The Orchestrator runs the project's release Skill. It hands on the production branch moved and the thread closed.
+
+Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, then their Users, then the UX. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working in the Module loads them.
+
 # Facts
 
 - @Domain.md contains the domain language every project shares.

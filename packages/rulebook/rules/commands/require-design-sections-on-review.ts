@@ -1,13 +1,13 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const SECTIONS = ['UX changes:', 'Capability changes:', 'API changes:', 'Architecture:']
+const SECTIONS = ['Module changes', 'Capability changes', 'UX changes', 'Architecture']
 
 const opens = (text: string, section: string): number => text.search(new RegExp(`^\\W*${section}`, 'm'))
 
 export default defineRule({
-  description: 'Hand a design to review only when its post holds all four sections.',
-  message: "The design post needs UX changes, Capability changes, API changes, and Architecture, in that order, each listing every change or none, so each decision's Owner finds its part.",
-  fix: 'cmod board edit <the design post id> "<UX changes: ...\\nCapability changes: ...\\nAPI changes: ...\\nArchitecture: ...>", then label stage=review',
+  description: 'Hand a Plan to review only when its post holds its Module, Capability, UX, and Architecture sections.',
+  message: "The Plan post needs Module changes, Capability changes, UX changes, and Architecture, in that order, each listing every change or none, as /write-plan says, so each decision's Owner finds its part.",
+  fix: 'cmod board edit <the Plan post id> "<the Plan, with ## Module changes, ## Capability changes, ## UX changes, and ## Architecture>", then label stage=review',
   files: ['@command'],
   create(context) {
     return {
@@ -20,7 +20,7 @@ export default defineRule({
         if (!words.slice(3).some((word) => word === 'stage=review' || word === '--label=stage=review')) return
         const posts = postsOf(thread, named)
         if (posts === undefined) return
-        const design = posts.filter((text) => opens(text, 'UX changes:') >= 0).at(-1)
+        const design = posts.filter((text) => opens(text, 'Module changes') >= 0).at(-1)
         const places = design === undefined ? [] : SECTIONS.map((section) => opens(design, section))
         const ordered = places.length === SECTIONS.length && places.every((place, index) => place >= 0 && (index === 0 || place > (places[index - 1] ?? 0)))
         if (!ordered) context.report({ node: command })

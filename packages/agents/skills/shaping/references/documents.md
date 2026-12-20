@@ -1,17 +1,13 @@
 # Shaping documents
 
-Every shaping file for a feature lives in `docs/shaping/[feature]/`. The Plan it ends in lives in `docs/plans/`.
+Every shaping document is a post in the work's Board thread, and none lands in the repository. The Plan it ends in lives in `docs/plans/`, written with /write-plan.
 
-## 1. Capture the source in `frame.md`
+## 1. Capture the source in the frame post
 
 Source is verbatim: quotes, emails, and scenarios stay whole so later Agents can reread them. Problem and Outcome are distilled.
 
 Template:
   ```markdown
-  ---
-  shaping: true
-  ---
-
   # [Feature Name]: Frame
 
   ## Source
@@ -23,14 +19,10 @@ Template:
   ## Outcome
   ```
 
-## 2. Keep R, X, shapes, and fit checks in `shaping.md`
+## 2. Keep R, X, shapes, and fit checks in a checkpoint post
 
 Template:
   ```markdown
-  ---
-  shaping: true
-  ---
-
   # [Feature Name]: Shaping
 
   ## Energy Level
@@ -46,7 +38,7 @@ Template:
 
 ## 3. Write a research Prompt per unknown mechanic
 
-`research-[topic].md` asks where logic lives, what must change, and how the system performs an action. It learns the mechanics and leaves the Decision to Shaping.
+The research Prompt asks where logic lives, what must change, and how the system performs an action. It learns the mechanics and leaves the Decision to Shaping.
 Never: an effort estimate, a difficulty question, or a yes/no question.
 
 Template:

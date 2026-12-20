@@ -12,8 +12,8 @@ folder names the folder, so the folder never names it back.
 Never: "Checkout (`src/checkout/`) wraps the Stripe SDK in `CartService`, and Invoices render through it."
 
 IF the folder is a Module's root:
-### Import the Module's three files
-/module writes `Module.md`, /capabilities writes `Capabilities.md`, and /precedent writes `Precedent.md`, each beside the CLAUDE.md. The CLAUDE.md imports them under its WHY with `@Module.md`, `@Capabilities.md`, and `@Precedent.md`, so they load with the folder.
+### Import the Module's four files
+/module writes `Module.md`, /capabilities writes `Capabilities.md`, /ux writes `UX.md`, and /precedent writes `Precedent.md`, each beside the CLAUDE.md. The CLAUDE.md imports them under its WHY with `@Module.md`, `@Capabilities.md`, `@UX.md`, and `@Precedent.md`, so they load with the folder.
 
 IF the folder holds a `Domain.md`, a `Capabilities.md`, or a `UX.md`:
 ### Import each from the CLAUDE.md beside it
@@ -54,6 +54,7 @@ Template:
 
   @Module.md
   @Capabilities.md
+  @UX.md
   @Precedent.md
 
   # Facts

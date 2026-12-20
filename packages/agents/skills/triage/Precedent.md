@@ -1,6 +1,6 @@
 # Precedent
 
-/plan-work copies Linear's issue workflow: https://linear.app/docs/configuring-workflows
+/triage copies Linear's issue workflow: https://linear.app/docs/configuring-workflows
 
 - Linear's Triage, Backlog, and Todo are `triage`, `backlog`, and `todo`. Its In Progress is split into `design`, `review`, `build`, and `verify`, and its Done is `release`.
 - Linear's assignee is `owner`, its due date is `due`, its "blocked by" is the task's blocked state, and an @mention in a comment notifies the session it names.

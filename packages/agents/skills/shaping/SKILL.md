@@ -5,7 +5,7 @@ description: "Shape a piece of work before it is built, as Shape Up does: requir
 
 # Shaping
 
-- Shaping copies Ryan Singer's Shape Up. It defines the Problem and compares shapes before Execution, and it ends in the Plan, Shape Up's pitch, which the build runs from.
+- Shaping copies Ryan Singer's Shape Up. It defines the Problem and compares shapes before Execution, and it ends in the shape that passes the fit check, which /write-plan turns into the Plan.
 - The Orchestrator shapes alone, and the Architect reviews only what changes a Capability he did not request or the UX. Shaping is where Agents fight their own tunnel vision: every option gets a fair sketch before one wins.
 - Requirements, boundaries, and shapes can change each other in any order; every checkpoint shows the current state of all three.
 - `CURRENT` is the reserved shape name for the existing system.
@@ -15,10 +15,15 @@ description: "Shape a piece of work before it is built, as Shape Up does: requir
 ### Start from the request or from the shape it names
 Start from requirements when the source describes pain. Start from a shape when the source sketches a path, and extract the requirements it implies.
 
-### Ask the three discovery questions before any shape is chosen
+### Ask the four opening questions in order, before anything else
+1. Which Module, and which project, owns this? A Capability another project owns is asked of its Orchestrator, per /board.
+2. Which lines of the Module's `Capabilities.md` change?
+3. Which Users do those lines serve?
+4. Only then: which interactions in the Module's `UX.md` change?
+
+### Ask the two discovery questions before any shape is chosen
 - Does the work add something, remove something, refactor, or rewrite? Removal and refactoring often beat adding, per /principle-good-architecture-deletes.
 - Which one system Precedent does each shape copy, found with /precedent?
-- Which project owns the Capability, this one or another? A Capability another project owns is asked of its Orchestrator, per /board.
 
 ### Match the energy level
 A request for a broad change earns broader Architecture options. A careful adjustment stays focused. When cutting scope, the remaining shape must still beat what Users have now.
@@ -121,7 +126,7 @@ Acceptance says what you will be able to describe after research. The Decision c
 Example: we can describe how Users set their language.
 Never: whether this is a blocker.
 
-## 8. Keep every checkpoint in shaping.md
+## 8. Post every checkpoint in the thread
 
 ### Show the full current state
 After any iteration that changes R, X, shapes, or fit checks, update requirements and statuses, boundaries, outstanding Decisions, and what changed.
@@ -129,22 +134,12 @@ After any iteration that changes R, X, shapes, or fit checks, update requirement
 ### Mark changed cells
 Use 🟡 on every table cell that changed since the previous checkpoint. Show every R, every shape part including sub-parts, and every alternative.
 
-## 9. Write the Plan from the selected shape
-
-IF a shape is selected and the fit check passed:
-### Write the Plan in `docs/plans/`, in the shape plan-quality.md gives
-The Plan is Shape Up's pitch: the Problem, the requirements, each with its logical root, the Capability lines and UX lines the work adds, changes, or removes, the Architecture (its Precedent, data, Public API, and what it deletes), the rabbit holes cleared, the no-gos, and Verification run the way its User uses it. Agents talk in code by default, so the Plan names Capabilities and UX, and code appears only in its Architecture section.
-
-### Land the system before the UX
-Order the Plan so the whole system, front end included, lands first and the UX lands last. The UX waits on the Architect's review, so nothing else stalls behind it.
-
-IF the work is huge, beyond one Orchestrator's build:
-### Cut it with /slicing during build
+## 9. Hand the selected shape to /write-plan
 
 IF a Capability change turns up that the source did not request:
-### File it as its own thread at triage with /plan-work
+### File it as its own thread at triage with /triage
 The work in motion goes on without it.
 
 ## References
 
-- Writing `frame.md`, `shaping.md`, or a research Prompt → [documents.md](references/documents.md)
+- Writing the frame, a checkpoint, or a research Prompt → [documents.md](references/documents.md)

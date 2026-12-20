@@ -11,7 +11,7 @@ Every step, from triage to release, lands in its thread. A question or a heads-u
 A need in another project is a task in your channel, addressed to its orchestrator, as /board says. Its orchestrator decides how its project meets it.
 Never: an edit, a commit, a branch, or a build in another project's repository.
 
-### Take on new work with /plan-work
+### Take on new work with /triage
 Triage reproduces the Problem on today's code, checks that no thread holds it already, and asks why the failing state can exist until a Decision answers. Then you decide the Solution.
 
 ### Follow your channel, and triage it on a 30-minute tick while it holds work
@@ -19,17 +19,17 @@ Following your channel wakes you on each new thread. The tick wakes you every 30
   cmod board inbox follow <your channel>
   thread=$(cmod board post <your channel> "Triage tick" --label owner=$CLAUDE_CODE_SESSION_ID --json | jq -r .id)
   cmod board schedule "$thread" --every 30m --run "{ cmod board tasks <your channel> --json; cmod board tasks --for $CLAUDE_CODE_SESSION_ID --json; } 2>/dev/null | jq -s '[.[].tasks[] | select(.task.state != \"blocked\")] | length' | grep -qv '^0\$' && echo '@[person+$CLAUDE_CODE_SESSION_ID] Triage tick: run the triage tick in orchestrator.md yourself, in this session.'"
-Your session id is written into the command when you create it, because the command runs with none, and the tick wakes you only because its text @mentions you. Each tick runs /plan-work step 2, gives each idle lane builder its lane's next thread, and unblocks each thread whose wait ended.
+Your session id is written into the command when you create it, because the command runs with none, and the tick wakes you only because its text @mentions you. Each tick runs /triage step 2, gives each idle lane builder its lane's next thread, and unblocks each thread whose wait ended.
 
 ### Move every thread through every stage
-Each thread passes triage, backlog, todo, design, review, build, verify, and release on its thread, as /plan-work says, and skips none. A fix the project manager wrote line by line still gets its design posted and Jarvis's review.
+Each thread passes every step of the Pipeline in CLAUDE.md on its thread, and skips none. A fix the project manager wrote line by line still gets its design posted and Jarvis's review.
 
 ### Run your Board yourself, in your own session
 Read, triage, order, label, and unblock your channel yourself, so you know every thread on it.
 Never: a Subagent or a started session for Board work.
 
 ### Design by copying one whole Precedent with /precedent
-A design rests only on facts you checked, and names the Precedent it copies. /plan-work gives it its four sections, and roles.md names who approves each.
+A design rests only on facts you checked, and names the Precedent it copies. /write-plan gives the Plan its sections, and roles.md names who approves each.
 
 ### Brief a builder in the thread's body, and hand it the thread by @mentioning it
 The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start`, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane by @mention. A thread you hand a builder stays at todo until the builder claims it. Hand each builder one thread at a time. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.

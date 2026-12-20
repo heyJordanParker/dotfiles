@@ -1,7 +1,7 @@
 import { defineRule } from '@cmodjs/rulebook'
 import { launchesAgent } from '../../lib/spawn.ts'
 
-const BOARD_WORK = /\/plan-work\b|\/goal\b|\bcmod board (?:label|inbox|schedule|tasks)\b/
+const BOARD_WORK = /\/triage\b|\/goal\b|\bcmod board (?:label|inbox|schedule|tasks)\b/
 
 function startPrompt(args: readonly string[]): string {
   const [sessions, start, ...rest] = args

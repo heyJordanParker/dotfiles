@@ -45,10 +45,10 @@ Name the mechanism, every consumer it reaches (caller, boot path, rendered page)
 
 IF the work executes a Plan file:
 ### Check the Plan before any dispatch
-The Plan exists and Jarvis accepted it. A Capability change the Architect did not request waits on his answer before build, and the UX lands last and waits on his review. Huge work is cut with /slicing as you build. You change its Architecture yourself, written into the Plan file.
+The Plan exists and Jarvis accepted it. A Capability change the Architect did not request waits on his answer before build, and the UX lands last and waits on his review. You change its Architecture yourself, written into the Plan file.
 
 IF a Capability change turns up that the Plan does not hold:
-### File it as its own thread at triage with /plan-work, and build the Plan without it
+### File it as its own thread at triage with /triage, and build the Plan without it
 
 ### Write architecture.md before the first building dispatch
 Write docs/agents/<YYYYMMDD>-<task-slug>/architecture.md with /show-me: the files, public members, data shapes, and dependency directions the system has once the change lands.
@@ -102,7 +102,7 @@ IF a second Subagent is running on the code you are about to correct:
 
 ## 4. Resume and recover
 
-### File work that arrives while an Owner is busy as a backlog thread with /plan-work
+### File work that arrives while an Owner is busy as a backlog thread with /triage
 An Owner holds one claimed thread at a time, and its next work waits on the Board, never in a file or a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
 
 ### Hand an Owner its Task's Board thread only at the start or end of a Task
