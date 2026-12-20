@@ -70,7 +70,7 @@ IF a session already orchestrates the project:
 
 IF no session orchestrates the project:
 ### Start one as the agent
-`cmod sessions start "You are <project>'s orchestrator. Triage its channel with /plan-work." --agent-type <project>-orchestrator --title <project>-orchestrator --cwd <repository>`.
+`cmod sessions start "You are <project>'s orchestrator. Run orchestrator.md yourself, in this session." --agent-type <project>-orchestrator --title <project>-orchestrator --cwd <repository>`.
 
 ## 6. Prove it and post the Evidence
 

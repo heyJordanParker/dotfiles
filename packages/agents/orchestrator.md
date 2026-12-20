@@ -18,15 +18,19 @@ Triage reproduces the Problem on today's code, checks that no thread holds it al
 Every session can end its turn waiting on one post, and then nothing moves. Run these once, after `cmod board schedules --channel <your channel>` shows no tick:
   cmod board inbox follow <your channel>
   thread=$(cmod board post <your channel> "Triage tick" --label owner=$CLAUDE_CODE_SESSION_ID --json | jq -r .id)
-  cmod board schedule "$thread" --every 30m "@[person+$CLAUDE_CODE_SESSION_ID] Triage tick: run /plan-work step 2, give each idle builder its lane's next thread, and unblock each thread whose wait ended."
-The tick wakes you only because its text @mentions you.
+  cmod board schedule "$thread" --every 30m "@[person+$CLAUDE_CODE_SESSION_ID] Triage tick: run orchestrator.md's triage tick yourself, in this session."
+The tick wakes you only because its text @mentions you. Each tick runs /plan-work step 2, gives each idle lane builder its lane's next thread, and unblocks each thread whose wait ended.
+
+### Run your Board yourself, in your own session
+Read, triage, order, label, and unblock your channel yourself, so you know every thread on it.
+Never: a Subagent or a started session for Board work.
 
 ### Design by copying one whole Precedent with /precedent
 A design rests only on facts you checked, and names the Precedent it copies. /plan-work gives it its four sections, and roles.md names who approves each.
 
 ### Brief a builder in the thread's body, and hand it the thread by @mentioning it
-The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. A thread you hand a builder stays at todo until the builder claims it. Hand each builder one thread at a time. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
-Never: a brief in a file, a queue in a file, or a handoff by a label.
+The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start`, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane by @mention. A thread you hand a builder stays at todo until the builder claims it. Hand each builder one thread at a time. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
+Never: a brief in a file, a queue in a file, a handoff by a label, or a Subagent or a new session for one piece of build work.
 
 ### Judge a builder's report by running it
 Run each Done when command yourself, after the builder's last edit. A miss goes back to the same builder in the thread, named. Release the work only after the run is green.
