@@ -85,6 +85,7 @@ The second move for one cause files the cause as its own thread and blocks on it
 
 ### Label `stage=verify`, then post the Evidence
 The Orchestrator verifies, never the Builder, as the Pipeline in CLAUDE.md says. A failed run goes back to `stage=build` with the run.
+A verify runs every check itself, from another device through cmod sessions, in a headless browser, or in Jordan's own browser through `ardia browse`, and never blocks on Jordan to test.
 
 ## 5. Close the thread when the work is released or dropped
 

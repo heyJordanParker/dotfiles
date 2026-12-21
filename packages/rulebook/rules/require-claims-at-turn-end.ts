@@ -14,7 +14,7 @@ export default defineRule({
     'End a turn only after claiming your next ready thread when you hold no claim, and never holding a thread at verify with nothing running.',
   message:
     'A thread waits on you with nobody working it: you hold no claim while a ready thread you own waits at todo, design, build, or verify, or you hold a thread at verify with nothing running. An Owner with room pulls its next thread with /triage, a started thread that is not blocked stays claimed, and a verify finishes in the turn that claims it.',
-  fix: 'cmod board tasks list --label owner=$CLAUDE_CODE_SESSION_ID lists them. Claim the next one in the command that moves its stage, or move it to backlog. Finish a verify this turn, send it back to build, or block it on who it waits on, with --kind jordan when Jordan answers.',
+  fix: 'cmod board tasks list --label owner=$CLAUDE_CODE_SESSION_ID lists them. Claim the next one in the command that moves its stage, or move it to backlog. Finish a verify this turn, running every check yourself: on another device through cmod sessions, in a headless browser, or in Jordan\'s own browser through ardia browse. Send it back to build when it fails, or block it on the third party it waits on, such as github. Never block a verify on Jordan to test.',
   files: ['@reply'],
   create({ call, sourceCode, report }) {
     const session = call?.session
