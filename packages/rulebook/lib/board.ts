@@ -59,3 +59,7 @@ function json(argv: string[], env: Record<string, string | undefined> = process.
     return undefined
   }
 }
+
+export function isPlan(text: string): boolean {
+  return /^[\s#*-]*(Modules|Capability changes|UX changes|Architecture)\b/m.test(text)
+}
