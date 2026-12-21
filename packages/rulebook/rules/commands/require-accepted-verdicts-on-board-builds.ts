@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardReader, isPlan, ownerOf } from '../../lib/board.ts'
+import { boardReader, isPlan } from '../../lib/board.ts'
 
 type Post = { readonly text?: string; readonly createdAt?: string; readonly by?: { readonly actor?: string }; readonly author?: { readonly kind?: string } }
 type Change = { readonly label?: string; readonly value?: string; readonly at?: string; readonly by?: { readonly actor?: string } }
@@ -49,7 +49,8 @@ function buildable(read: Read, mover: string | undefined): boolean {
   const verdict = (read.labelChanges ?? []).filter((change) => change.label === 'verdict').at(-1)
   const reviewer = verdict?.by?.actor
   const planAt = posts.filter((post) => post.by?.actor !== reviewer && isPlan(post.text ?? '')).at(-1)?.createdAt ?? ''
-  const working = [mover, read.message?.by?.actor, ownerOf(read.message ?? {})]
+  const planWriter = posts.filter((post) => /^\W*Modules\b/m.test(post.text ?? '')).at(-1)?.by?.actor
+  const working = [mover, read.message?.task?.for, planWriter]
   const reviewed =
     verdict?.value === 'accepted' && (verdict.at ?? '') > planAt && !working.includes(reviewer)
   const answered = posts.some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > planAt)

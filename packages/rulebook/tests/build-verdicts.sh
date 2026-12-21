@@ -7,3 +7,4 @@ done
 echo "a task filed at build: $(r 'cmod board tasks create dotfiles "x" --label stage=build')"
 echo "stage=verify on th_byokqh67xmol: $(r 'cmod board label th_byokqh67xmol stage=verify')"
 echo "unblock and stage=build on th_ea3v5vzsmhd2: $(r 'cmod board tasks unblock th_ea3v5vzsmhd2 && cmod board label th_ea3v5vzsmhd2 stage=build && cmod board tasks claim th_ea3v5vzsmhd2 --lease 1h')"
+echo "stage=build on th_rgrf4ulygkhi, which Jarvis filed and accepted: $(r 'cmod board label th_rgrf4ulygkhi stage=build')"
