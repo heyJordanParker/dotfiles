@@ -10,34 +10,52 @@ type Listed = {
 }
 
 export default defineRule({
-  description: 'End a turn only after claiming your next ready thread when you hold no claim.',
+  description:
+    'End a turn only after claiming your next ready thread when you hold no claim, and never holding a thread at verify with nothing running.',
   message:
-    'You hold no claim, and a ready thread you own at todo, design, build, or verify waits on you. An Owner with room pulls its next thread with /triage, and a started thread that is not blocked stays claimed.',
-  fix: 'cmod board tasks list --label owner=$CLAUDE_CODE_SESSION_ID lists it. Claim it in the command that moves its stage, block it on who it waits on, or move it to backlog.',
+    'A thread waits on you with nobody working it: you hold no claim while a ready thread you own waits at todo, design, build, or verify, or you hold a thread at verify with nothing running. An Owner with room pulls its next thread with /triage, a started thread that is not blocked stays claimed, and a verify finishes in the turn that claims it.',
+  fix: 'cmod board tasks list --label owner=$CLAUDE_CODE_SESSION_ID lists them. Claim the next one in the command that moves its stage, or move it to backlog. Finish a verify this turn, send it back to build, or block it on who it waits on, with --kind jordan when Jordan answers.',
   files: ['@reply'],
   create({ call, sourceCode, report }) {
     const session = call?.session
     if (!session || typedByPerson(session)) return {}
-    const owned: Listed[] = boardJson(['tasks', 'list', '--label', `owner=${session}`, '--limit', '500', '--json'])?.tasks ?? []
-    const waiting = owned.filter(
-      (thread) => STARTED_OR_TODO.has(thread.labels?.stage ?? '') && thread.task?.state === 'ready' && thread.task.claim == null,
-    )
-    if (waiting.length === 0) return {}
     const reader = boardReader(session)
     if (reader === undefined) return {}
     const all: Listed[] = boardJson(['tasks', 'list', '--limit', '500', '--json'])?.tasks ?? []
-    if (all.some((thread) => thread.task?.claim?.actor === reader)) return {}
-    report({ node: sourceCode.ast })
+    const held = all.filter((thread) => thread.task?.claim?.actor === reader)
+    if (held.some((thread) => thread.labels?.stage === 'verify') && !runsBackgroundWork(session)) {
+      report({ node: sourceCode.ast })
+      return {}
+    }
+    if (held.length > 0) return {}
+    const waiting = all.filter(
+      (thread) =>
+        thread.labels?.owner === session &&
+        STARTED_OR_TODO.has(thread.labels.stage ?? '') &&
+        thread.task?.state === 'ready' &&
+        thread.task.claim == null,
+    )
+    if (waiting.length > 0) report({ node: sourceCode.ast })
     return {}
   },
 })
 
 function typedByPerson(session: string): boolean {
-  const run = Bun.spawnSync(['cmod', 'sessions', 'read', 'turns', session, '--last', '1', '--json'], { stdout: 'pipe', stderr: 'ignore' })
-  if (run.exitCode !== 0) return false
+  return (json(['cmod', 'sessions', 'read', 'turns', session, '--last', '1', '--json']) as { prompt?: { from?: { type?: string } } }[] | undefined)?.[0]?.prompt?.from?.type === 'person'
+}
+
+function runsBackgroundWork(session: string): boolean {
+  const running = json(['cmod', 'sessions', 'list', '--running', '--json']) as { id: string; process?: { hasBackgroundWork?: boolean } | null }[] | undefined
+  if (running === undefined) return true
+  return running.find((listed) => listed.id === session)?.process?.hasBackgroundWork === true
+}
+
+function json(command: string[]): unknown {
+  const run = Bun.spawnSync(command, { stdout: 'pipe', stderr: 'ignore' })
+  if (run.exitCode !== 0) return undefined
   try {
-    return JSON.parse(run.stdout.toString())?.[0]?.prompt?.from?.type === 'person'
+    return JSON.parse(run.stdout.toString())
   } catch {
-    return false
+    return undefined
   }
 }
