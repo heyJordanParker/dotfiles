@@ -5,10 +5,12 @@ description: Turn a correction from the Architect into a change that stops every
 
 # Remember
 
-- Find whether a mistake repeats, fix it at the highest level that works, and prove the fix fails on the real mistake.
+- Find whether a mistake repeats, fix it where it already lives at the strongest level that holds, and prove the fix the way its output is observed.
 - An agent sees only the files it opened, copies the nearest example, and takes the shortest path. A change that only a careful agent obeys holds for nobody.
 
 ## 1. Find the mistake's history and the instructions behind it
+
+A mistake seen before is a repeat, and the instruction that let it through is where the fix goes.
 
 ### Search for the same mistake in past sessions and in git history
 Search past sessions with /cmod:search-history for the words the mistake would use, and read `git log -p` of the instruction files that should have prevented it. A mistake found before is a repeat.
@@ -17,6 +19,8 @@ Search past sessions with /cmod:search-history for the words the mistake would u
 Read each Prompt, rule, and test on the behavior: this repository's, and the user-global CLAUDE.md, rules, and Skills the session loads. Judge whether each one covers the mistake, is wrong, or caused it.
 
 ## 2. Decide whether the correction earns a change
+
+Every line costs each agent that loads it, so only a mistake an agent would repeat earns one.
 
 Ask each question in order, and stop at the first answer that settles it:
 
@@ -28,23 +32,58 @@ Ask each question in order, and stop at the first answer that settles it:
 
 ## 3. Land it at the highest level that holds
 
+A deterministic check holds on every run, and a Prompt holds only when the agent reads and obeys it.
+
 1. A tool or script in the repository that makes the correct way the easiest way.
 2. A rulebook pattern or script rule, written with /rulebook:write-rule, with a test built from the real mistake.
 3. A test of the behavior.
 4. A step in the repository Skill that runs at that moment.
-5. A line in the repository's CLAUDE.md, only for a Fact or a Principle the code cannot show.
+5. A line in the repository's CLAUDE.md or the Agent's INSTRUCTIONS.md, only for a Fact or a Principle the code cannot show.
 6. An agentic rulebook rule, only with the Architect's approval, set to `runs: manual`.
 
-### Prove the check fails on the real mistake
-Run the new check against the mistake as it happened and watch it fail, then fix the code and watch it pass.
+## 4. Change the existing Prompt before you write a new one
 
-## 4. Land it in the repository that owns it
+Each line of a Prompt holds an earlier correction, so a new file beside it or a line cut from it brings an old mistake back.
+
+### Find the Prompt that already covers the behavior
+Step 1 found it. Change that one, and write a new Prompt only when none covers the behavior.
+
+### Judge whether its shape is correct and holds for the long term
+Check its file type and structure against /cc, and whether it holds this correction and the next ones under its limit: 10,000 characters for a Prompt, 9,500 for an INSTRUCTIONS.md.
+
+IF the shape holds:
+### Update it, and keep every meaning
+Read `git log -p` of the file and write down each meaning with the correction it came from. Make room by rewording lines shorter, restructuring them into a list, and cutting symbols and Fluff.
+Never: a line deleted as a duplicate, as old, or to fit the limit.
+
+IF the shape does not hold:
+### Redesign it with /cc, carrying every meaning
+List each meaning the same way, then build the new shape around them.
+
+### Find every listed meaning in the new text
+Point to the line that holds each one. A meaning you cannot point to is lost, so put it back.
+
+## 5. Prove it the way its output is observed
+
+A proof costs runs, so it matches how the Architect sees the change work.
+
+- A check in code: run it against the mistake as it happened and watch it fail, then fix the code and watch it pass.
+- A Prompt whose output the Architect sees often and directly, such as an Agent's replies to him: land it, and his next corrections show whether it holds.
+- A Prompt whose output he sees rarely or indirectly, such as code he does not read: change less, redesign only deliberately, and judge each change by its commit. Find when the Prompt was committed, and compare the system's numbers, such as tokens and time per task, before and after it.
+
+Never: a Prompt run in made-up situations to test it.
+
+## 6. Land it in the repository that owns it
+
+Each repository's Owner lands its own changes.
 
 - This repository: change it here, and commit it with /commit.
 - The dotfiles or a global Prompt, from another repository: file it in the `dotfiles` Board channel with /board.
 - Another repository we own: file it in that project's Board channel with /board.
 - A repository we do not own: change nothing and send no feedback.
 
-## 5. Report
+## 7. Report
 
-Reply with the correction, the question that settled it, the level, the change, and the failing run followed by the passing run.
+The Architect reads the reply with no memory of the correction.
+
+Reply with the correction, the question that settled it, the level, the change, and its proof.
