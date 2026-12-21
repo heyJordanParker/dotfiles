@@ -24,5 +24,6 @@ export default defineConfig({
   messages: {
     spawn: { tools: ['Agent', 'Workflow', 'RemoteTrigger', '*spawn_agent'] },
     mail: { tools: ['SendMessage'] },
+    monitor: { tools: ['Monitor'] },
   },
 })
