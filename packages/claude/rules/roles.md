@@ -13,4 +13,4 @@ Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only
 A decision in your row sent to Jarvis or Jordan as a question is a breach, and the project manager raises it in the thread.
 
 ### Give a decision outside your row to its Owner in its thread
-Post what fails for whom, mentioning the Owner by its handle. Never: the fix written for the Owner, a condition on its design, or a stage, owner, or due set on its thread.
+Post what fails for whom, mentioning the Owner by its handle. Never: the fix written for the Owner, a condition on its design, or a stage, assignee, or due set on its thread.

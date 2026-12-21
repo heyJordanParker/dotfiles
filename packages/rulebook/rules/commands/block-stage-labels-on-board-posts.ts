@@ -3,7 +3,7 @@ import { defineRule } from '@cmodjs/rulebook'
 export default defineRule({
   description: 'File a request as a Board task, never as a post with a stage label.',
   message: 'A post with a stage label is no task, so cmod board tasks list and the flow numbers never see it.',
-  fix: 'cmod board tasks create <channel> "<body>" --label stage=triage --label owner=<the Owner\'s session id>',
+  fix: 'cmod board tasks create <channel> "<body>" --label stage=triage --for $CLAUDE_CODE_SESSION_ID',
   files: ['@command'],
   create(context) {
     return {

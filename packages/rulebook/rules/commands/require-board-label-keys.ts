@@ -1,6 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const KEYS = new Set(['stage', 'owner', 'due', 'verdict', 'goal', 'status'])
+const KEYS = new Set(['stage', 'due', 'verdict', 'goal', 'status'])
 
 const labels = (words: readonly string[], positional: boolean): string[] =>
   words.flatMap((word, index) => {
@@ -11,9 +11,9 @@ const labels = (words: readonly string[], positional: boolean): string[] =>
   })
 
 export default defineRule({
-  description: "Label a thread only with /board's five labels or /goal's status, each with a value.",
-  message: 'A thread carries stage, owner, due, verdict, and goal, and a goal thread status, each with a value. Any other label, or an empty one, is read by no flow.',
-  fix: 'cmod board label <thread id> <stage|owner|due|verdict|goal>=<value>, or cmod board label <thread id> --unset <label>',
+  description: "Label a thread only with /board's four labels or /goal's status, each with a value.",
+  message: 'A thread carries stage, due, verdict, and goal, and a goal thread status, each with a value. Any other label, or an empty one, is read by no flow. A thread\'s Owner is its assignee, never a label.',
+  fix: 'cmod board label <thread id> <stage|due|verdict|goal>=<value>, --for <the Owner\'s session id> on a new task, cmod board tasks assign <thread id> <the Owner\'s session id> on another, or cmod board label <thread id> --unset <label>',
   files: ['@command'],
   create(context) {
     return {

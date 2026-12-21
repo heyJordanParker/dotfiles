@@ -7,7 +7,7 @@ description: Write a repository its own work loop, a Process that moves each ite
 
 - The loop copies a Kanban board: each item sits in exactly one stage, moves forward through fixed stages, and a limit on work in progress keeps workers finishing before they start more. Its retro copies Google SRE's postmortem through /retro. Its tick is a cmod Board schedule, which copies Kubernetes CronJob with `concurrencyPolicy: Forbid`.
 - The loop is two files in the target repository's `.claude/loop/`: `loop.md`, the Process each tick follows and its lanes, and `tick.py`, which computes the loop's state so no tick judges it from text.
-- Each item is one thread in the project's Board channel, through /board. Its `stage` label is its column on the Kanban board, and its `owner` is the Orchestrator. A post reaches the session that acts next by @mentioning it, as /board says.
+- Each item is one thread in the project's Board channel, through /board. Its `stage` label is its column on the Kanban board, and its Owner is the Orchestrator. A post reaches the session that acts next by @mentioning it, as /board says.
 - Each tick is one prompt: `Loop tick` or `Loop retro`, then all of loop.md, then tick.py's output. The schedule runs that command fresh at each send, so an edit to loop.md reaches the next tick, and the Agent never chooses to load it.
 - The schedules belong to the Orchestrator's session. They survive its restarts, move with it to another computer, and skip a send while the last one still waits unread.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
@@ -57,7 +57,7 @@ Template:
 ### Start the two schedules once, from the Orchestrator's session in the repository
 `cmod board schedules --channel loops` shows whether they exist. A session that has them makes none.
 Template:
-  thread=$(cmod board post loops "Loop for <repository>" --label owner=$CLAUDE_CODE_SESSION_ID --json | jq -r .id)
+  thread=$(cmod board post loops "Loop for <repository>" --json | jq -r .id)
   cmod board schedule "$thread" --every 30m --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop tick'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
   cmod board schedule "$thread" --every 4h --run "echo '@${CLAUDE_CODE_SESSION_ID:0:8} Loop retro'; cat .claude/loop/loop.md; echo; python3 .claude/loop/tick.py"
 
@@ -68,7 +68,7 @@ IF every thread in the loop's channel is blocked:
 ### Hand out work only when a worker is free
 - Each tick acts on tick.py's `ACT FIRST` line first, then judges every worker that replied, then moves every item it can one stage forward, then gives each idle worker its next batch.
 - Each worker owns a lane of paths, listed under `## Lanes` in loop.md, and triage routes each brief to the lane that owns its paths.
-- An accepted brief waits until its lane's worker is free. The tick hands a worker its batch with a post in each thread that @mentions the worker.
+- An accepted brief waits until its lane's worker is free. The tick hands a worker its batch by assigning it each thread, as /board says.
 - A worker gets its brief and nothing else, and posts only `DONE` or `BLOCKED` in the thread, @mentioning the Orchestrator, as /orchestrate's brief says. The Architect's messages reach the Orchestrator alone, and it files each one at triage.
 
 ### Write tick.py to print a short status report within 50 seconds

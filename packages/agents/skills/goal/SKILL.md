@@ -6,9 +6,7 @@ description: Set a Goal as a goal thread on the cmod Board, break it down into t
 # Goal
 
 - A Goal copies a Linear project whole: one goal thread holds the outcome, its owner, its status, and its updates, and each thread that serves it carries `goal=` the goal thread's id, as a Linear issue carries its project.
-- A goal thread is a plain post, never a Board task, so it holds no `stage`, `due`, or claim. It carries two labels:
-  - `status`: `on-track`, `at-risk`, or `done`, Linear's project health
-  - `owner`: the session id of the Orchestrator that reaches it
+- A goal thread is a plain post, never a Board task, so it holds no `stage`, `due`, or claim. The Orchestrator that reaches the Goal posts it, and so owns it. It carries one label, `status`: `on-track`, `at-risk`, or `done`, Linear's project health.
 - A goal thread lives in the channel of the project that reaches it. A Goal that spans projects lives in `parkerlabs`, filed by the project manager.
 - `cmod board read --label status=on-track|at-risk|done` lists every Goal, and `cmod board tasks --label goal=<goal thread id>` lists one Goal's threads.
 - A Goal is only a goal thread. The project manager finds each one by its `status` label, and keeps it current and planned.
@@ -19,7 +17,7 @@ description: Set a Goal as a goal thread on the cmod Board, break it down into t
 Find his message with `cmod sessions search "<his words>" --every-project`, and quote it as /board does.
 Template:
   cmod board post <channel> "<body>" \
-    --label status=on-track --label owner=$CLAUDE_CODE_SESSION_ID
+    --label status=on-track
 
   Goal: <the outcome, as what the User can do once it is reached>
 

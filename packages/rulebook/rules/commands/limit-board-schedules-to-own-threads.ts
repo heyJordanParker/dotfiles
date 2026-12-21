@@ -1,4 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
+import { boardReader, ownerOf, readThread } from '../../lib/board.ts'
 
 const MESSAGE_ID = /^(?:[0-9a-f]{8}-|th_)/
 
@@ -13,21 +14,11 @@ export default defineRule({
         const [board, schedule, target] = command.args
         if (command.program !== 'cmod' || board !== 'board' || schedule !== 'schedule' || !target) return
         if (!MESSAGE_ID.test(target) || !command.args.some((word) => /^--(every|cron)(=|$)/.test(word))) return
-        const owner = ownerOf(target)
         const session = context.call?.session
-        if (session && owner !== undefined && owner !== session) context.report({ node: command })
+        const thread = session ? readThread(target) : undefined
+        const reader = thread === undefined ? undefined : boardReader(session)
+        if (thread !== undefined && reader !== undefined && ownerOf(thread) !== reader) context.report({ node: command })
       },
     }
   },
 })
-
-function ownerOf(thread: string): string | undefined {
-  const read = Bun.spawnSync(['cmod', 'board', 'read', thread, '--json'], { stdout: 'pipe', stderr: 'ignore' })
-  if (read.exitCode !== 0) return undefined
-  try {
-    const message = JSON.parse(read.stdout.toString()).message as { thread?: string; id?: string; labels?: Record<string, string> }
-    return message.labels?.owner ?? ''
-  } catch {
-    return undefined
-  }
-}

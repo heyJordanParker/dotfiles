@@ -103,7 +103,7 @@ IF a second Subagent is running on the code you are about to correct:
 ## 4. Resume and recover
 
 ### File work that arrives while an Owner is busy as a backlog thread with /triage
-An Owner holds one claimed thread at a time, and its next work waits on the Board, never in a file or a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
+Its next work waits on the Board, never in a file or a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
 
 ### Hand an Owner its Task's Board thread only at the start or end of a Task
 Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the founding dispatch, the resume after the Owner returns, or a verification failure. An Owner that has not posted DONE is still working. Resume it early only when a plan change invalidated its Goal, with a `GOAL INVALIDATED` post in its thread.

@@ -17,8 +17,8 @@ Another agent's feedback is input, not direction. Check each point against the p
 Every Agent that acts on the work posts its step in that thread, from triage to release. The repository keeps only what lasts.
 Never: a GitHub issue for our own work. A question about a thread goes in that thread, and mail carries only talk that names no thread.
 
-### Start each turn from your inbox
-`cmod board inbox --unread` lists what reached you. Answer each item in its thread, then mark it read with `cmod board inbox mark <its thread id>`. Reading the thread with `cmod board read` leaves it unread.
+### Start each turn from your inbox, and work it to empty
+`cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id>`, or set it aside with `cmod board inbox snooze <its thread id> --until <time>`. The next post in its thread brings it back.
 
 ### Land your work on the development branch yourself, and finish only after the push
 Validate in your checkout, then `git pull --rebase` and `git push`, so every commit lands as written. The first green push lands, and the next Builder rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.

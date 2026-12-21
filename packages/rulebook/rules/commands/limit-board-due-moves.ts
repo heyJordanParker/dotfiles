@@ -5,7 +5,7 @@ type LabelChange = { label: string; value: string | null }
 export default defineRule({
   description: "Move a thread's due at most twice.",
   message: 'Move a due only while the Board shows it moved fewer than twice. The second move for one cause files the cause as its own thread and blocks on it, as /board says.',
-  fix: 'cmod board tasks create <your channel> "<the cause>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID, then cmod board tasks block <thread id> "waits on <its id>" --kind <who answers>',
+  fix: 'cmod board tasks create <your channel> "<the cause>" --label stage=triage --for $CLAUDE_CODE_SESSION_ID, then cmod board tasks block <thread id> "waits on <its id>" --kind <who answers>',
   files: ['@command'],
   create(context) {
     return {

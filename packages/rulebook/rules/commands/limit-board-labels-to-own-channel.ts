@@ -4,7 +4,7 @@ import { absolutePath } from '../../lib/shell.ts'
 
 export default defineRule({
   description: "Label only threads in your own project's channel or how-we-work, except a reviewer's verdict, the project manager's flow, and the task you are assigned.",
-  message: "Another project's thread belongs to its Orchestrator, who sets its stage, owner, due, and every other label.",
+  message: "Another project's thread belongs to its Orchestrator, who sets its stage, due, and every other label.",
   fix: 'cmod board reply <thread id> "@<its owner handle> <what should change, and why>"',
   files: ['@command'],
   create(context) {

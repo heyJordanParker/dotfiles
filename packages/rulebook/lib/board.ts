@@ -8,7 +8,8 @@ export const SHARED_CHANNELS: ReadonlySet<string> = new Set(['how-we-work', 'loo
 export type Thread = {
   readonly channel?: string
   readonly labels?: Readonly<Record<string, string>>
-  readonly task?: { readonly for?: string; readonly claim?: { readonly actor?: string } | null } | null
+  readonly by?: { readonly actor?: string }
+  readonly task?: { readonly for?: string | null; readonly claim?: { readonly actor?: string } | null } | null
 }
 
 export function projectChannel(folder: string): string | undefined {
@@ -44,6 +45,10 @@ export function boardReader(session: string | undefined, board: readonly string[
   const env = session === undefined ? process.env : { ...process.env, CLAUDE_CODE_SESSION_ID: session }
   const reader = json(['cmod', 'board', ...board, 'inbox', '--limit', '1', '--json'], env)?.items?.[0]?.reader
   return typeof reader === 'string' && reader.includes('+') ? reader : undefined
+}
+
+export function ownerOf(thread: Thread): string | undefined {
+  return thread.task?.for ?? thread.by?.actor
 }
 
 export function isAssignee(thread: Thread, reader: string | undefined): boolean {

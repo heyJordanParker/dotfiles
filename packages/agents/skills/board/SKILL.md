@@ -6,13 +6,13 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread and lands in the repository once accepted.
-- The thread copies a Linear issue whole: one record per piece of work, holding every comment. A session hears a thread's posts only by following it, and every post that @mentions it.
+- The thread copies a Linear issue whole: one record per piece of work, holding every comment. Starting a thread follows it, and a reply or an @mention follows nothing. A post that @mentions a session reaches it either way.
 - The flow copies Linear's issue workflow, as /triage says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /triage only when it has room. The Pipeline in CLAUDE.md names who runs each stage.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
-- A thread carries five labels and no others:
+- A thread's Owner is its assignee, as in Linear. Whoever starts a thread owns it until it is assigned to another session.
+- A thread carries four labels and no others:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
-  - `owner`: the Owner's session id.
-  - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner claims the thread
+  - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
@@ -40,8 +40,11 @@ Template:
   > <his words, unchanged>
   > <cite>Jordan, <MM-DD></cite>
 
-### Claim a thread in the command that moves its stage to work, and hold one claim at a time
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h && cmod board inbox follow <thread id>`. A claim renews itself while your session runs, so work your project still runs keeps it across turns. A thread at triage, backlog, todo, or review, or a blocked one, holds no claim. A started thread that is not blocked stays claimed. Releasing a claim without a block moves the thread to todo, or to verify in the Owner's claim command. An expired claim leaves the stage as it is. The owner label says who owns a started thread, and its claim says only that the Owner works it now. A worker moves the thread from todo to build in its own claim command.
+### Take a thread someone else started by assigning it to yourself and following it
+`cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID && cmod board inbox follow <thread id>`. Every later reply then reaches your inbox and wakes you.
+
+### Claim a thread when you start its work
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `stage=todo`.
 
 ### After you answer a post, go back to your claimed work in the same turn
 A post that needs nothing from you ends the turn with `cmod board inbox unfollow <thread id>`. An @mention still reaches you.
@@ -51,8 +54,9 @@ Resume the work in your next turn, and never block it on Jordan. Jordan's interr
 
 ### Move the stage on the thread, then post what moved it
 
-### Hand a step to the session that acts next by @mentioning it in the post
-A review, a build by a worker, and an answer to the Owner's question are each a handoff. A post reaches a stopped session only through an @mention, and a block reason reaches no one but Jordan. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict.
+### Hand a thread to the session that works it next by assigning it, then @mentioning it
+`cmod board tasks assign <thread id> <its session id>`, then the post. cmod refuses a claim on a thread assigned to someone else, so an @mention alone leaves a builder unable to start. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, and releases its claim.
+A review or a question needs only an @mention, and the thread stays yours. A block reason reaches no one but Jordan.
 Never: wait for one answer with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
@@ -61,12 +65,12 @@ Each verdict names the post it judged. The reviewer gives a verdict only on its 
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
-`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`. It moves the thread to build and claims it in its first command, and you hold none. End every session you start with `cmod sessions end <id>` in the turn its report reaches you.
+`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`. End every session you start with `cmod sessions end <id>` in the turn its report reaches you.
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-That Orchestrator is the `owner` of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label owner=$CLAUDE_CODE_SESSION_ID --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It answers by filing the work in its own channel and replying in the ask with its id, and never claims the ask.
-Never: a `stage`, `owner`, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
+That Orchestrator is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It answers by filing the work in its own channel and replying in the ask with its id, and never claims the ask.
+Never: a `stage`, assignee, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
 ### Follow that thread, and unblock yours when it ships

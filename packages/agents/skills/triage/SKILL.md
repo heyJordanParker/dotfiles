@@ -6,8 +6,8 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 # Triage
 
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and `release` is completed. The Pipeline in CLAUDE.md names each step after triage.
-- Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it claims the thread and starts it. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
-- A builder is the Owner when it works alone, or each worker lane of a loop. A builder owns only the thread it claims. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
+- Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
+- A builder is the Owner when it works alone, or each worker lane of a loop. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
 - The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
 - A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
 
@@ -31,7 +31,7 @@ State the Problem as what the system does today, and inline every source the wor
 Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the Plan".
 Template:
   cmod board tasks create <channel> "<body>" \
-    --label stage=triage --label owner=<the Owner's session id>
+    --label stage=triage --for $CLAUDE_CODE_SESSION_ID
 
   <the Problem in the User's words>
 
@@ -47,7 +47,7 @@ Template:
 ## 2. Pull when a thread of yours moves to todo, is filed from Jordan's request, is released, or goes to review
 
 ### Triage every thread at triage first
-`cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` lists every ask another project addressed to you. Each ends in one outcome, posted in its thread:
+`cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` lists every thread assigned to you, asks from other projects included. Each ends in one outcome, posted in its thread:
 - No source: `cmod board tasks cancel <id> "no source"`. Work starts only from the Architect's request or a Capability Users had and lost.
 - A Capability change found inside other work: it goes to the Architect, blocked with kind `jordan` and a question that says how it improves Users' lives or the Architecture. His answer gives it a source, or cancels it.
 - A duplicate, an open thread of yours for the same Module and Capability: post what it adds in the thread it duplicates, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
@@ -57,9 +57,9 @@ Never: work an Agent found worth doing, a redesign nobody asked for, or a source
 
 ### Cancel each backlog thread whose source no longer holds
 
-IF you are your channel's orchestrator, and `cmod sessions list` shows the owner session of a started thread in your channel ended:
+IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner of a started thread in your channel ended:
 ### Take that thread first, and resume it from its last post
-`cmod board tasks claim <thread id> --lease 1h && cmod board label <thread id> owner=$CLAUDE_CODE_SESSION_ID`. The claim comes first, so a refused claim writes no owner label.
+Assign it to yourself and follow it, as /board says.
 
 ### Take the next thread when a builder is free
 With a `todo` thread of yours, take it. With none, move your first backlog thread in that order to `todo`, and take it. Taking it starts shaping, the Pipeline's next step.
