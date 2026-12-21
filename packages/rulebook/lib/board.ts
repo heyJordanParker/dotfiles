@@ -28,6 +28,14 @@ function worktreeRepository(dir: string): string | undefined {
   return match?.[1]
 }
 
+export function hasMention(text: string): boolean {
+  return /@\[person|@[0-9a-f]{8}\b/.test(text)
+}
+
+export function boardJson(args: readonly string[]): any {
+  return json(['cmod', 'board', ...args])
+}
+
 export function readThread(thread: string, board: readonly string[] = []): Thread | undefined {
   return json(['cmod', 'board', ...board, 'read', thread.replace(/^#/, ''), '--json'])?.message
 }

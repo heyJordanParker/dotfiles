@@ -52,7 +52,7 @@ Resume the work in your next turn, and never block it on Jordan. Jordan's interr
 ### Move the stage on the thread, then post what moved it
 
 ### Hand a step to the session that acts next by @mentioning it in the post
-A review, a build by a worker, and an answer to the Owner's question are each a handoff. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict.
+A review, a build by a worker, and an answer to the Owner's question are each a handoff. A post reaches a stopped session only through an @mention, and a block reason reaches no one but Jordan. `owner` stays on the Owner. The session that did the step @mentions the Owner in its report or verdict.
 Never: wait for one answer with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
