@@ -30,7 +30,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 ## 3. Post every message about the work in its thread
 
-Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>`. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
+Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>` only while it @mentions no one. A post that woke its reader changes only in a new post, and a changed design names its revision, such as Plan v2. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
 A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
@@ -57,7 +57,7 @@ Never: wait for one answer with `cmod sessions wait`, `cmod board wait`, a sched
 
 ### Give each review verdict on the thread, and list every gap in the first one
 A design whose premise breaks goes back to triage with /triage.
-The reviewer gives a verdict only on its own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`, and comments on the rest. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
+Each verdict names the post it judged. The reviewer gives a verdict only on its own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`, and comments on the rest. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
