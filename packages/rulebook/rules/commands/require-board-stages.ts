@@ -10,7 +10,7 @@ export default defineRule({
   create(context) {
     return {
       Command(command) {
-        if (command.program !== 'cmod' || command.args[0] !== 'board') return
+        if (command.program !== 'cmod' || command.args[0] !== 'board' || !writesLabels(command.args)) return
         const stages = command.args
           .map((word) => word.replace(/^--label=/, ''))
           .filter((word) => word.startsWith('stage='))
@@ -20,3 +20,8 @@ export default defineRule({
     }
   },
 })
+
+function writesLabels(args: readonly string[]): boolean {
+  const [, verb, sub] = args
+  return verb === 'label' || verb === 'post' || verb === 'reply' || (verb === 'tasks' && sub === 'create')
+}
