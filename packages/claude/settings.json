@@ -376,6 +376,16 @@
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high",
+      "autoCompactWindow": 600000
+    },
+    "sonnet": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5-6": {
+      "effortLevel": "medium"
     }
   },
   "autoCompactWindow": 400000,

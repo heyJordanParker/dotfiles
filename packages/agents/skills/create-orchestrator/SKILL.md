@@ -51,7 +51,7 @@ Template:
   - <each other Fact this project's orchestrator needs: its verify Skill, its ship command, its machines>
 
 ### Give a new project one Sonnet builder
-One Opus orchestrator running one Sonnet builder is the default. A project the Architect set up with other builders keeps exactly those.
+One Opus orchestrator on high effort running one Sonnet builder on medium effort is the default. A project the Architect set up with other builders keeps exactly those.
 Never: a builder count changed from the one the Architect set up.
 
 ### Move the project's orchestrator Facts here in the same commit
