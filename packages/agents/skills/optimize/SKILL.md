@@ -10,6 +10,8 @@ Fast means Jakob Nielsen's response-time limits, for whoever waits:
 - 1 s for what runs on every edit, such as one test, one test file, or a lint of the changed files.
 - 10 s for what runs once per iteration, such as the full suite, a build, CI, or a User's longest Process.
 
+Measure only an Architecture that is sound. When the Architecture makes the slow work exist at all, change it so the work never runs, with /principle-solve-the-root-cause, and skip the measuring.
+
 ## 1. Measure the whole run the way its waiter sees it with /benchmark
 
 ## 2. Name the limiter from the measurement

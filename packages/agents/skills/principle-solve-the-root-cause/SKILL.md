@@ -10,6 +10,8 @@ A hack fixes the place where a failure shows and leaves its cause to fail again.
 
 - Ask why until the answer is a decision in the Architecture. "The code worked that way" is never the last answer. /debug runs the Process.
 - Fix the cause at the layer that owns it, and in every place with the same fault.
+- When the Architecture itself causes the failure or the slow work, change it so the Problem cannot happen, wherever that is possible and sensible. Measuring belongs to optimizing an Architecture that is sound.
+  Example: a draft synced to the server on every keystroke moves to local state, so no measurement of the sync is needed.
 - A guard, a retry, a fallback, a special case, or a flag that hides the failing state is a hack.
 - A wait, a timer, or a test change that stops the failure from showing is a hack.
 - More threads, workers, memory, or a bigger machine that hides slow work is a hack. /optimize finds what limits it and deletes it.
