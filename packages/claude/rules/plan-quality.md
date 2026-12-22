@@ -9,7 +9,7 @@ Module's four files do. For an Architectural Goal, the developer working on the 
 the User.
 
 ### Solve every open Problem before writing the Plan with /principle-work-backwards
-Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. The Plan is drafted in its Board thread and lands here once Jarvis accepts it.
+Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. A Plan under review lives on the branch `plan/<thread id>`, as /write-plan says, and lands here with the Builder's work once Jarvis accepts it.
 
 ### Write the Plan in this shape
 The Modules section lists every Module the work touches, with its Capabilities and dependencies, so an overlap shows before the build. Each changes section is a diff of the Module file it changes, or `none`, so each decision's Owner reads its part.

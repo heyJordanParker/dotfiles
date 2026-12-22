@@ -33,7 +33,8 @@ Labels and copy, styling inside the existing design system, and fixes that bring
 
 ## 3. Hand the Plan to design review
 
-### Commit the Plan to the development branch, link it in the thread's first post, label `stage=review`, then post "@<jarvis's handle> Revision <n> is up: <what changed>"
+### Commit the Plan to its own branch, link it in the thread's first post, label `stage=review`, then post "@<jarvis's handle> Revision <n> is up: <what changed>"
+`~/.claude/skills/write-plan/scripts/commit-plan.sh <thread id> <the Plan's file>` pushes each revision to the branch `plan/<thread id>` and prints the `Plan:` line for the first post. Your checkout stays on its own branch.
 Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`. A rejected verdict sends the thread back to step 1 with the gaps that hold. Answer each gap that does not hold in the thread, with the fact that shows it.
 
 IF the accepted Plan changes a meaningful UX or the money, or changes a Capability and is not a fix for a failure an Agent or a person hit:
@@ -41,4 +42,4 @@ IF the accepted Plan changes a meaningful UX or the money, or changes a Capabili
 The system parts build while he decides. The UX parts wait for his answer and land last.
 
 ### Move it to build once nothing blocks it and a builder is free
-Claim it again and move it to `stage=build` under /board.
+Claim it again and move it to `stage=build` under /board. The Builder commits the Plan's file with its work, so the accepted Plan lands on the development branch with the code.
