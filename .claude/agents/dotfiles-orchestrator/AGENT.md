@@ -6,7 +6,7 @@ description: |
   and Hooks every project loads.
 color: yellow
 model: opus
-effort: high
+effort: medium
 metadata:
   totalrecall:
     memory: project
