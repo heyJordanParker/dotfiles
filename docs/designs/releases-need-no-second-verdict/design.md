@@ -5,9 +5,9 @@ A project's orchestrator releases work whose designs are already accepted. The B
 
 Two releases hit it on 12-22, #th_4sosn6lnsous and #th_zlcdkjcymsgn.
 
-The first version of this fix let a release start on approvals alone. So work whose checks had not run could reach Users: on 12-22 the routing that keeps one Jarvis on a thread, #th_5vhp6shbvruq, was released about 30 minutes before its main check ran.
+The first version of this fix let a release start on approvals alone, so work whose checks had not run could reach Users.
 
-Most releases have no thread at all, so no check sees them. On 12-22, 129 versions went out across seven projects, and 8 had a release thread. The other 121 reached Jordan and every agent with nothing asking whether their work was checked. The routing above was one of them.
+Most releases have no thread at all, so no check sees them. On 12-22, 129 versions went out across seven projects, and 8 had a release thread. The other 121 reached Jordan and every agent with nothing asking whether their work was checked. One of them was the routing that keeps one Jarvis on a thread, #th_5vhp6shbvruq, released about 30 minutes before its main check ran.
 
 Source: Jordan in #th_2k3r5e42hgiz-3iy7pj: "Why the fuck are checks done or planned for AFTER release? That is absurd process wise." The project manager decided the flow in #th_7wrxokhn4x22-3jn7pj, "A release moves to build only when every thread under `Ships:` is approved and Done", and in #th_7wrxokhn4x22-3k7npj, "Every release has its own thread, and no version goes out without one." The first decision was the project manager's on the flow, in #th_7wrxokhn4x22-3cuspj: "A release needs no design and no verdict of its own. It moves to build on the approvals of the threads its first post lists under `Ships:`."
 
@@ -87,11 +87,7 @@ None.
 3. The work needs which commits a version holds, which git stores, which thread each belongs to, which the commit will say, and two facts per shipped thread: that its design was approved, and that its checks passed. The Board stores both already. The approval is the verdict, Jordan's answer, or the move to build that this same check let through. The passed checks are the completed task, because /board completes a thread only when each Done when line holds.
 4. Today's Architecture supports it.
 
-The check asks each listed thread what it asks a thread that moves to build. An earlier move to build counts too, because a task split from an approved thread loses its link once it is completed.
-
-A release still needs more when:
-- its first post has no `Ships:` line, or the line names no thread: refused, and the refusal says to list them
-- a listed thread is not approved, or not complete: refused, and the refusal names that thread and which of the two it lacks
+An earlier move to build counts as an approval, because a task split from an approved thread loses its link once it is completed.
 
 **Which command releases, by project.** cmod-web-ui, totalrecall, cmod-claude-code, anyhost, and oneclaude publish with `cmod publish`, so the default covers them. The others get a line in one list beside the rule, because a rulebook rule takes no options from a project's config. Each orchestrator decides its line:
 - cmod and rulebook release from a push to `main` that raises the version: `git push origin main`
@@ -100,11 +96,10 @@ A release still needs more when:
 - cmod-herdr-ui: `bun setup/install.ts`
 - php-sharp and copium: the step of their own release Skill that publishes
 
-**How a commit names its thread.** Linear links a commit to an issue when the message holds the issue's id, and /board copies Linear. So a commit's body ends with `Part of #<thread id>`, one line in /commit. Today dent's and anyhost's commits often name one, and cmod's, cmod-web-ui's, and totalrecall's never do. A commit with no thread is linked in the release's first post, so nothing goes out unlisted.
+**How a commit names its thread.** Linear links a commit to an issue when the message holds the issue's id, and /board copies Linear. So a commit's body ends with `Part of #<thread id>`, one line in /commit. A commit with no thread is linked in the release's first post, so nothing goes out unlisted.
 
 **A release is a batch of finished work, and unfinished work never holds it.** Every builder pushes before its work is checked, so the development branch almost always holds something unfinished. The projects already follow GitLab Flow with a production branch, and it answers this:
 - **Take what is finished.** The release starts from the last version. `git cherry-pick` brings over the commits of each finished thread, oldest first, and the project's release validation runs on that result.
-- **Take the branch as it is** when all of it is finished, as today.
 - **The check reads the commits being published,** from the last version to the commit checked out, never the development branch. So another builder's unfinished push is not in the version, and does not hold it.
 - **A finished fix that builds on unfinished work** does not cherry-pick or fails its validation. It waits for that work, because it can not run without it.
 
