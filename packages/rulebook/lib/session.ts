@@ -21,7 +21,7 @@ export function agentName(call: Call): string {
 export function definitionPath(call: Call, name: string): string {
   if (name === '') return ''
   for (let folder = call.cwd; ; folder = dirname(folder)) {
-    const local = definedIn(join(folder, '.claude', 'agents'), name)
+    const local = definedIn(join(folder, '.agents', 'agents'), name) || definedIn(join(folder, '.claude', 'agents'), name)
     if (local !== '') return local
     if (dirname(folder) === folder) break
   }

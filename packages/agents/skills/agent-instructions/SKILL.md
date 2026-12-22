@@ -1,6 +1,6 @@
 ---
 name: agent-instructions
-description: Give an Agent its own instructions while Claude Code keeps its system prompt, by splitting the Agent into AGENT.md and INSTRUCTIONS.md. Use when creating an Agent, writing or moving an Agent's instructions, or moving them out of a CLAUDE.md or an agent file's body.
+description: Edit or check an Agent that still lives in `.claude/agents/<agent>/` as AGENT.md and INSTRUCTIONS.md. Use only on an Agent that has not moved to `.agents/agents/<agent>.md` yet. A new Agent, or a move, uses /cc.
 ---
 
 # Agent instructions
