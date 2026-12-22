@@ -51,7 +51,7 @@ none
 ```
 /triage, its list on the order of threads:
 ```diff
-+ Threads filed from one message of the Architect keep his order among themselves. The order below ranks them against other work.
++ Threads from one message of the Architect take the rank of the highest one among them, and start in his order.
 ```
 /orchestrate, "Own every Decision":
 ```diff
@@ -109,7 +109,7 @@ A new rule, `require-whole-messages-in-sources`:
 nothing new
 
 ## Overlaps
-communication.md keeps the rule to quote him. collaboration.md holds what to do with each sentence. /triage keeps the order between threads, and his order holds inside one message. The project manager owns that order, and is asked in the thread. /create-verification keeps its line on a loaded machine, which is about checks.
+communication.md keeps the rule to quote him. collaboration.md holds what to do with each sentence. /triage keeps the order between threads, and his order holds inside one message. The project manager agreed. /create-verification keeps its line on a loaded machine, which is about checks.
 
 ## UX changes
 None. The app draws a post named in a citation as a tag.
@@ -147,3 +147,4 @@ Three fresh sessions run /check-proof on work whose Done when lines all pass and
 1. The check accepts what he writes on the Board.
 2. Covers every citation of his words and edits too. It also holds his correction of 12-23.
 3. Follows his words past the answer: into tasks, briefs, designs, and the check of the finished work.
+4. Ranks his message as one.
