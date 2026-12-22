@@ -1,7 +1,9 @@
 # An agent cannot end its turn while a program it left behind still runs
 
 ## Problem
-Jordan and every agent share one Mac, all day, for as long as agents work on it. At #time:2026-12-22T16:11Z it was 0% idle, with a load of 190 on 12 cores. Agents leave servers and browsers running after the work ends, and stop them only when somebody asks. They were asked on 12-17 and again on 12-22.
+Jordan has to tell agents to clean up after themselves, and then each agent stops its work to look. It happened on 12-17 and again on 12-22. Agents leave servers and browsers running after the work ends, for minutes to 15 days, and stop them only when somebody asks.
+
+This does not free the Mac. At #time:2026-12-22T16:23Z the leftovers still running used 4% of one core and 781 MB, 673 MB of it one browser. The 21 Claude Code processes used two cores and 9.2 GB. #th_ludvlnqeag7f holds that Problem. One small leftover still adds up: a test program of anyhost used 7 hours of processor time in 8 days.
 
 Today the turn-end check names finished Claude Code sessions only. Nothing names a program.
 
@@ -17,8 +19,7 @@ I traced each reported leftover. Each program lost its parent: its shell exited,
 | cmod builder 2's test server | a shell left in the background | its environment |
 | cmod-web-ui's and Dent's browsers | agent-browser detaches itself | its environment |
 | anyhost's five `workerd` servers | miniflare, with an emptied environment | only its process group, which is the shell of the agent's command |
-
-The same trace finds older ones, such as two `cloud_sft.sh` scripts of a copium session that ended, up for 10 days.
+| copium's two `cloud_sft.sh` scripts | a test run that ended without them, in a session that ended too | its environment |
 
 ## packages/rulebook
 ### Capabilities
@@ -35,7 +36,7 @@ ESLint's shared config with custom rules, as #th_mgnnjnsjpznd records. Deviation
 +   fix:     "kill 2554. Start one you still need with run_in_background, so it stays yours."
 ```
 ### Depends on
-packages/zsh, for the process groups of a session's commands.
+packages/zsh, for what each command left running, and cmod's session list, for a session's project.
 
 ## packages/zsh
 ### Capabilities
@@ -43,9 +44,9 @@ none
 ### Precedent
 zsh's own startup files: https://zsh.sourceforge.io/Doc/Release/Files.html. The build writes this in the package's Precedent.md. Deviation: none.
 ### API changes
-`.zshenv` records the process group of each command an agent runs, as one empty file:
+When the shell of an agent's command exits, `.zshenv` records each program still in its process group:
 ```diff
-+ ~/.local/state/agent-commands/<session id>/<process group>
++ ~/.local/state/agent-leftovers/<session id>     one line per program: <pid> <its start time>
 ```
 ### Depends on
 nothing
@@ -59,15 +60,26 @@ none
 ## Architecture
 1. It is one more ESLint rule. Finding leftovers by an id each process inherits is what GitHub's Actions runner does after every job, in "Cleaning up orphan processes".
 2. ESLint still holds for the Module, and zsh's startup files for theirs.
-3. The work needs one fact: which session started a program. A process carries it in its environment, `CLAUDE_CODE_SESSION_ID`. A program that empties the environment keeps its process group, so that one fact is recorded when the command starts.
+3. The work needs one fact: which session started a program. A process carries it in its environment, `CLAUDE_CODE_SESSION_ID`. A program that empties its environment is still in the shell's process group when the shell exits, so the shell records it then.
 4. Today's Architecture supports the first. Nothing records the second, so `.zshenv` starts to.
 
 A program is a leftover when all three hold:
 - its parent has exited, so its parent is process 1
-- its environment names the session, or its process group is one the session's commands ran in
+- its environment names the session, or the session's record holds its pid and its start time
 - it is not an app in `/Applications`, cmod or one of its programs, or a login helper that starts itself: 1Password's `op daemon`, and GnuPG's `keyboxd` and `gpg-agent`
 
-The rule deletes a recorded group once no process is left in it, so a reused number never points at a stranger's program.
+A leftover of a session that ended goes to the next session of the same project that ends a turn. An ended session has no live work to protect, so no agent stops what another one uses.
+
+The one new record:
+
+| Question | Answer |
+| --- | --- |
+| Its key | the pid with its start time, so a number the system uses again never matches |
+| Its one writer | the exiting shell adds a line, and the turn-end rule removes the lines of programs that are gone |
+| After a restart of the Mac | every start time is older than the restart, so no line matches, and the next turn end empties the file |
+| After a shell is killed | it writes no line. A program that kept its environment is still found, and one that emptied it is missed |
+
+I ran the exit record: it names a server left by `nohup` and one with an emptied environment, and writes nothing for a command that leaves nothing. It adds about 0.05 s to a command, at a load of 145.
 
 What stays up without an exception: a server started with `run_in_background` keeps its parent, so a prototype Jordan is trying or a run a thread waits on passes. A builder's containers are Docker's children, never the session's.
 
@@ -81,7 +93,8 @@ Not covered here:
 ## Verification
 `zsh packages/rulebook/tests/stopped-programs.sh` starts each program from a command of its own and reads the turn end:
 - a server left by `nohup`, one with an emptied environment, a test run's child that outlives it, and a headless browser: refused, each named with its `kill`
-- a server whose parent still runs, another session's server, and `op daemon`: passed
+- a leftover of an ended session, read from another session of its project: refused
+- a server whose parent still runs, a running session's server read from another session, a recorded pid with another start time, and `op daemon`: passed
 - after the printed `kill`: passed
 
 The check reads the process list once, which took 0.4 s at a load of 230.
@@ -89,8 +102,9 @@ The check reads the process list once, which took 0.4 s at a load of 230.
 ## Done when
 - An agent that leaves a server or a browser behind cannot end its turn, and the refusal names it and the command that stops it.
 - A `workerd` server started through miniflare is traced to the session that started it.
-- For a day after the push, `ps` on this Mac shows no program without a parent that a running session started before its last turn ended.
+- A day after the push, `ps` on this Mac shows no program without a parent whose session ended its turn or ended, except the ones the rule names as staying up.
 
 ## Revisions
 1. The first design.
 2. A builder's environment always stays up, by Jordan's words to Dent. A test run's leftover child joins the check.
+3. The leftovers are measured, and the Problem says what this does not fix. An ended session's leftovers go to its project. The record is the pid with its start time, written when the shell exits, in place of the process group.
