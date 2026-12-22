@@ -40,7 +40,7 @@ Template:
 
   <the Problem in the User's words>
 
-  Source: <the Architect's exact message, quoted and cited as /board says, or the Capability Users lost and the thread or run that shows it>
+  Source: <the Architect's exact message, quoted and cited as /board says, or the Capability Users lost, who hit it, and the run that shows it>
   Problem: <who needs it, how often, until when, and what the business loses without it, each with its Evidence, then what the system does today>
   Module: <the Module that owns the change, by its folder>
   Capability: <the Capabilities.md line the work adds or changes>
