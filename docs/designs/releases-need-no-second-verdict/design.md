@@ -3,7 +3,7 @@
 ## Problem
 A project's orchestrator releases work whose designs are already accepted. The Board refuses to move the release's own thread to build until that thread carries a verdict too. The orchestrator then asks Jarvis to accept the same design a second time, and Users wait for the fix until he answers.
 
-Two releases hit it on 12-22, #th_4sosn6lnsous and #th_zlcdkjcymsgn. Each one listed a single thread under `Ships:`, and that thread's design was accepted. Every later release of every project hits it.
+Two releases hit it on 12-22, #th_4sosn6lnsous and #th_zlcdkjcymsgn.
 
 The first version of this fix let a release start on approvals alone. So work whose checks had not run could reach Users: on 12-22 the routing that keeps one Jarvis on a thread, #th_5vhp6shbvruq, was released about 30 minutes before its main check ran.
 
@@ -87,13 +87,11 @@ None.
 3. The work needs which commits a version holds, which git stores, which thread each belongs to, which the commit will say, and two facts per shipped thread: that its design was approved, and that its checks passed. The Board stores both already. The approval is the verdict, Jordan's answer, or the move to build that this same check let through. The passed checks are the completed task, because /board completes a thread only when each Done when line holds.
 4. Today's Architecture supports it.
 
-The check asks each listed thread what it asks a thread that moves to build, with the same functions. The move to build counts too, for one case. I tested it on a scratch board: a task split from a thread Jordan approved loses its link to that thread once it is completed, so its approval can not be found again by the time it ships. Its move to build stays in its history.
+The check asks each listed thread what it asks a thread that moves to build. An earlier move to build counts too, because a task split from an approved thread loses its link once it is completed.
 
 A release still needs more when:
 - its first post has no `Ships:` line, or the line names no thread: refused, and the refusal says to list them
 - a listed thread is not approved, or not complete: refused, and the refusal names that thread and which of the two it lacks
-
-Limit: a thread that moved to build before the check existed counts as approved. Those threads were under the same Pipeline without the check.
 
 **Which command releases, by project.** cmod-web-ui, totalrecall, cmod-claude-code, anyhost, and oneclaude publish with `cmod publish`, so the default covers them. The others get a line in one list beside the rule, because a rulebook rule takes no options from a project's config. Each orchestrator decides its line:
 - cmod and rulebook release from a push to `main` that raises the version: `git push origin main`
