@@ -14,7 +14,7 @@ Source: Jordan in #th_pmaptl7glysl-2o57pj: "Most messages are f*cking essays & c
 
 Posts that send him to another post for the answer are mostly gone: 1 of 55.
 
-Cause: /board names main replies by what they are, "a step's result, a handoff, or a block", and never by who reads them. It never says which agent answers Jordan, or who writes the main reply when a step ends. Of 143 threads with a main reply that evening, 88 have none that is not addressed to an agent. For length, the rules ask agents to repeat each fact, to show each check, and to structure a report, and one line asks for less. /board never names the labels for a question.
+Cause: /board names main replies by what they are, "a step's result, a handoff, or a block", and never by who reads them. It never says which agent answers Jordan, or who writes the main reply when a step ends. Of 143 threads with a main reply that evening, 88 have none that is not addressed to an agent. For length, communication.md asks for each check to be shown in the reply, and /present's report shows its commands in the open, so how an agent found out sits between the answers. /board never names the labels for a question.
 
 ## packages/agents
 ### Capabilities
@@ -35,61 +35,85 @@ Cause: /board names main replies by what they are, "a step's result, a handoff, 
 ```
 /board, the step on tagging Jordan:
 ```diff
-+ One agent answers each post of his. When he tags another agent, or another has answered, give that agent your facts under his post, with no tag for him.
-+ Answer each of his points in one to three sentences, the result first. How you found it goes in a closed `<details><summary>Evidence</summary>`. Leave out what he did not ask.
++ Each point he raises gets one answer. The agent he tags answers, else the one whose post he answers, else the thread's Owner. When another agent has answered, answer only the points it left open, and give it your facts on the rest under its post, with no tag for him.
 ```
 /board, the step that blocks a thread on him:
 ```diff
 + The first post also holds one label in its text: `#proposal`, `#question`, or `#options`.
 ```
 To stay under the length limit, /board loses four lines that say what another line says.
+
+/present, the report's template:
+```diff
+-   <mark>Verified</mark> <command> → <result>
++   <details><summary>Evidence</summary>, holding <command> → <result>
+```
 ### Depends on
 packages/rulebook, for the checks
+
+## packages/claude
+### Capabilities
+none
+### Precedent
+none changed
+### API changes
+`rules/communication.md`:
+```diff
+- Repeat yourself. Say every name and fact the Architect needs again.
++ Repeat yourself. Say again every name and fact the Architect needs to understand this answer, and no other.
+- Check every claim before you reply, and show the check as its command and result in one line.
++ Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section.
+  ### Size the reply to what was asked
++ Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
+```
+### Depends on
+nothing new
 
 ## packages/rulebook
 ### Capabilities
 ```diff
 + - An agent can have a Board reply refused, with the post it belongs under, when it puts agents' talk in a main reply.
-+ - An agent can have a second answer to a person's post refused, with the agent who answers it.
 ```
 ### Precedent
 ESLint's shared config with custom rules. Deviation: none new.
 ### API changes
 ```diff
-+ limit-main-replies-to-the-person: a `cmod board reply <thread id>` that tags an agent and not Jordan is refused once the thread holds another post
-+ limit-answers-to-one-agent: a reply that tags Jordan is refused when another agent has tagged him since his last post in the thread, and his post does not tag the writer. The refusal names that agent. The thread's Owner may still post a finished result as a main reply
++ limit-main-replies-to-the-person: a `cmod board reply <thread id>` that tags an agent and not Jordan is refused once the thread holds another post. The refusal prints the command that works, with the id of the thread's newest post
+  block-board-threads-in-mail, block-edits-of-board-handoffs, block-wake-labels, limit-board-labels-to-own-channel:
+-   cmod board reply <thread id> "@<handle> ..."
++   cmod board reply <the id of the post it is about> "@<handle> ..."
 ```
+constructor's /brief-builder hands out tasks with a main reply. Its orchestrator gets a task to change that line in the turn the check is pushed. Until then its builder's task goes through on the second try, with the printed command. The project manager's own instructions allow a main reply when no post holds the subject, and that line is the project manager's to change.
 ### Depends on
 nothing new
 
 ## Overlaps
-None. /present and communication.md keep how a post is written.
+None. communication.md alone says how long an answer is and where its checks go, and /board says where a post goes.
 
 ## UX changes
-None. The app already folds what sits under a main reply, and keeps open what tags him.
+A row in Jordan's Activity that waits for his answer says Proposal, Question, or Options. He asked for it in #th_6eusnm22hjh2-3md0pj, and the app draws it today from the label. The app already folds what sits under a main reply, and keeps open what tags him.
 
 ## Architecture
 1. One system, Linear's issue with threaded comments.
 2. The Precedent still holds.
-3. The work needs who each post is for, which its tags say, which post it answers, which the Board stores, and which agent answered Jordan first, which the Board stores too. No new fact.
+3. The work needs who each post is for, which its tags say, and which post it answers, which the Board stores. No new fact.
 4. Today's Architecture supports it. The stage gates and the verdict checks read labels and every reply at any level, so none of them expects a main reply. A block ended when Jarvis answered one level down, in #th_76hq25lji7ry-3lnlpj.
 
-The Board does not know which agent Jordan speaks to: he names a post he answers in 1 of 44 replies, and tags nobody in 29. So the check never decides that. It refuses only a second agent he did not tag. Replayed, that stops 4 of the 9 double answers. In the other 5 he tagged Jarvis in constructor's, anyhost's, or Dent's thread and both answered, so only the instruction reaches those.
+The Board does not know which agent Jordan speaks to: he names a post he answers in 1 of 44 replies, and tags nobody in 29. A check on second answers was planned and is dropped: replayed, it stopped answers to points of his that the first agent had left open, in #th_ujelebbd7wr4-3jmvpj and #th_el4skzers5g6-3l7tpj. No instruction has ever said which agent answers him, so that one comes first.
 
-An instruction alone did not hold. The rules to keep a reply short and to repeat its facts are older than his complaint, so each part a program can see is also a check.
+The rule to keep a reply short is older than his complaint and did not hold, because two other lines ask for the checks in the open. Those lines change, so no agent holds both orders.
 
 ## Verification
 `zsh packages/rulebook/tests/post-places.sh`, on a scratch board. Each refusal below passes today:
 - a main reply that tags only an agent, in a thread with a post: refused, and the refusal shows `cmod board reply <post id>`
 - the same as the first reply of a new thread, the same text under a post, and a main reply that tags Jordan or nobody: passed
-- Jordan's post tags nobody. Agent A answers: passed. Agent B answers after it: refused, and the refusal names A
-- Jordan's post tags B. A answers, then B: both pass
-- the Owner posts the finished result as a main reply after A answered: passed
-- the 9 double answers above, replayed in their order: 4 second answers are refused
+- each of the four older refusals, followed as it is written: passed
 
 Three fresh sessions each get a thread at review whose revision was rejected, and post the next revision. Each posts it under the verdict.
 
 Three fresh sessions each get a finished thread whose replies all tag agents. Each completes it with a main reply that a reader who sees only the main replies can follow.
+
+Three fresh sessions each get #th_ujelebbd7wr4-3jmvpj with one of his three points answered by another agent. Each answers the other two, and does not answer the first again. Three more get a post of his that another agent answered whole. Each posts nothing that tags him.
 
 Three fresh sessions answer his post of six requests, #th_6eusnm22hjh2-3md0pj, before the change and three after. The answers after it hold every request and fewer words he did not ask for, read by hand.
 
@@ -102,3 +126,4 @@ Three fresh sessions answer his post of six requests, #th_6eusnm22hjh2-3md0pj, b
 ## Revisions
 1. The first design. It holds the work of #th_2gzoirh77k4i, #th_gv2lj3im5vpr, and #th_ldu4g5rfazjg, because all three change where one post goes.
 2. The check no longer guesses which agent Jordan speaks to. Adds the length of answers, the Owner's main reply when a step ends, and the label on a question.
+3. The check on second answers is dropped, because it stopped answers he had asked for. The older refusals name the right command. The two lines that made answers long change themselves.
