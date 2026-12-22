@@ -2,6 +2,7 @@ import { defineRule } from '@cmodjs/rulebook'
 
 type Listed = {
   id: string
+  title?: string
   parent?: string | null
   isRunning?: boolean
   lastTurn?: { reason?: string } | null
@@ -14,8 +15,8 @@ export default defineRule({
   description:
     'End a turn only after ending each session you started that has answered, runs no background work, holds no lane, and holds no Board task.',
   message:
-    'A session you started has answered, still runs, and holds no Board task. Its report reached you, so it only takes empty turns and bounces mail.',
-  fix: 'cmod sessions end <its session id>',
+    'These sessions you started have answered, still run, and hold no Board task: {{ sessions }}. Their reports reached you, so they only take empty turns and bounce mail.',
+  fix: '{{ ends }}',
   files: ['@reply'],
   create({ call, sourceCode, report }) {
     const session = call?.session
@@ -38,7 +39,14 @@ export default defineRule({
         child.metadata?.lane === undefined &&
         child.task == null,
     )
-    if (finished.length > 0) report({ node: sourceCode.ast })
+    if (finished.length === 0) return {}
+    report({
+      node: sourceCode.ast,
+      data: {
+        sessions: finished.map(({ id, title }) => `${id} "${title ?? ''}"`).join(', '),
+        ends: finished.map(({ id }) => `cmod sessions end ${id}`).join(' && '),
+      },
+    })
     return {}
   },
 })
