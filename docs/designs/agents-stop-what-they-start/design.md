@@ -74,13 +74,13 @@ What stays up without an exception: a server started with `run_in_background` ke
 Rejected: stopping programs without asking. A wrong match would kill another agent's run, and a refusal costs one line.
 
 Not covered here:
-- Dent's 9 containers. Dent's command starts them for a checkout, so Dent stops them when no builder works there. That is #th_y3hterkklshh.
+- Every builder's environment, its containers included. It stays up with or without a session in its checkout, as Jordan told Dent on 12-22, in #th_y3hterkklshh-3a65pj. The rule reads processes only, and Docker runs the containers.
 - A server an agent keeps under `run_in_background` after its work ended. None of the reported cases is one.
 - `zprobe-follow`, a cmod probe with no parent recorded, which is gone.
 
 ## Verification
 `zsh packages/rulebook/tests/stopped-programs.sh` starts each program from a command of its own and reads the turn end:
-- a server left by `nohup`, one with an emptied environment, and a headless browser: refused, each named with its `kill`
+- a server left by `nohup`, one with an emptied environment, a test run's child that outlives it, and a headless browser: refused, each named with its `kill`
 - a server whose parent still runs, another session's server, and `op daemon`: passed
 - after the printed `kill`: passed
 
@@ -93,3 +93,4 @@ The check reads the process list once, which took 0.4 s at a load of 230.
 
 ## Revisions
 1. The first design.
+2. A builder's environment always stays up, by Jordan's words to Dent. A test run's leftover child joins the check.
