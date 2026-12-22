@@ -42,11 +42,16 @@ none
 none
 
 ## Architecture
+1. It copies one Precedent, Linear. Nothing is bespoke except the start of the clock, named above.
+2. Linear still holds for all of /board: `due` stays its due date, and the 2 hours are its SLA.
+3. The work needs one fact, how long agent work takes, stored where `due` is defined. When a thread ships is worked out from its start and that fact.
+4. Today's Architecture supports it. /board defines `due`, and a wait is already a block on the task.
+
 Text in two Skills changes, plus one Capability line and one Precedent line. No rulebook rule is added: a program cannot tell a real long run from a guess, and nobody has yet broken the new text.
 
 ## Verification
 - `rulebook check` on the four changed files reports 0 errors, and /board stays under 10,000 characters.
-- A fresh session is told to set the `due` of a small text fix that starts now, reading /board, and to print the command without running it. Its `due` is at most 2 hours out.
+- On the threads agents start after the push, count the `due` values first set more than 2 hours out. Before the change it was 44 of 49.
 
 ## Done when
 - `grep -c 'within 2 hours of its start'` prints 1 for `board/SKILL.md` and 1 for `write-plan/SKILL.md`.
