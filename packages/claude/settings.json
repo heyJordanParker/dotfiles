@@ -285,8 +285,6 @@
     "agent-browser@agent-browser": true,
     "mattpocock-skills@claude-plugins-official": true,
     "pstack@pstack-claude": true,
-    "roles@roles": true,
-    "cmod@roles": true,
     "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
@@ -335,13 +333,6 @@
       "source": {
         "source": "github",
         "repo": "michael-denyer/pstack-claude"
-      },
-      "autoUpdate": true
-    },
-    "roles": {
-      "source": {
-        "source": "github",
-        "repo": "heyJordanParker/claude-roles"
       },
       "autoUpdate": true
     },
