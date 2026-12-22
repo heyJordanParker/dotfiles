@@ -4,7 +4,7 @@ const OURS = 'heyjordanparker'
 
 export default defineRule({
   description: "Don't open a pull request on our own repositories.",
-  message: 'We push our own work to the development branch with no pull request: validate in your checkout, git pull --rebase, git push.',
+  message: 'We push our own work to the development branch with no pull request: validate in your checkout, git pull --rebase origin <development branch>, git push origin HEAD:<development branch>.',
   fix: 'A pull request to a repository we do not own names it: gh pr create --repo <owner>/<repository>',
   files: ['@command'],
   create(context) {

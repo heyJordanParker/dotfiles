@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Hold every session and subagent in the one shared worktree.
+"""Hold every session and subagent in the folder its session started in.
 
-Two surfaces reach a separate worktree: the EnterWorktree tool, and an Agent
+Two surfaces make a throwaway worktree: the EnterWorktree tool, and an Agent
 dispatch carrying isolation: "worktree". One policy, so one gate.
 """
 
@@ -18,16 +18,10 @@ BINDING = {
 
 MSG = """BLOCKED: %s is BANNED.
 
-### Work in the one shared worktree
-The main session and every subagent share a single worktree. A parallel worktree
-fragments them: siblings stop seeing each other's files, branch state diverges,
-and coordination breaks. Read "in a worktree" in the architect's prose as "on one
-of the project's named branches", never as this harness primitive.
-
-IF a separate worktree is genuinely required:
-### Name it in your reply and keep working here
-The architect creates and removes worktrees. Say in your reply which worktree you
-need, and continue in the shared worktree meanwhile."""
+### Work in the folder your session started in
+A session and its subagents share that folder, so each sees the others' files.
+A throwaway worktree hides them. Each builder is a session with its own lasting
+worktree, as collaboration.md says, and its orchestrator starts it there."""
 
 
 def main():

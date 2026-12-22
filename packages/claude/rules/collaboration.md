@@ -20,12 +20,25 @@ Never: a GitHub issue for our own work. A question about a thread goes in that t
 ### Start each turn from your inbox, and work it to empty
 `cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id> && cmod board inbox unfollow <its thread id>`, in that order, because `done` follows the thread. A mention still reaches you. On a thread you own or wait on, run `done` alone, and its next post brings it back. To set an item aside, run `cmod board inbox snooze <its thread id> --until <time>`.
 
+### Work in your own folder, on its own branch
+Every project has the same folders and branches, GitLab Flow with a production branch:
+- The orchestrator works in the root folder, `$PROJECTS_FOLDER/<project>`, on the development branch. It writes no code there when the project has builders.
+- Each builder works in its own worktree. The builder, its folder, and its branch share one name.
+- The development branch holds the newest finished code and the newest instructions for every agent. It changes when a builder pushes a commit that passed its checks.
+- The production branch holds exactly the code Users run now. It changes only when a release deploys or a rollback puts the previous version back.
+
+A project with no builders has only the root folder, and its orchestrator writes the code there.
+
+IF you work in the root folder:
+### Pull the development branch at the start of every turn
+`git pull --ff-only` keeps the uncommitted edits of others. When unpushed commits make it refuse, push them as the next section says.
+
 ### Push your work to the development branch yourself, and finish only after the push
-Validate in your checkout, then `git pull --rebase` and `git push`, so every commit stays as written. The first Builder to push goes in first, and the next one rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.
+Validate in your checkout, then `git pull --rebase origin <development branch>` and `git push origin HEAD:<development branch>`, so every commit stays as written. The first Builder to push goes in first, and the next one rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.
 Never: a merge queue or a squash for our own work.
 
 ### Move the production branch only in the step that deploys or rolls back
-That step sets it to the commit production now runs, backward on a rollback, so it always holds exactly that code. A Builder never writes it.
+That step sets it to the commit production now runs, backward on a rollback. A Builder never writes it.
 
 ### Run each Goal as one goal thread with /goal
 The Architect's "set a goal" is a goal thread on the Board, and every thread that serves it names it.

@@ -36,13 +36,14 @@ Template:
 
   # Facts
 
-  - Builders: <one Sonnet builder, or each builder the Architect set up, with its model and its lane or worktree>
+  - Builders: <one Sonnet builder, or each builder the Architect set up, with its name, its model, and its lane>
   - <each other Fact this project's orchestrator needs: its verify Skill, its ship command, its machines>
 
 `history: linear` keeps one history per conversation, with no branch per message.
 
 ### Give a new project one Sonnet builder
 One Opus orchestrator on medium effort running one Sonnet builder on medium effort is the default. A project the Architect set up with other builders keeps exactly those.
+Create each builder's worktree from the root folder, with the builder's name as the folder and the branch: `git worktree add worktrees/<name> -b <name> origin/<development branch>`. Add `/worktrees/` to `.gitignore`, and start the builder with `--cwd <repository>/worktrees/<name> --title <name>`.
 Never: a builder count changed from the one the Architect set up.
 
 ### Move the project's orchestrator Facts here in the same commit
