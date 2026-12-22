@@ -22,8 +22,9 @@ ESLint's shared config with custom rules. Deviation: none new.
   require-accepted-verdicts-on-board-builds, a move to stage=build passes when
     the thread's own design was accepted, or Jordan answered it
     or the thread was split from one Jordan approved
-+   or its first post has a `Ships:` line, and every thread listed there moved to build
-+      after it last was at design or review, and holds no rejected verdict
++   or its first post has a `Ships:` line, and every thread listed there is approved: it passes
++      one of the two lines above, or it moved to build after it last was at design or review.
++      A thread whose last verdict is a rejection is never approved.
 ```
 ### Depends on
 nothing new
@@ -52,14 +53,14 @@ None.
 ## Architecture
 1. One rule gains one more way to pass. The Precedent stays whole.
 2. The Precedent still holds.
-3. The work needs one fact per shipped thread: that its design was approved. The Board stores it already. This same check guards every agent's move to build, so a thread that moved to build was approved.
+3. The work needs one fact per shipped thread: that its design was approved. The Board stores it already, as the verdict, as Jordan's answer, or as the move to build that this same check let through.
 4. Today's Architecture supports it.
 
-The check reads that move, not the approval again. I tested the other way on a scratch board: a task split from a thread Jordan approved loses its link to that thread once it is completed, so its approval can not be found again by the time it ships. Its move to build stays in its history.
+The check asks each listed thread what it asks a thread that moves to build, with the same functions. The move to build counts too, for one case. I tested it on a scratch board: a task split from a thread Jordan approved loses its link to that thread once it is completed, so its approval can not be found again by the time it ships. Its move to build stays in its history.
 
 A release still needs more when:
 - its first post has no `Ships:` line, or the line names no thread: refused, and the refusal says to list them
-- a listed thread never moved to build, went back to design or review since, or was rejected: refused, and the refusal names that thread
+- a listed thread is not approved: refused, and the refusal names that thread
 
 Limit: a thread that moved to build before the check existed counts as approved. Those threads were under the same Pipeline without the check.
 
@@ -70,7 +71,8 @@ Rejected: letting any thread titled "Release" through. Work with no accepted des
 - a release of one accepted thread: passed, refused today
 - a release of an accepted thread and a completed part of an approved thread: passed, refused today
 - a release of an accepted thread and one still at design: refused, and the refusal names the second only
-- a release of a thread that moved to verify and never to build: refused
+- a release of an accepted thread that went to verify and never to build, as #th_yvxqnmkpoklp did: passed, refused today
+- a release of a thread that went to verify with no verdict and no answer: refused
 - a release of a thread rejected after its build: refused
 - a release that lists no thread, and a release with no `Ships:` line: refused, and the refusal asks for the list
 - every case the test holds now prints what it prints today
@@ -81,3 +83,4 @@ Rejected: letting any thread titled "Release" through. Work with no accepted des
 
 ## Revisions
 1. The first design.
+2. An accepted thread, or one Jordan answered, passes with no move to build in its history. Revision 1 refused 3 of the 70 accepted threads Jarvis read.
