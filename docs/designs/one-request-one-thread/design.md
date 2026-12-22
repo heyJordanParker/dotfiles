@@ -1,7 +1,18 @@
 # A request between projects stays one thread
 
 ## Problem
-Jordan reads the open work to direct it, every day, and most of what he sees is copies. On 12-22, by Jarvis's count at #time:2026-12-22T16:13Z, agents filed 308 tasks, and 232 of them name another thread as their source. /board files a request in the asker's channel, and /triage then tells the owner to file its own thread for the same work, so each request between projects makes two threads.
+Jordan reads the open work to direct it, every day, and some of it is there twice. /board files a request in the asker's channel, and /triage then tells the owner to file its own thread for the same work, so each request between projects that is taken makes two threads.
+
+This removes about one filed task in eleven, and it is not most of the junk. Jarvis counted 308 tasks filed on 12-22, 232 of them naming another thread as their source. I read them again at #time:2026-12-22T16:29Z, when they were 313 and 237:
+
+| Tasks filed on 12-22 | Count | After this change |
+| --- | --- | --- |
+| an owner's own thread for an ask it took | 29 | gone |
+| the same ask filed twice by those who ask | 18 | stays, all 18 already canceled |
+| follow-ups, splits, and parts that name another thread | 192 | stays |
+| no other thread named | 74 | stays |
+
+I counted a task as an owner's copy when the owner answered the ask with that task's id and both name the same work, and I read each pair. The 192 are half in the channel of the thread they name and half in another.
 
 Source: #th_zpvlha3ovosy, Jordan's words there, and the project manager's decision in #th_zpvlha3ovosy-3a47:
 > right now my biggest issue is scope creep & lack of high level organization
@@ -35,11 +46,31 @@ The last line goes because the owner completes the one thread, and that wakes th
 ### Depends on
 cmod's Board, for `cmod board move`.
 
+## Today's copies
+Once, after the push, the asker of each ask below cancels it as `duplicate of <the owner's thread>`, and blocks the thread that waited on it on the owner's thread. These are all I found in the 361 open tasks. Where the owner's thread is completed, the asker first checks that it covers the whole ask, and completes the ask instead.
+
+| Open ask | Asker | The owner's thread |
+| --- | --- | --- |
+| #th_ezd5vqx4fen5 | project manager | #th_7nsgv6cw4jqd, open |
+| #th_wqt4qei6rmkf | project manager | #th_q2bnlinexx7b, open |
+| #th_ll5p24yzm5bl | project manager | #th_jlwgb2ueh5uz, open |
+| #th_rrm3v5oilaw2 | cmod | #th_seqtlxp254pb, open |
+| #th_k5xbq6twoevv | cmod | #th_q5awvjdq37pw, open |
+| #th_uql643bakati | cmod | #th_s2fxswtqrj2b, completed |
+| #th_o457y5zryrkg | project manager | #th_7wsve6i3bkwf, completed |
+| #th_qag24fuvipx3 | project manager | #th_ucoht26hgxvl, completed |
+| #th_k4esilos633d | dotfiles | #th_xd6gmeqga5ea, completed |
+| #th_47ehpjajvlo4 | anyhost | #th_nkkp3lblevff, completed |
+
 ## Overlaps
 Who completes a request: its owner, in place of the asker.
 
 ## UX changes
-none
+On the Board, in every app:
+- An ask that is taken leaves the asker's channel and shows in the owner's.
+- The asker's channel shows it only as the block on the thread that waits for it. An ask no thread waits on no longer shows there at all.
+
+Today both channels show it, as two threads. The design goes to Jordan as a Proposal once Jarvis accepts it, since the Board's view is his.
 
 ## Architecture
 1. It copies Linear whole, and drops half of a deviation from it.
@@ -52,10 +83,24 @@ One gap showed in that run. Canceling a request as a duplicate frees the thread 
 ## Verification
 - `rulebook check` on both Skills and Precedent.md reports 0 errors, and each Skill stays under 10,000 characters.
 - The next real request between projects shows one thread, moved and then completed in its owner's channel.
+- One day after the push, I count that day's tasks the same way: the share that copies another thread, against 29 of 313 for owners' copies and 18 of 313 for repeated asks. Owners' copies should be 0.
 
 ## Done when
 - /triage holds the two new lines, and `git grep -n "file your own thread for it"` finds nothing outside docs/designs.
 - A request filed after the push has one thread, by `cmod board read` of it and of its owner's channel.
+- No ask in the table under Today's copies is still open beside its owner's thread.
+- The day after the push holds no owner's copy of an ask.
+
+The five lines of the first post of #th_zpvlha3ovosy:
+
+| Its line | Where it stands |
+| --- | --- |
+| every open thread names its source | met for new threads: /triage's body has a Source line, and rulebook refuses a triage thread without it |
+| Jordan's requests sit in their thread in his exact words | met by /board's rule on his exact words |
+| work that names no source stops before design | met by /triage's `no source` outcome |
+| the practice is written, and the project manager checks it on every tick | the practice is in /board and /triage. The tick is the project manager's own step |
+| Jordan reads the whole of the open work, by source, in one place | not met here. The web app's project Board, #th_sruib2jryjck, shows it by project and stage, never by source. This part needs a thread of its own, or the project manager drops it |
 
 ## Revisions
 1. The project manager's wording, with the duplicate's block added and the asker's completion removed.
+2. The copies are counted: 29 of the 313, not most of them. Today's open copies are closed once. The Board's view is named as a UX change for Jordan, the first post's five lines are answered, and the day after is measured.
