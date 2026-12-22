@@ -37,7 +37,7 @@ Template:
   <why it happens, in one sentence>
   <who can do what once this ships, in one sentence>
   <what each folder it changes does in it, and how they connect>   <- only when it changes two or more
-  <the same step drawn again, as they will see it>   <- only when the UX changes
+  <the same step drawn again, with every UX change of the design, in a session as full as his>   <- only when the UX changes
   **Capabilities**: <every line of its Capabilities.md, the changes marked + and ->
   **Precedent**: <the one established system it copies whole, whether it still holds once this ships, and each deviation>
   **API changes**: <the diff of its Public API>   <- only when it changes
