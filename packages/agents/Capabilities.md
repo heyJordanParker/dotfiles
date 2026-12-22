@@ -8,3 +8,4 @@
 - An agent can run one Skill per step of the work, and read in it which Skill comes next.
 - An agent can pick up a thread somebody left, and learn whether it is still needed.
 - A person or an agent can settle an open question by trying it, before the real work is built.
+- An agent can ask another project for work, and follow it in one thread until it ships.

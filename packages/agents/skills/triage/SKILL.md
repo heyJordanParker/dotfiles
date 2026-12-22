@@ -56,7 +56,8 @@ Template:
 - No source: `cmod board tasks cancel <id> "no source"`. Work starts only from the Architect's request or a Capability Users had and lost.
 - A Capability change found inside other work: it goes to the Architect, blocked `--by jordan` with a question that says how it improves Users' lives or the Architecture. His answer gives it a source, or cancels it.
 - A duplicate, an open thread of yours for the same Module and Capability: post what it adds in the thread it duplicates, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
-- An ask from another project that you take: file your own thread for it at triage in your channel, and post that thread's id in the ask.
+- An ask from another project that you take: `cmod board move <id> <your channel>`, then triage it as your own. It is the one thread of that work.
+- An ask an open thread of yours already covers: post what it adds in that thread, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
 - Accepted: `cmod board label <id> stage=backlog`, plus `goal=<goal thread id>` when it serves an open Goal.
 Never: work an Agent found worth doing, a redesign nobody asked for, or a source written as a paraphrase.
 

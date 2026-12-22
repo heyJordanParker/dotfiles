@@ -10,4 +10,4 @@
 - Deviation: only starting a thread subscribes to it, never a reply or an @mention <- a whole thread kept waking agents after one mention
 - Deviation: an answer nests under the post it answers, on several levels <- Jordan reads the main replies, and agents' discussions stay folded
 - Deviation: `verdict` records the last review's outcome on the thread <- Linear has no review state, and review rounds must be countable from Board data
-- Deviation: an ask to another project is a task in the requester's own channel, addressed with `--for` <- an agent never files work on another team's board
+- Deviation: an ask to another project starts in the requester's own channel, addressed with `--for`, and its owner moves it <- an agent never files work on another team's board
