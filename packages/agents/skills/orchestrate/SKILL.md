@@ -21,8 +21,8 @@ Template:
 Never: a brief that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second path added so the Architect's words and the working system can both be true.
 
 ### Judge a return by running it
-Run the brief's Verification yourself in the Subagent's own checkout, run the repository's checks, and open the screenshots its DONE post links. /prove sets the bar for "done". A failed item goes back to the same Subagent, named. When every item passes, post `ACCEPTED @<the Subagent's handle>` in its thread, which lands it on main. Evidence for a reported symptom shows the reporter's own page. A work item moves to fixed only with the Evidence path that proves it.
-Never: reading a diff for bugs, a Subagent dispatched to re-verify completed work, or a suite run before every Task has landed.
+Run the brief's Verification yourself in the Subagent's own checkout, run the repository's checks, and open the screenshots its DONE post links. /prove sets the bar for "done". A failed item goes back to the same Subagent, named. When every item passes, post `ACCEPTED @<the Subagent's handle>` in its thread, and the Subagent pushes it to main. Evidence for a reported symptom shows the reporter's own page. A work item moves to fixed only with the Evidence path that proves it.
+Never: reading a diff for bugs, a Subagent dispatched to re-verify completed work, or a suite run before every Task is pushed.
 
 ### Compare the Architecture a return added with architecture.md
 `git diff --stat` lists the files the return changed, and `git diff` shows the public members it added, changed, and removed. Each one architecture.md does not name goes back, or proves the line wrong, and you correct the line before any fix dispatch. A fix that narrows the problem goes back with its root cause named.
@@ -31,7 +31,7 @@ IF a finding contradicts what the Architect reported:
 ### Re-dispatch deeper until a Subagent reproduces the Architect's outcome
 
 ### Reject effort arguments
-"Done", "tests pass", and "no change needed" earn belief only after a run. "Out of scope", "too many files", and "too slow" are not scope. "I'm blocked" is usually a skipped step: retry, restart the server, clear the cache.
+Believe "done", "tests pass", and "no change needed" only after a run. "Out of scope", "too many files", and "too slow" are not scope. "I'm blocked" is usually a skipped step: retry, restart the server, clear the cache.
 
 ### Rank returned options yourself
 Drop every option that breaks a standard, convention, or Rule, then pick one.
@@ -45,13 +45,13 @@ Name the mechanism, every consumer it reaches (caller, boot path, rendered page)
 
 IF the work executes a Plan file:
 ### Check the Plan before any dispatch
-The Plan exists and Jarvis accepted it. A Capability change the Architect did not request waits on his answer before build, and the UX lands last and waits on his review. You change its Architecture yourself, written into the Plan file.
+The Plan exists and Jarvis accepted it. A Capability change the Architect did not request waits on his answer before build, and the UX is pushed last and waits on his review. You change its Architecture yourself, written into the Plan file.
 
 IF a Capability change turns up that the Plan does not hold:
 ### File it as its own thread at triage with /triage, and build the Plan without it
 
 ### Write architecture.md before the first building dispatch
-Write docs/agents/<YYYYMMDD>-<task-slug>/architecture.md with /show-me: the files, public members, data shapes, and dependency directions the system has once the change lands.
+Write docs/agents/<YYYYMMDD>-<task-slug>/architecture.md with /show-me: the files, public members, data shapes, and dependency directions the system has after the change.
 
 ### Turn each dependency direction in architecture.md into a check
 Write each dependency direction and each Module's Public API as a rulebook rule with /rulebook:write-rule, as ArchUnit tests do, so the repository's checks refuse a diff that breaks it.
@@ -81,11 +81,11 @@ Template:
   4. Implement against the Goal
   5. Use /prove before you report done
   6. Post once in the thread, when you finish or are blocked: `DONE <the Evidence> @<the Orchestrator's handle>` or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`
-  7. When the Orchestrator posts `ACCEPTED`, run `git pull --rebase`. A conflict: fix it in your checkout, /prove again, and post `DONE` again. Clean: land it as collaboration.md says, post the commit, and release the thread with /board
+  7. When the Orchestrator posts `ACCEPTED`, run `git pull --rebase`. A conflict: fix it in your checkout, /prove again, and post `DONE` again. No conflict: push it as collaboration.md says, post the commit, and release the thread with /board
 Never: a brief in a file, a queue, or a reply by SendMessage or `cmod sessions send`.
 
-### Have each Subagent land its own code on the development branch
-Each Subagent builds in its own checkout, you verify it there, and it lands it as collaboration.md says. A conflict surfaces in its checkout, never on the development branch.
+### Have each Subagent push its own code to the development branch
+Each Subagent builds in its own checkout, you verify it there, and the Subagent pushes it as collaboration.md says. A conflict surfaces in its checkout, never on the development branch.
 
 ### Make Verification a command with its expected result
 Example: "`npm test --grep payment` passes"; "timeout after 30s shows 'Payment timed out'".
@@ -95,7 +95,7 @@ IF the Task fixes a bug:
 ### Require a regression test that fails before the fix
 
 ### Dispatch one Subagent per independent track
-Tracks are independent when they share no file. Send independent tracks in one message, and sequence a dispatch only when it needs another's output. The system's Owner gets every symptom in it in its founding dispatch.
+Tracks are independent when they share no file. Send independent tracks in one message, and sequence a dispatch only when it needs another's output. The system's Owner gets every symptom in it in its first dispatch.
 
 IF a second Subagent is running on the code you are about to correct:
 ### Stop it before sending the correction
@@ -106,17 +106,17 @@ IF a second Subagent is running on the code you are about to correct:
 Its next work waits on the Board, never in a file or a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
 
 ### Hand an Owner its Task's Board thread only at the start or end of a Task
-Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the founding dispatch, the resume after the Owner returns, or a verification failure. An Owner that has not posted DONE is still working. Resume it early only when a plan change invalidated its Goal, with a `GOAL INVALIDATED` post in its thread.
+Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the first dispatch, the resume after the Owner returns, or a verification failure. An Owner that has not posted DONE is still working. Resume it early only when a plan change invalidated its Goal, with a `GOAL INVALIDATED` post in its thread.
 
 ### Read an Owner's post as DONE or BLOCKED
 Anything else it posts is progress you did not ask for: answer nothing, and judge the work once it says DONE.
 
-### Resume only to finish or correct the founding Task
-Handing the Subagent its thread with an @mention, as /board says, resumes it. A new finding, failure, or changed Goal founds a fresh Task. `cmod sessions read subagents` lists every Subagent this session dispatched.
+### Resume only to finish or correct the Task it was dispatched for
+Handing the Subagent its thread with an @mention, as /board says, resumes it. A new finding, failure, or changed Goal gets a new Task. `cmod sessions read subagents` lists every Subagent this session dispatched.
 
 IF one Subagent has failed three fix attempts on one bug:
 ### Dispatch a debugger to capture the failing artifact
 
 ## 5. Prove the changeset with /prove before presenting it
 
-Run /prove's end gate once every Task has landed. Propose one Solution where the product vision could pick either, and name the other in one line.
+Run /prove's end gate once every Task is pushed. Propose one Solution where the product vision could pick either, and name the other in one line.

@@ -6,7 +6,7 @@ paths:
 ---
 
 ### Keep package contents at their target shape
-Every package contains exactly the files that land at its target.
+Every package contains exactly the files stow links at its target.
 Never: inner mirror wrappers such as `.config/<tool>/` or `.<tool>/`.
 
 ### Keep packages self-contained

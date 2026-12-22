@@ -9,7 +9,7 @@ Module's four files do. For an Architectural Goal, the developer working on the 
 the User.
 
 ### Solve every open Problem before writing the Plan with /principle-work-backwards
-Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. A Plan under review lives on the branch `plan/<thread id>`, as /write-plan says, and lands here with the Builder's work once Jarvis accepts it.
+Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. A Plan under review lives on the branch `plan/<thread id>`, as /write-plan says, and is committed here with the Builder's work once Jarvis accepts it.
 
 ### Write the Plan in this shape
 Each Module the work changes gets one section, so its Capabilities, its Precedent, and its API changes are read together, and an overlap shows before the build. Each part is a diff of the Module file it changes, or `none`.
@@ -36,7 +36,7 @@ Template:
   <the diff of each UX.md the work changes, or none>
 
   ## Architecture
-  <how the Modules fit together: the data and files the work adds, moves, or deletes; the system, front end included, lands first and the UX last>
+  <how the Modules fit together: the data and files the work adds, moves, or deletes; the system, front end included, is pushed first and the UX last>
 
   ## Verification
   <one check at the core of each system the Plan changes, with its command and expected result>

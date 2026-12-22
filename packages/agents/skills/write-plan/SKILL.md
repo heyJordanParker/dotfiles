@@ -20,7 +20,7 @@ Read the Module's `Module.md`, `Capabilities.md`, and `UX.md`, and write the lin
 
 IF the work is too big to build and verify at once:
 ### File each releasable part as its own thread at triage with /triage
-Each part is a version of the product a User could receive. The system parts land before the UX part.
+Each part is a version of the product a User could receive. The system parts are pushed before the UX part.
 
 IF a Capability change turns up that the source did not request:
 ### File it as its own thread at triage with /triage
@@ -39,7 +39,7 @@ Jarvis's session is the running session titled `jarvis` in `cmod sessions list -
 
 IF the accepted Plan changes a meaningful UX or the money, or changes a Capability and is not a fix for a failure an Agent or a person hit:
 ### Present it to the Architect with /present, and block the thread on him as /board says
-The system parts build while he decides. The UX parts wait for his answer and land last.
+The system parts build while he decides. The UX parts wait for his answer and are pushed last.
 
 ### Move it to build once nothing blocks it and a builder is free
-Claim it again and move it to `stage=build` under /board. The Builder commits the Plan's file with its work, so the accepted Plan lands on the development branch with the code.
+Claim it again and move it to `stage=build` under /board. The Builder commits the Plan's file with its work, so the accepted Plan is pushed with the code.

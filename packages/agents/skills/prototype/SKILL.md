@@ -5,7 +5,7 @@ description: Build a working prototype of a meaningful UX change on a throwaway 
 
 # Prototype
 
-- The prototype runs the real app from a throwaway git worktree, so the Architect judges the UX on real data, never on a mockup. It never lands on the development branch.
+- The prototype runs the real app from a throwaway git worktree, so the Architect judges the UX on real data, never on a mockup. It is never merged into the development branch.
 - Its control panel copies Storybook's Controls: every open UX choice is one control, and the values he picks are the settings the build runs from. https://storybook.js.org/docs/essentials/controls
 
 ## 1. Build each option the Plan's UX changes leave open

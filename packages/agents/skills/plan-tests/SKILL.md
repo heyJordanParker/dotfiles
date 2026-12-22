@@ -1,14 +1,14 @@
 ---
 name: plan-tests
-description: List the tests a change needs before any code is written, one per Capability the app must have once it lands, each with its expected result. Use from /tdd, and when deciding which tests a change needs.
+description: List the tests a change needs before any code is written, one per Capability the app must have after it, each with its expected result. Use from /tdd, and when deciding which tests a change needs.
 ---
 
 # Plan Tests
 
-- The suite states every Capability the app has once the change lands, whether the code exists yet or not.
+- The suite states every Capability the app has after the change, whether the code exists yet or not.
 
 ## 1. Write the Capabilities the change adds
-Write what the app must be able to do once the change lands. That is the list. Write one sentence each: "the User can X", "the system can X".
+Write what the app must be able to do after the change. That is the list. Write one sentence each: "the User can X", "the system can X".
 
 ### Split a sentence in two when one half can break while the other still works
 Write one sentence when the only difference is the input.

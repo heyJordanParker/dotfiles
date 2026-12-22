@@ -4,7 +4,7 @@ const TIMEOUTS = new Set(['timeout', 'gtimeout'])
 
 export default defineRule({
   description: "Don't wrap a Board command in timeout.",
-  message: 'A Board command returns on its own, and a timeout cuts off a post that may still land.',
+  message: 'A Board command returns on its own, and a timeout cuts off a post that may still be saved.',
   fix: 'Run the cmod board command bare.',
   files: ['@command'],
   create(context) {

@@ -5,6 +5,8 @@ const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 
 export const SHARED_CHANNELS: ReadonlySet<string> = new Set(['how-we-work', 'loops'])
 
+const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
+
 export type Thread = {
   readonly text?: string
   readonly channel?: string
@@ -28,6 +30,10 @@ function worktreeRepository(dir: string): string | undefined {
   if (gitdir === undefined) return undefined
   const match = /^(.*)\/\.git\/worktrees\/[^/]+\/?$/.exec(resolve(dir, gitdir))
   return match?.[1]
+}
+
+export function isBoardWrite(command: { readonly program: string; readonly args: readonly string[] }): boolean {
+  return command.program === 'cmod' && command.args[0] === 'board' && BOARD_WRITES.some((words) => words.every((word, index) => command.args[index + 1] === word))
 }
 
 export function hasMention(text: string): boolean {

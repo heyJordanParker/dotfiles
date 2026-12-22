@@ -17,7 +17,7 @@ A scratch copy only isolates the cause. Build it from the failing page's exact s
 Never: a testing page for a symptom that has a live failing page.
 
 ### Rule out the harness first
-Check for a dead browser, a killed daemon, and broken auth state, and relaunch clean. A symptom that does not survive a clean relaunch is the harness, not the product.
+Check for a crashed browser, a stopped daemon, and broken auth state, and relaunch from an empty state. A symptom that is gone after that comes from the harness, not the product.
 
 ### Treat "no repro" as a reproduction that was too shallow
 When the reporter triggers the symptom every time, synthesize the trigger, tighten the conditions, or instrument until it fires.
@@ -27,7 +27,7 @@ When the reporter triggers the symptom every time, synthesize the trigger, tight
 ### List the hypotheses and take the split that rules out the most
 Get runtime evidence for each split. When program state is unclear, add instrumentation or logging and read it as the code runs.
 
-### Confirm the surviving mechanism with runtime evidence before you plan a fix
+### Confirm the cause that is left with runtime evidence before you plan a fix
 
 ## 3. Fix the root cause with /principle-solve-the-root-cause
 
@@ -43,7 +43,7 @@ Make the observation that would come out differently if the premise were false.
 A serial failure verifies serially, because a focused pass does not prove a serial pass.
 
 IF the bug has a cheap local test path:
-### Land a regression test that fails before the fix
+### Commit a regression test that fails before the fix
 
 IF the Architect says "is that not happening?", "stop guessing", "will it show us…?", or "we're stuck?":
 ### Gather the evidence you assumed before the next change

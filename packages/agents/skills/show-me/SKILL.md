@@ -133,5 +133,5 @@ Template:
     1. The buyer presses Pay
   + 2. The buyer sees "Card declined" and a Retry button
   + 3. The buyer picks another card and presses Retry
-    4. The buyer lands on the receipt
+    4. The buyer sees the receipt
   ```

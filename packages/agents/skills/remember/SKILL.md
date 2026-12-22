@@ -1,6 +1,6 @@
 ---
 name: remember
-description: Turn a correction from the Architect into a change that stops every agent from repeating it, landed at the strongest level that holds. Use when the Architect corrects you or says "remember this", and when /retro hands you a finding.
+description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use when the Architect corrects you or says "remember this", and when /retro hands you a finding.
 ---
 
 # Remember
@@ -18,9 +18,9 @@ Search past sessions with /cmod:search-history for the words the mistake would u
 ### Read every instruction that touches the behavior
 Read each Prompt, rule, and test on the behavior: this repository's, and the user-global CLAUDE.md, rules, and Skills the session loads. Judge whether each one covers the mistake, is wrong, or caused it.
 
-## 2. Decide whether the correction earns a change
+## 2. Decide whether the correction needs a change
 
-Every line costs each agent that loads it, so only a mistake an agent would repeat earns one.
+Every line costs each agent that loads it, so only a mistake an agent would repeat gets one.
 
 Ask each question in order, and stop at the first answer that settles it:
 
@@ -30,7 +30,7 @@ Ask each question in order, and stop at the first answer that settles it:
 4. Can the code show it, through a name, a type, or one path? Yes: change the code instead of writing a sentence.
 5. Would deleting something fix it? Yes: delete it.
 
-## 3. Land it at the highest level that holds
+## 3. Make the change at the highest level that holds
 
 A deterministic check holds on every run, and a Prompt holds only when the agent reads and obeys it.
 
@@ -68,14 +68,14 @@ Point to the line that holds each one. A meaning you cannot point to is lost, so
 A proof costs runs, so it matches how the Architect sees the change work.
 
 - A check in code: run it against the mistake as it happened and watch it fail, then fix the code and watch it pass.
-- A Prompt whose output the Architect sees often and directly, such as an Agent's replies to him: land it, and his next corrections show whether it holds.
+- A Prompt whose output the Architect sees often and directly, such as an Agent's replies to him: push it, and his next corrections show whether it holds.
 - A Prompt whose output he sees rarely or indirectly, such as code he does not read: change less, redesign only deliberately, and judge each change by its commit. Find when the Prompt was committed, and compare the system's numbers, such as tokens and time per task, before and after it.
 
 Never: a Prompt run in made-up situations to test it.
 
-## 6. Land it in the repository that owns it
+## 6. Commit it in the repository that owns it
 
-Each repository's Owner lands its own changes.
+Each repository's Owner commits its own changes.
 
 - This repository: change it here, and commit it with /commit.
 - The dotfiles or a global Prompt, from another repository: file it in the `dotfiles` Board channel with /board.

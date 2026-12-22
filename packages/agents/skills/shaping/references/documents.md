@@ -1,6 +1,6 @@
 # Shaping documents
 
-Every shaping document is a post in the work's Board thread, and none lands in the repository. The Plan it ends in lives in `docs/plans/`, written with /write-plan.
+Every shaping document is a post in the work's Board thread, and none is committed to the repository. The Plan it ends in lives in `docs/plans/`, written with /write-plan.
 
 ## 1. Capture the source in the frame post
 

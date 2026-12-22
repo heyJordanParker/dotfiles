@@ -20,3 +20,12 @@ function linesOf(block: SgNode): readonly number[] {
   const last = end.column === 0 ? end.line : end.line + 1
   return Array.from({ length: last - start.line }, (_, index) => start.line + 1 + index)
 }
+
+export function unquoted(text: string): string {
+  return text
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`\n]*`/g, '')
+    .split('\n')
+    .filter((line) => !line.trimStart().startsWith('>'))
+    .join('\n')
+}

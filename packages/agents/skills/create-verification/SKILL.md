@@ -7,7 +7,7 @@ description: Write a repository its own verification Skill at `.claude/skills/ve
 
 - The generated Skill lives at `.claude/skills/verify/` in the target repository. In a monorepo it lives in the package the work touches.
 - A project Skill named `verify` replaces Claude Code's bundled `/verify`, which only the User can invoke, so every Prompt that names `/verify` calls the project one.
-- The generated Skill is read cold, mid-Task, by an Agent that has never seen the app.
+- An Agent that has never seen the app reads the generated Skill in the middle of a Task.
 - The feature map is `.claude/skills/verify/features/`: a README index and one file per Capability.
 - Browsers are driven only through headless agent-browser, or `ardia browse` for sites that need the Architect's logins.
 - Past sessions are read only through `cmod sessions search` and `cmod sessions read`.
@@ -29,7 +29,7 @@ Answer each question from the code and the repository's docs. Ask the Architect 
 
 IF the checkout does not build or start:
 ### Fix it or report it exactly before generating
-A Skill written against a broken base teaches wrong steps. A missing asset the verified path never uses, such as a static folder or a sample config, may be created by the generated Skill, marked as verification scaffolding, and removed in its cleanup.
+A Skill written while the app does not start teaches wrong steps. A missing asset the verified path never uses, such as a static folder or a sample config, may be created by the generated Skill, marked as made for verification only, and removed in its cleanup.
 
 IF two instances cannot run side by side:
 ### Say so in the generated Skill
@@ -42,7 +42,7 @@ Write `.claude/skills/verify/SKILL.md` with `name: verify` and a `description` t
 - Launch: the exact command that starts the app, and the signal that it is ready, such as a log line or a prompt. It reaches a usable state from an empty data folder, migrations and seed data included. Ready means usable: a database health check passes while its init scripts still run. Include teardown. A short-lived CLI or TUI builds once, then starts each drive in its own isolated PTY or tmux session.
 - Doctor: one read-only check that the instance is worth driving: process up, right build, port owned by this run, auth valid.
 - Drive: the harness commands with this repository's real selectors and commands. Use stable handles such as ARIA labels, data attributes, prompt strings, and route paths, never coordinates or tab order.
-- Evidence: what to capture and where it lands. Drive the real User path, never internal setters or test-only endpoints. Capture the action and the resulting state. Check side effects such as files written, rows inserted, and messages sent. Mock only where a production boundary already isolates the external system. Check what a dry run or test mode really skips by watching files, network, and git refs.
+- Evidence: what to capture and where to save it. Drive the real User path, never internal setters or test-only endpoints. Capture the action and the resulting state. Check side effects such as files written, rows inserted, and messages sent. Mock only where a production boundary already isolates the external system. Check what a dry run or test mode really skips by watching files, network, and git refs.
 - Cleanup: tear down only the instances the run started, by process id, never by process name. Evidence survives cleanup at the location the Skill names.
 - Helpers: every script the Skill ships is executable, and the Skill body shows its invocation.
 - Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it.
@@ -51,7 +51,7 @@ Write `.claude/skills/verify/SKILL.md` with `name: verify` and a `description` t
 An Agent improves only as fast as its feedback loop, so a command over its budget is a defect. Name the root cause of its time and fix it there: delete a test that proves no Capability, and share a browser, model, or booted app across tests instead of starting one per test.
 Never: blaming the machine's load, skipping work to meet a budget, raising a budget to match today's time, or CI on every push for a product with no Users yet.
 
-## 3. Seed the feature map
+## 3. Write the first files of the feature map
 
 Write `features/README.md` and one file for each of the top 3 to 5 Capabilities, found from routes, commands, menus, or docs. Copy the shape of [feature-map-example](references/feature-map-example/README.md). Each file says what the Capability is, how the User reaches it, how to drive it, and the end state that proves it, under the H2s `Sub-features`, `How to get to it (user POV)`, `Driving it with <harness>`, and `Gotchas`. Put the Critical Path first.
 
@@ -60,7 +60,7 @@ When the seed data lacks a precondition, the journey reports a failure and the r
 
 ## 4. Run the generated Skill end to end
 
-Launch, run Doctor, drive one mapped Capability, capture Evidence, and clean up. Then check the Evidence still exists at its named location, and that the timing log holds each command's seconds within its budget. Run the generated cleanup after every failed attempt too, so no process or port is stranded.
+Launch, run Doctor, drive one mapped Capability, capture Evidence, and clean up. Then check the Evidence still exists at its named location, and that the timing log holds each command's seconds within its budget. Run the generated cleanup after every failed attempt too, so no process keeps running and no port stays taken.
 
 ### Ship only a Skill you ran
 A generated Skill that never ran is a draft.
@@ -86,7 +86,7 @@ Edit only the verification Skill's own folder: its SKILL.md, `features/`, and it
 7. Report one outcome with /prove: `clean` when every Capability had source and live coverage, every command ran within its budget, and nothing changed, `changed` with the proven corrections, or `blocked` with exactly what blocked it.
 
 ### Hold three invariants through the whole live pass
-Run Doctor before the first drive, on each fresh session, and after any failed drive. Reset or relaunch a wedged UI that Doctor reports healthy. Evidence survives every cleanup, checked at its location. Nothing a drive started outlives that drive, and on a shared instance you clean the residue, never the instance.
+Run Doctor before the first drive, on each fresh session, and after any failed drive. Reset or relaunch a UI that stops answering while Doctor reports it healthy. Evidence survives every cleanup, checked at its location. Stop everything a drive started when the drive ends. On a shared instance, delete only the data the drive created, never the instance.
 
 IF Doctor fails because the Skill drifted from the code:
 ### Fix the drift and retry once

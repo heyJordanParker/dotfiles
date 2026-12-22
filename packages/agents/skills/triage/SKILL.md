@@ -23,7 +23,7 @@ IF you are Jarvis or the project manager, and a thread starts in #channel:ideas:
 Move a thread whose owning project is clear with `cmod board move <id> <its project's channel>`, and @mention that project's orchestrator in it. The orchestrator files it at triage, as this step says.
 
 ### Name the Module, the Capability, and the User before anything else
-Read the `Capabilities.md` of the Module the work lands in. The Capability is the line the work adds or changes, and the User is that line's subject.
+Read the `Capabilities.md` of the Module the work changes. The Capability is the line the work adds or changes, and the User is that line's subject.
 Example: Dent's tools Module has "An agent can have a commit refused when a file the commit holds breaks a Dent rule." Its User is "an agent".
 
 ### State the Problem as the business has it, before the code

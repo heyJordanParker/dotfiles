@@ -1,6 +1,6 @@
 ---
 name: understand
-description: Deep research of the systems behind a change. Name the systems, show the architecture, read the git history for intent, trace the code, attack the understanding, and report in a layered file another Agent can act on coherently. Use when a change lands in a system you have not mapped, or the Architect asks how a system works or came to be.
+description: Deep research of the systems behind a change. Name the systems, show the architecture, read the git history for intent, trace the code, test the understanding, and report in a layered file another Agent can act on coherently. Use when a change touches a system you have not researched, or the Architect asks how a system works or came to be.
 ---
 
 # Understand
@@ -65,7 +65,7 @@ Only now read the implementation behind the task: whole files, the full call cha
 ### Fill no blank with a plausible guess
 Close missing understanding with another read, or list it as an open question. Never infer it.
 
-## 5. Attack
+## 5. Test the understanding
 
 ### 5.1 Verify the invariants
 State the invariants the system protects, meaning the conditions that must stay true, and verify each against the code. Make three predictions about behavior the task will touch and confirm each in the source. A prediction that fails means the understanding is wrong: go back to the step that produced it.
@@ -93,7 +93,7 @@ Template:
   The annotated file trees and the calls between systems. What owns what.
 
   ## How it came to be
-  The decision timeline: date, commit, decision, forcing Problem. The rejected designs. Each system's maturity: age, reshapings survived, and what that licenses the implementing agent to touch.
+  The decision timeline: date, commit, decision, forcing Problem. The rejected designs. Each system's maturity: age, how many reshapings it held through, and what the implementing agent may change because of it.
 
   ## The mechanics behind this task
   The specific call chain, state machine, or data flow the task will change. Exact names and paths. End with the code paths and triggers the smallest implied change activates, verified in the selection and trigger code.

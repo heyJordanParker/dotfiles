@@ -21,7 +21,7 @@ BINDING = {
     "harness": "claude",
 }
 
-# The reply's records can land on disk AFTER Stop fires, as observed twice live on
+# The reply's records can be written to disk AFTER Stop fires, as observed twice live on
 # 2026-08-21, the text record 98ms behind the hook. One read cannot separate
 # "ended on a tool call" from "text still in flight", so a would-block re-reads
 # until the flush wins or the retries run out. A truly silent turn never grows

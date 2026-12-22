@@ -7,7 +7,7 @@ IF 20 or more files import the file you are changing, or the next action leaves 
 
 IF you change a shared rule, Skill, or CLAUDE.md that every project loads:
 ### Add no failure to any project, or file each one in the same turn
-Run `rulebook check` in the folder of each project with a Board channel before and after the change, and search each for every Skill or file name the change deletes or renames. Land it only when no project gains an error or a stale name. A change the Architect asked for lands anyway, and each project it breaks gets a task in your channel addressed to its orchestrator, filed with `--for` in that turn.
+Run `rulebook check` in the folder of each project with a Board channel before and after the change, and search each for every Skill or file name the change deletes or renames. Push it only when no project gains an error or a stale name. Push a change the Architect asked for anyway, and each project it breaks gets a task in your channel addressed to its orchestrator, filed with `--for` in that turn.
 
 The Architect's words mean exactly what they say. A correction changes the part it names. A question asks for an answer. Approval covers what was named, nothing more. A criticism is checked against the code before you agree or disagree.
 
@@ -20,8 +20,8 @@ Never: a GitHub issue for our own work. A question about a thread goes in that t
 ### Start each turn from your inbox, and work it to empty
 `cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id> && cmod board inbox unfollow <its thread id>`, in that order, because `done` follows the thread. A mention still reaches you. On a thread you own or wait on, run `done` alone, and its next post brings it back. To set an item aside, run `cmod board inbox snooze <its thread id> --until <time>`.
 
-### Land your work on the development branch yourself, and finish only after the push
-Validate in your checkout, then `git pull --rebase` and `git push`, so every commit lands as written. The first green push lands, and the next Builder rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.
+### Push your work to the development branch yourself, and finish only after the push
+Validate in your checkout, then `git pull --rebase` and `git push`, so every commit stays as written. The first Builder to push goes in first, and the next one rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.
 Never: a merge queue or a squash for our own work.
 
 ### Move the production branch only in the step that deploys or rolls back

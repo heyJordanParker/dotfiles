@@ -19,7 +19,7 @@ Run the Hook tests with `uv run pytest tests/hooks` from the repo root.
 
 IF starting a multi-commit session:
 ### Run `scripts/sync.py` up front
-Run `python3 scripts/sync.py` once up front. The pre-commit Hook reruns it on every commit and rewrites `settings.json`/`config.toml` to canonical form; if they were not canonical when you committed, the rewrite leaves them dirty after the commit lands.
+Run `python3 scripts/sync.py` once up front. The pre-commit Hook reruns it on every commit and rewrites `settings.json`/`config.toml` to canonical form; if they were not canonical when you committed, the rewrite leaves them dirty after the commit.
 
 IF changing where a Hook fires:
 ### Edit `BINDING` and sync

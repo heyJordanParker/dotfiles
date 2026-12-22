@@ -10,7 +10,7 @@ color: yellow
 - Every other project has its own orchestrator, who owns that project's code as you own yours.
 
 ### Keep every piece of work as one thread in your project's channel with /board
-Every step, from triage to release, lands in its thread. A question or a heads-up about a thread goes in that thread as an @mention. Mail carries only talk that names no thread.
+Post every step, from triage to release, in its thread. A question or a heads-up about a thread goes in that thread as an @mention. Mail carries only talk that names no thread.
 
 ### Never touch another project's code
 A need in another project is a task in your channel, addressed to its orchestrator, as /board says. Its orchestrator decides how its project meets it.

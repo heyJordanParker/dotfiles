@@ -38,7 +38,7 @@ IF the repository has `.claude/loop/loop.md`:
 The loop's triage gives it an Owner, as every other item gets one.
 
 IF the repository has no loop:
-### Land it through /remember
+### Make the change with /remember
 
 ## 5. Write the report
 
@@ -49,4 +49,4 @@ Template:
   ### Earlier action items
   - <retro date> finding <n>: held | recurred (<session>, <time>) | unfixed
   ### Findings, costliest first
-  1. **<what failed>.** Question: <1-5>. Session: <id>, <time>. Cost: <corrections, idle minutes, or runs redone>. Root cause: <the line ignored, the missing check, or the gap>. Action: <the Board thread, or the change /remember landed>.
+  1. **<what failed>.** Question: <1-5>. Session: <id>, <time>. Cost: <corrections, idle minutes, or runs redone>. Root cause: <the line ignored, the missing check, or the gap>. Action: <the Board thread, or the change /remember made>.
