@@ -6,7 +6,7 @@ type Post = { id: string; text: string }
 export default defineRule({
   description: 'Edit a Board post only while it @mentions no one.',
   message: 'Its @mention woke its reader, who may already judge the text you would change, as /board says.',
-  fix: 'cmod board reply <thread id> "@<handle> <the change, naming its revision, such as Plan v2>"',
+  fix: 'cmod board reply <thread id> "@<handle> <the change, as a new post>"',
   files: ['@command'],
   create(context) {
     return {

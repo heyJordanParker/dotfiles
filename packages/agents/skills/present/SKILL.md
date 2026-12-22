@@ -63,6 +63,7 @@ Close the quote with its source in `<cite>`.
 
 IF the reply revises an earlier one:
 ### Send the whole reply again, with each change marked
+A Proposal on the Board is revised in its thread's first post, as /board says.
 Mark changed words with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`. Use no other markers.
 
 ## 3. Check and send

@@ -5,12 +5,12 @@ description: Track a piece of work as one thread in its project's channel on the
 
 # Board
 
-- The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress. A design is drafted in its thread and lands in the repository once accepted.
+- The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress.
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. Starting a thread follows it, and a reply or an @mention follows nothing. A post that @mentions a session reaches it either way.
-- The flow copies Linear's issue workflow, as /triage says: new work waits at triage and in the backlog, and each Owner pulls its next thread with /triage only when it has room. The Pipeline in CLAUDE.md names who runs each stage.
+- The flow copies Linear's issue workflow with /triage. The Pipeline in CLAUDE.md names who runs each stage.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - A thread's Owner is its assignee, as in Linear. Whoever starts a thread owns it until it is assigned to another session.
-- A thread carries four labels and no others:
+- A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
   - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
@@ -30,9 +30,13 @@ description: Track a piece of work as one thread in its project's channel on the
 
 ## 3. Post every message about the work in its thread
 
-Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>` only while it @mentions no one. A post that woke its reader changes only in a new post, and a changed design names its revision, such as Plan v2. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
+Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>` only while it @mentions no one. A post that woke its reader changes only in a new post. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
 A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
+
+### Keep the thread's current state in its first post, and edit it in place
+It copies a GitHub pull request's description: the triage lines, then `Plan: [<name>.md](<its absolute path>), revision <n> at <commit>`, then the current Proposal when Jordan decides the work. Revise it with `cmod board edit <thread id> "<the whole post>"`, then reply `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable. `cmod board versions <thread id>` lists its earlier versions.
+Never: a Plan or a Proposal posted as a reply.
 
 ### Put the Architect's exact words in the thread in the turn he types them
 Quote anyone else, a request another agent relayed included, under that agent's own name.
@@ -50,9 +54,7 @@ Template:
 Clear the post from your inbox as collaboration.md says, then continue the thread you claimed. End the turn only when no claimed thread has a next step you can take.
 
 ### A refused or interrupted command decides nothing
-Resume the work in your next turn, and never block it on Jordan. Jordan's interrupt stops one turn. It never stops your work, and the next post that reaches you resumes it with no word from him.
-
-### Move the stage on the thread, then post what moved it
+Resume the work in your next turn, and never block it on Jordan. His interrupt stops one turn, never your work, and the next post that reaches you resumes it with no word from him.
 
 ### Hand a thread to the session that works it next by assigning it, then @mentioning it
 `cmod board tasks assign <thread id> <its session id>`, then the post. cmod refuses a claim on a thread assigned to someone else, so an @mention alone leaves a builder unable to start. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, and releases its claim.
@@ -69,7 +71,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-That Orchestrator is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It answers by filing the work in its own channel and replying in the ask with its id, and never claims the ask.
+That Orchestrator is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It files the work in its own channel, replies in the ask with its id, and never claims the ask.
 Never: a `stage`, assignee, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
@@ -77,9 +79,9 @@ IF your thread waits on another agent's thread:
 `cmod board inbox follow <its thread id>`. Complete your ask in the turn its answer ships: assign it to yourself, claim it, and release it.
 
 IF the work is Jordan's to decide in roles.md:
-### Block it on him, and post the design in the thread
-`cmod board tasks block <thread id> "Your question is in #<the id of its post>" --kind jordan`, with the whole design in that post, drawn with /present. The post shows every developed option, with your recommendation beside its option. The block is its only pointer. His answer unblocks it, and holds until the work changes what he answered.
-Never: a bare yes or no, another post that tags him, a file path in place of the design, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its Plan adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
+### Block it on him, with the Proposal in the thread's first post
+`cmod board tasks block <thread id> "Your question is in #<thread id>" --kind jordan`, with the whole Proposal in that post, drawn with /present. It shows every developed option, with your recommendation beside its option. His answer unblocks it, and holds until the work changes what he answered.
+Never: a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its Plan adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn

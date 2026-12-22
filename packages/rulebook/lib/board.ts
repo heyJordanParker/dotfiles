@@ -6,6 +6,7 @@ const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 export const SHARED_CHANNELS: ReadonlySet<string> = new Set(['how-we-work', 'loops'])
 
 export type Thread = {
+  readonly text?: string
   readonly channel?: string
   readonly labels?: Readonly<Record<string, string>>
   readonly by?: { readonly actor?: string }
@@ -63,8 +64,4 @@ function json(argv: string[], env: Record<string, string | undefined> = process.
   } catch {
     return undefined
   }
-}
-
-export function isPlan(text: string): boolean {
-  return /^[\s#*-]*(Modules|Capability changes|UX changes|Architecture)\b/m.test(text)
 }

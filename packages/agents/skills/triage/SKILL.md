@@ -15,7 +15,7 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 
 IF new work reaches you while you work, from the Architect in chat, another agent, or a check you ran:
 ### File it at triage in its Owner's channel, and answer with the thread id
-Filing a thread whose source is Jordan mentions its Owner, who triages it in that turn.
+`--for <its Owner's session id>` reaches the Owner, who triages a thread whose source is Jordan in that turn. The body @mentions no one, so its Owner can edit it.
 Never: switch to the new work mid-thread, keep a request only in your Context, or set `due` on it.
 
 IF you are Jarvis or the project manager, and a thread starts in #channel:ideas:

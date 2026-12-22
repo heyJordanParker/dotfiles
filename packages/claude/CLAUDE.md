@@ -40,7 +40,7 @@ Every piece of work runs these nine steps in order, as one thread in its project
 2. **Shaping**, at `stage=design`. The Orchestrator runs /shaping. It hands on the shape that passed the fit check.
 3. **Design**, at `stage=design`. The Orchestrator runs /write-plan. It hands on the Plan in `docs/plans/`, and a prototype built with /prototype for a meaningful UX change.
 4. **Design review**, at `stage=review`. Jarvis reviews every Plan. It hands on the `verdict` label.
-5. **Proposal**, at `stage=review`. Only when the accepted Plan changes a Capability, a meaningful UX, or the money. The Orchestrator presents it to the Architect with /present and blocks the thread on him. It hands on his correction or approval.
+5. **Proposal**, at `stage=review`. Only when the accepted Plan changes a Capability, a meaningful UX, or the money. The Orchestrator presents it to the Architect with /present in the thread's first post, and blocks the thread on him. It hands on his correction or approval.
 6. **Build**, at `stage=build`. A Builder builds from the accepted Plan only. It hands on its Proof, written with /prove.
 7. **Proof check**, at `stage=build`. The Architect role checks the Proof against the Plan with /orchestrate. It hands on the accepted Proof, and the Builder lands the code on the development branch, or the thread goes back to build.
 8. **Verify**, at `stage=verify`. The Orchestrator, never the Builder, runs the project's verify Skill against Done when. It hands on Verification Evidence, or the thread back to build.

@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardReader, isPlan } from '../../lib/board.ts'
+import { boardReader } from '../../lib/board.ts'
 
 type Post = { readonly text?: string; readonly createdAt?: string; readonly by?: { readonly actor?: string }; readonly author?: { readonly kind?: string } }
 type Change = { readonly label?: string; readonly value?: string; readonly at?: string; readonly by?: { readonly actor?: string } }
@@ -11,8 +11,8 @@ type Read = {
 
 export default defineRule({
   description: 'Move a thread to build only from a Plan Jarvis accepted, or after Jordan answered its latest Plan.',
-  message: 'A build runs from an accepted Plan, as the Pipeline says. This thread has no accepted verdict after its latest Plan, and no answer from Jordan after it.',
-  fix: 'Post the Plan with its Modules, Capability changes, UX changes, and Architecture sections, label stage=review, and move to build once Jarvis labels verdict=accepted.',
+  message: 'A build runs from an accepted Plan, as the Pipeline says. This thread has no accepted verdict since it last moved to review, and no answer from Jordan since.',
+  fix: "Link the Plan in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted.",
   files: ['@command'],
   create(context) {
     const { ast } = context.sourceCode
@@ -46,14 +46,14 @@ export default defineRule({
 
 function buildable(read: Read, mover: string | undefined): boolean {
   const posts = [read.message as Post, ...(read.replies ?? [])]
-  const verdict = (read.labelChanges ?? []).filter((change) => change.label === 'verdict').at(-1)
+  const changes = read.labelChanges ?? []
+  const verdict = changes.filter((change) => change.label === 'verdict').at(-1)
+  const handover = changes.filter((change) => change.label === 'stage' && change.value === 'review').at(-1)
+  const handedAt = handover?.at ?? ''
   const reviewer = verdict?.by?.actor
-  const planAt = posts.filter((post) => post.by?.actor !== reviewer && isPlan(post.text ?? '')).at(-1)?.createdAt ?? ''
-  const planWriter = posts.filter((post) => /^\W*Modules\b/m.test(post.text ?? '')).at(-1)?.by?.actor
-  const working = [mover, read.message?.task?.for, planWriter]
-  const reviewed =
-    verdict?.value === 'accepted' && (verdict.at ?? '') > planAt && !working.includes(reviewer)
-  const answered = posts.some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > planAt)
+  const working = [mover, read.message?.task?.for, handover?.by?.actor]
+  const reviewed = verdict?.value === 'accepted' && (verdict.at ?? '') > handedAt && !working.includes(reviewer)
+  const answered = posts.some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > handedAt)
   return reviewed || answered
 }
 
