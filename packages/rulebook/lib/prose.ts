@@ -21,10 +21,12 @@ function linesOf(block: SgNode): readonly number[] {
   return Array.from({ length: last - start.line }, (_, index) => start.line + 1 + index)
 }
 
+export function withoutCode(text: string): string {
+  return text.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '')
+}
+
 export function unquoted(text: string): string {
-  return text
-    .replace(/```[\s\S]*?```/g, '')
-    .replace(/`[^`\n]*`/g, '')
+  return withoutCode(text)
     .split('\n')
     .filter((line) => !line.trimStart().startsWith('>'))
     .join('\n')

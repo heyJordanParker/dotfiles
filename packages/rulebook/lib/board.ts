@@ -1,5 +1,6 @@
 import { basename, dirname, join, resolve } from 'node:path'
 import { existsSync, readFileSync, statSync } from 'node:fs'
+import { withoutCode } from './prose.ts'
 
 const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 
@@ -37,7 +38,7 @@ export function isBoardWrite(command: { readonly program: string; readonly args:
 }
 
 export function hasMention(text: string): boolean {
-  return /@\[person|@[0-9a-f]{8}\b/.test(text)
+  return /@\[person|@[0-9a-f]{8}\b/.test(withoutCode(text))
 }
 
 export function boardJson(args: readonly string[]): any {

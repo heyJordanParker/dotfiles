@@ -16,3 +16,4 @@
 - An architect can keep working in their own browser while agents drive a headless one.
 - An agent can have a reply or a Board post refused when it shows a raw commit, session, or agent id.
 - An agent can tag a person in a reply, and have a tag refused where it would lose a question.
+- An agent can edit a post that shows a tag as code, and have the edit refused when the tag reached someone.
