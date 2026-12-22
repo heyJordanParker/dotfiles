@@ -46,7 +46,10 @@ The last line goes because the owner completes the one thread, and that wakes th
 ### Depends on
 cmod's Board, for `cmod board move`.
 
-## Today's copies
+## Overlaps
+Who completes a request: its owner, in place of the asker.
+
+### Today's copies
 Once, after the push, the asker of each ask below cancels it as `duplicate of <the owner's thread>`, and blocks the thread that waited on it on the owner's thread. These are all I found in the 361 open tasks. Where the owner's thread is completed, the asker first checks that it covers the whole ask, and completes the ask instead.
 
 | Open ask | Asker | The owner's thread |
@@ -61,9 +64,6 @@ Once, after the push, the asker of each ask below cancels it as `duplicate of <t
 | #th_qag24fuvipx3 | project manager | #th_ucoht26hgxvl, completed |
 | #th_k4esilos633d | dotfiles | #th_xd6gmeqga5ea, completed |
 | #th_47ehpjajvlo4 | anyhost | #th_nkkp3lblevff, completed |
-
-## Overlaps
-Who completes a request: its owner, in place of the asker.
 
 ## UX changes
 On the Board, in every app:
@@ -104,3 +104,4 @@ The five lines of the first post of #th_zpvlha3ovosy:
 ## Revisions
 1. The project manager's wording, with the duplicate's block added and the asker's completion removed.
 2. The copies are counted: 29 of the 313, not most of them. Today's open copies are closed once. The Board's view is named as a UX change for Jordan, the first post's five lines are answered, and the day after is measured.
+3. Today's copies moved under Overlaps.
