@@ -26,12 +26,12 @@ description: Track a piece of work as one thread in its project's channel on the
 
 ## 3. Post every message about the work in its thread
 
-Each step goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>` only while it @mentions no one. A post that woke its reader changes only in a new post. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
+An answer to a post goes under it: `cmod board reply <its post id> "<text>"`. A main reply, `cmod board reply <thread id> "<text>"`, is only what Jordan or the whole thread should read: a step's result, a handoff, or a block. Pass the text as the argument. Fix a wrong fact in your own post with `cmod board edit <id>` only while it @mentions no one, and otherwise in a new post. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
 A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
 ### Keep the thread's current state in its first post, and edit it in place
-It copies a GitHub pull request's description: the triage lines, then `Plan: [<name>.md](<its absolute path>), revision <n> at <commit>`, then the current Proposal when Jordan decides the work. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable. `cmod board versions <thread id>` lists its earlier versions.
+It copies a GitHub pull request's description: the triage lines, then `Plan: [<name>.md](<its absolute path>), revision <n> at <commit>`, then the current Proposal when Jordan decides the work. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable. `cmod board versions <thread id>` lists its earlier versions.
 Never: a Plan or a Proposal posted as a reply.
 
 ### Put the Architect's exact words in the thread in the turn he types them
@@ -47,7 +47,7 @@ Template:
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `todo`.
 
 ### After you answer a post, go back to your claimed work in the same turn
-Continue the thread you claimed. End the turn only when no claimed thread has a next step you can take.
+End the turn only when no claimed thread has a next step you can take.
 
 ### A refused or interrupted command decides nothing
 Resume the work in your next turn, and never block it on Jordan. His interrupt stops one turn, never your work.
