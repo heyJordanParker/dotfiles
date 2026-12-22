@@ -22,7 +22,7 @@ none. These Prompts set how agents work.
 - "Plan" goes as a name. The one document is the design.
 
 ## Precedent
-A GitHub pull request on a trunk-based repository: the author runs the checks and merges, and a second person looks before the release. The design file copies Kubernetes, which keeps each enhancement proposal in one folder of its repository and versions it with git.
+A GitHub pull request: the author runs the checks, a second person checks that evidence, and the author merges. The design file copies Kubernetes, which keeps each enhancement proposal in one folder of its repository and versions it with git.
 
 ## Architecture
 The Pipeline, as CLAUDE.md will read:
@@ -34,8 +34,9 @@ The Pipeline, as CLAUDE.md will read:
 5. Proposal       Jordan         only for a Capability, a meaningful UX, or the money, and never
                                  for a fix of a failure someone hit that changes neither UX nor money
 6. Build          builder        builds it, verifies it the way the User uses it with /prove, runs
-                                 the full suite, lands it, and hands on its Proof
-7. Verify         orchestrator   validates the Proof against Done when, and spot checks the work
+                                 the full suite, and hands on its Proof
+7. Verify         orchestrator   validates the Proof against Done when, and spot checks the work,
+                                 then the builder lands it
 8. Release        orchestrator   production moved, thread closed
 ```
 The files:
@@ -47,9 +48,9 @@ docs/designs/<name>/
 
 - Validating the Proof: each Done when line has Evidence made after the builder's last edit, and the Evidence shows what the line claims.
 - Spot checks: the orchestrator runs what it doubts, and what would hurt Users most if the Proof is wrong. It never reruns the builder's whole verification, and no count is set. A line with no Evidence, or a failed spot check, sends the thread back to build with what failed.
-- The check happens after the code lands and before the release, because the builder owns its work and nothing holds it back. A wrong Proof is still caught before any User gets the code. /orchestrate's ACCEPTED post and its landing wait go.
+- The check happens before the code lands, as it does today. /orchestrate keeps its ACCEPTED post and its landing step.
 - /prove's "The Agent that presents the changeset runs it" becomes "The Agent that lands the code runs it", so the builder runs the full suite and its Proof holds that run.
-- /create-loop follows the same order: the worker verifies and lands, the orchestrator validates and spot checks, and only the orchestrator runs the ship command.
+- /create-loop keeps its order. The worker verifies its item with the verify Skill, the orchestrator validates that Proof and spot checks it in the worker's checkout, and the worker lands it.
 - One task has one design. There is no Slices section, as Jordan ruled in #th_pmaptl7glysl-ina.
 - Git versions design.md, and its Revisions section says what each version changed. Architecture.md's "Versions are new files, never overwrites" and every `-V<N>` name go.
 - /write-plan becomes /write-design, and plan-quality.md becomes design-quality.md. "Plan" becomes "design" in every Prompt, rule name, description, and message that means the design. Claude Code's plan mode keeps its name.
@@ -65,7 +66,7 @@ docs/designs/<name>/
 - `grep -rwi plan packages docs/architecture` finds only plan mode, history, and other meanings, listed in the thread.
 - No live Prompt or rule names docs/plans, `-V<N>`, or /write-plan.
 - `rulebook check` passes in every project with a Board channel.
-- Jordan approves the Pipeline in #th_cy6je744hvai.
+- Each line of the Pipeline that changes traces to Jordan's words, linked in the thread.
 
 ## Revisions
 1. The builder verifies, and the orchestrator tests again after. One design.md per piece of work.
@@ -73,3 +74,4 @@ docs/designs/<name>/
 3. The orchestrator validates the proof and spot checks it, and repeats nothing.
 4. The builder runs the full suite, /create-loop follows the same order, and the check moves after landing.
 5. The four revisions are one file. The Slices section is gone, and bug fixes skip the Proposal, both as Jordan already ruled.
+6. The check stays before landing. The move after landing was in no words of Jordan's, and it was the only part left to ask him.
