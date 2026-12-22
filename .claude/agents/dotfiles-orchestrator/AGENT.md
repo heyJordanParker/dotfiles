@@ -9,8 +9,4 @@ model: opus
 effort: medium
 recall: project
 history: linear
-metadata:
-  totalrecall:
-    memory: project
-    history: linear
 ---
