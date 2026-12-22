@@ -1,6 +1,6 @@
 ---
 name: show-me
-description: Draw one topic's Public API, code or Prompt change, flow, Capability, or UX as a diffed tree or terminal diagram, inside that topic's section of a reply. Use on every reply section that explains code, Architecture, a change, a name, or a finding.
+description: Draw one topic's Public API, code or Prompt change, flow, Capability, or UX as a diffed tree or a diagram, inside that topic's section of a reply or a Board post. Use on every reply section that explains code, Architecture, a change, a name, or a finding.
 ---
 
 # Show Me
@@ -11,9 +11,20 @@ description: Draw one topic's Public API, code or Prompt change, flow, Capabilit
 - Each drawing shows one topic, inside that topic's section, as communication.md groups a reply.
 
 IF the drawing goes into a Board post:
-### Draw it as an HTML page attached to the post
-The Architect reads the Board in the browser app, where box characters and code-block trees read terribly. Write the drawing as one self-contained HTML page in /tmp, send it with `cmod board reply <id> "<text>" --attach <path>`, and state its main idea in the post's text. A tree in the text becomes a nested list.
+### Draw it in the form the browser app draws
+The Architect reads the Board in the browser app, on his Mac and his phone, where box characters and code-block trees read terribly.
+- An Architecture, a flow, a sequence, states, or entities: a `mermaid` fence with a `title`, flowing top to bottom, every arrow labeled with its behavior.
+- A code, Prompt, or step change: a `diff` fence.
+- A tree: a nested list.
+- A screen, or anything Mermaid has no diagram for: one self-contained HTML page in /tmp, sent with `cmod board reply <id> "<text>" --attach <path>`, its main idea in the post's text.
 Never: box-drawing characters, an ASCII tree, or a file path in place of the drawing.
+Example:
+  Every access check asks a Group, so a Team and each later kind of group share one check.
+  ```mermaid title="One access check"
+  flowchart TB
+    access["AccessService"] -->|calls includes| group["Group"]
+    team["Team"] -->|implements| group
+  ```
 
 ## 1. Draw each idea under the sentence that states it
 
@@ -25,7 +36,7 @@ Put `+` or `-` as the first character of each added or removed row, in trees, st
 
 ### Keep drawings vertical
 The terminal breaks things placed side by side. Flow every drawing top to bottom, one item per row, with room after each row for a `<-` note.
-Never: Mermaid, which the terminal shows as source, two boxes on one row, or labels in a column beside their values.
+Never: Mermaid in a session reply, which the terminal shows as source, two boxes on one row, or labels in a column beside their values.
 
 ### Draw data that is a table as one table
 Numbers the Architect compares across rows, such as counts per repository, are one table in a code block with no language. Keep every row on one line, and draw everything else as a tree or prose.
