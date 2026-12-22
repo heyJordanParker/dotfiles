@@ -34,14 +34,19 @@ export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NPM_CONFIG_FUND=false
 export PATH="$HOME/.local/bin:$HOME/.claude/local:$HOME/bin:$BUN_INSTALL/bin:$GOPATH/bin:$HOME/.antigravity/antigravity/bin:$HOME/.lando/bin:$HOMEBREW_PREFIX/opt/ruby/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/local/bin:${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
 
-# Safe delete - moves to Trash instead of permanent deletion
+# Safe delete - moves to Trash, except what an agent or a script deletes in a temporary folder
 rm() {
-  local args=()
+  local arg failed=0 options=() temporary=() kept=()
   for arg in "$@"; do
-    [[ "$arg" =~ ^-[rRfidv]+$ ]] && continue
-    args+=("$arg")
+    if [[ $arg == -- ]]; then continue
+    elif [[ $arg =~ ^-[rRfidv]+$ ]]; then options+=("$arg")
+    elif [[ ! -o interactive && ${arg:A} == (/private|)/(tmp|var/folders)/* ]]; then temporary+=("$arg")
+    else kept+=("$arg")
+    fi
   done
-  trash "${args[@]}"
+  (( $#temporary )) && { command rm $options -- $temporary || failed=1 }
+  (( $#kept )) && { trash $kept || failed=1 }
+  return $failed
 }
 
 # Record each program an agent's command leaves running, for rulebook's require-stopped-programs-at-turn-end

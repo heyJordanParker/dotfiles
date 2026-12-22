@@ -84,23 +84,28 @@ Claude loves running `rm -rf`. Protect yourself by replacing `rm` with [trash](h
 brew install trash
 ```
 
-Then alias `rm` to `trash` in your shell profile:
+Then replace `rm` in your shell profile:
 
 ```bash
 cat >> ~/.zshenv << 'EOF'
-# Safe delete - moves to Trash instead of permanent deletion
+# Safe delete - moves to Trash, except what an agent or a script deletes in a temporary folder
 rm() {
-  local args=()
+  local arg failed=0 options=() temporary=() kept=()
   for arg in "$@"; do
-    [[ "$arg" =~ ^-[rRfidv]+$ ]] && continue
-    args+=("$arg")
+    if [[ $arg == -- ]]; then continue
+    elif [[ $arg =~ ^-[rRfidv]+$ ]]; then options+=("$arg")
+    elif [[ ! -o interactive && ${arg:A} == (/private|)/(tmp|var/folders)/* ]]; then temporary+=("$arg")
+    else kept+=("$arg")
+    fi
   done
-  trash "${args[@]}"
+  (( $#temporary )) && { command rm $options -- $temporary || failed=1 }
+  (( $#kept )) && { trash $kept || failed=1 }
+  return $failed
 }
 EOF
 ```
 
-This silently strips `rm` flags (`-rf`, `-i`, etc.) and sends files to Trash. Claude thinks it's deleting; you can undo from Trash.
+What Claude deletes from a project goes to the Trash, so you can undo it. What it deletes from a temporary folder is gone for good, so its test data never fills your disk. What you delete in your terminal always goes to the Trash.
 
 ---
 
