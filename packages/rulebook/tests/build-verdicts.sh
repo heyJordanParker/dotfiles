@@ -27,3 +27,32 @@ echo "a task split from a thread Jordan never answered: $(b $(split $(parent sil
 echo "a task split from a thread still at design: $(b $(split $(parent answered design) me))"
 me label $part stage=review >/dev/null; other label $part verdict=rejected >/dev/null
 echo "a split task whose own design was rejected: $(b $part)"
+
+# A release moves to build on the approvals of the threads its first post lists under "Ships:".
+accepted() { local id=$(new "$1"); me label $id stage=review >/dev/null; other label $id verdict=accepted >/dev/null; echo $id; }
+release() { new "Release x 1.0.0"$'\n\n'"$1"; }
+named() { (cd /tmp && rulebook check --command="cmod board --board splitcheck label $1 stage=build" 2>&1) | tr -s '[:space:]' ' '; }
+fixed=$(accepted 'A fix'); me label $fixed stage=build >/dev/null; me label $fixed stage=verify >/dev/null
+unbuilt=$(accepted 'A fix that skipped build'); me label $unbuilt stage=verify >/dev/null
+designing=$(new 'A fix at design'); me label $designing stage=design >/dev/null
+unjudged=$(new 'A fix with no verdict'); me label $unjudged stage=verify >/dev/null
+rejected=$(accepted 'A fix rejected after its build'); me label $rejected stage=build >/dev/null; other label $rejected verdict=rejected >/dev/null
+approved=$(parent answered)
+done_part=$(split $approved me); me label $done_part stage=build >/dev/null
+me tasks claim $done_part >/dev/null; me tasks complete $done_part 'done' >/dev/null
+echo "a release of one accepted thread: $(b $(release "Ships: #$fixed"))"
+echo "a release of an accepted thread and a completed part of an approved one: $(b $(release "Ships: #$fixed, #$done_part"))"
+echo "a release that lists its threads below the line: $(b $(release "Ships:"$'\n'"- #$fixed"$'\n'"- #$unbuilt"))"
+echo "a release of an accepted thread that never moved to build: $(b $(release "Ships: #$unbuilt"))"
+mixed=$(release "Ships:"$'\n'"- #$fixed"$'\n'"- #$designing")
+echo "a release of an accepted thread and one still at design: $(b $mixed)"
+said=$(named $mixed)
+[[ $said == *$designing* && $said != *$fixed* ]] && echo "its refusal names the one at design only: yes" || echo "its refusal names the one at design only: no"
+echo "a release of a thread that went to verify with no verdict: $(b $(release "Ships: #$unjudged"))"
+echo "a release of a thread rejected after its build: $(b $(release "Ships: #$rejected"))"
+none=$(release "Ships: the newest fixes")
+echo "a release that lists no thread: $(b $none)"
+echo "a release with no Ships line that names an accepted thread: $(b $(release "It ships #$fixed"))"
+[[ $(named $none) == *'Ships:'* ]] && echo "the refusal asks for the list: yes" || echo "the refusal asks for the list: no"
+own=$(release "Ships: #$fixed"); me label $own stage=review >/dev/null; other label $own verdict=rejected >/dev/null
+echo "a release that was itself rejected: $(b $own)"

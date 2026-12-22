@@ -15,9 +15,9 @@ type Read = {
 }
 
 export default defineRule({
-  description: 'Move a thread to build only from a design Jarvis accepted, or after Jordan answered its latest design or approved the thread it was split from.',
-  message: 'A build runs from an accepted design, as the Pipeline says. This thread has no accepted verdict since it last moved to review, no answer from Jordan since, and no parent thread he approved.',
-  fix: "Link the design in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted. For a task split from work Jordan approved, name that thread in the first post, and its assignee blocks it on this task.",
+  description: 'Move a thread to build only from a design Jarvis accepted, or after Jordan answered its latest design or approved the thread it was split from, and a release from the approvals of the threads it ships.',
+  message: 'A build runs from an accepted design, as the Pipeline says. This thread has no accepted verdict since it last moved to review, no answer from Jordan since, and no parent thread he approved.{{ unapproved }}',
+  fix: "Link the design in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted. For a task split from work Jordan approved, name that thread in the first post, and its assignee blocks it on this task. For a release, list every thread it ships under `Ships:` in the first post, and it moves once each of those is approved.",
   files: ['@command'],
   create(context) {
     const { ast } = context.sourceCode
@@ -35,7 +35,7 @@ export default defineRule({
         const sets = words.some((word) => word === 'stage=build' || word === '--label=stage=build')
         if (!sets) return
         if (words[1] === 'tasks' && words[2] === 'create') {
-          context.report({ node: command })
+          context.report({ node: command, data: { unapproved: '' } })
           return
         }
         const thread = words[2]
@@ -43,15 +43,24 @@ export default defineRule({
         const read = readOf(thread, named)
         if (read?.message === undefined) return
         const blocked = read.message.task?.state === 'blocked' && !unblocked.has(thread.replace(/^#/, ''))
-        if (blocked) context.report({ node: command })
-        else if (!buildable(read, boardReader(context.call?.session, named)) && !approvedInParent(read, named)) context.report({ node: command })
+        if (blocked) {
+          context.report({ node: command, data: { unapproved: '' } })
+          return
+        }
+        const mover = boardReader(context.call?.session, named)
+        if (buildable(read, mover) || approvedInParent(read, named)) return
+        const ships = shipped(read)
+        const unapproved = ships.filter((id) => !approvedToShip(readOf(id, named), mover, named))
+        if (ships.length > 0 && unapproved.length === 0 && !rejected(read)) return
+        const names = unapproved.map((id) => `#${id}`).join(', ')
+        context.report({ node: command, data: { unapproved: names && ` It ships threads that are not approved: ${names}.` } })
       },
     }
   },
 })
 
 function buildable(read: Read, mover: string | undefined): boolean {
-  const verdict = (read.labelChanges ?? []).filter((change) => change.label === 'verdict').at(-1)
+  const verdict = verdictOf(read)
   const handover = handoverOf(read)
   const handedAt = handover?.at ?? ''
   const reviewer = verdict?.by?.actor
@@ -70,6 +79,28 @@ function approvedInParent(read: Read, named: readonly string[]): boolean {
     const waits = task?.blockedBy?.some((block) => block.thread === read.message?.id && block.by === task.for) ?? false
     return parent !== undefined && waits && parent.message?.labels?.stage === 'build' && answered(parent)
   })
+}
+
+// The threads on the first post's "Ships:" line, or in the list under it.
+function shipped(read: Read): string[] {
+  const lists = [...(read.message?.text ?? '').matchAll(/^Ships:.*(?:\n+[ \t]*[-*] .*)*/gm)].map((match) => match[0]).join('\n')
+  return [...new Set([...lists.matchAll(/#(th_[a-z0-9]+)/g)].map((match) => match[1] as string))]
+}
+
+// A completed part of an approved thread no longer links to it, so its own move to build is what still shows the approval.
+function approvedToShip(read: Read | undefined, mover: string | undefined, named: readonly string[]): boolean {
+  if (read === undefined || rejected(read)) return false
+  const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
+  const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('design'), steps.lastIndexOf('review'))
+  return built || buildable(read, mover) || approvedInParent(read, named)
+}
+
+function rejected(read: Read): boolean {
+  return verdictOf(read)?.value === 'rejected'
+}
+
+function verdictOf(read: Read): Change | undefined {
+  return (read.labelChanges ?? []).filter((change) => change.label === 'verdict').at(-1)
 }
 
 function handoverOf(read: Read): Change | undefined {
