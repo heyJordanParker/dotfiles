@@ -14,3 +14,4 @@
 - A person or an agent can see from a claim who works a thread now.
 - An orchestrator can pull next the thread that moves the most urgent Goal, counting the work that waits on it.
 - A person can see in a design which system makes each decision, and that no two make the same one.
+- A person can read in a commit which thread it belongs to.

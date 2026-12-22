@@ -1,0 +1,52 @@
+#!/bin/zsh
+# A version goes out only from a release thread at build that lists every finished thread it ships, #th_7wrxokhn4x22.
+set -u
+export CMOD_BOARD=releasecheck$$
+ROOT=$(mktemp -d); REPO=$ROOT/cmod-web-ui
+me() { CLAUDE_CODE_SESSION_ID=11111111-1111-4111-8111-111111111111 cmod board "$@"; }
+other() { CLAUDE_CODE_SESSION_ID=22222222-2222-4222-8222-222222222222 cmod board "$@"; }
+new() { me tasks create cmod-web-ui "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
+finished() { local id=$(new "$1"); me label $id stage=review >/dev/null; other label $id verdict=accepted >/dev/null; me label $id stage=build >/dev/null; me tasks claim $id >/dev/null; me tasks complete $id 'done' >/dev/null; echo $id; }
+g() { git -C $REPO -c user.name=t -c user.email=t@t "$@"; }
+version() { mkdir -p $REPO/.claude-plugin; echo "{\"name\":\"x\",\"version\":\"$1\"}" > $REPO/.claude-plugin/plugin.json; g add -A; g commit -qm "chore: raise the version to $1"; }
+change() { echo $1 >> $REPO/$1.txt; g add -A; g commit -qm "fix: $1" ${2:+-m "$2"}; }
+said() { (cd $REPO && rulebook check --command="CMOD_BOARD=$CMOD_BOARD $1" 2>&1) | tr -s '[:space:]' ' '; }
+r() { [[ $(said "$1") == *require-release-threads* ]] && echo refused || echo passed; }
+
+git init -q -b main $REPO; git init -q --bare $ROOT/origin.git
+version 1.0.0; g tag v1.0.0; g remote add origin $ROOT/origin.git; g push -q origin main --tags; g remote set-head origin main
+one=$(finished 'A fix'); two=$(finished 'Another fix'); open=$(new 'A fix still being checked')
+change one "Part of #$one"; change two "Part of #$two"; version 1.0.1
+
+echo "cmod publish with no release thread: $(r 'cmod publish')"
+echo "a push to main that raises the version, with no release thread: $(r 'git push origin main')"
+echo "a push of HEAD to main that raises the version: $(r 'git push origin HEAD:main')"
+echo "a push to land/x: $(r 'git push origin HEAD:land/x')"
+echo "a dry run: $(r 'cmod publish --dry-run')"
+
+release=$(new "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"); me label $release stage=build >/dev/null
+said=$(said 'cmod publish')
+echo "a list that leaves one commit's thread out: $(r 'cmod publish')"
+[[ $said == *'"fix: two"'* && $said != *'"fix: one"'* && $said != *'raise the version'* ]] && echo "its refusal names that commit only: yes" || echo "its refusal names that commit only: no"
+me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two" >/dev/null
+echo "a list that holds both commits' finished threads: $(r 'cmod publish')"
+echo "the same, as a push to main: $(r 'git push origin main')"
+
+change loose
+echo "a commit that names no thread: $(r 'cmod publish')"
+me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n\n'"[loose](https://github.com/x/y/commit/$(g rev-parse HEAD))" >/dev/null
+echo "the same commit, linked in the first post: $(r 'cmod publish')"
+
+change unfinished "Part of #$open"
+echo "main with an unfinished commit: $(r 'cmod publish')"
+g switch -qc release-1.0.1 v1.0.0; g cherry-pick main~4 main~3 main~2 >/dev/null
+echo "the finished commits, cherry-picked onto the last version: $(r 'cmod publish')"
+echo "the same, as a push of its release branch: $(r 'git push origin release-1.0.1')"
+[[ -e $REPO/unfinished.txt ]] && echo "the version holds the unfinished commit: yes" || echo "the version holds the unfinished commit: no"
+me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n'"- #$open" >/dev/null
+[[ $(said 'cmod publish') == *"#$open, which was never approved"* ]] && echo "a list with an unfinished thread is refused by its name: yes" || echo "a list with an unfinished thread is refused by its name: no"
+g switch -q main; g tag v1.0.1 release-1.0.1
+echo "a push to main whose version is already tagged: $(r 'git push origin main')"
+mv $REPO $ROOT/dent; REPO=$ROOT/dent
+echo "a project that does not release from a branch yet: $(r 'cmod publish')"
+rm -rf $ROOT

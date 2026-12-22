@@ -49,6 +49,8 @@ Template:
   <what the User can do now>:
   - <WHAT changed and WHY>
 
+  Part of #<the thread's id>   <- on a commit that belongs to a Board thread
+
   <annotated file tree from /show-me>
   ```
 
