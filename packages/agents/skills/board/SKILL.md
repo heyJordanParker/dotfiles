@@ -16,9 +16,9 @@ description: Track a piece of work as one thread in its project's channel on the
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- Every wait is the task's blocked state, Linear's "blocked by": `cmod board tasks block <thread id> "<what it waits on>" --kind <who answers>`, and `cmod board tasks unblock <thread id>` once the answer arrives. Who answers is `jordan`, another project's channel, or the third party, such as `github`. A wait on your own project's work holds the thread at todo.
-- A question for Jordan exists only as a block with kind `jordan` in its thread, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
-- A wait on a CI run also starts `gh run watch <run> --interval 30 >/dev/null 2>&1; s=$(gh run view <run> --json status,conclusion -q '.status+" "+.conclusion'); cmod board reply <thread id> "Run <run>: $s. @<owner handle>"` in the background. `gh run watch` also returns when GitHub's API fails, so a status other than `completed` means the run goes on: start the watch again.
+- Every wait is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends on its own once that thread closes, that reply is answered, or that session posts in yours, and you hear that your thread is ready.
+- A question for Jordan exists only as a block with `--kind jordan`, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
+- A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Your thread is ready again then. Read whether the run passed.
 
 ## 1. Find the work's thread
 
@@ -44,22 +44,26 @@ Template:
   > <his words, unchanged>
   > <cite>Jordan, <MM-DD></cite>
 
-### Take a thread someone else started by assigning it to yourself and following it
-`cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID && cmod board inbox follow <thread id>`. Every later reply then reaches your inbox and wakes you.
+### Take a thread someone else started by assigning it to yourself
+`cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then reaches your inbox and wakes you.
 
 ### Claim a thread when you start its work
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `stage=todo`.
 
+### Show long work as one progress reply, and keep it current
+Before the first file change, reply with the work's parts as a task list. After each test, measurement, build, or launch, your next command starts with the edit that shows where the work stands: `cmod board edit <reply id> "<the parts, the best result so far, and what runs now>" && <the next step>`. An edit replaces what is no longer true, so the reply stays short.
+Never: a log of every try, or a part that stays open while its result changes unshown.
+
 ### After you answer a post, go back to your claimed work in the same turn
-Clear the post from your inbox as collaboration.md says, then continue the thread you claimed. End the turn only when no claimed thread has a next step you can take.
+Continue the thread you claimed. End the turn only when no claimed thread has a next step you can take.
 
 ### A refused or interrupted command decides nothing
 Resume the work in your next turn, and never block it on Jordan. His interrupt stops one turn, never your work, and the next post that reaches you resumes it with no word from him.
 
 ### Hand a thread to the session that works it next by assigning it, then @mentioning it
 `cmod board tasks assign <thread id> <its session id>`, then the post. cmod refuses a claim on a thread assigned to someone else, so an @mention alone leaves a builder unable to start. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, and releases its claim.
-A review or a question needs only an @mention, and the thread stays yours. A block reason reaches no one but Jordan.
-Never: wait for one answer with `cmod sessions wait`, `cmod board wait`, a schedule, a cron, a wakeup, or a loop. End the turn, and the post that @mentions you resumes you.
+A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`, which wakes that session.
+End the turn after it. The answer resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
 A design whose premise breaks goes back to triage with /triage.
@@ -71,16 +75,16 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-That Orchestrator is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> "waits on <the ask's id>" --kind <its channel>`. It files the work in its own channel, replies in the ask with its id, and never claims the ask.
+That Orchestrator is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> --by <the ask's id>`. It files the work in its own channel, replies in the ask with its id, and never claims the ask.
 Never: a `stage`, assignee, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
 
 IF your thread waits on another agent's thread:
-### Follow that thread, and unblock yours when it ships
-`cmod board inbox follow <its thread id>`. Complete your ask in the turn its answer ships: assign it to yourself, claim it, and release it.
+### Block yours on that thread
+`cmod board tasks block <thread id> --by <its thread id>`. Complete your ask in the turn its answer ships: assign it to yourself, claim it, and release it.
 
 IF the work is Jordan's to decide in roles.md:
 ### Block it on him, with the Proposal in the thread's first post
-`cmod board tasks block <thread id> "Your question is in #<thread id>" --kind jordan`, with the whole Proposal in that post, drawn with /present. It shows every developed option, with your recommendation beside its option. His answer unblocks it, and holds until the work changes what he answered.
+`cmod board tasks block <thread id> "Your question is in #<thread id>" --kind jordan`, with the whole Proposal in that post, drawn with /present. It shows every developed option, with your recommendation beside its option. Unblock it once he answers. His answer holds until the work changes what he answered.
 Never: a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its Plan adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
 
 IF the work will ship after its `due`:
