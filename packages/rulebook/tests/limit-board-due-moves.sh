@@ -11,3 +11,6 @@ done
 echo "move 3 to ${V[4]}: rule exit $(r "cmod board --board replay label $t due=${V[4]}")"
 echo "same due again: rule exit $(r "cmod board --board replay label $t due=${V[3]}")"
 echo "ls: rule exit $(r ls)"
+cmod board --board replay label $t --unset due >/dev/null
+echo "a new due after a block cleared it: rule exit $(r "cmod board --board replay label $t due=${V[4]}")"
+echo "th_qksvod43sxot, cleared twice on blocks: rule exit $(r "cmod board label th_qksvod43sxot due=2026-12-22T18:00Z")"
