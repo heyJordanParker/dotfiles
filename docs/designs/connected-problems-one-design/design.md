@@ -65,5 +65,5 @@ Fresh Opus 5.6 sessions shape work on a scratch board, three on today's instruct
 - anyhost's and cmod's orchestrators each have the line in their files that contradicts it, in a thread.
 
 ## Revisions
-1. One design for each request, in `one-task-one-design`. Rejected by Jordan.
+1. One design for each request, however big. Rejected by Jordan.
 2. Whether the Problems connect decides it, and /precedent says what one system is.
