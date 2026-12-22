@@ -22,7 +22,7 @@ Completed Staff Work, which /present already copies: the paper opens with the re
 /board, the first post:
 ```diff
 - the triage lines, then `Design: ...`, then the current Proposal when Jordan decides the work
-+ the triage lines, then `Design: ...`. When Jordan decides the work, the current Proposal comes first, and those lines sit below it in a closed `<details><summary>Record</summary>`
++ the triage lines, then `Design: ...`. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`
 ```
 /present, the top of the Proposal template:
 ```diff
@@ -53,7 +53,8 @@ Jordan sees the Proposal first when opening a thread, and opens Record only for 
 
 ## Done when
 - /board's first-post rule gives this order, and /present's template opens with the title and names the decision.
-- A first post blocked `--by jordan` shows its Proposal title before any triage line.
+- Under the title of a first post blocked `--by jordan`, the Proposal comes before any triage line.
 
 ## Revisions
 1. The order the project manager decided, and the two lines /present lacked for it.
+2. The thread's title stays the first line, because the inbox and every chip show it.
