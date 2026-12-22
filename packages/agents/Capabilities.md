@@ -12,3 +12,4 @@
 - A person can read a Board post with no raw id in it, and open what it names with a click.
 - An agent can reach a person in Activity with an answer, by tagging them in it.
 - A person or an agent can see from a claim who works a thread now.
+- An orchestrator can pull next the thread that moves the most urgent Goal, counting the work that waits on it.

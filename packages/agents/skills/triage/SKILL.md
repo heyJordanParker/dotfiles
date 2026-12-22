@@ -8,7 +8,11 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
 - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
 - A builder is the Owner when it works alone, or each worker lane of a loop. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
-- The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
+- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, are ordered this way, and the project manager owns the order:
+  1. In `todo`, work the Architect marked "now" and a production outage on a Critical Path.
+  2. By Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
+  3. The thread that holds up the most others.
+  4. The oldest.
 - A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
 
 ## 1. File new work at triage, and keep working
@@ -69,7 +73,7 @@ IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner
 Assign it to yourself and follow it, as /board says.
 
 ### Take the next thread when a builder is free
-With a `todo` thread of yours, take it. With none, move your first backlog thread in that order to `todo`, and take it. Next: run /shaping on it.
+With `todo` threads of yours that can start now, take the first in that order. With none, move your first such backlog thread to `todo`, and take it. Next: run /shaping on it.
 
 ## 3. Retriage a design whose premise broke
 
