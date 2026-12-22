@@ -81,7 +81,7 @@ Example: "A developer will bind `Migrations` in one line, and it will use the da
 Never: "gets what it needs", or "works as written".
 
 ### Show a UI as a screenshot of the real app, changed with /design
-Run a throwaway copy of the app, as /prototype does, so the picture has the app's own components and real data.
+Take it from the running app, so the picture has the app's own components and real data.
 Never: a page drawn by hand to look like the app.
 
 ### Leave a case nobody has hit in the design

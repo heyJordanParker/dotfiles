@@ -1,6 +1,6 @@
 ---
 name: check-proof
-description: Check that a builder's Proof is sufficient against its accepted design, by reading its Evidence. Use at the Pipeline's step 7, when a builder posts DONE in a thread.
+description: Check that a builder's Proof is sufficient against its accepted design, by reading its Evidence. Use at the Pipeline's step 7, when a builder posts DONE for a build. A prototype is checked with /prototype.
 ---
 
 # Check the Proof

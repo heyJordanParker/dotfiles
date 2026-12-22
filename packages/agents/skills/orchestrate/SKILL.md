@@ -20,8 +20,8 @@ Template:
   First principles: <why it holds for this product: its Users, its costs, and the Capability it keeps>
 Never: a brief that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second path added so the Architect's words and the working system can both be true.
 
-### Judge a DONE post with /check-proof, then /spot-check
-The Subagent verified its own work and pushed it. A failed item goes back to the same Subagent, named.
+### Judge a build's DONE post with /check-proof, then /spot-check, and a prototype's with /prototype
+A build's Subagent verified its own work and pushed it. A failed item goes back to the same Subagent, named.
 
 IF a finding contradicts what the Architect reported:
 ### Re-dispatch deeper until a Subagent reproduces the Architect's outcome

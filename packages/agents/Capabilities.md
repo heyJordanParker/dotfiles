@@ -7,3 +7,4 @@
 - A person can read in a Proposal's first lines what it is, what they get, and what is theirs to decide.
 - An agent can run one Skill per step of the work, and read in it which Skill comes next.
 - An agent can pick up a thread somebody left, and learn whether it is still needed.
+- A person or an agent can settle an open question by trying it, before the real work is built.
