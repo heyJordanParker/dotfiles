@@ -16,6 +16,3 @@ echo "a command in a code span, and a quote with its cite: $(c "Run \`cmod board
 > it shipped on 2026-12-20
 > <cite>Jordan, 12-20</cite>")"
 echo "a reply in the form: $(r 'The tick posted at #time:2026-12-20T02:03Z.')"
-q() { rulebook check --command="cmod board tasks block th_abcdefgh1234 $(printf %q "$1") --kind jordan" 2>&1 | grep -q -E 'require-board-reference-forms|require-questions-in-architect-blocks' && echo refused || echo passed; }
-echo "a Jordan block naming its post bare: $(q 'Your question is in th_abcdefgh1234-x1')"
-echo "a Jordan block naming its post in the form: $(q 'Your question is in #th_abcdefgh1234-x1')"

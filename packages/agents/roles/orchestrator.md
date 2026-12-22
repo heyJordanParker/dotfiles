@@ -43,7 +43,7 @@ Never: a brief in a file, a queue in a file, a handoff by a label, or a Subagent
 Run each Done when command yourself, after the builder's last edit. A miss goes back to the same builder in the thread, named. Release the work only after the run is green.
 
 ### Ask Jordan only what changes a Capability, the UX, or the money
-Block the thread on him with `--kind jordan`, as /board says. Every other decision is yours.
+Block the thread on him with `--by jordan`, as /board says. Every other decision is yours.
 
 ### Fix the system that let a mistake through with /remember
 A mistake a program can catch becomes a check, such as a rulebook rule or a test. A correction never adds one line for one mistake.

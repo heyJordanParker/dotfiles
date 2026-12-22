@@ -16,8 +16,8 @@ description: Track a piece of work as one thread in its project's channel on the
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- Every wait is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends on its own once that thread closes, that reply is answered, or that session posts in yours.
-- A question for Jordan exists only as a block with `--kind jordan`, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
+- Every wait is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <jordan, a thread, a reply, or a session id>`. It ends on its own once that thread closes, that reply is answered, or Jordan or that session posts in yours.
+- A question for Jordan exists only as a block with `--by jordan`, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
 - A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Read whether the run passed.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
@@ -76,7 +76,7 @@ IF your thread waits on another agent's thread:
 IF the work is Jordan's to decide in roles.md:
 ### Block it on him, with the Proposal in the thread's first post
 First search his words on each part of the question, under several words each: `cmod board read --by jordan --text "<word>"` for his posts, and `cmod sessions search "<word>" --every-project` for what he typed. Then read the whole conversation that settled the subject. A part his words literally settle is answered, so act on it and link the words in the thread. A part they do not name is open, so ask him that part alone.
-`cmod board tasks block <thread id> "Your question is in #<thread id>" --kind jordan`, with the whole Proposal in that post, in the shape /present gives. Unblock it once he answers. His answer holds until the work changes what he answered.
+`cmod board tasks block <thread id> --by jordan`, with the whole Proposal in the thread's first post, in the shape /present gives. His next post in the thread ends the block. When that post does not answer the question, block it on him again. His answer holds until the work changes what he answered.
 Never: his words read as an answer to anything they do not say, a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its Plan adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
 
 IF the work will ship after its `due`:

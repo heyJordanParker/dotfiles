@@ -31,8 +31,8 @@ Each item holds one /board stage, and each stage ends in one named outcome poste
 1. **triage.** The item is filed in the project's channel with /board, as the problem the User sees, with its source, and triaged with /triage. Its own Subagent reproduces the problem and ends it in one outcome:
    - `brief`: the root cause, the Solution, the files, and the acceptance check. The item moves to backlog, and to todo when the Orchestrator pulls it.
    - `wontfix`, no source, or a duplicate: the reason. The thread is canceled.
-   - `needs-info`: the one question, as the thread's blocked state with kind `jordan`.
-   - `proposal`: a Capability or UX change, as the thread's blocked state with kind `jordan`, asking for the Architect's approval.
+   - `needs-info`: the one question, in the thread, blocked `--by jordan`.
+   - `proposal`: a Capability or UX change, in the thread, blocked `--by jordan`, asking for the Architect's approval.
 2. **design.** /shaping picks the item's shape and /write-plan writes its Plan, committed as `docs/plans/<item>-V1.md`, and it goes to Jarvis at `review` as /write-plan says. The item moves to build when its lane's worker is free.
 3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one in its own checkout.
 4. **verify.** The Orchestrator runs the verify Skill on each item's Critical Path in the worker's checkout and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to build with the run.

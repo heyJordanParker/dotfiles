@@ -5,9 +5,9 @@ import { unquoted } from '../../lib/prose.ts'
 const JORDAN = /@(?:\[person(?:\+(?:person|jordan))?\]|person(?:\+(?:person|jordan))?|jordan)(?![\w+\-\]])/i
 
 export default defineRule({
-  description: 'Ask Jordan on the Board only with a block of kind jordan, never an @mention.',
+  description: 'Ask Jordan on the Board only with a block --by jordan, never an @mention.',
   message: 'A post that @mentions Jordan reaches him outside his Inbox, so no block tracks his answer and the thread sits idle after he gives it.',
-  fix: 'cmod board tasks block <thread id> "Your question is in #<the id of the post that holds the Proposal>" --kind jordan',
+  fix: 'cmod board tasks block <thread id> --by jordan, with the Proposal in the thread\'s first post',
   files: ['@command'],
   create(context) {
     return {
