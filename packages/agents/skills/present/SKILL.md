@@ -22,11 +22,16 @@ IF the reply reports progress or finished work:
 Never: a progress word such as "building" in place of a number, or an explanation of the numbers beside them.
 
 IF the reply is a Proposal:
-### Write it as its main idea, then one group per system it changes
-A Capability, a Precedent, or an API change with no system beside it leaves the Architect asking which one it belongs to.
+### Write it as its main idea, the Problem, then one group per system it changes
+The Architect judges a design by the Problem it solves, so a design that comes before its Problem can't be judged. A Capability, a Precedent, or an API change with no system beside it leaves him asking which one it belongs to.
 Template:
-  > [!IMPORTANT] <the main idea, in one line>
+  > [!IMPORTANT] <who can do what once this ships, in one line>
   > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
+
+  ## <What the User can't do today>
+  <who is stopped, at which step of their work, how often, and what it costs them, from the thread's Problem line>
+  <one /show-me drawing of that step: what they do, and what they see today>
+  <why it happens, in one sentence>
 
   ## <The system>
   <what its Users get, in one sentence>
@@ -57,8 +62,15 @@ Template:
 ## 2. Shape each group
 
 ### Open every level with its main idea
-The reply, each group, and each paragraph start with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks Users.
+The reply, each group, and each paragraph start with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
 Never: meta commentary, a map, an index, an overview of every topic, a topic covered in two groups, a table of words, a pile of bullets, or telling the Architect to approve, reply, or answer.
+
+### Name whose work, project, and folder each one is
+"You" means the Architect, so it fits only what he uses himself. Every other User is named by who they are and what they are doing, and their project and its folders are named as theirs.
+Example: "A developer starts a new console project and adds a database. Their `app/Module.sharp` lists it."
+
+### Leave a case nobody has hit in the Plan
+A case found by reasoning, or counted at zero, changes nothing the Architect decides, and shown to him it reads as the main risk.
 
 ### Write a section only when it holds something
 Never: a section that says "nothing", "none", or "not yet".
@@ -91,7 +103,7 @@ Mark changed words with `<ins>` and `<del>`, and give each changed group heading
 
 ## 3. Check and send
 
-Read only the headings, first sentences, drawings, and callouts. The complete answer must be in them. Restructure a reply that fails this, and never append to it.
+Read only the headings, first sentences, drawings, and callouts, as someone who has seen nothing else about this work. The complete answer must be in them, and in a Proposal that includes whose work is blocked today and what they will be able to do. Restructure a reply that fails this, and never append to it.
 
 IF the reply is a final report:
 ### Check it against everything settled since the session's first message
