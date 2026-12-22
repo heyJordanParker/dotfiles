@@ -33,8 +33,9 @@ Template:
   <one /show-me drawing of that step: what they do, and what they see today>
   <why it happens, in one sentence>
 
-  ## <The system>
-  <what its Users get, in one sentence>
+  ## <The system, named by what it does>
+  <who can do what once this ships, in one sentence>
+  <what each folder it changes does in it, and how they connect>   <- only when it changes two or more
   <one /show-me drawing of what they see, when the UX changes>
   **Capabilities**: <every line of its Capabilities.md, the changes marked + and ->
   **Precedent**: <the one established system it copies whole, and each deviation>
@@ -68,6 +69,15 @@ Never: meta commentary, a map, an index, an overview of every topic, a topic cov
 ### Name whose work, project, and folder each one is
 "You" means the Architect, so it fits only what he uses himself. Every other User is named by who they are and what they are doing, and their project and its folders are named as theirs.
 Example: "A developer starts a new console project and adds a database. Their `app/Module.sharp` lists it."
+
+### Name a system or a Problem in every heading of a Proposal
+The Architect reads the headings first, and a path or a bare word such as "Modules" tells him neither what changes nor why two folders share a section.
+Example: "## PHP#'s dependency injection", then "The compiler, `sharp/mago`, reports a class whose service is missing. The runtime, `ext/sharp`, builds the class by the same rule."
+
+### Write each sentence so it is true and complete without the Plan
+Its subject is a person or a named thing, and its verb says what that person or thing does.
+Example: "A developer will bind `Migrations` in one line, and it will use the database they bound above it."
+Never: "gets what it needs", or "works as written".
 
 ### Leave a case nobody has hit in the Plan
 A case found by reasoning, or counted at zero, changes nothing the Architect decides, and shown to him it reads as the main risk.
