@@ -38,7 +38,7 @@ Template:
   <each Module it uses once the work ships>
 
   ## Overlaps
-  <each Capability or fact two Modules claim, and the one that owns it now, or none>
+  <each Capability, fact, or decision two Modules claim, another project's Module included, and the one that owns it now, or none>
 
   ## UX changes
   <the diff of each UX.md the work changes, or none>

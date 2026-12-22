@@ -18,9 +18,8 @@ Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module 
 ### Write each change as a diff of the Module file it changes
 Read the Module's `Module.md`, `Capabilities.md`, and `UX.md`, and write the lines the work adds, changes, or removes as a diff of each. A Module with no such file gets it written with /module, /capabilities, or /ux, as part of the design.
 
-IF the work is too big for one design:
-### File each part as its own thread at triage with /triage
-Each part is a version of the product we can release. The system parts are pushed before the UX part.
+### Design connected Problems together, and unconnected ones apart
+/precedent says when Problems connect. Connected ones get one design, however big. Its build is split into versions of the product we can release, the system parts before the UX part. Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen.
 
 IF a Capability change turns up that the source did not request:
 ### File it as its own thread at triage with /triage

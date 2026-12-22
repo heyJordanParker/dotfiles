@@ -13,6 +13,14 @@ description: Copy a whole system from one established, modern system Agents alre
 Name the system, never the feature.
 Example: "the job queue", never "retrying a failed upload".
 
+### Give each decision to one system
+List what the work has to decide, such as which computer holds a session. Problems connect when the answer to one changes the answer to another. Connected ones are one system with one Precedent, in whatever Modules or projects their code lives. A system that only uses another stays its own.
+Example: the Board posts over the transport between computers, and neither changes what the other decides, so they are two systems with two Precedents.
+Example: sync and moving a session both decide what happens when two computers change one session, so they are one system.
+
+IF the Architect asks for the work broken down by system:
+### List the decisions each system makes beside its owner and its Precedent
+
 ### List what the system and its neighbors already do
 Read the `Capabilities.md` of the system's Module and of its neighbors: each Module its `Module.md` depends on, and each Module whose `Module.md` depends on it. The Precedent covers only the Capabilities none of them has.
 
@@ -23,7 +31,7 @@ Never: a second way beside the one our code already has.
 
 ## 2. Use the Module's Precedent.md
 
-The Module's root folder holds `Precedent.md`, and its root CLAUDE.md imports it. A recorded Precedent governs.
+The Module's root folder holds `Precedent.md`, and its root CLAUDE.md imports it. A recorded Precedent governs its system. When one system's code lives in two Modules, both files name the same Precedent.
 
 IF the Module has no Precedent.md:
 ### Pick the one Precedent that passes all three tests
