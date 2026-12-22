@@ -28,6 +28,20 @@ pstack's poteto-mode: one overview names the parts, and each part holds its own 
 + /catch-up     before a thread is taken over, and before anything is decided or replanned
 ```
 Each of the four says what it receives, what it does, and which Skill comes next. The four earlier step Skills gain the line that is missing: /triage names /shaping, and /write-design names /present and /build.
+/triage, step 2, for a started thread whose Owner ended:
+```diff
+- ### Take that thread first, and resume it from its last post
++ ### Take that thread first, and run /catch-up on it
+```
+/triage runs /catch-up on a backlog thread before it moves to `todo`, in place of "Cancel each backlog thread whose source no longer holds".
+
+/board, step 3 and the Jordan block:
+```diff
+  ### Take a thread someone else started by assigning it to yourself
++ Then run /catch-up on it, before any other step.
+- First search his words on each part of the question, under several words each: ...
++ First run /catch-up's first step, which finds his words on each part of the question.
+```
 ### Depends on
 cmod's Board and its session search, which /catch-up reads.
 
@@ -46,6 +60,16 @@ CLAUDE.md, in the Pipeline:
 ```
 ### Depends on
 packages/agents, for the Skills it names.
+
+## parkerlabs
+### Capabilities
+none
+### Precedent
+/kanban-meeting keeps the Kanban Method's daily Kanban Meeting. Deviation: none new.
+### API changes
+/kanban-meeting names /catch-up for checking what is settled. The project manager owns that Skill and writes the line, in #th_3uwkj57a7f4g.
+### Depends on
+packages/agents, for /catch-up.
 
 ## Overlaps
 - What a sufficient Proof is: /check-proof owns it. /orchestrate and the architect role name that Skill.
@@ -77,7 +101,9 @@ Before a decision, only the first step runs. A project keeps what only it needs:
 ## Done when
 - `ls packages/agents/skills` holds build, check-proof, spot-check, and catch-up, and the Pipeline names each.
 - /orchestrate holds no rule for judging a Proof or a spot check, and /board none for running one.
+- `git grep -n "resume it from its last post"` finds nothing outside docs/designs.
 - An agent that takes over a half-finished thread posts where it stands and runs the right step, in a real thread.
 
 ## Revisions
 1. The Proposal Jordan approved, with each moved rule given one owner.
+2. /triage, /board, and /kanban-meeting point to /catch-up, so taking over a thread has one way.
