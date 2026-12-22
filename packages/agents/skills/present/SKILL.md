@@ -46,6 +46,10 @@ Template:
   ## Not building   <- only when a reader could expect this change to build something it will not
   <small>One line per Non-goal.</small>
 
+  **Replies**   <- only when a decision is his
+  1. <the exact words he sends to take your recommendation> (recommended)
+  2. <each other answer he could really give, in the words he would type>
+
 IF the reply reports finished work:
 ### Write it as its main idea, then one group per Capability
 Template:
@@ -65,7 +69,28 @@ Template:
 
 ### Open every level with its main idea
 The reply, each group, and each paragraph start with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
-Never: meta commentary, a map, an index, an overview of every topic, a topic covered in two groups, a table of words, a pile of bullets, or telling the Architect to approve, reply, or answer.
+Never: meta commentary, a map, an index, an overview of every topic, a callout that lists the groups, a topic covered in two groups, a table of words, a pile of bullets, or a sentence telling the Architect to approve, reply, or answer.
+
+### Write about the system, never about the post
+Every sentence says what a User, a system, or the change does.
+Never: what the post is, what it replaces, how it differs from an earlier revision, "here is", "as you approved", or "it asks you nothing".
+
+### Show every change as a diff, with its reason on the line it explains
+Each changed line of code, API, Capability, UI text, or rule sits in a `diff` block, the old line `-` and the new line `+`, so it draws red and green. The reason for a line follows it as `  <- why`. A drawing carries each note on the part it explains.
+Example:
+  ```diff lang="csharp" title="app/Thumbnails.sharp"
+  -    return images.map(image => image.resize(200, 200));
+  +    return images.parallel().map(image => image.resize(200, 200));  <- every core
+  ```
+Never: a paragraph above or below a diff that explains its lines, or a new line without the old one.
+
+### Keep each fact inside the group of the system it explains
+Never: a heading of its own for a Precedent, a release, a cost, a risk, or an example.
+
+IF a decision is the Architect's:
+### End the post with the replies he would send, the recommended one first
+He answers from a list on top of his message box, so each reply is the whole answer, in the exact words he would type.
+Never: a reply that is only there to lose.
 
 ### Name whose work, project, and folder each one is
 "You" means the Architect, so it fits only what he uses himself. Every other User is named by who they are and what they are doing, and their project and its folders are named as theirs.
