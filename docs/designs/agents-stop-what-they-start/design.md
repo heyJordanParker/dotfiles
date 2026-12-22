@@ -28,7 +28,8 @@ I traced each reported leftover. Each program lost its parent: its shell exited,
 + - An agent can read which programs it left running, and the command that stops them, when its turn end is refused.
 ```
 ### Precedent
-ESLint's shared config with custom rules, as #th_mgnnjnsjpznd records. Deviation: none new.
+ESLint's shared config with custom rules. How a leftover is found copies GitHub's Actions runner: after a job, `JobExtension.cs` reads each process's environment for the id the job gave it.
+Deviation: the runner stops what it finds, and the rule names it with its `kill` <- the runner looks once, when the job is over. A turn end is not the end of the work: on 12-19 constructor started its gate with `nohup` in one turn to read it in a later one, and cmod-web-ui did the same with its dev server. Stopping those without a word would lose the run, and the agent would wait for a result that never comes. The refusal tells it, and it starts the run again with `run_in_background`, which also wakes it at the end.
 ### API changes
 ```diff
 + require-stopped-programs-at-turn-end   an @reply rule
@@ -58,7 +59,7 @@ none. `require-ended-sessions-at-turn-end` keeps Claude Code sessions, and the n
 none
 
 ## Architecture
-1. It is one more ESLint rule. Finding leftovers by an id each process inherits is what GitHub's Actions runner does after every job, in "Cleaning up orphan processes".
+1. It is one more ESLint rule. It finds leftovers as GitHub's Actions runner does, and reports them where the runner stops them.
 2. ESLint still holds for the Module, and zsh's startup files for theirs.
 3. The work needs one fact: which session started a program. A process carries it in its environment, `CLAUDE_CODE_SESSION_ID`. A program that empties its environment is still in the shell's process group when the shell exits, so the shell records it then.
 4. Today's Architecture supports the first. Nothing records the second, so `.zshenv` starts to.
@@ -68,7 +69,18 @@ A program is a leftover when all three hold:
 - its environment names the session, or the session's record holds its pid and its start time
 - it is not an app in `/Applications`, cmod or one of its programs, or a login helper that starts itself: 1Password's `op daemon`, and GnuPG's `keyboxd` and `gpg-agent`
 
-A leftover of a session that ended goes to the next session of the same project that ends a turn. An ended session has no live work to protect, so no agent stops what another one uses.
+Whose turn end names a leftover depends on why its session has no process, which cmod's session list gives as `end.reason`:
+
+| The session | Its server from `run_in_background` | Its other leftovers are named to |
+| --- | --- | --- |
+| runs | stays up, its parent runs | the session itself |
+| was released, or went idle (`release`, `idle`) | Claude Code stops it as it exits | the session itself, once it resumes |
+| crashed or was quit (`lost`, `quit`) | a crash leaves it up, without a parent | the session itself, once it resumes |
+| was ended by someone (`end`) | Claude Code stops it as it exits | the next session of its project that ends a turn |
+
+So only a session somebody ended hands its leftovers over. No other session is ever told to stop a program of a session that can still come back to it, and a stopped turn is a running session.
+
+I ran the three exits on a scratch session with a server from `run_in_background`. After a release and after an end the server was gone. After a `kill -9` of Claude Code it still answered.
 
 The one new record:
 
@@ -81,9 +93,9 @@ The one new record:
 
 I ran the exit record: it names a server left by `nohup` and one with an emptied environment, and writes nothing for a command that leaves nothing. It adds about 0.05 s to a command, at a load of 145.
 
-What stays up without an exception: a server started with `run_in_background` keeps its parent, so a prototype Jordan is trying or a run a thread waits on passes. A builder's containers are Docker's children, never the session's.
+What stays up without an exception: a server started with `run_in_background` keeps its parent, so a prototype Jordan is trying or a run a thread waits on passes. It ends with its session's process, today as after this change, so a session that shows Jordan a prototype has to stay open. A builder's containers are Docker's children, never the session's.
 
-Rejected: stopping programs without asking. A wrong match would kill another agent's run, and a refusal costs one line.
+Rejected: stopping programs without a word, for the reason under Precedent.
 
 Not covered here:
 - Every builder's environment, its containers included. It stays up with or without a session in its checkout, as Jordan told Dent on 12-22, in #th_y3hterkklshh-3a65pj. The rule reads processes only, and Docker runs the containers.
@@ -93,7 +105,8 @@ Not covered here:
 ## Verification
 `zsh packages/rulebook/tests/stopped-programs.sh` starts each program from a command of its own and reads the turn end:
 - a server left by `nohup`, one with an emptied environment, a test run's child that outlives it, and a headless browser: refused, each named with its `kill`
-- a leftover of an ended session, read from another session of its project: refused
+- a leftover of a session with `end.reason` `end`, read from another session of its project: refused
+- a leftover of a released, idle, quit, or lost session, read from another session of its project: passed, and refused in the session itself once it resumes
 - a server whose parent still runs, a running session's server read from another session, a recorded pid with another start time, and `op daemon`: passed
 - after the printed `kill`: passed
 
@@ -108,3 +121,4 @@ The check reads the process list once, which took 0.4 s at a load of 230.
 1. The first design.
 2. A builder's environment always stays up, by Jordan's words to Dent. A test run's leftover child joins the check.
 3. The leftovers are measured, and the Problem says what this does not fix. An ended session's leftovers go to its project. The record is the pid with its start time, written when the shell exits, in place of the process group.
+4. Only a session somebody ended hands its leftovers over, with a table of each way a session stops and what I measured. The deviation from GitHub's runner is written with its reason.
