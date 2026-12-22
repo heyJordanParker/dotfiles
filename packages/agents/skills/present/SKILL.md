@@ -36,7 +36,7 @@ Template:
   <what each folder it changes does in it, and how they connect>   <- only when it changes two or more
   <the same step drawn again, as they will see it>   <- only when the UX changes
   **Capabilities**: <every line of its Capabilities.md, the changes marked + and ->
-  **Precedent**: <the one established system it copies whole, and each deviation>
+  **Precedent**: <the one established system it copies whole, whether it still holds once this ships, and each deviation>
   **API changes**: <the diff of its Public API>   <- only when it changes
   **Depends on**: <each system it uses>
 
@@ -76,6 +76,10 @@ Example: "## PHP#'s dependency injection", then "The compiler, `sharp/mago`, rep
 Its subject is a person or a named thing, and its verb says what that person or thing does.
 Example: "A developer will bind `Migrations` in one line, and it will use the database they bound above it."
 Never: "gets what it needs", or "works as written".
+
+### Show a UI as a screenshot of the real app, changed with /design
+Run a throwaway copy of the app, as /prototype does, so the picture has the app's own components and real data.
+Never: a page drawn by hand to look like the app.
 
 ### Leave a case nobody has hit in the Plan
 A case found by reasoning, or counted at zero, changes nothing the Architect decides, and shown to him it reads as the main risk.

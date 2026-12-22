@@ -11,6 +11,14 @@ the User.
 ### Solve every open Problem before writing the Plan with /principle-work-backwards
 Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. A Plan under review lives on the branch `plan/<thread id>`, as /write-plan says, and is committed here with the Builder's work once Jarvis accepts it.
 
+### Answer the Architect's four questions on every change, at the top of `## Architecture`
+Each answer is checked against the code and the Precedent's own docs. An answer that finds a hack changes the design before the Plan goes to review.
+1. Does the Architecture copy one system Precedent, or is a part of it bespoke or taken from a second system?
+2. Does each changed Module's Precedent still hold for the whole system once this ships?
+3. With today's code set aside, what does the work need from first principles: which facts, each stored once, and what is worked out from them?
+4. Does today's Architecture support that, or does this work around it? Change the Architecture where it does not.
+Example: a web app that folds replies while the Board keeps one read mark per thread works around the Board, so the Board's read record changes first.
+
 ### Write the Plan in this shape
 Each Module the work changes gets one section, so its Capabilities, its Precedent, and its API changes are read together, and an overlap shows before the build. Each part is a diff of the Module file it changes, or `none`.
 Template:
