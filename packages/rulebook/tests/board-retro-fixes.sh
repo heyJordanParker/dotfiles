@@ -8,3 +8,4 @@ echo "jordan block with a restated question: $(c $D 'cmod board tasks block th_a
 echo "jordan block pointing at its post: $(c $D 'cmod board tasks block th_abcdefgh1234 "Your question is in th_n42pwh5ocy45-br" --kind jordan' require-questions-in-architect-blocks)"
 echo "task with no stage: $(c $D 'cmod board tasks create dotfiles "x"' require-stage-on-board-tasks)"
 echo "task with a stage, whose starter owns it: $(c $D 'cmod board tasks create dotfiles "x" --label stage=triage' require-stage-on-board-tasks)"
+for by in '--by jordan' '--by-check "true"' '"waits on th_x"'; do echo "a block with $by: $(c $D "cmod board tasks block th_abcdefgh1234 $by" require-kinds-on-board-blocks)"; done

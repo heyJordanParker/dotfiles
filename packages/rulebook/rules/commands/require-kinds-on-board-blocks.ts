@@ -10,6 +10,7 @@ export default defineRule({
       Command(command) {
         const [board, tasks, block] = command.args.map((word) => word.replace(/^#/, ''))
         if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || block !== 'block') return
+        if (command.args.some((word) => /^--by(-check)?(=|$)/.test(word))) return
         const at = command.args.indexOf('--kind')
         const kind = at === -1 ? command.args.find((word) => word.startsWith('--kind='))?.slice(7) : command.args[at + 1]
         if (!kind || kind.startsWith('-')) context.report({ node: command })
