@@ -23,9 +23,12 @@ Never: a progress word such as "building" in place of a number, or an explanatio
 
 IF the reply is a Proposal:
 ### Write it as its main idea, then one group per system it changes, with that system's Problem directly above its Solution
-The Architect judges a design by the Problem it solves, and he never scrolls to match two parts. Everything about one system is in its one group: its Problem, its Solution, its Capabilities, and its Precedent.
+Its first lines say what it is, what he gets, and which decision is his. The Architect judges a design by the Problem it solves, and he never scrolls to match two parts. Everything about one system is in its one group: its Problem, its Solution, its Capabilities, and its Precedent.
 Template:
+  **Proposal: <what changes, in his words>**
+
   > [!IMPORTANT] <who can do what once this ships, in one line>
+  **Yours to decide:** <the one Capability, UX, or spend that is his>
   > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
 
   ## <The system, named by what it does>

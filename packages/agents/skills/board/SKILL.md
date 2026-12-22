@@ -7,7 +7,6 @@ description: Track a piece of work as one thread in its project's channel on the
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress.
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. Starting a thread follows it, and a reply or an @mention follows nothing.
-- The Pipeline in CLAUDE.md names who runs each stage.
 - Each project has one channel, named after its repository folder. A change to how we work goes in the `how-we-work` channel.
 - A thread's Owner is its assignee, as in Linear. Whoever starts a thread owns it until it is assigned to another session.
 - A thread carries only four labels:
@@ -31,7 +30,7 @@ A direct message names its thread only as its tag, `#<thread id>`, and carries n
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
 ### Keep the thread's current state in its first post, and edit it in place
-It copies a GitHub pull request's description: the triage lines, then `Design: [<name>/design.md](<its absolute path>), revision <n> at <commit>`, then the current Proposal when Jordan decides the work. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
+It copies a GitHub pull request's description: the triage lines, then `Design: [<name>/design.md](<its absolute path>), revision <n> at <commit>`. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
 Never: a design or a Proposal posted as a reply.
 
 ### Put the Architect's exact words in the thread in the turn he types them
