@@ -15,3 +15,4 @@
 - An architect can trust that each quote of theirs on the Board is what they typed.
 - An architect can keep working in their own browser while agents drive a headless one.
 - An agent can have a reply or a Board post refused when it shows a raw commit, session, or agent id.
+- An agent can tag a person in a reply, and have a tag refused where it would lose a question.

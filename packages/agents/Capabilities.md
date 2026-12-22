@@ -10,3 +10,4 @@
 - A person or an agent can settle an open question by trying it, before the real work is built.
 - An agent can ask another project for work, and follow it in one thread until it ships.
 - A person can read a Board post with no raw id in it, and open what it names with a click.
+- An agent can reach a person in Activity with an answer, by tagging them in it.

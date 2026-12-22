@@ -16,7 +16,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
 - Every wait is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <jordan, a thread, a reply, or a session id>`. It ends on its own once that thread closes, that reply is answered, or Jordan or that session posts in yours.
-- A question for Jordan exists only as a block with `--by jordan`, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
+- A question for Jordan exists only as a block with `--by jordan`, which reaches his Activity. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
 - A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Read whether the run passed.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
@@ -29,13 +29,17 @@ An answer to a post goes under it: `cmod board reply <its post id> "<text>"`. A 
 A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
+### Tag Jordan as `@[person]` in the reply that answers him or gives the result he asked for
+The tag is the only thing that puts an answer in his Activity. When that answer closes the thread, complete it first and reply after, because a close moves his row to Done.
+Never: a second post that only tags him, or a tag on a step, a review, or a talk between agents.
+
 ### Keep the thread's current state in its first post, and edit it in place
-It copies a GitHub pull request's description: the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
+It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
 Never: a design or a Proposal posted as a reply.
 
 ### Name a commit by what it changed, as a link, and a session by its title
 `gh browse <commit> -n` prints a commit's link. Tag a session as `@[person+<its full session id>]` only to call it.
-Example: "[The test drops its wait](https://github.com/heyJordanParker/dotfiles/commit/f9d522b) is on `master`, and the session "PHP# bugs lane" builds on it."
+Example: "[The test drops its wait](<its link>) is on `master`."
 
 ### Put the Architect's exact words in the thread in the turn he types them
 Quote anyone else, a request another agent relayed included, under that agent's own name.
@@ -87,7 +91,7 @@ IF the work will finish after its `due`:
 
 ## 4. Check the work with /check-proof, then /spot-check
 
-The Pipeline in CLAUDE.md says who runs each. A failed check goes back to `stage=build` with the run.
+A failed check goes back to `stage=build` with the run.
 
 ## 5. Close the thread when the work is verified or dropped
 
