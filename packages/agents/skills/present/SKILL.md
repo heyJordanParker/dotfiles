@@ -53,10 +53,15 @@ Never: a group per file or per Problem.
 Research it before the reply, so each group names its Precedent and carries its Evidence.
 Never: options for a decision you own, a question, an unverified claim, or a Problem without its Solution.
 
-IF the decision is the Architect's, a Capability, the UX, or money:
-### Show every developed option, with your recommendation noted beside its option
-Each option says what it changes for Users.
-Never: a bare yes or no.
+IF the Proposal has one design:
+### Show that design whole, and add no options
+The Architect corrects or approves it.
+Never: a weaker copy of it, "do it or not", or "change it" offered as a choice.
+
+IF the decision is the Architect's, a Capability, the UX, or money, and two or more designs would each serve Users:
+### Show each design as an option he could really pick, with your recommendation noted beside its option
+Develop every option as far as the one you recommend, and say what each changes for Users.
+Never: a bare yes or no, or an option that is only there to lose.
 
 ### Mark a peer Agent's words as a quote
 Close the quote with its source in `<cite>`.

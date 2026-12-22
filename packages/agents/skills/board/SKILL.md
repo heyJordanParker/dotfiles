@@ -80,8 +80,8 @@ IF your thread waits on another agent's thread:
 
 IF the work is Jordan's to decide in roles.md:
 ### Block it on him, with the Proposal in the thread's first post
-First search his words on each part of the question: `cmod board read --by jordan --text "<word>"` for his posts, and `cmod sessions search "<word>" --every-project` for what he typed. A part his words literally settle is answered, so act on it and link the words in the thread. A part they do not name is open, so ask him that part alone.
-`cmod board tasks block <thread id> "Your question is in #<thread id>" --kind jordan`, with the whole Proposal in that post, drawn with /present. It shows every developed option, with your recommendation beside its option. Unblock it once he answers. His answer holds until the work changes what he answered.
+First search his words on each part of the question, under several words each: `cmod board read --by jordan --text "<word>"` for his posts, and `cmod sessions search "<word>" --every-project` for what he typed. Then read the whole conversation that settled the subject. A part his words literally settle is answered, so act on it and link the words in the thread. A part they do not name is open, so ask him that part alone.
+`cmod board tasks block <thread id> "Your question is in #<thread id>" --kind jordan`, with the whole Proposal in that post, in the shape /present gives. Unblock it once he answers. His answer holds until the work changes what he answered.
 Never: his words read as an answer to anything they do not say, a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its Plan adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
 
 IF the work will ship after its `due`:
