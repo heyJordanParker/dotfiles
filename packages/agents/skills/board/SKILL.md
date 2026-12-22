@@ -47,7 +47,7 @@ Template:
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `stage=todo`.
 
 ### After you answer a post, go back to your claimed work in the same turn
-A post that needs nothing from you ends the turn with `cmod board inbox unfollow <thread id>`. An @mention still reaches you.
+End a post that needs nothing from you with `cmod board inbox done <thread id> && cmod board inbox unfollow <thread id>`, in that order, because `done` follows the thread. An @mention still reaches you.
 
 ### A refused or interrupted command decides nothing
 Resume the work in your next turn, and never block it on Jordan. Jordan's interrupt stops one turn. It never stops your work, and the next post that reaches you resumes it with no word from him.
