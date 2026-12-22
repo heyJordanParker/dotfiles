@@ -66,7 +66,7 @@ packages/rulebook, for the check
 + - A person can read in a commit which thread it belongs to.
 ```
 ### Precedent
-/board copies Linear, which links a commit to the issue its message names. Deviation: none new.
+/board copies Linear, which links a commit to the issue its message names. Releases follow GitLab Flow, as collaboration.md says. Deviation: none new.
 ### API changes
 /commit, step 3, the template's last line before the file tree:
 ```diff
@@ -104,7 +104,13 @@ Limit: a thread that moved to build before the check existed counts as approved.
 
 **How a commit names its thread.** Linear links a commit to an issue when the message holds the issue's id, and /board copies Linear. So a commit's body ends with `Part of #<thread id>`, one line in /commit. Today dent's and anyhost's commits often name one, and cmod's, cmod-web-ui's, and totalrecall's never do. A commit with no thread is linked in the release's first post, so nothing goes out unlisted.
 
-**A release is a batch.** It takes everything finished since the last version. Work that is pushed and not finished holds the release, and the refusal names it. One urgent fix goes out alone when nothing else was pushed since the last version.
+**A release is a batch of finished work, and unfinished work never holds it.** Every builder pushes before its work is checked, so the development branch almost always holds something unfinished. The projects already follow GitLab Flow with a production branch, and it answers this:
+- **Take what is finished.** The release starts from the last version. `git cherry-pick` brings over the commits of each finished thread, oldest first, and the project's release validation runs on that result.
+- **Take the branch as it is** when all of it is finished, as today.
+- **The check reads the commits being published,** from the last version to the commit checked out, never the development branch. So another builder's unfinished push is not in the version, and does not hold it.
+- **A finished fix that builds on unfinished work** does not cherry-pick or fails its validation. It waits for that work, because it can not run without it.
+
+What this needs from cmod: `cmod publish` pushes its `marketplace.json` to the branch it runs on. From a release's own branch, that file also has to reach the default branch, where Claude Code reads it. cmod's orchestrator decides how, and mods release whole branches until then.
 
 Rejected: letting any thread titled "Release" through. Work with no accepted design would then ship under a release.
 
@@ -124,6 +130,7 @@ Rejected: letting any thread titled "Release" through. Work with no accepted des
 - with a release thread that lists both commits' finished threads: passed
 - with one commit whose thread the list leaves out: refused, and the refusal names the commit
 - with a commit that names no thread, linked in the first post: passed
+- a finished fix cherry-picked onto the last version, while an unfinished commit sits on the development branch: passed, and the version does not hold the unfinished commit
 - `cmod publish --dry-run`: passed
 
 ## Done when
@@ -137,3 +144,4 @@ Rejected: letting any thread titled "Release" through. Work with no accepted des
 2. An accepted thread, or one Jordan answered, passes with no move to build in its history. Revision 1 refused 3 of the 70 accepted threads Jarvis read.
 3. A shipped thread must be complete as well as approved, and no check waits for the next real release, as Jordan asked.
 4. The check holds at the command that publishes, because most releases have no thread for revision 3 to see. The list is checked against the commits. Parts of a design are left out.
+5. A finished fix goes out while other pushed work is still being checked, by cherry-picking it onto the last version, as GitLab Flow does.
