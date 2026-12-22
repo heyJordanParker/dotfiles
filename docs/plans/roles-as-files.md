@@ -14,7 +14,7 @@ The thread asks for each agent as a folder with `AGENT.md` and `INSTRUCTIONS.md`
 ### Capabilities
 It has no Capabilities.md yet. The work adds one with these lines:
 ```diff
-+ - An architect can write a role once and have it reach every agent that lists it.
++ - Jordan can write a role once and have it reach every agent that lists it.
 + - An agent can hold several roles at once, and its own instructions after them.
 + - An agent can keep its instructions through a compaction.
 ```
@@ -49,6 +49,7 @@ packages/agents, for where an agent's file lives.
 ## UX changes
 - `cmod roles` lists the two roles, and each orchestrator with the roles it holds.
 - Each orchestrator's session shows both roles as labels.
+- Every agent keeps its color and icon in Claude Code. cmod-claude-code reads them only from `.claude/agents` today, so a moved orchestrator would lose them. #th_qmyrr5icsnej makes it read `.agents/agents` too, and no project moves before that is released.
 
 ## Architecture
 The orchestrator role is today's `orchestrator.md` under frontmatter, less its line about the Architecture. The architect role:
@@ -82,7 +83,11 @@ Order, so that no session ever starts without its instructions or with them twic
 
 What stays: `cto`, `debugger`, `designer`, `engineer`, `explorer`, `researcher`, and `tester` keep their single files. That is already cmod's format, and Claude Code dispatches them as Subagents from the same files.
 
-Other owners, each with a task before step 3: cmod-claude-code reads an agent's color and icon only from `.claude/agents`, and cmod-web-ui's instructions page looks for `INSTRUCTIONS.md`.
+Step 2 waits for cmod-claude-code's release of #th_qmyrr5icsnej, because dotfiles' own orchestrator has a color to lose.
+
+The web app's instructions page loses nothing. It lists only `~/.agents/agents`, where the seven shared agents are single files that it already reads, and no project's orchestrator ever showed there. Revision 1 was wrong to name it.
+
+In this Plan, Jordan is always named Jordan, and `architect` means only the role an agent holds.
 
 What it costs: a session started with plain `claude --agent <project>-orchestrator`, outside cmod, no longer finds the agent.
 
@@ -94,6 +99,7 @@ Already run on cmod 33.5.1, in a scratch project:
 To run on the build:
 - `cmod roles --cwd ~/dotfiles` prints `dotfiles-orchestrator  orchestrator, architect`.
 - A fresh `dotfiles-orchestrator` session quotes one heading of each role and one of its Facts, and quotes them again after `cmod sessions compact`.
+- An agent defined only in `.agents/agents` is drawn with its color and icon, before dotfiles moves its own.
 - A rulebook test: an agent in `.agents/agents` with `readonly: true` is refused a write.
 - After step 4, `ls ~/Developer/*/.claude/agents/*/INSTRUCTIONS.md` finds no file.
 
@@ -101,3 +107,8 @@ To run on the build:
 - Jordan edits `packages/agents/roles/orchestrator.md` once, and the next session of every orchestrator starts with the edit.
 - `cmod roles` names both roles in every project, and no orchestrator's file repeats a line of either.
 - The Hook is gone, and an orchestrator started after that still quotes its roles and its Facts.
+- No agent lost its color or icon in the move.
+
+## Revisions
+1. The two roles, one file per orchestrator, and the Hook's end.
+2. The Capability line names Jordan. Agents keep their color and icon, through a task that is released before any project moves. The web app's page is not touched.
