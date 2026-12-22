@@ -8,7 +8,7 @@ import type { Read } from '../../lib/verdicts.ts'
 export default defineRule({
   description: 'Publish a version only from a release thread at build that lists every finished thread it ships.',
   message: 'This releases a version of {{ project }}. {{ lack }}',
-  fix: 'cmod board tasks create {{ project }} "<Release <version>, the triage lines, then Ships: with each finished thread>" --label stage=triage, then label it stage=build and publish. Leave unfinished work out: git switch -c release-<version> <the last version\'s tag>, then git cherry-pick <the commits of each finished thread>. A commit names its thread as `Part of #<thread id>`, or is linked in the first post.',
+  fix: 'cmod board tasks create {{ project }} "<Release <version>, the triage lines, then Ships: with each finished thread>" --label stage=triage, then label it stage=build and publish. Leave unfinished work out: git switch -c release-<version> <the last version\'s tag>, then git cherry-pick <the commits of each finished thread>. A project that never cuts a branch runs git revert <the unfinished commit> instead. A commit names its thread as `Part of #<thread id>`, or is linked in the first post.',
   files: ['@command'],
   create(context) {
     return {

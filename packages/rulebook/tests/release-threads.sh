@@ -52,6 +52,7 @@ echo "a push to main whose version is already tagged: $(r 'git push origin main'
 mv $REPO $ROOT/cmod-herdr-ui; REPO=$ROOT/cmod-herdr-ui
 new() { me tasks create cmod-herdr-ui "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 g push -q origin v1.0.0:refs/heads/production; g fetch -q
+echo "a push to its development branch, whose version never changes and has no tag: $(g tag -d v1.0.1 >/dev/null; r 'git push origin main'; g tag v1.0.1 release-1.0.1)"
 echo "a push to production with no release thread: $(r 'git push origin HEAD:production')"
 echo "the install with no release thread: $(r 'bun setup/install.ts')"
 release=$(new "Release"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"); me label $release stage=build >/dev/null
@@ -59,6 +60,25 @@ echo "main with an unfinished commit, to production: $(r 'git push origin main:p
 echo "the finished commits, to production: $(r 'git push origin release-1.0.1:refs/heads/production')"
 g push -q origin release-1.0.1:refs/heads/production; g fetch -q
 echo "a rollback of production: $(r 'git push --force origin v1.0.0:production')"
+
+# Dent releases a commit of its development branch, and reverts unfinished work there.
 mv $REPO $ROOT/dent; REPO=$ROOT/dent
-echo "a project that does not release from a branch yet: $(r 'cmod publish')"
+new() { me tasks create dent "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
+echo "dnt deploy with no release thread: $(r 'dnt deploy')"
+echo "dnt deploy to staging: $(r 'dnt deploy --destination staging --commit HEAD')"
+echo "dnt deploy --check: $(r 'dnt deploy --check')"
+echo "dnt deploy --rollback: $(r 'dnt deploy --rollback 1.0.0')"
+release=$(new "Release"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n\n'"[loose](https://github.com/x/y/commit/$(g rev-parse main~1))"); me label $release stage=build >/dev/null
+echo "dnt deploy with an unfinished commit: $(r 'dnt deploy')"
+g revert --no-edit HEAD >/dev/null
+echo "dnt deploy once that commit is reverted: $(r 'dnt deploy')"
+g revert --no-edit HEAD >/dev/null
+echo "dnt deploy once it is back: $(r 'dnt deploy')"
+
+mv $REPO $ROOT/constructor; REPO=$ROOT/constructor
+echo "constructor's deploy script with no release thread: $(r '.claude/loop/deploy.sh HEAD')"
+echo "constructor's kamal deploy with no release thread: $(r 'bin/kamal deploy')"
+echo "constructor's kamal logs: $(r 'bin/kamal app logs')"
+mv $REPO $ROOT/rulebook; REPO=$ROOT/rulebook
+echo "a project that cannot leave unfinished work out yet: $(r 'cmod publish')"
 rm -rf $ROOT

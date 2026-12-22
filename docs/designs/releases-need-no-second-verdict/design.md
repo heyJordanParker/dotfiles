@@ -135,3 +135,4 @@ In each project whose workflow changes, its next finished fix goes out from a `r
 4. The check holds at the command that publishes, and the list is checked against the commits.
 5. A finished fix is cherry-picked onto the last version. Revisions 6 and 7 are shorter.
 8. The check also sits on the push that raises a version, which starts GitHub's releases. Each project publishes from a `release-*` branch, as totalrecall does.
+9. Where a production branch exists, only its move releases. Dent reverts unfinished work.
