@@ -51,7 +51,7 @@ Template:
   User: <the subject of that line>
   Why: <the intent, in the Architect's words>
   Constraints: <what must keep working, and each rejected option with its reason>
-  Done when: <each outcome that is true for the User once the work ships>
+  Done when: <each outcome the User gets, as a check that passes before the release>
 
 ## 2. Pull when a thread of yours moves to todo, is filed from Jordan's request, is closed, or goes to review
 

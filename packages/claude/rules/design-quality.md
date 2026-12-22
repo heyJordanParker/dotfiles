@@ -50,7 +50,7 @@ Template:
   <one check at the core of each system the design changes, with its command and expected result>
 
   ## Done when
-  <each outcome that is true for the User once the work ships, with the command that shows it>
+  <each outcome the User gets, with the command that shows it before the release>
 
   ## Revisions
   <one line per revision: what it changed>

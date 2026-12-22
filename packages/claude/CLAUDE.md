@@ -47,7 +47,7 @@ Before you take over a thread, or decide or replan anything, run /catch-up.
 7. **Proof check**, at `stage=verify`. The Architect role runs /check-proof, which checks that the Proof is sufficient. It hands on the accepted Proof, or the thread back to build.
 8. **Verify**, at `stage=verify`. The Orchestrator runs /spot-check on the pushed work and repeats nothing the Builder verified. It hands on the closed thread, or the thread back to build.
 
-A release is a task of its own, never a step of another. It ships what the development branch gained since the last release, through the project's own release Skill and validation, and its first post lists the threads it ships under `Ships:`. It needs no design and no verdict of its own, and moves to build on the approvals of those threads.
+A release is a task of its own, never a step of another. It ships what the development branch gained since the last release, through the project's own release Skill and validation, once every thread that work belongs to is closed, so no check of it is left for after the release. Its first post lists those threads under `Ships:`. It needs no design and no verdict of its own, and moves to build on the approvals of those threads.
 
 Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, then their Users, then the UX. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working in the Module loads them.
 
