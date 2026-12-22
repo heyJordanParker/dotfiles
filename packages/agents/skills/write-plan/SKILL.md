@@ -10,7 +10,7 @@ description: Turn the shape that passed the fit check into the Plan the build ru
 
 ## 1. Write the Plan from the selected shape
 
-Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it ships>`.
+Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it ships>`. Most work ships within 2 hours of its start. A later `due` is posted with the block or the measured run that takes longer, and a wait is a block, never padding.
 
 ### Give each Module the work changes its own section, with its Capabilities, Precedent, API changes, and dependencies
 Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module with no Precedent.md gets one with /precedent before the Plan goes to review. A Capability or a fact that two Modules claim is an overlap. Give it to one Module in the Plan, and name it under `Overlaps`.

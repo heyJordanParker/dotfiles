@@ -8,11 +8,11 @@ description: Track a piece of work as one thread in its project's channel on the
 - The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress.
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. Starting a thread follows it, and a reply or an @mention follows nothing.
 - The flow copies Linear's issue workflow with /triage. The Pipeline in CLAUDE.md names who runs each stage.
-- Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
+- Each project has one channel, named after its repository folder. A change to how we work goes in the `how-we-work` channel.
 - A thread's Owner is its assignee, as in Linear. Whoever starts a thread owns it until it is assigned to another session.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
-  - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work
+  - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work ships within 2 hours of its start. Post a later `due` with the block or the measured run that takes longer, such as a CI run or an upload. A thread that waits carries its block, and its wait is never padding in the `due`.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
