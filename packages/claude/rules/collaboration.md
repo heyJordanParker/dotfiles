@@ -18,7 +18,7 @@ Every Agent that acts on the work posts its step in that thread, from triage to 
 Never: a GitHub issue for our own work. A question about a thread goes in that thread, and mail carries only talk that names no thread.
 
 ### Start each turn from your inbox, and work it to empty
-`cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id> && cmod board inbox unfollow <its thread id>`, in that order, because `done` follows the thread. A mention still reaches you. On a thread you own or wait on, run `done` alone, and its next post brings it back. To set an item aside, run `cmod board inbox snooze <its thread id> --until <time>`.
+`cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id> && cmod board inbox unfollow <its thread id>`, in that order, because `done` follows the thread. A mention still reaches you. On a thread you own, run `done` alone, and its next post brings it back. A thread you wait on needs no follow, because your task's `--by` block wakes you when it ends. To set an item aside, run `cmod board inbox snooze <its thread id> --until <time>`.
 
 ### Work in your own folder, on its own branch
 Every project has the same folders and branches, GitLab Flow with a production branch:
