@@ -8,6 +8,7 @@
 - An agent can have a reply refused when it hedges, apologizes, excuses a failure, or hands work back to Jordan.
 - An agent can have a reply or a Board post refused when it says that code lands.
 - An agent can have a Board command refused, with the right command, when it breaks the flow /board gives.
+- An orchestrator can move a task to build when Jordan approved its work in the thread it was split from.
 - An agent can have a Prompt refused when it is too long to survive compaction.
 - An agent can have a Module file or a Plan refused when it lacks a section.
 - An architect can trust that each quote of theirs on the Board is what they typed.

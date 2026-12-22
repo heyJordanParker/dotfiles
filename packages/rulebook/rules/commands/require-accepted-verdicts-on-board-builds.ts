@@ -4,15 +4,20 @@ import { boardReader } from '../../lib/board.ts'
 type Post = { readonly text?: string; readonly createdAt?: string; readonly by?: { readonly actor?: string }; readonly author?: { readonly kind?: string } }
 type Change = { readonly label?: string; readonly value?: string; readonly at?: string; readonly by?: { readonly actor?: string } }
 type Read = {
-  readonly message?: Post & { readonly task?: { readonly state?: string; readonly for?: string | null } | null }
+  readonly message?: Post & { 
+    readonly id?: string
+    readonly labels?: Readonly<Record<string, string>>
+    readonly references?: readonly { readonly kind?: string; readonly id?: string }[]
+    readonly task?: { readonly state?: string; readonly for?: string | null; readonly blockedBy?: readonly { readonly thread?: string; readonly by?: string }[] } | null
+  }
   readonly replies?: readonly Post[]
   readonly labelChanges?: readonly Change[]
 }
 
 export default defineRule({
-  description: 'Move a thread to build only from a Plan Jarvis accepted, or after Jordan answered its latest Plan.',
-  message: 'A build runs from an accepted Plan, as the Pipeline says. This thread has no accepted verdict since it last moved to review, and no answer from Jordan since.',
-  fix: "Link the Plan in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted.",
+  description: 'Move a thread to build only from a Plan Jarvis accepted, or after Jordan answered its latest Plan or approved the thread it was split from.',
+  message: 'A build runs from an accepted Plan, as the Pipeline says. This thread has no accepted verdict since it last moved to review, no answer from Jordan since, and no parent thread he approved.',
+  fix: "Link the Plan in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted. For a task split from work Jordan approved, name that thread in the first post, and its assignee blocks it on this task.",
   files: ['@command'],
   create(context) {
     const { ast } = context.sourceCode
@@ -38,23 +43,42 @@ export default defineRule({
         const read = readOf(thread, named)
         if (read?.message === undefined) return
         const blocked = read.message.task?.state === 'blocked' && !unblocked.has(thread.replace(/^#/, ''))
-        if (blocked || !buildable(read, boardReader(context.call?.session, named))) context.report({ node: command })
+        if (blocked) context.report({ node: command })
+        else if (!buildable(read, boardReader(context.call?.session, named)) && !approvedInParent(read, named)) context.report({ node: command })
       },
     }
   },
 })
 
 function buildable(read: Read, mover: string | undefined): boolean {
-  const posts = [read.message as Post, ...(read.replies ?? [])]
-  const changes = read.labelChanges ?? []
-  const verdict = changes.filter((change) => change.label === 'verdict').at(-1)
-  const handover = changes.filter((change) => change.label === 'stage' && change.value === 'review').at(-1)
+  const verdict = (read.labelChanges ?? []).filter((change) => change.label === 'verdict').at(-1)
+  const handover = handoverOf(read)
   const handedAt = handover?.at ?? ''
   const reviewer = verdict?.by?.actor
   const working = [mover, read.message?.task?.for, handover?.by?.actor]
   const reviewed = verdict?.value === 'accepted' && (verdict.at ?? '') > handedAt && !working.includes(reviewer)
-  const answered = posts.some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > handedAt)
-  return reviewed || answered
+  return reviewed || answered(read)
+}
+
+// A parent is a thread its own assignee blocked on this task, so naming an approved thread alone approves nothing.
+function approvedInParent(read: Read, named: readonly string[]): boolean {
+  if (handoverOf(read) !== undefined) return false
+  const parents = new Set((read.message?.references ?? []).filter((reference) => reference.kind === 'thread').map((reference) => (reference.id ?? '').split('-')[0] as string))
+  return [...parents].some((id) => {
+    const parent = readOf(id, named)
+    const task = parent?.message?.task
+    const waits = task?.blockedBy?.some((block) => block.thread === read.message?.id && block.by === task.for) ?? false
+    return parent !== undefined && waits && parent.message?.labels?.stage === 'build' && answered(parent)
+  })
+}
+
+function handoverOf(read: Read): Change | undefined {
+  return (read.labelChanges ?? []).filter((change) => change.label === 'stage' && change.value === 'review').at(-1)
+}
+
+function answered(read: Read): boolean {
+  const handedAt = handoverOf(read)?.at ?? ''
+  return [read.message as Post, ...(read.replies ?? [])].some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > handedAt)
 }
 
 function readOf(thread: string, named: readonly string[]): Read | undefined {
