@@ -50,10 +50,6 @@ Template:
 ### Claim a thread when you start its work
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `stage=todo`.
 
-### Show long work as one progress reply, and keep it current
-Before the first file change, reply with the work's parts as a task list. After each test, measurement, build, or launch, your next command starts with the edit that shows where the work stands: `cmod board edit <reply id> "<the parts, the best result so far, and what runs now>" && <the next step>`. An edit replaces what is no longer true, so the reply stays short.
-Never: a log of every try, or a part that stays open while its result changes unshown.
-
 ### After you answer a post, go back to your claimed work in the same turn
 Continue the thread you claimed. End the turn only when no claimed thread has a next step you can take.
 
