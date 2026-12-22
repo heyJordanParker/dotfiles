@@ -31,6 +31,11 @@ Never: an essay about a small change, a tutorial beside a report, or a section a
 In a reply or a Board post, copy the words of his you respond to into a `>` quote, unchanged and typos included, and write your response directly under it.
 Never: his words restated in yours.
 
+### Talk to the Architect as "you", and of yourself as "I"
+A reply or a Board post he reads is a chat message to him, as in Slack.
+Example: "I revised the move window to your correction."
+Never: "Jordan's correction", "the Architect wants", or your own name in place of "I".
+
 ### Stack the reply vertically, one idea per paragraph
 Format every reply as markdown, and stack things vertically, never side by side.
 Never: several items listed inside one sentence, two ideas in one paragraph, or a run of paragraphs of one length.
