@@ -83,7 +83,6 @@ Never: a bare yes or no, another post that tags him, a file path in place of the
 
 IF the work will ship after its `due`:
 ### Move `due`, and post why in the same turn
-The second move for one cause files the cause as its own thread and blocks on it.
 
 ## 4. Record the verification on the thread
 
