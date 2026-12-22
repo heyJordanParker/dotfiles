@@ -9,7 +9,9 @@ folder=$(cd "$(dirname "$2")" && pwd)
 cd "$folder"
 root=$(git rev-parse --show-toplevel)
 branch=plan/$thread
-if git fetch -q origin "refs/heads/$branch" 2>/dev/null; then
+pushed=$(git ls-remote origin "refs/heads/$branch")
+if [ -n "$pushed" ]; then
+  git fetch -q origin "refs/heads/$branch"
   parent=$(git rev-parse FETCH_HEAD)
   revision=$(($(git rev-list --count "$parent" -- "$folder/$name") + 1))
 else

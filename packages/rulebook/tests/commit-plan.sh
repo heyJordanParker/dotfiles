@@ -12,3 +12,6 @@ echo "the branch holds: $(git --git-dir=../origin.git show plan/th_abcdefgh1234:
 echo "the development branch holds: $(git --git-dir=../origin.git ls-tree -r --name-only $(git branch --show-current) | tr '\n' ' ')"
 echo "still staged, and nothing else: $(git diff --cached --name-only | tr '\n' ' ')"
 $script th_abcdefgh1234 docs/plans/fast.md 2>&1
+mv ../origin.git ../away.git && echo three > docs/plans/fast.md
+$script th_abcdefgh1234 docs/plans/fast.md >out 2>&1; echo "an origin that does not answer: exit $?, $(grep -c fatal out) git error, $(grep -c '^Plan:' out) link"
+mv ../away.git ../origin.git; echo "once it answers: $($script th_abcdefgh1234 docs/plans/fast.md | grep -o 'revision 3')"
