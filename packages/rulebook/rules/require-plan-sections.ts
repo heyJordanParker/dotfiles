@@ -1,15 +1,33 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const SECTIONS = ['Problem', 'Modules', 'Capability changes', 'UX changes', 'Precedent', 'Architecture', 'Verification', 'Done when']
+const FINISHED = ['Problem', 'Modules', 'Capability changes', 'UX changes', 'Precedent', 'Architecture', 'Verification', 'Done when']
+const PLAN = ['Problem', 'Overlaps', 'UX changes', 'Architecture', 'Verification', 'Done when']
+const MODULE = ['Capabilities', 'Precedent', 'API changes', 'Depends on']
+
+const headings = (text: string, level: string) =>
+  [...text.matchAll(new RegExp(`^${level} (.+?)\\s*$`, 'gm'))].map((match) => match[1] ?? '')
+const ordered = (found: string[], needed: string[]) => {
+  const places = needed.map((name) => found.indexOf(name))
+  return places.every((place, index) => place >= 0 && (index === 0 || place > (places[index - 1] ?? 0)))
+}
 
 export default defineRule({
-  description: 'Write a Plan with its eight sections, in order.',
-  message: 'A Plan needs ## Problem, ## Modules, ## Capability changes, ## UX changes, ## Precedent, ## Architecture, ## Verification, and ## Done when, in that order, each holding its changes or none.',
+  description: 'Write a Plan with one section per Module it changes, each with its Capabilities, Precedent, API changes, and Depends on.',
+  message:
+    'A Plan needs ## Problem, then one ## <Module> section per Module it changes, then ## Overlaps, ## UX changes, ## Architecture, ## Verification, and ## Done when, in that order. Each Module section holds ### Capabilities, ### Precedent, ### API changes, and ### Depends on, in that order, each with its content or none.',
   files: ['**/docs/plans/*.md'],
   create(context) {
     const { text } = context.sourceCode
-    const places = SECTIONS.map((section) => text.search(new RegExp(`^## ${section}\\s*$`, 'm')))
-    if (places.some((place, index) => place < 0 || (index > 0 && place < (places[index - 1] ?? 0)))) context.report({ node: context.sourceCode.ast })
+    const sections = headings(text, '##')
+    // Plans written before 2026-12-22 keep the shape they were accepted in.
+    if (sections.includes('Modules') && ordered(sections, FINISHED)) return {}
+    const modules = text
+      .split(/^## /m)
+      .slice(1)
+      .filter((section, index) => ![...PLAN, 'Revisions'].includes(sections[index] ?? ''))
+    const placed = sections.indexOf('Overlaps') - sections.indexOf('Problem') - 1 === modules.length
+    if (!ordered(sections, PLAN) || modules.length === 0 || !placed || modules.some((module) => !ordered(headings(module, '###'), MODULE)))
+      context.report({ node: context.sourceCode.ast })
     return {}
   },
 })

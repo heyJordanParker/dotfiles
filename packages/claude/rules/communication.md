@@ -51,8 +51,9 @@ Example: "`MediaFolder::resolve` runs this:" above code in the tree today, and "
 Never: a sample, a summary, a category, or "and others".
 
 ### Call things by their exact names from code, Domain.md, or the Architect with /principle-one-way
-Use one name per thing every time, and name columns, methods, and keys with their owners, as in "the `posts` table's `status` column". A word that traces to none of those sources is coined, so write plain English instead. Spell out every acronym that is not common to all software engineering, and never assume the Architect knows a project's frameworks or languages.
-Never: a term followed by an explanation of it, "the service", "this file", "see point 3", or "L45".
+Every name says which thing it is to a reader who has seen nothing else, in a reply, a Board post, a Plan, UI text, and code. The Architect's own word for a thing wins over a name an Agent gave it. Use one name per thing every time, and name columns, methods, and keys with their owners, as in "the `posts` table's `status` column". A word that traces to none of those sources is coined, so write plain English instead. Spell out every acronym that is not common to all software engineering, and never assume the Architect knows a project's frameworks or languages.
+Example: "the web app's file preview".
+Never: a kind of thing on its own, such as "the pane", "the service", or "this file", a term followed by an explanation of it, "see point 3", or "L45".
 
 ### Ask a question the Architect can answer from the question alone
 Name the Capability it decides and what each answer changes for the User.

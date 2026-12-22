@@ -12,30 +12,31 @@ the User.
 Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. A Plan under review lives on the branch `plan/<thread id>`, as /write-plan says, and lands here with the Builder's work once Jarvis accepts it.
 
 ### Write the Plan in this shape
-The Modules section lists every Module the work touches, with its Capabilities and dependencies, so an overlap shows before the build. Each changes section is a diff of the Module file it changes, or `none`, so each decision's Owner reads its part.
+Each Module the work changes gets one section, so its Capabilities, its Precedent, and its API changes are read together, and an overlap shows before the build. Each part is a diff of the Module file it changes, or `none`.
 Template:
   # <Plan name>
 
   ## Problem
   <what the system does today, who it hurts, and the thread's Source>
 
-  ## Modules
-  - <each Module the work touches>: <the diff of its Module.md, or no change>
-    - Capabilities: <each of its Capabilities.md lines the work touches>
-    - Depends on: <each Module it uses once the work ships>
-  Overlaps: <each Capability or fact two Modules claim, and the one that owns it now, or none>
+  ## <Module>   <- one section per Module the work changes
+  ### Capabilities
+  <every line of its Capabilities.md, with the changes as a diff>
+  ### Precedent
+  <the one established system it copies whole, from its Precedent.md, and each deviation>
+  ### API changes
+  <the diff of its Public API in Module.md, or none>
+  ### Depends on
+  <each Module it uses once the work ships>
 
-  ## Capability changes
-  <the diff of each Capabilities.md the work changes, or none>
+  ## Overlaps
+  <each Capability or fact two Modules claim, and the one that owns it now, or none>
 
   ## UX changes
   <the diff of each UX.md the work changes, or none>
 
-  ## Precedent
-  <the one system Precedent the work copies, from the Module's Precedent.md, and each deviation>
-
   ## Architecture
-  <the data, Public API, and files it adds, moves, or deletes; the system, front end included, lands first and the UX last>
+  <how the Modules fit together: the data and files the work adds, moves, or deletes; the system, front end included, lands first and the UX last>
 
   ## Verification
   <one check at the core of each system the Plan changes, with its command and expected result>

@@ -6,7 +6,7 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress.
-- The thread copies a Linear issue whole: one record per piece of work, holding every comment. Starting a thread follows it, and a reply or an @mention follows nothing. A post that @mentions a session reaches it either way.
+- The thread copies a Linear issue whole: one record per piece of work, holding every comment. Starting a thread follows it, and a reply or an @mention follows nothing.
 - The flow copies Linear's issue workflow with /triage. The Pipeline in CLAUDE.md names who runs each stage.
 - Each project has one channel, named after its repository folder, such as `dent` or `php-sharp`. A change to how we work goes in the `how-we-work` channel.
 - A thread's Owner is its assignee, as in Linear. Whoever starts a thread owns it until it is assigned to another session.
@@ -16,21 +16,17 @@ description: Track a piece of work as one thread in its project's channel on the
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- Every wait is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends on its own once that thread closes, that reply is answered, or that session posts in yours, and you hear that your thread is ready.
+- Every wait is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends on its own once that thread closes, that reply is answered, or that session posts in yours.
 - A question for Jordan exists only as a block with `--kind jordan`, which reaches his Inbox. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
-- A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Your thread is ready again then. Read whether the run passed.
+- A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Read whether the run passed.
 
-## 1. Find the work's thread
-
-`cmod board read <channel> --text "<words>"` finds it.
+## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
 
 ## 2. File new work at triage with /triage
 
-/triage writes the thread's body and its labels.
-
 ## 3. Post every message about the work in its thread
 
-Each step, from triage to release, goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>` only while it @mentions no one. A post that woke its reader changes only in a new post. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
+Each step goes in as `cmod board reply <thread id> "<text>"`, the text passed as the argument. Fix a wrong fact in your own post with `cmod board edit <id>` only while it @mentions no one. A post that woke its reader changes only in a new post. Acknowledge a post that needs no words with `cmod board react <id> thumbs_up` and no reply.
 A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
@@ -48,18 +44,17 @@ Template:
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then reaches your inbox and wakes you.
 
 ### Claim a thread when you start its work
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `stage=todo`.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `todo`.
 
 ### After you answer a post, go back to your claimed work in the same turn
 Continue the thread you claimed. End the turn only when no claimed thread has a next step you can take.
 
 ### A refused or interrupted command decides nothing
-Resume the work in your next turn, and never block it on Jordan. His interrupt stops one turn, never your work, and the next post that reaches you resumes it with no word from him.
+Resume the work in your next turn, and never block it on Jordan. His interrupt stops one turn, never your work.
 
 ### Hand a thread to the session that works it next by assigning it, then @mentioning it
-`cmod board tasks assign <thread id> <its session id>`, then the post. cmod refuses a claim on a thread assigned to someone else, so an @mention alone leaves a builder unable to start. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, and releases its claim.
+`cmod board tasks assign <thread id> <its session id>`, then the post. An @mention alone leaves a builder unable to claim it. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, and releases its claim.
 A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`, which wakes that session.
-End the turn after it. The answer resumes you.
 
 ### Give each review verdict on the thread, and list every gap in the first one
 A design whose premise breaks goes back to triage with /triage.

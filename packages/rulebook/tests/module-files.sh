@@ -11,8 +11,12 @@ printf '# Sidebar\n\n## Right-click a session\nA menu opens.\n' > bad/UX.md
 printf '# Precedent\n\nsessions copies tmux.\n' | tee good/Precedent.md > bad/Precedent.md
 printf '# WHY\n\nRuns sessions.\n\n@Module.md\n@Capabilities.md\n@UX.md\n@Precedent.md\n' > good/CLAUDE.md
 printf '# WHY\n\nRuns sessions.\n\n@Module.md\n' > bad/CLAUDE.md
-printf '# P\n\n## Problem\nx\n## Modules\nnone\n## Capability changes\nnone\n## UX changes\nnone\n## Precedent\nx\n## Architecture\nx\n## Verification\nx\n## Done when\nx\n' > good/docs/plans/p.md
-printf '# P\n\n## Problem\nx\n## Architecture\nx\n' > bad/docs/plans/p.md
+M='### Capabilities\n- A mod author can start a session.\n### Precedent\ntmux\n### API changes\nnone\n### Depends on\nnone\n'
+E='## Overlaps\nnone\n## UX changes\nnone\n## Architecture\nx\n## Verification\nx\n## Done when\nx\n'
+printf "# P\n\n## Problem\nx\n## sessions\n$M## board\n$M$E## Revisions\n1. x\n" > good/docs/plans/p.md
+printf "# P\n\n## Problem\nx\n## sessions\n$M## board\n### Capabilities\nnone\n### API changes\nnone\n### Depends on\nnone\n$E" > bad/docs/plans/p.md
+printf "# P\n\n## Problem\nx\n$E" > bad/docs/plans/no-module.md
+printf '# P\n\n## Problem\nx\n## Modules\nnone\n## Capability changes\nnone\n## UX changes\nnone\n## Precedent\nx\n## Architecture\nx\n## Verification\nx\n## Done when\nx\n' > good/docs/plans/finished.md
 for k in good bad; do
   echo "$k Module.md: $(r require-module-sections $k/Module.md)"
   echo "$k Capabilities.md: $(r require-capability-lines $k/Capabilities.md)"
@@ -20,4 +24,6 @@ for k in good bad; do
   echo "$k CLAUDE.md imports: $(r require-module-file-imports $k/CLAUDE.md)"
   echo "$k Plan: $(r require-plan-sections $k/docs/plans/p.md)"
 done
+echo "a Plan with no Module section: $(r require-plan-sections bad/docs/plans/no-module.md)"
+echo "a Plan accepted in the old shape: $(r require-plan-sections good/docs/plans/finished.md)"
 rm -r $d

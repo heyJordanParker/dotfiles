@@ -21,7 +21,25 @@ IF the reply reports progress or finished work:
 ### Report the results as exact numbers, and what changed since the Architect's last message
 Never: a progress word such as "building" in place of a number, or an explanation of the numbers beside them.
 
-IF the reply proposes a change or reports finished work:
+IF the reply is a Proposal:
+### Write it as its main idea, then one group per system it changes
+A Capability, a Precedent, or an API change with no system beside it leaves the Architect asking which one it belongs to.
+Template:
+  > [!IMPORTANT] <the main idea, in one line>
+  > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
+
+  ## <The system>
+  <what its Users get, in one sentence>
+  <one /show-me drawing of what they see, when the UX changes>
+  **Capabilities**: <every line of its Capabilities.md, the changes marked + and ->
+  **Precedent**: <the one established system it copies whole, and each deviation>
+  **API changes**: <the diff of its Public API>   <- only when it changes
+  **Depends on**: <each system it uses>
+
+  ## Not building   <- only when a reader could expect this change to build something it will not
+  <small>One line per Non-goal.</small>
+
+IF the reply reports finished work:
 ### Write it as its main idea, then one group per Capability
 Template:
   > [!IMPORTANT] <the main idea, in one line>
@@ -45,8 +63,8 @@ Never: meta commentary, a map, an index, an overview of every topic, a topic cov
 ### Write a section only when it holds something
 Never: a section that says "nothing", "none", or "not yet".
 
-### Make each group one Capability
-A group heading names what the User gets. A Module's drawing names its files.
+### Make each group one system in a Proposal, and one Capability in a report
+A report's group heading names what the User gets. A Module's drawing names its files.
 Never: a group per file or per Problem.
 
 ### Recommend one Solution for each decision you own
