@@ -18,7 +18,7 @@ Before the first draft, check Voice.md carries at least one owner copy sample. A
 ## 2. Group and triage
 
 ### Group findings by piece, then split blocking from note
-For each piece, sort the round's findings into blocking (holds the piece) and note (record, does not block). Only blocking findings force a revision this round.
+For each piece, sort the round's findings into blocking (holds the piece) and note (record, does not block). Only blocking findings force a revision this round. The writer drops a wrong finding and records why.
 
 ## 3. Revise or rewrite
 
@@ -31,4 +31,4 @@ Never: reuse a rejected draft as the seed of the next one. A draft the checks re
 ### Return the revised draft with the findings it answered
 Return the new draft naming which findings it resolved, so review-copy reruns only the affected checks against the new hash.
 
-Verification: the piece drafted from its plan files and looped to locally clean before review; every blocking finding either answered in the draft or escalated; no rejected draft carried forward as a seed; the revised draft named against the findings it resolved.
+Verification: the piece drafted from its plan files and looped to locally clean before review; every blocking finding answered in the draft, dropped with its reason, or escalated; no rejected draft carried forward as a seed; the revised draft named against the findings it resolved.

@@ -72,7 +72,7 @@ IF every thread in the loop's channel is blocked:
 - A worker gets its brief and nothing else, and posts only `DONE` or `BLOCKED` in the thread, @mentioning the Orchestrator, as /orchestrate's brief says. The Architect's messages reach the Orchestrator alone, and it files each one at triage.
 
 ### Write tick.py to print a short status report within 50 seconds
-It reads `cmod board tasks list <channel> --json`, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because each tick waits on it. A lane is idle when its worker's session is not running and an open thread's last post @mentions it. A lane whose worker shows no new message for 30 minutes while running is stalled. Its `STAGES` line shows in the loop's Board thread on every tick.
+It reads `cmod board tasks list <channel> --json`, `cmod sessions read state <id> --json` for each lane's worker, and `gh run list`, and never a transcript file. It runs its inputs at once, because each tick waits on it. A lane is idle when its worker's session is not running and an open thread's last post @mentions it. A lane whose worker shows no new message for 30 minutes while running, with no command still running, is stalled. Its `STAGES` line shows in the loop's Board thread on every tick.
 Template:
   LANES:
     <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min
@@ -82,7 +82,7 @@ Template:
 
 Template for a lane line in loop.md:
   - <lane>: session <id> | files: <globs>
-- Build holds one batch per worker, and the loop runs at most 4 workers.
+- Build holds one batch per worker, and the loop runs one worker per lane.
 - A worker lives as long as its lane. The tick resumes it with its next batch instead of starting a new one.
 - A tick that changes a stage, a run, or a question ends with a report: the item count per stage, each red check with its action, and each question waiting for the Architect. A tick that changes nothing posts nothing.
 - A correction from the Architect goes through /remember in the turn it arrives.

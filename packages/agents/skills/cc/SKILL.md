@@ -80,7 +80,7 @@ The failure picks the form:
 
 ## 7. Audit the changed Prompts with /prompt-audit
 
-## 8. Run the changed Prompts in a fresh claude-opus-5-5 session
+## 8. Run the changed Prompts in a fresh claude-opus-5-6 session, and a claude-sonnet-5-6 one for a Prompt builders load
 Give it only the Prompts and the task they govern. It passes when it does the task the way the Architect intends, with nothing in its answer he would call wrong.
 
 ## References

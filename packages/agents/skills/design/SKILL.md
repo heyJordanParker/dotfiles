@@ -121,7 +121,7 @@ Never: `transform: scale()` for resize, or `transition: all`.
 Screenshot it at 1440, 768, and 390 pixels wide, open each screenshot, and walk every control with the keyboard alone. The build does not catch design regressions.
 
 ### Check interaction contracts and the checklist
-Buttons, forms, navigation, feedback, empty states, and modals follow `interactable.md`. Answer every `checklist.md` item yes or no before reporting done.
+Buttons, forms, navigation, feedback, empty states, and modals follow `interactable.md`. Answer every `checklist.md` item yes or no before reporting done. A styling edit inside the existing design answers only the items it touches.
 
 ## References (each solves one Problem)
 

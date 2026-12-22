@@ -1,6 +1,6 @@
 ---
 name: benchmark
-description: Find what limits the speed of slow work, with Brendan Gregg's benchmarking checklist. Use when work runs slow, and before reporting a speed number or changing threads, workers, or hardware.
+description: Find what limits the speed of slow work, with Brendan Gregg's benchmarking checklist. Use from /optimize, and before reporting a speed number or changing threads, workers, or hardware.
 ---
 
 # Benchmark

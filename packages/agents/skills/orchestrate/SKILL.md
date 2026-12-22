@@ -78,7 +78,7 @@ Template:
   1. Move Board thread <thread id> to build and claim it with /board before anything else
   2. `git clone <the repository's origin> "$PROJECTS_FOLDER/<repository>-<thread id>"`, and work and commit only in that checkout
   3. Read every file marked * in the Architecture block
-  4. Implement against the Goal, one file at a time
+  4. Implement against the Goal
   5. Use /prove before you report done
   6. Post once in the thread, when you finish or are blocked: `DONE <the Evidence> @<the Orchestrator's handle>` or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`
   7. When the Orchestrator posts `ACCEPTED`, run `git pull --rebase`. A conflict: fix it in your checkout, /prove again, and post `DONE` again. Clean: land it as collaboration.md says, post the commit, and release the thread with /board

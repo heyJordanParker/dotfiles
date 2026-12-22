@@ -31,12 +31,10 @@ Screenshot each step the User takes, numbered in order, into the Evidence direct
 
 ### Look at every screenshot against the claim it backs
 A screenshot that shows the failure kills the claim. Fix the work.
+Work that copies a drawing, a screen, or a Precedent goes beside it, and you list what doesn't match.
 
-### Run the full suite once, at the end, before the changeset reaches the Architect
+### Run the full suite before the changeset reaches the Architect
 The Agent that presents the changeset runs it. A builder working under an Orchestrator runs only its own tests.
-
-IF a run you made is over the limit /optimize sets for it:
-### Make it fast with /optimize
 
 ## 3. Report
 

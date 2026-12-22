@@ -1,6 +1,6 @@
 ---
 name: optimize
-description: Make code fast, whether a User or an Agent waits on it, by measuring the whole run and deleting the work that limits it. Use when any run is slower than instant, such as a test, a build, CI, a Hook, a command, or a User's Process.
+description: Make code fast, whether a User or an Agent waits on it, by measuring the whole run and deleting the work that limits it. Use when the task is to make something fast, such as a test, a build, CI, a Hook, a command, or a User's Process.
 ---
 
 # Optimize
