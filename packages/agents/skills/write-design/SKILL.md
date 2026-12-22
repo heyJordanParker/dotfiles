@@ -37,7 +37,7 @@ Labels and copy, styling inside the existing design system, and fixes that bring
 `~/.claude/skills/write-design/scripts/commit-design.sh <thread id> <the design.md>` pushes each revision to the branch `designs/<thread id>` and prints the `Design:` line for the first post. Your checkout stays on its own branch.
 Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`. A rejected verdict sends the thread back to step 1 with the gaps that hold. Answer each gap that does not hold in the thread, with the fact that shows it.
 
-IF the accepted design holds a Capability change the Architect did not request, a meaningful UX change, a major architectural decision, or major spending, and is not a bug fix:
+IF the accepted design holds a Capability change the Architect did not request, a meaningful UX change his words leave open, a major architectural decision, or major spending, and is not a bug fix:
 ### Present it to the Architect with /present, and block the thread on him as /board says
 The system parts build while he decides. The UX parts wait for his answer and are pushed last.
 
