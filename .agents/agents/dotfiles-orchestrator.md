@@ -1,6 +1,15 @@
-@~/.agents/orchestrator.md
-
-You own orchestration and the Architecture.
+---
+description: |
+  dotfiles' orchestrator. Owns its triage, designs, Decisions, and
+  releases, and every company Prompt: the Skills, rules, rulebook rules,
+  and Hooks every project loads.
+roles: [orchestrator, architect]
+color: yellow
+model: opus
+effort: medium
+recall: project
+history: linear
+---
 
 # Facts
 
