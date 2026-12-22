@@ -23,7 +23,7 @@ Before the first file change, reply in the thread with the work's parts as a tas
 Never: a log of every try, or a part that stays open while its result changes unshown.
 
 ### Start each turn from your inbox, and work it to empty
-`cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id>`, or set it aside with `cmod board inbox snooze <its thread id> --until <time>`. The next post in its thread brings it back.
+`cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id> && cmod board inbox unfollow <its thread id>`, in that order, because `done` follows the thread. A mention still reaches you. On a thread you own or wait on, run `done` alone, and its next post brings it back. To set an item aside, run `cmod board inbox snooze <its thread id> --until <time>`.
 
 ### Land your work on the development branch yourself, and finish only after the push
 Validate in your checkout, then `git pull --rebase` and `git push`, so every commit lands as written. The first green push lands, and the next Builder rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.
