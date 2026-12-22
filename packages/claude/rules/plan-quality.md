@@ -17,7 +17,7 @@ Template:
   # <Plan name>
 
   ## Problem
-  <what the system does today, who it hurts, and the thread's Source>
+  <the thread's Problem line: who needs it, how often, until when, and what the business loses without it, then what the system does today, and the Source>
 
   ## <Module>   <- one section per Module the work changes
   ### Capabilities

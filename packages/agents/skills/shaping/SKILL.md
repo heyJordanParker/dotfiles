@@ -15,7 +15,10 @@ description: "Shape a piece of work before it is built, as Shape Up does: requir
 ### Start from the request or from the shape it names
 Start from requirements when the source describes pain. Start from a shape when the source sketches a path, and extract the requirements it implies.
 
-### Ask the four opening questions in order, before anything else
+### Take R0 from the thread's Problem line, before any question about a Module
+R0 is what the business needs: who needs it, how often, until when, and what is lost without it. A Problem line that leaves one of these out goes back to /triage first.
+
+### Ask the four opening questions in order, after R0
 1. Which Module, and which project, owns this? A Capability another project owns is asked of its Orchestrator, per /board.
 2. Which lines of the Module's `Capabilities.md` change?
 3. Which Users do those lines serve?
@@ -110,6 +113,10 @@ Never: mark ⚠️ as passing.
 IF the work spans several Modules or projects:
 ### Mark each top-level R twice per shape
 Addressed is ✅, ⚠️, or ❌ for whether a part speaks to the R. Answered is ✅ or ❌ for whether its HOW is traced. A Gaps table under it names each missing part and its sub-Rs.
+
+### Size the shape by R0's answers
+A case that happens rarely, or matters for a week, earns the smallest shape that covers it. A shape bigger than R0's answers carry fails the fit check, and goes back to step 4 before anyone reviews it.
+Example: a picture that is needed twice a year is kept small and deleted on a schedule, and gets no new storage system.
 
 IF a shape passes every R but still feels wrong:
 ### Name the missing R and rerun the fit check

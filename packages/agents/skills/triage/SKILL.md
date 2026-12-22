@@ -26,8 +26,13 @@ Move a thread whose owning project is clear with `cmod board move <id> <its proj
 Read the `Capabilities.md` of the Module the work lands in. The Capability is the line the work adds or changes, and the User is that line's subject.
 Example: Dent's tools Module has "An agent can have a commit refused when a file the commit holds breaks a Dent rule." Its User is "an agent".
 
+### State the Problem as the business has it, before the code
+Say who needs the thing, how often it happens, until when it matters, and what the business loses without it. Look each answer up in usage, logs, orders, or Jordan's own words, and put its Evidence beside it. An answer nothing shows is written as unknown, never guessed. The answers size the work. They never decide whether to do what Jordan asked for.
+Example: "A shop owner opens an invoice older than a year about twice a year, by the access log, and until the tax office can no longer ask for it. Without it they pay an accountant to rebuild it."
+Never: a Problem that names only what the code does today.
+
 ### Write a body that stays true while the tree changes
-State the Problem as what the system does today, and inline every source the work needs.
+Inline every source the work needs.
 Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the Plan".
 Template:
   cmod board tasks create <channel> "<body>" \
@@ -36,7 +41,7 @@ Template:
   <the Problem in the User's words>
 
   Source: <the Architect's exact message, quoted and cited as /board says, or the Capability Users lost and the thread or run that shows it>
-  Problem: <what the system does today, who it hurts, what it costs>
+  Problem: <who needs it, how often, until when, and what the business loses without it, each with its Evidence, then what the system does today>
   Module: <the Module that owns the change, by its folder>
   Capability: <the Capabilities.md line the work adds or changes>
   User: <the subject of that line>
