@@ -44,7 +44,7 @@ CONFIG = [
 # there lands in the tracked tree and its absolute symlink then aborts every later
 # stow run. restow points those targets at the real ~/.agents/<name> instead.
 SHARED = ("skills", "commands", "agents")
-IGNORE = {"claude": r"^(%s)$" % "|".join(SHARED)}
+IGNORE = {"claude": r"^(%s)$" % "|".join(SHARED), "zsh": r"^Precedent\.md$"}
 IGNORE_ALL = r"(^|/)(\.gitignore|\.DS_Store)$"
 
 

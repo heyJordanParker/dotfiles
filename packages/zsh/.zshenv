@@ -44,6 +44,19 @@ rm() {
   trash "${args[@]}"
 }
 
+# Record each program an agent's command leaves running, for rulebook's require-stopped-programs-at-turn-end
+if [[ -n $CLAUDE_CODE_SESSION_ID && ! -o interactive ]]; then
+  zshexit() {
+    (( ZSH_SUBSHELL )) && return
+    local records="$HOME/.local/state/agent-leftovers" line words=() left=()
+    for line in ${(f)"$(LC_ALL=C TZ=UTC ps -U $UID -o pgid=,pid=,lstart=,ucomm=)"}; do
+      words=(${=line})
+      [[ $words[1] == $$ && $words[2] != $$ && $words[8] != ps ]] && left+=("$words[2,7]")
+    done
+    (( $#left )) && mkdir -p "$records" && print -rl -- $left >>| "$records/$CLAUDE_CODE_SESSION_ID"
+  }
+fi
+
 # Claude Code refuses bypassPermissions as root unless the machine declares itself a sandbox
 (( EUID == 0 )) && export IS_SANDBOX=1
 

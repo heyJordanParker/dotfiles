@@ -1,7 +1,5 @@
-import { readFileSync } from 'node:fs'
-import { homedir } from 'node:os'
-import { join } from 'node:path'
 import { defineRule } from '@cmodjs/rulebook'
+import { askCmod } from '../lib/cmod.ts'
 
 type Listed = {
   id: string
@@ -24,7 +22,7 @@ export default defineRule({
   async create({ call, sourceCode, report }) {
     const session = call?.session
     if (!session) return {}
-    const listed = await runningSessions()
+    const listed = (await askCmod<Listed[]>('Sessions.sessions', { running: true })) ?? []
     const finished = listed.filter(
       (child) =>
         child.parent === session &&
@@ -46,17 +44,3 @@ export default defineRule({
     return {}
   },
 })
-
-async function runningSessions(): Promise<Listed[]> {
-  try {
-    const { url, token } = JSON.parse(readFileSync(join(homedir(), '.local/share/cmod/serve.json'), 'utf8'))
-    const answer = await fetch(new URL('/rpc', url.replace(/^ws/, 'http')), {
-      method: 'POST',
-      headers: { authorization: `Bearer ${token}` },
-      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'cmod/Sessions.sessions', params: [{ running: true }] }),
-    })
-    return ((await answer.json()) as { result?: Listed[] }).result ?? []
-  } catch {
-    return []
-  }
-}
