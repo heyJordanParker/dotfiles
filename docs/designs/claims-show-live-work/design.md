@@ -20,11 +20,6 @@ Linear, as /board's Precedent.md says: an issue is In Progress only while somebo
 ```
 /board loses its section on a wait for another agent's thread. Its command is already in the bullet on waits, and the file has a limit of 10,000 characters.
 
-/build, step 5, for finding 6 of the same retro, where a builder mailed 8 reports beside the post that already wakes its orchestrator:
-```diff
-- Post once in the thread:
-+ Post once in the thread, and send no mail, because the @mention wakes the Orchestrator:
-```
 ### Depends on
 nothing new
 
@@ -47,8 +42,8 @@ No limit on the number of claims comes back.
 
 ## Done when
 - /board's claim step names the release command, on `master`.
-- /build's hand over says to send no mail, on `master`.
-- The next 4-hour retro counts fewer than 6 claims with no post for over 3 hours.
+- The release command leaves a scratch thread ready, with no claim.
 
 ## Revisions
 1. The first design.
+2. The line in /build against mail goes. cmod's orchestrator had told that builder at #time:2026-12-18T17:14Z to send it `DONE <post id>` for each result, so the builder followed an order, and /board already bans the mail.
