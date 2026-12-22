@@ -51,7 +51,7 @@ Template:
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then reaches your inbox and wakes you. Then run /catch-up on it, before any other step.
 
 ### Claim a thread when you start its work
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `todo`.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several, each on a thread you are working. Release the one you stop working with `cmod board tasks release <thread id>`, and move that thread back to `todo`.
 
 ### After you answer a post, go back to your claimed work in the same turn
 End the turn only when no claimed thread has a next step you can take.
@@ -75,10 +75,6 @@ IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
 That Orchestrator is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> --by <the ask's id>`. It moves the ask into its own channel and works it there, so one request stays one thread. An ask canceled as a duplicate names the thread that covers it: block yours on that one.
 Never: a `stage`, assignee, `due`, or blocked state set on another project's thread, or a request between projects sent by mail.
-
-IF your thread waits on another agent's thread:
-### Block yours on that thread
-`cmod board tasks block <thread id> --by <its thread id>`.
 
 IF the work is Jordan's to decide in roles.md:
 ### Block it on him, with the Proposal in the thread's first post
