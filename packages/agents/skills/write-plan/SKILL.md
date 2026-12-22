@@ -36,7 +36,7 @@ Labels and copy, styling inside the existing design system, and fixes that bring
 ### Post the Plan in the thread, label `stage=review`, then post "@<jarvis's handle> Plan ready for review."
 Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`. A rejected verdict sends the thread back to step 1 with the gaps that hold. Answer each gap that does not hold in the thread, with the fact that shows it.
 
-IF the accepted Plan changes a Capability, a meaningful UX, or the money:
+IF the accepted Plan changes a meaningful UX or the money, or changes a Capability and is not a fix for a failure an Agent or a person hit:
 ### Present it to the Architect with /present, and block the thread on him as /board says
 The system parts build while he decides. The UX parts wait for his answer and land last.
 
