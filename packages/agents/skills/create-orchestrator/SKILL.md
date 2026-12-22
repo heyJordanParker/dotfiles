@@ -58,11 +58,11 @@ Never: a line of either role repeated in the file.
 
 IF a session already orchestrates the project:
 ### Resume it once as the agent
-`cmod sessions update <session> --title <project>-orchestrator --agent-type <project>-orchestrator --parent ''`, so no other session owns it and hears its turns, then `cmod sessions restart <session>`, so it resumes as the agent and receives its roles and its Facts.
+`cmod sessions update <session> --title <project> --agent-type <project>-orchestrator --parent ''`, so no other session owns it and hears its turns, then `cmod sessions restart <session>`, so it resumes as the agent and receives its roles and its Facts.
 
 IF no session orchestrates the project:
 ### Start one as the agent
-`cmod sessions start "You are <project>'s orchestrator. Work your Board yourself, in this session." --agent-type <project>-orchestrator --title <project>-orchestrator --cwd <repository>`.
+`cmod sessions start "You are <project>'s orchestrator. Work your Board yourself, in this session." --agent-type <project>-orchestrator --title <project> --cwd <repository>`.
 
 ## 5. Prove it and post the Evidence
 
