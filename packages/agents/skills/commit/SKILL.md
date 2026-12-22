@@ -112,4 +112,4 @@ Never: `Completely turned off cors`, `Fixed stuff`, or a multi-file commit witho
 ## 4. Verify the commit
 
 ### Report the commit once the command exits 0
-Report `Committed: <sha> <subject>`.
+Report `Committed: [<subject>](<its link>)`, with the link `gh browse <sha> -n` prints.

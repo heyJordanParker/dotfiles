@@ -9,3 +9,4 @@
 - An agent can pick up a thread somebody left, and learn whether it is still needed.
 - A person or an agent can settle an open question by trying it, before the real work is built.
 - An agent can ask another project for work, and follow it in one thread until it ships.
+- A person can read a Board post with no raw id in it, and open what it names with a click.

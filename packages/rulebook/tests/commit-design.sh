@@ -5,9 +5,9 @@ at=$(mktemp -d) && cd $at && git init -q --bare origin.git && git clone -q origi
 echo docs/designs/ > .gitignore && git add . && git commit -q -m "chore: start" && git push -q -u origin HEAD
 mkdir -p docs/designs/fast && echo one > docs/designs/fast/design.md && echo staged > other && git add other
 first=$($script '#th_abcdefgh1234' docs/designs/fast/design.md); echo two > docs/designs/fast/design.md; second=$($script th_abcdefgh1234 docs/designs/fast/design.md)
-link='^Design: \[fast/design.md\]\(/.*docs/designs/fast/design.md\), revision'
-echo "revision 1: $([[ $first =~ "$link 1 at [0-9a-f]{7,}$" ]] && echo linked || echo "wrong: $first")"
-echo "revision 2: $([[ $second =~ "$link 2 at [0-9a-f]{7,}$" ]] && echo linked || echo "wrong: $second")"
+link='^Design: \[fast/design.md\]\(/.*docs/designs/fast/design.md\), \[revision'
+echo "revision 1: $([[ $first =~ "$link 1\]\(.*/blob/[0-9a-f]{7,}/docs/designs/fast/design.md\)$" ]] && echo linked || echo "wrong: $first")"
+echo "revision 2: $([[ $second =~ "$link 2\]\(.*/blob/[0-9a-f]{7,}/docs/designs/fast/design.md\)$" ]] && echo linked || echo "wrong: $second")"
 echo "the branch holds: $(git --git-dir=../origin.git show designs/th_abcdefgh1234:docs/designs/fast/design.md)"
 echo "the development branch holds: $(git --git-dir=../origin.git ls-tree -r --name-only $(git branch --show-current) | tr '\n' ' ')"
 echo "still staged, and nothing else: $(git diff --cached --name-only | tr '\n' ' ')"

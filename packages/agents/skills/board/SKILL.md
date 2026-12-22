@@ -30,8 +30,12 @@ A direct message names its thread only as its tag, `#<thread id>`, and carries n
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
 ### Keep the thread's current state in its first post, and edit it in place
-It copies a GitHub pull request's description: the triage lines, then `Design: [<name>/design.md](<its absolute path>), revision <n> at <commit>`. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
+It copies a GitHub pull request's description: the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
 Never: a design or a Proposal posted as a reply.
+
+### Name a commit by what it changed, as a link, and a session by its title
+`gh browse <commit> -n` prints a commit's link. Tag a session as `@[person+<its full session id>]` only to call it.
+Example: "[The test drops its wait](https://github.com/heyJordanParker/dotfiles/commit/f9d522b) is on `master`, and the session "PHP# bugs lane" builds on it."
 
 ### Put the Architect's exact words in the thread in the turn he types them
 Quote anyone else, a request another agent relayed included, under that agent's own name.

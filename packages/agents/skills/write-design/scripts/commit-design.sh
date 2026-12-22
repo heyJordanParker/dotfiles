@@ -28,4 +28,5 @@ tree=$(git write-tree)
 [ "$tree" != "$(git rev-parse "$parent^{tree}")" ] || { echo "$design/$name has not changed since $(git rev-parse --short "$parent")." >&2; exit 1; }
 commit=$(git commit-tree "$tree" -p "$parent" -m "docs: the design of $design, revision $revision")
 git push -q origin "$commit:refs/heads/$branch"
-echo "Design: [$design/$name]($folder/$name), revision $revision at $(git rev-parse --short "$commit")"
+page=$(git remote get-url origin | sed -E 's#^git@([^:]+):#https://\1/#; s#^ssh://git@#https://#; s#\.git$##')
+echo "Design: [$design/$name]($folder/$name), [revision $revision]($page/blob/$(git rev-parse --short "$commit")/$(git rev-parse --show-prefix)$name)"

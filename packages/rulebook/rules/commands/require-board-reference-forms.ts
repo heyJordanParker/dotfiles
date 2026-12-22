@@ -12,12 +12,17 @@ const DEVICE_ID = /(?<![#\w+\-/])([0-9a-f]{8}-(?:[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f
 
 const RAW_TIME = /\b\d{4}-\d{2}-\d{2}\b|\b\d{2}:\d{2}(?::\d{2})?Z\b/
 
+// A commit or a session's short id, a session's full id, and an agent's id. A CI run is digits alone, and a word such as "defaced" is letters alone.
+const RAW_ID = /(?<![\w#@/.-])(?:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}|(?:person\+)?ag_[0-9a-z]{12})(?![\w-]|\.\w)/
+
+const ID_ALONE = new RegExp('`(' + RAW_ID.source + ')`', 'g')
+
 const known = new Map<string, boolean>()
 
 export default defineRule({
-  description: "Write a Board reference or a time only in cmod's form.",
-  message: 'A bare id or a raw date reaches Jordan as text no client draws. Write #<thread or message id>, and #time:<YYYY-MM-DDTHH:MMZ> for a time. The form has no day-only date, so write the moment you mean to the minute.',
-  fix: 'th_x -> #th_x, 6649fe37-h4y -> #6649fe37-h4y, 2026-12-20 03:30 UTC -> #time:2026-12-20T03:30Z',
+  description: "Write a Board reference, a time, a commit, or a session only in the form a person reads.",
+  message: 'A bare id or a raw date reaches Jordan as text that tells him nothing. Name a commit by what it changed, as a link, and a session by its title. Write #<thread or message id>, and #time:<YYYY-MM-DDTHH:MMZ> for a time. The form has no day-only date, so write the moment you mean to the minute.',
+  fix: 'f9d522b -> [<what the commit changed>](<the link gh browse <commit> -n prints>), a session id -> its title, or @[person+<session id>] to call it, th_x -> #th_x, 6649fe37-h4y -> #6649fe37-h4y, 2026-12-20 03:30 UTC -> #time:2026-12-20T03:30Z',
   files: ['@command', '@reply'],
   create(context) {
     if (context.filename === '@reply') {
@@ -42,7 +47,8 @@ function breaksForm(raw: string): boolean {
     if (!isDrawnTime(value)) return true
     drawnRemoved = drawnRemoved.replace(token, '')
   }
-  if (RAW_TIME.test(drawnRemoved) || THREAD.test(drawnRemoved)) return true
+  const withoutForms = drawnRemoved.replace(/@?\[person[^\]]*\]|\]\([^)]*\)/g, ' ')
+  if (RAW_ID.test(withoutForms.replace(DEVICE_ID, ' ')) || RAW_TIME.test(drawnRemoved) || THREAD.test(drawnRemoved)) return true
   return [...drawnRemoved.matchAll(DEVICE_ID)].some(([, id = '']) => isBoardId(id))
 }
 
@@ -63,6 +69,7 @@ function isBoardId(id: string): boolean {
 function prose(text: string): string {
   return text
     .replace(/```[\s\S]*?```/g, '')
+    .replace(ID_ALONE, '$1')
     .replace(/`[^`\n]*`/g, '')
     .replace(/<cite>[\s\S]*?<\/cite>/g, '')
     .replace(/https?:\/\/\S+/g, '')
