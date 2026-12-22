@@ -120,6 +120,9 @@ Never: `transform: scale()` for resize, or `transition: all`.
 ### Walk the surface in a browser
 Screenshot it at 1440, 768, and 390 pixels wide, open each screenshot, and walk every control with the keyboard alone. The build does not catch design regressions.
 
+### Put the screen in every state a User can reach, and look at each one
+Point at a row, select it, open its menu, fill it with the longest real data, empty the list, and slow its data down. Two things drawn in one spot, a word cut in half, one person's words shown as another's, and a page that holds only a loading text are defects.
+
 ### Check interaction contracts and the checklist
 Buttons, forms, navigation, feedback, empty states, and modals follow `interactable.md`. Answer every `checklist.md` item yes or no before reporting done. A styling edit inside the existing design answers only the items it touches.
 

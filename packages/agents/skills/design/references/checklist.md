@@ -103,3 +103,4 @@ Run after all design work. Every item is yes or no.
 - [ ] None of the generated defaults in SKILL.md step 1 unless the brief named it.
 - [ ] One button pair, one card style, one radius scale, and one link look across the surface, and boxes nest two deep at most.
 - [ ] Every text container holds empty, short, and very long content without breaking.
+- [ ] Nothing overlaps, jumps, or disappears when the pointer enters a row, a menu opens, or data arrives.

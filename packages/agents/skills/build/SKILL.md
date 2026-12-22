@@ -20,12 +20,17 @@ Work on the parts it does not touch.
 
 Write the test Done when names, and watch it fail for the reason the thread gives. Then write the change that makes it pass. Build the final version, and change only what the design covers.
 
+IF the change touches anything a User sees:
+### Design it with /design, from its Precedent's own screen
+Open the same screen in the Precedent's app or its docs, or read its code in `$REFERENCES_FOLDER`. Match it in every state a User can reach, such as the pointer on a row, a row selected, an open menu, an empty list, and data still on its way.
+Never: a screen built from memory.
+
 IF a test fails for a reason you did not expect:
 ### Find the cause with /debug
 
 ## 3. Prove it with /prove
 
-Every Done when line gets its Evidence after your last edit, and the full suite passes.
+Every Done when line gets its Evidence after your last edit, and the full suite passes. A changed screen gets a picture of each state a User can reach, beside its Precedent's.
 
 ## 4. Commit with /commit, and push it to the development branch yourself
 
