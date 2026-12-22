@@ -57,7 +57,7 @@ Resume the work in your next turn, and never block it on Jordan. His interrupt s
 A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`, which wakes that session.
 
 ### Give each review verdict on the thread, and list every gap in the first one
-A design whose premise breaks goes back to triage with /triage.
+A design whose premise breaks stays at `design`, per /triage.
 Each verdict names the post it judged. The reviewer gives a verdict only on its own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`, and comments on the rest. The first review lists every gap: a requirement the work misses, or a failure someone hit, per /principle-fix-only-what-we-hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it, never another round.
 
 IF you start a session to work on the thread:

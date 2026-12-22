@@ -72,6 +72,6 @@ With a `todo` thread of yours, take it. With none, move your first backlog threa
 ## 3. Retriage a design whose premise broke
 
 IF the Architect's answer or a finding breaks the premise an accepted design rests on:
-### Move it back to triage and replan the whole design
-`cmod board label <thread id> stage=triage --unset verdict`, then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. Replan from step 2, and run every Pipeline step after triage again.
+### Replan the whole design in the same turn, before any other work
+`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. Replan from step 2, and run every Pipeline step after triage again.
 Never: the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.
