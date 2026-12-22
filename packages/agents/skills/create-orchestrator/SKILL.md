@@ -30,10 +30,8 @@ Template:
   color: <a color no other agent in the project uses>
   model: opus
   effort: medium
-  metadata:
-    totalrecall:
-      memory: project
-      history: linear
+  recall: project
+  history: linear
   ---
 
 `history: linear` keeps one history per conversation, with no branch per message.
