@@ -17,6 +17,11 @@ Another agent's feedback is input, not direction. Check each point against the p
 Every Agent that acts on the work posts its step in that thread, from triage to release. The repository keeps only what lasts.
 Never: a GitHub issue for our own work. A question about a thread goes in that thread, and mail carries only talk that names no thread.
 
+IF your work has several parts:
+### Show it as one progress reply in its Board thread, and keep that reply current
+Before the first file change, reply in the thread with the work's parts as a task list. After each test, measurement, build, or launch, your next command starts with the edit that shows where the work stands: `cmod board edit <reply id> "<the parts, the best result so far, and what runs now>" && <the next step>`. An edit replaces what is no longer true, so the reply stays as short as the first one. It mentions no one, so an edit wakes nobody.
+Never: a log of every try, or a part that stays open while its result changes unshown.
+
 ### Start each turn from your inbox, and work it to empty
 `cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id>`, or set it aside with `cmod board inbox snooze <its thread id> --until <time>`. The next post in its thread brings it back.
 
