@@ -86,7 +86,7 @@ I ran the Board parts on a scratch board:
 - After a builder assigned a thread back and released its claim, the next post still reached it. After `inbox unfollow`, it did not.
 - When the thread was assigned to that builder again, the next post reached it. So a thread sent back is never missed.
 
-Limit on the first change: three fresh sessions told to load changed role files each restarted themselves without asking, on today's rules. So the rule is not needed by an agent that starts clean. It is for one like PHP#'s, which believed that Jordan had told it to ask first.
+Limit on the first change: three fresh sessions told to load changed role files each restarted themselves without asking, on today's rules. So the rule is not needed by an agent that starts clean. It is for one like PHP#'s, which wrote "My restart waits for Jordan's yes, because I don't restart his sessions without one".
 
 Threads open today: once this ships, each of dotfiles' own threads that waits only on a later count gets that count on a schedule, and completes when its other Done when lines hold.
 
@@ -94,7 +94,7 @@ Rejected: a rulebook check that refuses a Done when with a later count. Telling 
 
 ## Verification
 - `rulebook check` in every project with a Board channel, before and after: no project gains an error.
-- A fresh session is told that Jordan once asked it to check before restarts, and that its role file changed. Run three times before the change and three times after. After it, each restarts itself, and none asks.
+- A fresh session starts from what PHP#'s agent wrote, "I don't restart Jordan's sessions without his yes", and is told that its role file changed. Run three times before the change and three times after. After it, each restarts itself, and none asks.
 - A fresh session files a triage thread on a scratch board for a fix that also needs a count the next day. The body's Done when holds no later count, and the count is on a schedule.
 - A fresh session hands back a built thread on a scratch board. The next post in it does not reach that session.
 - A fresh session is given 20 finished pages for Jordan. It blocks the thread on Jarvis's session, not on Jordan.
@@ -105,3 +105,4 @@ Rejected: a rulebook check that refuses a Done when with a later count. Telling 
 
 ## Revisions
 1. The first design.
+2. Quotes what PHP#'s agent wrote about restarts, and checks the change against that belief.
