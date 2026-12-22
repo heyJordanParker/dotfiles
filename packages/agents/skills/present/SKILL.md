@@ -22,21 +22,19 @@ IF the reply reports progress or finished work:
 Never: a progress word such as "building" in place of a number, or an explanation of the numbers beside them.
 
 IF the reply is a Proposal:
-### Write it as its main idea, the Problem, then one group per system it changes
-The Architect judges a design by the Problem it solves, so a design that comes before its Problem can't be judged. A Capability, a Precedent, or an API change with no system beside it leaves him asking which one it belongs to.
+### Write it as its main idea, then one group per system it changes, with that system's Problem directly above its Solution
+The Architect judges a design by the Problem it solves, and he never scrolls to match two parts. Everything about one system is in its one group: its Problem, its Solution, its Capabilities, and its Precedent.
 Template:
   > [!IMPORTANT] <who can do what once this ships, in one line>
   > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
 
-  ## <What the User can't do today>
-  <who is stopped, at which step of their work, how often, and what it costs them, from the thread's Problem line>
+  ## <The system, named by what it does>
+  <who is stopped today, at which step of their work, how often, and what it costs them, from the thread's Problem line>
   <one /show-me drawing of that step: what they do, and what they see today>
   <why it happens, in one sentence>
-
-  ## <The system, named by what it does>
   <who can do what once this ships, in one sentence>
   <what each folder it changes does in it, and how they connect>   <- only when it changes two or more
-  <one /show-me drawing of what they see, when the UX changes>
+  <the same step drawn again, as they will see it>   <- only when the UX changes
   **Capabilities**: <every line of its Capabilities.md, the changes marked + and ->
   **Precedent**: <the one established system it copies whole, and each deviation>
   **API changes**: <the diff of its Public API>   <- only when it changes

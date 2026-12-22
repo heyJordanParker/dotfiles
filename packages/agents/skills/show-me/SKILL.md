@@ -16,8 +16,8 @@ The Architect reads the Board in the browser app, on his Mac and his phone, wher
 - An Architecture, a flow, a sequence, states, or entities: a `mermaid` fence with a `title`, flowing top to bottom, every arrow labeled with its behavior.
 - A code, Prompt, or step change: a `diff` fence.
 - A tree: a nested list.
-- A screen, or anything Mermaid has no diagram for: one self-contained HTML page in /tmp, sent with `cmod board reply <id> "<text>" --attach <path>`, its main idea in the post's text.
-Never: box-drawing characters, an ASCII tree, or a file path in place of the drawing.
+- A screen, or anything Mermaid has no diagram for: one self-contained HTML page in /tmp, sent with `cmod board reply <id> "<text>" --attach <path>`, its main idea in the post's text. The page draws below the whole post, in a frame 320 pixels tall, so attach one only to a post about that one screen, and only when it fits the frame without scrolling.
+Never: a page that explains the whole Proposal, a page whose point the sentence above it does not state, box-drawing characters, an ASCII tree, or a file path in place of the drawing.
 Example:
   Every access check asks a Group, so a Team and each later kind of group share one check.
   ```mermaid title="One access check"
