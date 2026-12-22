@@ -51,7 +51,7 @@ nothing new
 + Done when: <each outcome that is true for the User, and that a run shows the day the work ships>
 +
 + ### Put a count over later days on a schedule, never in Done when
-+ `cmod board schedule <thread id> --at <time> --run "echo '@<your handle>'; <the count>"` posts it in the thread, and the thread completes without it. A count that fails goes to triage as a new thread.
++ `cmod board schedule <thread id> --at <time> "@<your handle> Count <what, and what it should be>"` wakes you in the thread to run it, and the thread completes without it. A count that fails goes to triage as a new thread.
 ```
 /board, the step for work that is Jordan's to decide:
 ```diff
@@ -86,6 +86,10 @@ I ran the Board parts on a scratch board:
 - After a builder assigned a thread back and released its claim, the next post still reached it. After `inbox unfollow`, it did not.
 - When the thread was assigned to that builder again, the next post reached it. So a thread sent back is never missed.
 
+I closed #th_g2tz6fxdws25 this way today, with its later count on a schedule:
+- The schedule posted in the completed thread and woke me.
+- I had it run the count too, and it posted a false 0. The Board's service may not read the Trash, and the command hid the error. So the schedule only wakes the agent, which runs the count itself.
+
 Limit on the first change: three fresh sessions told to load changed role files each restarted themselves without asking, on today's rules. So the rule is not needed by an agent that starts clean. It is for one like PHP#'s, which wrote "My restart waits for Jordan's yes, because I don't restart his sessions without one".
 
 Threads open today: once this ships, each of dotfiles' own threads that waits only on a later count gets that count on a schedule, and completes when its other Done when lines hold.
@@ -106,3 +110,4 @@ Rejected: a rulebook check that refuses a Done when with a later count. Telling 
 ## Revisions
 1. The first design.
 2. Quotes what PHP#'s agent wrote about restarts, and checks the change against that belief.
+3. The schedule wakes the agent to run the count, and no longer runs it. A count run by the schedule posted a false 0.
