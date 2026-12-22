@@ -6,7 +6,7 @@ description: Turn the shape that passed the fit check into the Plan the build ru
 # Write the Plan
 
 - The Plan is the spec. Only this step changes it: a Builder who finds a change to an accepted Capability line or UX interaction sends the thread back to design.
-- The Plan lives in `docs/plans/<name>.md`, in the shape plan-quality.md gives. Shaping notes stay in the thread, never in the repository.
+- The Plan lives in `docs/plans/<name>.md`, in the shape `~/.claude/rules/plan-quality.md` gives. Shaping notes stay in the thread, never in the repository.
 
 ## 1. Write the Plan from the selected shape
 
