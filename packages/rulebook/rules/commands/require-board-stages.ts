@@ -1,11 +1,11 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const STAGES = new Set(['triage', 'backlog', 'todo', 'design', 'review', 'build', 'verify', 'release'])
+const STAGES = new Set(['triage', 'backlog', 'todo', 'design', 'review', 'build', 'verify'])
 
 export default defineRule({
-  description: "Label a thread's stage only with one of /board's eight stages.",
-  message: 'The flow numbers count only triage, backlog, todo, design, review, build, verify, and release.',
-  fix: 'cmod board label <thread id> stage=<triage|backlog|todo|design|review|build|verify|release>',
+  description: "Label a thread's stage only with one of /board's seven stages.",
+  message: 'The flow numbers count only triage, backlog, todo, design, review, build, and verify. A finished task is completed, and a release is a task of its own.',
+  fix: 'cmod board label <thread id> stage=<triage|backlog|todo|design|review|build|verify>',
   files: ['@command'],
   create(context) {
     return {

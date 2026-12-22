@@ -1,11 +1,11 @@
 ---
 name: shaping
-description: "Shape a piece of work before it is built, as Shape Up does: requirements, boundaries, competing shapes, a fit check, and research on unknown mechanics, ending in the Plan. Use at a thread's design stage, and when the Architect asks to shape, scope, or compare approaches."
+description: "Shape a piece of work before it is built, as Shape Up does: requirements, boundaries, competing shapes, a fit check, and research on unknown mechanics, ending in the design. Use at a thread's design stage, and when the Architect asks to shape, scope, or compare approaches."
 ---
 
 # Shaping
 
-- Shaping copies Ryan Singer's Shape Up. It defines the Problem and compares shapes before Execution, and it ends in the shape that passes the fit check, which /write-plan turns into the Plan.
+- Shaping copies Ryan Singer's Shape Up. It defines the Problem and compares shapes before Execution, and it ends in the shape that passes the fit check, which /write-design turns into design.md.
 - The Orchestrator shapes alone, and the Architect reviews only what changes a Capability he did not request or the UX. Shaping is where Agents fight their own tunnel vision: every option gets a fair sketch before one wins.
 - Requirements, boundaries, and shapes can change each other in any order; every checkpoint shows the current state of all three.
 - `CURRENT` is the reserved shape name for the existing system.
@@ -141,7 +141,7 @@ After any iteration that changes R, X, shapes, or fit checks, update requirement
 ### Mark changed cells
 Use 🟡 on every table cell that changed since the previous checkpoint. Show every R, every shape part including sub-parts, and every alternative.
 
-## 9. Hand the selected shape to /write-plan
+## 9. Hand the selected shape to /write-design
 
 IF a Capability change turns up that the source did not request:
 ### File it as its own thread at triage with /triage

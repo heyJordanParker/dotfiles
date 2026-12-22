@@ -16,7 +16,7 @@ BINDING = {
 SHAPING_MSG = """Shaping ripple check:
 - Changed Requirements? → update Fit Check + any Gaps, Open Questions by Part
 - Changed Shape (A, B...) Parts? → update Fit Check + any Gaps, Open Questions by Part
-- Changed Boundaries? → check the Plan still respects them
+- Changed Boundaries? → check the design still respects them
 - Changed Work Streams Detail? → update Work Streams Mermaid"""
 
 def main():

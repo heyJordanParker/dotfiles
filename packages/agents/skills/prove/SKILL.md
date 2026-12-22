@@ -33,8 +33,8 @@ Screenshot each step the User takes, numbered in order, into the Evidence direct
 A screenshot that shows the failure kills the claim. Fix the work.
 Work that copies a drawing, a screen, or a Precedent goes beside it, and you list what doesn't match.
 
-### Run the full suite before the changeset reaches the Architect
-The Agent that presents the changeset runs it. A builder working under an Orchestrator runs only its own tests.
+### Run the full suite before the code is pushed
+The Agent that pushes the code runs it, so its Proof holds the result.
 
 ## 3. Report
 

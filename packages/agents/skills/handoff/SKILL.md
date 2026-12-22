@@ -22,7 +22,7 @@ Tailor the handoff document to the work the next Agent will continue.
 Include the Goal, current state, Decisions made, unresolved Decisions, work completed, Verification already run, and the next concrete Task.
 
 ### Reference existing artifacts instead of duplicating them
-Do not copy content already captured in product documents, Plans, Decisions, issues, commits, or diffs. Reference each by path or link.
+Do not copy content already captured in product documents, designs, Decisions, issues, commits, or diffs. Reference each by path or link.
 
 ### Redact sensitive information
 Remove application programming interface keys, passwords, and personally identifiable information.

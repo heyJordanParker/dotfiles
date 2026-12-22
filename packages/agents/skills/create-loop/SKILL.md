@@ -11,7 +11,7 @@ description: Write a repository its own work loop, a Process that moves each ite
 - Each tick is one prompt: `Loop tick` or `Loop retro`, then all of loop.md, then tick.py's output. The schedule runs that command fresh at each send, so an edit to loop.md reaches the next tick, and the Agent never chooses to load it.
 - The schedules belong to the Orchestrator's session. They survive its restarts, move with it to another computer, and skip a send while the last one still waits unread.
 - The Orchestrator running the loop owns the Architecture, triage, and every decision. Workers build one brief each and decide nothing.
-- Each item's Plan lives in the repository's tracked `docs/plans/`, as Kubernetes keeps its design proposals in its own repository. The design stage shapes it with /shaping and commits it there before any worker sees it.
+- Each item's design lives in the repository's tracked `docs/designs/<item>/design.md`, as Kubernetes keeps its design proposals in its own repository. The design stage shapes it with /shaping and commits it there before any worker sees it.
 
 ## 1. Learn what the loop serves
 
@@ -33,12 +33,14 @@ Each item holds one /board stage, and each stage ends in one named outcome poste
    - `wontfix`, no source, or a duplicate: the reason. The thread is canceled.
    - `needs-info`: the one question, in the thread, blocked `--by jordan`.
    - `proposal`: a Capability or UX change, in the thread, blocked `--by jordan`, asking for the Architect's approval.
-2. **design.** /shaping picks the item's shape and /write-plan writes its Plan, committed as `docs/plans/<item>-V1.md`, and it goes to Jarvis at `review` as /write-plan says. The item moves to build when its lane's worker is free.
-3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first, and commits each one in its own checkout.
-4. **verify.** The Orchestrator runs the verify Skill on each item's Critical Path in the worker's checkout and writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`. A red run sends the item back to build with the run.
-5. **release.** The worker rebases each verified item on the latest main and pushes it, as /orchestrate says. The Orchestrator runs the repository's ship command under /critical-path, and completes the thread with the commit and its Evidence.
-6. **Sweep**, inside build. A change that reaches existing data at scale, such as a re-tag, a recapture, a backfill, a data migration, or a list publish, runs on a sample of at most 20 items first. The Architect spot-checks that sample through its links, and the rest runs only after he answers.
-7. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding is filed at triage.
+2. **design.** /shaping picks the item's shape and /write-design writes its `docs/designs/<item>/design.md`, and it goes to Jarvis at `review` as /write-design says. The item moves to build when its lane's worker is free.
+3. **build.** The worker that owns the brief's paths builds its whole batch, every open brief in its lane with the Critical Path first. It runs the verify Skill on each item's Critical Path, writes Evidence to `docs/agents/<YYYYMMDD>-<item>/`, and pushes each verified item itself, as /orchestrate says.
+4. **verify.** The Orchestrator checks that each Proof is sufficient, spot checks the pushed item, and completes its thread with the commit and its Evidence. A failed check sends the item back to build with the run.
+5. **Sweep**, inside build. A change that reaches existing data at scale, such as a re-tag, a recapture, a backfill, a data migration, or a list publish, runs on a sample of at most 20 items first. The Architect spot-checks that sample through its links, and the rest runs only after he answers.
+6. **Retro.** Each `Loop retro` tick runs /retro on the last 4 hours, and each finding is filed at triage.
+
+### Run the repository's release process as its own task
+A release ships a batch of verified items through the repository's ship command under /critical-path, and its body lists their threads.
 
 ### Gate every sweep on the Architect's spot check
 The Orchestrator misjudges what good output looks like, and a sweep can spend a day and a budget before anyone sees one result. Write a `sweep` Skill that runs the sample, reads it, and hands the Architect its links. Write a rulebook rule with /rulebook:write-rule that asks the Architect before a command that sweeps without the sample.
@@ -49,7 +51,7 @@ A step the loop runs every week, such as briefing a worker, verifying, shipping,
 ### Post each stage's outcome in the item's thread
 Template:
   <stage>: <outcome>
-  Plan: docs/plans/<item>-V1.md
+  Design: docs/designs/<item>/design.md
   Evidence: <docs/agents path, or the commit and its run>
 
 ## 3. Write the tick
@@ -76,7 +78,7 @@ It reads `cmod board tasks list <channel> --json`, `cmod sessions read state <id
 Template:
   LANES:
     <lane>  <session id>  idle <minutes> min | running | stalled <minutes> min
-  STAGES: triage <n>  backlog <n>  todo <n>  design <n>  review <n>  build <n>  verify <n>  release <n>
+  STAGES: triage <n>  backlog <n>  todo <n>  design <n>  review <n>  build <n>  verify <n>
   RED: <each failing CI run or verify run, with its item>
   ACT FIRST: <each idle or stalled lane, each red run, each lane two owners hold, or pause the tick when every thread is blocked>
 

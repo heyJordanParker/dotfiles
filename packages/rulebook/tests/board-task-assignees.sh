@@ -4,8 +4,9 @@ h() { printf '{"hook_event_name":"PreToolUse","session_id":"%s","cwd":"%s","tool
 P=${PROJECTS_FOLDER:-$HOME/Developer}
 RULEBOOK=c983968c-a4cc-42a7-8043-6092a9c987f6
 CMOD=af4cf5be-c629-4eb3-87ce-995ba7497689
-echo "rulebook labels its own parkerlabs task th_dsrd4w4yblcg stage=release: $(h $RULEBOOK $P/rulebook 'cmod board label th_dsrd4w4yblcg stage=release' limit-board-labels-to-own-channel)"
-echo "cmod labels rulebook's parkerlabs task th_dsrd4w4yblcg: $(h $CMOD $P/cmod 'cmod board label th_dsrd4w4yblcg stage=release' limit-board-labels-to-own-channel)"
-echo "complete on th_rljrvq75lydn, which holds stage=release: $(h $RULEBOOK $P/rulebook 'cmod board tasks complete th_rljrvq75lydn x' require-release-labels-on-completes)"
-echo "complete on th_l6s2yp5z2xar, which holds no stage: $(h $RULEBOOK $P/rulebook 'cmod board tasks complete th_l6s2yp5z2xar x' require-release-labels-on-completes)"
-echo "complete with stage=release in the same command: $(h $RULEBOOK $P/rulebook 'cmod board label th_l6s2yp5z2xar stage=release && cmod board tasks complete th_l6s2yp5z2xar x' require-release-labels-on-completes)"
+echo "rulebook labels its own parkerlabs task th_dsrd4w4yblcg stage=verify: $(h $RULEBOOK $P/rulebook 'cmod board label th_dsrd4w4yblcg stage=verify' limit-board-labels-to-own-channel)"
+echo "cmod labels rulebook's parkerlabs task th_dsrd4w4yblcg: $(h $CMOD $P/cmod 'cmod board label th_dsrd4w4yblcg stage=verify' limit-board-labels-to-own-channel)"
+verified=$(cmod board --board verifycheck tasks create verifycheck x --label stage=verify --json | jq -r .task.id)
+echo "complete on a thread that holds stage=verify: $(rulebook check --command="cmod board --board verifycheck tasks complete $verified x" 2>&1 | grep -q require-verify-labels-on-completes && echo refused || echo passed)"
+echo "complete on th_l6s2yp5z2xar, which holds no stage: $(h $RULEBOOK $P/rulebook 'cmod board tasks complete th_l6s2yp5z2xar x' require-verify-labels-on-completes)"
+echo "complete with stage=verify in the same command: $(h $RULEBOOK $P/rulebook 'cmod board label th_l6s2yp5z2xar stage=verify && cmod board tasks complete th_l6s2yp5z2xar x' require-verify-labels-on-completes)"

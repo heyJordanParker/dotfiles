@@ -15,9 +15,9 @@ type Read = {
 }
 
 export default defineRule({
-  description: 'Move a thread to build only from a Plan Jarvis accepted, or after Jordan answered its latest Plan or approved the thread it was split from.',
-  message: 'A build runs from an accepted Plan, as the Pipeline says. This thread has no accepted verdict since it last moved to review, no answer from Jordan since, and no parent thread he approved.',
-  fix: "Link the Plan in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted. For a task split from work Jordan approved, name that thread in the first post, and its assignee blocks it on this task.",
+  description: 'Move a thread to build only from a design Jarvis accepted, or after Jordan answered its latest design or approved the thread it was split from.',
+  message: 'A build runs from an accepted design, as the Pipeline says. This thread has no accepted verdict since it last moved to review, no answer from Jordan since, and no parent thread he approved.',
+  fix: "Link the design in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted. For a task split from work Jordan approved, name that thread in the first post, and its assignee blocks it on this task.",
   files: ['@command'],
   create(context) {
     const { ast } = context.sourceCode

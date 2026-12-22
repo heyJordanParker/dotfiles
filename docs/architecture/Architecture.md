@@ -28,9 +28,9 @@ Skills depend on Rules freely. A Skill names a Rule, builds on it, and is writte
 ## Artifacts outside CLAUDE.md and SKILL.md
 
 1. **Decisions**: `docs/architecture/decisions/000N-<the-decision>.md`: the situation, the choice, and why, in one to three sentences, plus measured scores when an experiment produced them. The Agent writes one after the Architect accepts the Solution it records.
-2. **Shaping**: `docs/shaping/<feature>/`: frame.md, shaping.md (`shaping: true`), research-<topic>.md. Frontmatter types the artifact, and `sync_shaping.py` fires on the frontmatter. Shaping ends in the Plan.
-3. **Plans**: `docs/plans/<kebab-name>-V<N>.md`, Shape Up's pitch for one piece of work, with its Slices inside it when the work is huge. Versions are new files, never overwrites.
-4. **Evidence**: `docs/agents/<YYYYMMDD>-<task-slug>/`: one directory per Evidence record, report.md plus screenshots beside it. It is scoped to the Task, not to a plan. An Agent producing Evidence off a Proposal or a bare Prompt writes to the same place with the same shape. When a plan, Slice, or Skill step demands Evidence, it names the expected directory.
+2. **Shaping**: `docs/shaping/<feature>/`: frame.md, shaping.md (`shaping: true`), research-<topic>.md. Frontmatter types the artifact, and `sync_shaping.py` fires on the frontmatter. Shaping ends in the design.
+3. **Designs**: `docs/designs/<name>/design.md`, Shape Up's pitch for one piece of work, beside its `prototype/`. Git versions the file, and its Revisions section says what each version changed.
+4. **Evidence**: `docs/agents/<YYYYMMDD>-<task-slug>/`: one directory per Evidence record, report.md plus screenshots beside it. It is scoped to the Task, not to a design. An Agent producing Evidence off a Proposal or a bare Prompt writes to the same place with the same shape. When a design or Skill step demands Evidence, it names the expected directory.
 5. **Session state**: sessions root, `<id>/state.json`, Subagents nested.
 6. **Module files**: each Module's root folder holds four small files, and the Module's root CLAUDE.md imports each with `@Module.md`, `@Capabilities.md`, `@UX.md`, and `@Precedent.md`, so they load with the folder. Every step of the Pipeline starts from them. Each has one Skill that writes it and keeps it current. `Module.md` (/module) lists the Module's Public API and the Modules it depends on, one direction only. `Capabilities.md` (/capabilities) lists what the Module lets its Users do, one Capability per line. `UX.md` (/ux) lists each interaction its Users have with it, one section per interaction, grouped by place. `Precedent.md` (/precedent) names the one Precedent the Module copies, with each deviation and the Capability it serves. No file outside a Module records any of the four.
 7. **Hierarchical files**: `Domain.md`, `Capabilities.md`, and `UX.md` sit in the repository root and in each Module's root folder, and the CLAUDE.md in the same folder imports each, so a deeper folder inherits every one above it.
@@ -49,9 +49,9 @@ A block has exactly one home. Every other Prompt that needs it names that home i
 | Process | Skill / Command / Reference, named by every step that needs it |
 | WHY | folder's CLAUDE.md, loading its references |
 | Public API and dependencies, Precedent | `Module.md` and `Precedent.md` in the Module's root folder, imported by its root CLAUDE.md |
-| The Pipeline: the nine steps every piece of work runs, each step's owner, Skill, output, and label | the global CLAUDE.md, because no single Agent runs the whole Pipeline as one Process |
+| The Pipeline: the eight steps every piece of work runs, each step's owner, Skill, output, and label | the global CLAUDE.md, because no single Agent runs the whole Pipeline as one Process |
 | Capabilities, domain language, UX | `Capabilities.md`, `Domain.md`, and `UX.md` in the repository root and each Module's root folder, imported by the CLAUDE.md beside each |
 | Decision | docs/architecture/decisions/ |
-| Shaping, Plans | docs/shaping/<feature>/, docs/plans/ |
+| Shaping, designs | docs/shaping/<feature>/, docs/designs/<name>/ |
 | Evidence | docs/agents/<YYYYMMDD>-<task-slug>/ |
 | session state | sessions root <id>/state.json |

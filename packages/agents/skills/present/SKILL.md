@@ -72,7 +72,7 @@ Example: "A developer starts a new console project and adds a database. Their `a
 The Architect reads the headings first, and a path or a bare word such as "Modules" tells him neither what changes nor why two folders share a section.
 Example: "## PHP#'s dependency injection", then "The compiler, `sharp/mago`, reports a class whose service is missing. The runtime, `ext/sharp`, builds the class by the same rule."
 
-### Write each sentence so it is true and complete without the Plan
+### Write each sentence so it is true and complete without the design
 Its subject is a person or a named thing, and its verb says what that person or thing does.
 Example: "A developer will bind `Migrations` in one line, and it will use the database they bound above it."
 Never: "gets what it needs", or "works as written".
@@ -81,7 +81,7 @@ Never: "gets what it needs", or "works as written".
 Run a throwaway copy of the app, as /prototype does, so the picture has the app's own components and real data.
 Never: a page drawn by hand to look like the app.
 
-### Leave a case nobody has hit in the Plan
+### Leave a case nobody has hit in the design
 A case found by reasoning, or counted at zero, changes nothing the Architect decides, and shown to him it reads as the main risk.
 
 ### Write a section only when it holds something

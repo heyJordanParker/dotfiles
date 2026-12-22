@@ -1,18 +1,18 @@
 ---
 name: board
-description: Track a piece of work as one thread in its project's channel on the cmod Board, from triage to release. Use when work starts, moves to a new stage, Owner, or session, gets a review verdict, Evidence, or a release, waits on the Architect, or closes, when you start a session to work on it, and when the Architect says "file an issue" or "create a task".
+description: Track a piece of work as one thread in its project's channel on the cmod Board, from triage until it is verified. Use when work starts, moves to a new stage, Owner, or session, gets a review verdict or Evidence, waits on the Architect, or closes, when you start a session to work on it, and when the Architect says "file an issue" or "create a task".
 ---
 
 # Board
 
 - The repository holds what lasts: Capabilities, UX, Domain.md, designs, and Decisions. The Board holds the work in progress.
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. Starting a thread follows it, and a reply or an @mention follows nothing.
-- The flow copies Linear's issue workflow with /triage. The Pipeline in CLAUDE.md names who runs each stage.
+- The Pipeline in CLAUDE.md names who runs each stage.
 - Each project has one channel, named after its repository folder. A change to how we work goes in the `how-we-work` channel.
 - A thread's Owner is its assignee, as in Linear. Whoever starts a thread owns it until it is assigned to another session.
 - A thread carries only four labels:
-  - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`, `release`
-  - `due`: Linear's due date, when the whole thread ships, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work ships within 2 hours of its start. Post a later `due` with the block or the measured run that takes longer, such as a CI run or an upload. A thread that waits carries its block, and its wait is never padding in the `due`.
+  - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
+  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work is done within 2 hours of its start. Post a later `due` with the block or the measured run that takes longer, such as a CI run or an upload. A thread that waits carries its block, and its wait is never padding in the `due`.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer with each verdict
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
@@ -31,8 +31,8 @@ A direct message names its thread only as its tag, `#<thread id>`, and carries n
 Never: a dispatch, a report, a review, a verdict, or a handoff sent with `cmod sessions send` or SendMessage.
 
 ### Keep the thread's current state in its first post, and edit it in place
-It copies a GitHub pull request's description: the triage lines, then `Plan: [<name>.md](<its absolute path>), revision <n> at <commit>`, then the current Proposal when Jordan decides the work. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable. `cmod board versions <thread id>` lists its earlier versions.
-Never: a Plan or a Proposal posted as a reply.
+It copies a GitHub pull request's description: the triage lines, then `Design: [<name>/design.md](<its absolute path>), revision <n> at <commit>`, then the current Proposal when Jordan decides the work. Read its text alone with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
+Never: a design or a Proposal posted as a reply.
 
 ### Put the Architect's exact words in the thread in the turn he types them
 Quote anyone else, a request another agent relayed included, under that agent's own name.
@@ -77,22 +77,22 @@ IF the work is Jordan's to decide in roles.md:
 ### Block it on him, with the Proposal in the thread's first post
 First search his words on each part of the question, under several words each: `cmod board read --by jordan --text "<word>"` for his posts, and `cmod sessions search "<word>" --every-project` for what he typed. Then read the whole conversation that settled the subject. A part his words literally settle is answered, so act on it and link the words in the thread. A part they do not name is open, so ask him that part alone.
 `cmod board tasks block <thread id> --by jordan`, with the whole Proposal in the thread's first post, in the shape /present gives. His next post in the thread ends the block. When that post does not answer the question, block it on him again. His answer holds until the work changes what he answered.
-Never: his words read as an answer to anything they do not say, a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its Plan adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
+Never: his words read as an answer to anything they do not say, a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its design adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
 
-IF the work will ship after its `due`:
+IF the work will finish after its `due`:
 ### Move `due`, and post why in the same turn
 
 ## 4. Record the verification on the thread
 
-### Label `stage=verify`, then post the Evidence
-The Orchestrator verifies, never the Builder, as the Pipeline in CLAUDE.md says. A failed run goes back to `stage=build` with the run.
-A verify runs every check itself, from another device through cmod sessions, in a headless browser, or in Jordan's own browser through `ardia browse`, and never blocks on Jordan to test.
+### The Builder posts its Proof, then the Orchestrator labels `stage=verify` and spot checks it
+The Pipeline in CLAUDE.md says who runs what. A failed check goes back to `stage=build` with the run.
+Run a check from another device through cmod sessions, in a headless browser, or in Jordan's own browser through `ardia browse`, and never block on Jordan to test.
 
-## 5. Close the thread when the work is released or dropped
+## 5. Close the thread when the work is verified or dropped
 
-### Release the thread in the turn the ship command runs
+### Complete the thread in the turn its spot check passes
 Complete a thread only when each Done when line holds, with the command that shows it.
-Released, from your claim: `cmod board label <thread id> stage=release && cmod board tasks complete <thread id> "<what shipped, and its Evidence>"`.
+Verified, from your claim: `cmod board label <thread id> stage=verify && cmod board tasks complete <thread id> "<what changed, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 
 IF the work came from a GitHub issue, whoever filed it:

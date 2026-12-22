@@ -1,11 +1,11 @@
 ---
 name: triage
-description: Take on work the way Linear's triage and issue workflow do. File new work to its Owner's triage with the Module, Capability, and User it concerns, give each triaged thread one outcome, order the backlog, and pull the next thread into todo only when you have room. Use when new work reaches you from anyone, in chat or on the Board, when a thread of yours moves to todo or is filed from Jordan's request, when a thread you own is released or goes to review, and when a design's premise breaks.
+description: Take on work the way Linear's triage and issue workflow do. File new work to its Owner's triage with the Module, Capability, and User it concerns, give each triaged thread one outcome, order the backlog, and pull the next thread into todo only when you have room. Use when new work reaches you from anyone, in chat or on the Board, when a thread of yours moves to todo or is filed from Jordan's request, when a thread you own is closed or goes to review, and when a design's premise breaks.
 ---
 
 # Triage
 
-- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and `release` is completed. The Pipeline in CLAUDE.md names each step after triage.
+- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
 - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
 - A builder is the Owner when it works alone, or each worker lane of a loop. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
 - The backlog is ordered by Goal, per /goal: threads serving an `at-risk` Goal first, then an `on-track` one, then the rest, each oldest first. The project manager owns the flow and reorders it.
@@ -33,7 +33,7 @@ Never: a Problem that names only what the code does today.
 
 ### Write a body that stays true while the tree changes
 Inline every source the work needs.
-Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the Plan".
+Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the design".
 Template:
   cmod board tasks create <channel> "<body>" \
     --label stage=triage --for $CLAUDE_CODE_SESSION_ID
@@ -49,7 +49,7 @@ Template:
   Constraints: <what must keep working, and each rejected option with its reason>
   Done when: <each outcome that is true for the User once the work ships>
 
-## 2. Pull when a thread of yours moves to todo, is filed from Jordan's request, is released, or goes to review
+## 2. Pull when a thread of yours moves to todo, is filed from Jordan's request, is closed, or goes to review
 
 ### Triage every thread at triage first
 `cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` lists every thread assigned to you, asks from other projects included. Each ends in one outcome, posted in its thread:

@@ -10,7 +10,7 @@ An _Avoid_ line lists synonyms that must never name the term above it. The words
 
 **WHY**: Strategic question. The motivation behind a decision, so the Agent keeps choosing in the same direction.
 
-**WHAT**: Strategic question. The thing being built: its building blocks, big decisions, and slices.
+**WHAT**: Strategic question. The thing being built: its building blocks and big decisions.
 
 **HOW**: Tactical question. The execution: the code, the copy, the actual work.
 
@@ -58,14 +58,9 @@ _Avoid_: SOP, workflow
 
 **Task**: The work the Agent does to reach a verifiable result, one step toward the Goal.
 
-**Slice**: Vertical group of huge work that cuts through every layer and ends in a releasable version of the product. Slices with no dependency between them run in parallel.
-_Avoid_: wave, phase, milestone, batch
-
-**Shaping**: The Orchestrator's discovery before the Plan: the requirements, boundaries, and competing shapes of the deliverable, settled by a fit check.
+**Shaping**: The Orchestrator's discovery before the design: the requirements, boundaries, and competing shapes of the deliverable, settled by a fit check.
 
 **Affordance**: A thing the Agent may act on. UI Affordances are what the User sees and uses. Code Affordances are the files, APIs, and database changes behind them.
-
-**Slicing**: Breaking huge work into Slices during build, each released and verified separately.
 
 **Review**: The Architect examining and correcting the work, presented following the Problem Hierarchy.
 
@@ -101,8 +96,8 @@ _Avoid_: host, frontend, UI wrapper
 
 **Proposal**: The Agent's Solutions to the Problems that block a Goal, each shown with the Capabilities and UX it changes, for the Architect to approve before Execution.
 
-**Plan**: The contract for one piece of work, kept in a file: Shape Up's pitch, holding the Capabilities, the UX, and the Architecture the build runs from.
-_Avoid_: roadmap, spec
+**Design**: The contract for one piece of work, kept in one design.md that git versions: Shape Up's pitch, holding the Capabilities, the UX, and the Architecture the build runs from.
+_Avoid_: plan, roadmap, spec
 
 **Decision**: An Architectural choice recorded because it is hard to reverse, not obvious from the code, and a real trade-off, so it is never relitigated.
 _Avoid_: ADR, architectural decision record, decision log

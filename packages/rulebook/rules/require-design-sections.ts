@@ -1,7 +1,7 @@
 import { defineRule } from '@cmodjs/rulebook'
 
 const FINISHED = ['Problem', 'Modules', 'Capability changes', 'UX changes', 'Precedent', 'Architecture', 'Verification', 'Done when']
-const PLAN = ['Problem', 'Overlaps', 'UX changes', 'Architecture', 'Verification', 'Done when']
+const DESIGN = ['Problem', 'Overlaps', 'UX changes', 'Architecture', 'Verification', 'Done when']
 const MODULE = ['Capabilities', 'Precedent', 'API changes', 'Depends on']
 
 const headings = (text: string, level: string) =>
@@ -12,21 +12,21 @@ const ordered = (found: string[], needed: string[]) => {
 }
 
 export default defineRule({
-  description: 'Write a Plan with one section per Module it changes, each with its Capabilities, Precedent, API changes, and Depends on.',
+  description: 'Write a design with one section per Module it changes, each with its Capabilities, Precedent, API changes, and Depends on.',
   message:
-    'A Plan needs ## Problem, then one ## <Module> section per Module it changes, then ## Overlaps, ## UX changes, ## Architecture, ## Verification, and ## Done when, in that order. Each Module section holds ### Capabilities, ### Precedent, ### API changes, and ### Depends on, in that order, each with its content or none.',
-  files: ['**/docs/plans/*.md'],
+    'A design needs ## Problem, then one ## <Module> section per Module it changes, then ## Overlaps, ## UX changes, ## Architecture, ## Verification, and ## Done when, in that order. Each Module section holds ### Capabilities, ### Precedent, ### API changes, and ### Depends on, in that order, each with its content or none.',
+  files: ['**/docs/designs/*/design.md'],
   create(context) {
     const { text } = context.sourceCode
     const sections = headings(text, '##')
-    // Plans written before 2026-12-22 keep the shape they were accepted in.
+    // Designs written before 2026-12-22 keep the shape they were accepted in.
     if (sections.includes('Modules') && ordered(sections, FINISHED)) return {}
     const modules = text
       .split(/^## /m)
       .slice(1)
-      .filter((section, index) => ![...PLAN, 'Revisions'].includes(sections[index] ?? ''))
+      .filter((section, index) => ![...DESIGN, 'Revisions'].includes(sections[index] ?? ''))
     const placed = sections.indexOf('Overlaps') - sections.indexOf('Problem') - 1 === modules.length
-    if (!ordered(sections, PLAN) || modules.length === 0 || !placed || modules.some((module) => !ordered(headings(module, '###'), MODULE)))
+    if (!ordered(sections, DESIGN) || modules.length === 0 || !placed || modules.some((module) => !ordered(headings(module, '###'), MODULE)))
       context.report({ node: context.sourceCode.ast })
     return {}
   },

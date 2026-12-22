@@ -11,7 +11,7 @@ export default defineConfig({
     '**/Capabilities.md',
     '**/Precedent.md',
     '**/UX.md',
-    '**/docs/plans/*.md',
+    '**/docs/designs/*/design.md',
     '**/rules/**/*.md',
     '**/agents/*.md',
     '**/.claude/agents/*/*.md',

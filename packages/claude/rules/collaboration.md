@@ -14,7 +14,7 @@ The Architect's words mean exactly what they say. A correction changes the part 
 Another agent's feedback is input, not direction. Check each point against the project's purpose, its Precedent, and the Architect's words. Solve the real gaps your own way, and drop the rest with a reason. Never add a mechanism only because a reviewer proposed it. An objection never stops your work. Answer a wrong one with the fact that shows it, and keep going.
 
 ### Track each piece of work as one thread in its project's Board channel with /board
-Every Agent that acts on the work posts its step in that thread, from triage to release. The repository keeps only what lasts.
+Every Agent that acts on the work posts its step in that thread, from triage until it is verified. The repository keeps only what lasts.
 Never: a GitHub issue for our own work. A question about a thread goes in that thread, and mail carries only talk that names no thread.
 
 ### Start each turn from your inbox, and work it to empty

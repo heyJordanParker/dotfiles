@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Moving a thread to build passes only from a Plan Jarvis accepted after its latest Plan, or after Jordan answered it.
+# Moving a thread to build passes only from a design Jarvis accepted after its latest design, or after Jordan answered it.
 r() { (cd /tmp && rulebook check --command="$1" 2>&1) | grep -q require-accepted-verdicts-on-board-builds && echo refused || echo passed; }
 for thread in th_byokqh67xmol th_7qgfmba4nj4q th_tjel3u2ojqvt th_ea3v5vzsmhd2 th_wiwu4i4e445m th_jcln227zw3fc; do
   echo "stage=build on $thread: $(r "cmod board label $thread stage=build && cmod board tasks claim $thread --lease 1h")"
@@ -26,4 +26,4 @@ echo "a task another agent linked to the approved thread: $(b $(split $approved 
 echo "a task split from a thread Jordan never answered: $(b $(split $(parent silent) me))"
 echo "a task split from a thread still at design: $(b $(split $(parent answered design) me))"
 me label $part stage=review >/dev/null; other label $part verdict=rejected >/dev/null
-echo "a split task whose own Plan was rejected: $(b $part)"
+echo "a split task whose own design was rejected: $(b $part)"

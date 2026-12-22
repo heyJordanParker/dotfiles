@@ -4,7 +4,7 @@ description: |
   Use to prove features work from the user's perspective by running them: the repository's
   verify Skill for each Critical Path, curl for API endpoints, and a real browser for UI flows.
   Triggers: "test this feature", "does this work", "verify the flow", "check the API",
-  "browser test", or the end gate of a plan.
+  "browser test", or the end gate of a design.
 color: red
 icon: verified
 model: sonnet

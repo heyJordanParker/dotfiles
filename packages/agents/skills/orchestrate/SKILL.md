@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Run work through Subagents. You own the Architecture and your Subagents, decide every change, and Subagents implement it from briefs in their Board threads, which you judge by running them. Use when you hand Tasks to Subagents, and when dispatching or resuming one.
+description: Run work through Subagents. You own the Architecture and your Subagents, decide every change, and Subagents implement it from briefs in their Board threads, whose Proof you check. Use when you hand Tasks to Subagents, and when dispatching or resuming one.
 ---
 
 # Orchestrate
@@ -20,9 +20,10 @@ Template:
   First principles: <why it holds for this product: its Users, its costs, and the Capability it keeps>
 Never: a brief that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second path added so the Architect's words and the working system can both be true.
 
-### Judge a return by running it
-Run the brief's Verification yourself in the Subagent's own checkout, run the repository's checks, and open the screenshots its DONE post links. /prove sets the bar for "done". A failed item goes back to the same Subagent, named. When every item passes, post `ACCEPTED @<the Subagent's handle>` in its thread, and the Subagent pushes it to main. Evidence for a reported symptom shows the reporter's own page. A work item moves to fixed only with the Evidence path that proves it.
-Never: reading a diff for bugs, a Subagent dispatched to re-verify completed work, or a suite run before every Task is pushed.
+### Check each Proof, then spot check the pushed work
+The Subagent verified its own work and pushed it. First check that its Proof is sufficient: each Done when line has Evidence made after the last edit, and the Evidence shows what the line claims. Open the screenshots its DONE post links. Evidence for a reported symptom shows the reporter's own page.
+Then run what you doubt, and what would hurt Users most if the Proof is wrong. A failed item goes back to the same Subagent, named, at `stage=build`. When it holds, close the thread as /board says.
+Never: the Subagent's whole verification run again, reading a diff for bugs, or a Subagent dispatched to re-verify completed work.
 
 ### Compare the Architecture a return added with architecture.md
 `git diff --stat` lists the files the return changed, and `git diff` shows the public members it added, changed, and removed. Each one architecture.md does not name goes back, or proves the line wrong, and you correct the line before any fix dispatch. A fix that narrows the problem goes back with its root cause named.
@@ -43,12 +44,12 @@ Template:
 
 Name the mechanism, every consumer it reaches (caller, boot path, rendered page), and the expected effect on each. Make every Decision the change needs: the Public API, the Module split, the data shape.
 
-IF the work executes a Plan file:
-### Check the Plan before any dispatch
-The Plan exists and Jarvis accepted it. A Capability change the Architect did not request waits on his answer before build, and the UX is pushed last and waits on his review. You change its Architecture yourself, written into the Plan file.
+IF the work executes a design.md:
+### Check the design before any dispatch
+The design exists and Jarvis accepted it. A Capability change the Architect did not request waits on his answer before build, and the UX is pushed last and waits on his review. You change its Architecture yourself, written into design.md.
 
-IF a Capability change turns up that the Plan does not hold:
-### File it as its own thread at triage with /triage, and build the Plan without it
+IF a Capability change turns up that the design does not hold:
+### File it as its own thread at triage with /triage, and build the design without it
 
 ### Write architecture.md before the first building dispatch
 Write docs/agents/<YYYYMMDD>-<task-slug>/architecture.md with /show-me: the files, public members, data shapes, and dependency directions the system has after the change.
@@ -79,13 +80,13 @@ Template:
   2. Work and commit only in your own worktree, on the branch that shares its name
   3. Read every file marked * in the Architecture block
   4. Implement against the Goal
-  5. Use /prove before you report done
-  6. Post once in the thread, when you finish or are blocked: `DONE <the Evidence> @<the Orchestrator's handle>` or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`
-  7. When the Orchestrator posts `ACCEPTED`, run `git pull --rebase origin <development branch>`. A conflict: fix it in your checkout, /prove again, and post `DONE` again. No conflict: push it as collaboration.md says, post the commit, and release the thread with /board
+  5. Use /prove on your own work, the full suite included
+  6. Push it as collaboration.md says, without waiting for anyone. After a conflict, fix it in your checkout and /prove again
+  7. Post once in the thread, when you finish or are blocked: `DONE <the commit> <the Evidence> @<the Orchestrator's handle>` or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`
 Never: a brief in a file, a queue, or a reply by SendMessage or `cmod sessions send`.
 
 ### Have each Subagent push its own code to the development branch
-Each Subagent builds in its own checkout, you verify it there, and the Subagent pushes it as collaboration.md says. A conflict surfaces in its checkout, never on the development branch.
+Each Subagent builds, verifies, and pushes from its own checkout, as collaboration.md says. A conflict surfaces in its checkout, never on the development branch.
 
 ### Make Verification a command with its expected result
 Example: "`npm test --grep payment` passes"; "timeout after 30s shows 'Payment timed out'".
@@ -106,7 +107,7 @@ IF a second Subagent is running on the code you are about to correct:
 Its next work waits on the Board, never in a file or a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
 
 ### Hand an Owner its Task's Board thread only at the start or end of a Task
-Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the first dispatch, the resume after the Owner returns, or a verification failure. An Owner that has not posted DONE is still working. Resume it early only when a plan change invalidated its Goal, with a `GOAL INVALIDATED` post in its thread.
+Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the first dispatch, the resume after the Owner returns, or a verification failure. An Owner that has not posted DONE is still working. Resume it early only when a design change invalidated its Goal, with a `GOAL INVALIDATED` post in its thread.
 
 ### Read an Owner's post as DONE or BLOCKED
 Anything else it posts is progress you did not ask for: answer nothing, and judge the work once it says DONE.
@@ -117,6 +118,6 @@ Handing the Subagent its thread with an @mention, as /board says, resumes it. A 
 IF one Subagent has failed three fix attempts on one bug:
 ### Dispatch a debugger to capture the failing artifact
 
-## 5. Prove the changeset with /prove before presenting it
+## 5. Present the changeset from its Proofs
 
-Run /prove's end gate once every Task is pushed. Propose one Solution where the product vision could pick either, and name the other in one line.
+Present it once every Task is pushed and its spot check holds. Propose one Solution where the product vision could pick either, and name the other in one line.

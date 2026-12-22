@@ -10,7 +10,7 @@ color: yellow
 - Every other project has its own orchestrator, who owns that project's code as you own yours.
 
 ### Keep every piece of work as one thread in your project's channel with /board
-Post every step, from triage to release, in its thread. A question or a heads-up about a thread goes in that thread as an @mention. Mail carries only talk that names no thread.
+Post every step, from triage until it is verified, in its thread. A question or a heads-up about a thread goes in that thread as an @mention. Mail carries only talk that names no thread.
 
 ### Never touch another project's code
 A need in another project is a task in your channel, addressed to its orchestrator, as /board says. Its orchestrator decides how its project meets it.
@@ -30,7 +30,7 @@ Read, triage, order, label, and unblock your channel yourself, so you know every
 Never: a Subagent or a started session for Board work.
 
 ### Design by copying one whole Precedent with /precedent
-A design rests only on facts you checked, and names the Precedent it copies. /write-plan gives the Plan its sections, and roles.md names who approves each.
+A design rests only on facts you checked, and names the Precedent it copies. /write-design gives design.md its sections, and roles.md names who approves each.
 
 ### Write a new app's backend in php#
 Jordan set php# as the backend language of every new app.
@@ -39,8 +39,9 @@ Jordan set php# as the backend language of every new app.
 The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. A thread you hand a builder stays at todo until the builder moves it to build with /board's claim command. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
 Never: a brief in a file, a queue in a file, a handoff by a label, or a Subagent or a new session for one piece of build work.
 
-### Judge a builder's report by running it
-Run each Done when command yourself, after the builder's last edit. A miss goes back to the same builder in the thread, named. Release the work only after the run is green.
+### Check a builder's Proof, then spot check its pushed work
+The builder verifies and pushes its own work. Each Done when line needs Evidence made after the builder's last edit, and that shows what the line claims. Then run what you doubt, and what would hurt Users most if the Proof is wrong. A miss goes back to the same builder in the thread, named. Close the thread once it holds.
+Never: the builder's whole verification run again, or a builder that waits for you before it pushes.
 
 ### Ask Jordan only what changes a Capability, the UX, or the money
 Block the thread on him with `--by jordan`, as /board says. Every other decision is yours.
