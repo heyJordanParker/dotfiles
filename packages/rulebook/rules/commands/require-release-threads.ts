@@ -1,6 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
 import { boardJson, boardReader } from '../../lib/board.ts'
-import { commitsSinceLastVersion, onlyRaisesTheVersion, pushedRelease, releasingChannel } from '../../lib/releases.ts'
+import { commitsSinceLastVersion, deployedRelease, onlyRaisesTheVersion, pushedRelease, releasingChannel } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
 import { lackOf, readOf, shipped } from '../../lib/verdicts.ts'
 import type { Read } from '../../lib/verdicts.ts'
@@ -16,11 +16,12 @@ export default defineRule({
         const cwd = absolutePath(command.folder, context.call?.cwd ?? context.root)
         const publishes = command.program === 'cmod' && command.args[0] === 'publish' && !command.args.some((arg) => arg === '--dry-run' || arg === '--help')
         const pushes = command.program === 'git' && command.args.includes('push')
-        if (!publishes && !pushes) return
+        const project = releasingChannel(cwd)
+        const deployed = project && deployedRelease(project, cwd, command.argv)
+        if (!publishes && !pushes && !deployed) return
         const path = publishes ? command.args.slice(1).find((arg) => !arg.startsWith('-')) : undefined
         const folder = path === undefined ? cwd : absolutePath(path, cwd)
-        const project = releasingChannel(folder)
-        const commit = publishes ? 'HEAD' : project && pushedRelease(folder, command.args)
+        const commit = publishes ? 'HEAD' : deployed ? deployed : project && pushedRelease(folder, command.args)
         if (project === undefined || !commit) return
         const board = /(?:^|\s)CMOD_BOARD=(\S+)/.exec(context.sourceCode.text)?.[1]
         const named = board === undefined ? [] : ['--board', board]

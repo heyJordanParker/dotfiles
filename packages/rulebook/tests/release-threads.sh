@@ -47,6 +47,18 @@ me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n'
 [[ $(said 'cmod publish') == *"#$open, which was never approved"* ]] && echo "a list with an unfinished thread is refused by its name: yes" || echo "a list with an unfinished thread is refused by its name: no"
 g switch -q main; g tag v1.0.1 release-1.0.1
 echo "a push to main whose version is already tagged: $(r 'git push origin main')"
+
+# A project whose production branch holds what its users run releases by moving that branch.
+mv $REPO $ROOT/cmod-herdr-ui; REPO=$ROOT/cmod-herdr-ui
+new() { me tasks create cmod-herdr-ui "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
+g push -q origin v1.0.0:refs/heads/production; g fetch -q
+echo "a push to production with no release thread: $(r 'git push origin HEAD:production')"
+echo "the install with no release thread: $(r 'bun setup/install.ts')"
+release=$(new "Release"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"); me label $release stage=build >/dev/null
+echo "main with an unfinished commit, to production: $(r 'git push origin main:production')"
+echo "the finished commits, to production: $(r 'git push origin release-1.0.1:refs/heads/production')"
+g push -q origin release-1.0.1:refs/heads/production; g fetch -q
+echo "a rollback of production: $(r 'git push --force origin v1.0.0:production')"
 mv $REPO $ROOT/dent; REPO=$ROOT/dent
 echo "a project that does not release from a branch yet: $(r 'cmod publish')"
 rm -rf $ROOT
