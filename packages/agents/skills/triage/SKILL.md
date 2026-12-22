@@ -60,14 +60,15 @@ Template:
 - Accepted: `cmod board label <id> stage=backlog`, plus `goal=<goal thread id>` when it serves an open Goal.
 Never: work an Agent found worth doing, a redesign nobody asked for, or a source written as a paraphrase.
 
-### Cancel each backlog thread whose source no longer holds
+### Run /catch-up on a backlog thread before it moves to `todo`
+It cancels a thread whose source no longer holds.
 
 IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner of a started thread in your channel ended:
-### Take that thread first, and resume it from its last post
+### Take that thread first, and run /catch-up on it
 Assign it to yourself and follow it, as /board says.
 
 ### Take the next thread when a builder is free
-With a `todo` thread of yours, take it. With none, move your first backlog thread in that order to `todo`, and take it. Taking it starts shaping, the Pipeline's next step.
+With a `todo` thread of yours, take it. With none, move your first backlog thread in that order to `todo`, and take it. Next: run /shaping on it.
 
 ## 3. Retriage a design whose premise broke
 

@@ -36,14 +36,16 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 
 Every piece of work runs these eight steps in order, as one thread in its project's Board channel, recorded with /board. Each step has one owner and one Skill, and hands one output to the next step.
 
+Before you take over a thread, or decide or replan anything, run /catch-up.
+
 1. **Triage**, at `stage=triage`, then `backlog` and `todo`. The Orchestrator runs /triage. It hands on the thread body: the Problem, its Source, the Module, the Capability, the User, and Done when.
 2. **Shaping**, at `stage=design`. The Orchestrator runs /shaping. It hands on the shape that passed the fit check.
 3. **Design**, at `stage=design`. The Orchestrator runs /write-design. It hands on the final `docs/designs/<name>/design.md`, and a prototype built with /prototype for a meaningful UX change.
-4. **Design review**, at `stage=review`. Jarvis reviews every design. It hands on the `verdict` label.
+4. **Design review**, at `stage=review`. Jarvis runs /review-design on every design. It hands on the `verdict` label.
 5. **Proposal**, at `stage=review`. Only when the accepted design holds a Capability change the Architect did not request, a meaningful UX change, a major architectural decision, or major spending, and never for a bug fix. The Orchestrator presents it to the Architect with /present in the thread's first post, and blocks the thread on him. System work builds meanwhile, and the UX is pushed last. It hands on his correction or approval.
-6. **Build**, at `stage=build`. A Builder builds from the accepted design only, verifies its own work, and pushes it to the development branch itself, without waiting for anyone. It hands on its Proof, written with /prove.
-7. **Proof check**, at `stage=verify`. The Architect role checks with /orchestrate that the Proof is sufficient. It hands on the accepted Proof, or the thread back to build.
-8. **Verify**, at `stage=verify`. The Orchestrator spot checks the pushed work and repeats nothing the Builder verified. It hands on the closed thread, or the thread back to build.
+6. **Build**, at `stage=build`. A Builder runs /build. It builds from the accepted design only, verifies its own work, and pushes it to the development branch itself, without waiting for anyone. It hands on its Proof, written with /prove.
+7. **Proof check**, at `stage=verify`. The Architect role runs /check-proof, which checks that the Proof is sufficient. It hands on the accepted Proof, or the thread back to build.
+8. **Verify**, at `stage=verify`. The Orchestrator runs /spot-check on the pushed work and repeats nothing the Builder verified. It hands on the closed thread, or the thread back to build.
 
 A release is a task of its own, never a step of another. It ships what the development branch gained since the last release, through the project's own release Skill and validation, and its body lists the threads it ships.
 

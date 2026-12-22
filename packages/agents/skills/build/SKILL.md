@@ -1,0 +1,38 @@
+---
+name: build
+description: Build one thread from its accepted design, test first, prove it, push it, and hand it over. Use at the Pipeline's step 6, when a thread at `stage=build` is assigned to you.
+---
+
+# Build
+
+- The accepted design.md and the thread's body are the contract. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
+- You own the work until it is verified and pushed. Nobody else tests it for you.
+
+## 1. Take the thread
+
+Claim it at `stage=build` with /board, and read it whole. A thread somebody else started goes through /catch-up first.
+
+IF the thread has no accepted design, or its brief leaves something open that you need:
+### Post the one question, @mention the Orchestrator, and wait on it with a block
+Work on the parts it does not touch.
+
+## 2. Build it test first with /tdd
+
+Write the test Done when names, and watch it fail for the reason the thread gives. Then write the change that makes it pass. Build the final version, and change only what the design covers.
+
+IF a test fails for a reason you did not expect:
+### Find the cause with /debug
+
+## 3. Prove it with /prove
+
+Every Done when line gets its Evidence after your last edit, and the full suite passes.
+
+## 4. Commit with /commit, and push it to the development branch yourself
+
+Push as collaboration.md says, without waiting for anyone. After a conflict, fix it in your checkout and run step 3 again.
+
+## 5. Hand it over
+
+Post once in the thread: `DONE <the commit> <the Evidence> @<the Orchestrator's handle>`, or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`. Then assign the thread to the Orchestrator and release your claim, as /board says. A thread that comes back from a failed check starts again at step 2.
+
+Next: the Architect role runs /check-proof.

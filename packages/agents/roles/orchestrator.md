@@ -39,8 +39,8 @@ Jordan set php# as the backend language of every new app.
 The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. A thread you hand a builder stays at todo until the builder moves it to build with /board's claim command. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
 Never: a brief in a file, a queue in a file, a handoff by a label, or a Subagent or a new session for one piece of build work.
 
-### Check a builder's Proof, then spot check its pushed work
-The builder verifies and pushes its own work. Each Done when line needs Evidence made after the builder's last edit, and that shows what the line claims. Then run what you doubt, and what would hurt Users most if the Proof is wrong. A miss goes back to the same builder in the thread, named. Close the thread once it holds.
+### Check a builder's Proof with /check-proof, then its pushed work with /spot-check
+A miss goes back to the same builder in the thread, named.
 Never: the builder's whole verification run again, or a builder that waits for you before it pushes.
 
 ### Ask Jordan only what changes a Capability, the UX, or the money

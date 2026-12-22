@@ -43,3 +43,5 @@ The system parts build while he decides. The UX parts wait for his answer and ar
 
 ### Move it to build once nothing blocks it and a builder is free
 Claim it again and move it to `stage=build` under /board. The Builder commits design.md with its work, so the accepted design is pushed with the code.
+
+Next: the Builder runs /build.

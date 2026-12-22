@@ -40,7 +40,7 @@ Template:
   > <cite>Jordan, <MM-DD></cite>
 
 ### Take a thread someone else started by assigning it to yourself
-`cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then reaches your inbox and wakes you.
+`cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then reaches your inbox and wakes you. Then run /catch-up on it, before any other step.
 
 ### Claim a thread when you start its work
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and is what completes the thread. You may hold several. A thread you stop working goes back to `todo`.
@@ -74,18 +74,16 @@ IF your thread waits on another agent's thread:
 
 IF the work is Jordan's to decide in roles.md:
 ### Block it on him, with the Proposal in the thread's first post
-First search his words on each part of the question, under several words each: `cmod board read --by jordan --text "<word>"` for his posts, and `cmod sessions search "<word>" --every-project` for what he typed. Then read the whole conversation that settled the subject. A part his words literally settle is answered, so act on it and link the words in the thread. A part they do not name is open, so ask him that part alone.
+First run /catch-up's first step, which finds his words on each part of the question. Ask him only the part they leave open.
 `cmod board tasks block <thread id> --by jordan`, with the whole Proposal in the thread's first post, in the shape /present gives. His next post in the thread ends the block. When that post does not answer the question, block it on him again. His answer holds until the work changes what he answered.
-Never: his words read as an answer to anything they do not say, a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its design adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
+Never: a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its design adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
 
 IF the work will finish after its `due`:
 ### Move `due`, and post why in the same turn
 
-## 4. Record the verification on the thread
+## 4. Check the work with /check-proof, then /spot-check
 
-### The Builder posts its Proof, then the Orchestrator labels `stage=verify` and spot checks it
-The Pipeline in CLAUDE.md says who runs what. A failed check goes back to `stage=build` with the run.
-Run a check from another device through cmod sessions, in a headless browser, or in Jordan's own browser through `ardia browse`, and never block on Jordan to test.
+The Pipeline in CLAUDE.md says who runs each. A failed check goes back to `stage=build` with the run.
 
 ## 5. Close the thread when the work is verified or dropped
 

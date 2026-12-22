@@ -20,13 +20,8 @@ Template:
   First principles: <why it holds for this product: its Users, its costs, and the Capability it keeps>
 Never: a brief that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second path added so the Architect's words and the working system can both be true.
 
-### Check each Proof, then spot check the pushed work
-The Subagent verified its own work and pushed it. First check that its Proof is sufficient: each Done when line has Evidence made after the last edit, and the Evidence shows what the line claims. Open the screenshots its DONE post links. Evidence for a reported symptom shows the reporter's own page.
-Then run what you doubt, and what would hurt Users most if the Proof is wrong. A failed item goes back to the same Subagent, named, at `stage=build`. When it holds, close the thread as /board says.
-Never: the Subagent's whole verification run again, reading a diff for bugs, or a Subagent dispatched to re-verify completed work.
-
-### Compare the Architecture a return added with architecture.md
-`git diff --stat` lists the files the return changed, and `git diff` shows the public members it added, changed, and removed. Each one architecture.md does not name goes back, or proves the line wrong, and you correct the line before any fix dispatch. A fix that narrows the problem goes back with its root cause named.
+### Judge a DONE post with /check-proof, then /spot-check
+The Subagent verified its own work and pushed it. A failed item goes back to the same Subagent, named.
 
 IF a finding contradicts what the Architect reported:
 ### Re-dispatch deeper until a Subagent reproduces the Architect's outcome
@@ -79,10 +74,7 @@ Template:
   1. Move Board thread <thread id> to build and claim it with /board before anything else
   2. Work and commit only in your own worktree, on the branch that shares its name
   3. Read every file marked * in the Architecture block
-  4. Implement against the Goal
-  5. Use /prove on your own work, the full suite included
-  6. Push it as collaboration.md says, without waiting for anyone. After a conflict, fix it in your checkout and /prove again
-  7. Post once in the thread, when you finish or are blocked: `DONE <the commit> <the Evidence> @<the Orchestrator's handle>` or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`
+  4. Build, prove, push, and hand over with /build
 Never: a brief in a file, a queue, or a reply by SendMessage or `cmod sessions send`.
 
 ### Have each Subagent push its own code to the development branch
