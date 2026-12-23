@@ -33,3 +33,4 @@
 - A person can review the whole API of a system before it is built.
 - A person can read what they can do with a system.
 - An agent can ask a person a question.
+- A person can trust that every row in Activity needs their eyes.

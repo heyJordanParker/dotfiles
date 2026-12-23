@@ -7,7 +7,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 - The thread copies a Linear issue whole: one record per piece of work, with every comment. Starting a thread follows it, and a reply or an @mention follows nothing.
 - Each project has one channel, named after its repository folder. A change to how we work goes in `how-we-work`.
-- A thread's Owner is its assignee, and until it has one, whoever started it.
+- A thread's Owner is its assignee, or whoever started it.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
   - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work takes under 2 hours. A blocked thread holds none.
@@ -30,13 +30,14 @@ Who reads a post decides where it goes:
 - **Separate work a post raises:** in that work's own thread, new or existing.
 
 Fix a wrong fact in your reply with `cmod board edit <id>` while it @mentions no one or its question to Jordan is open, and otherwise in a new post. A post that needs no words gets only `cmod board react <id> thumbs_up`.
-A direct message names its thread only as `#<thread id>`, and carries no step.
+A direct message names its thread as `#<thread id>`, and carries no step.
 
-### Tag Jordan as `@[person]` in the reply that answers him or reports the work he asked for
-Right after the tag comes `#report` when it reports finished work, or `#answer` when it only answers him. His Activity row shows that word. A `#report` holds the whole report in the shape /present gives for finished work, with no link to open.
-Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request he made is in one of them, and nothing is gathered at the end.
+### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
+`#answer` follows the tag for a question. `#report` follows it for finished work, and the post holds the whole report in /present's shape, with no link to open. His Activity row shows that word.
+A reply to his approval, order, or correction says what happens now, under his post, with no tag.
+Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request of his is in one, and nothing is gathered at the end.
 Each point gets one answer, from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. Leave the parts of other agents to them. When another agent has answered yours, give it your facts under its post, with no tag for him.
-When that answer closes the thread, complete it first and reply after, because a close moves his row to Done.
+When it closes the thread, complete the thread first, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
 It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
@@ -59,7 +60,7 @@ Template:
 
 ### Resume work that Jordan interrupted, in your next turn
 
-### Hand a thread to the session that works it next by assigning it, then @mentioning it
+### Hand a thread to its next session by assigning it, then @mentioning it
 `cmod board tasks assign <thread id> <its session id>`, then the post. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, releases its claim, and runs `cmod board inbox unfollow <thread id>`.
 A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`, which wakes that session.
 
@@ -97,6 +98,6 @@ A failed check goes back to `stage=build` with the run.
 Each Done when line holds, with the command that shows it. From your claim: `cmod board label <thread id> stage=verify && cmod board tasks complete <thread id> "<what changed, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 
-IF the work came from a GitHub issue, whoever filed it:
+IF the work came from anyone's GitHub issue:
 ### File it at triage with the issue's link, and post the result on the issue when the thread closes
 `gh issue comment <number> --body "<the result>"`, then `gh issue close <number>`.
