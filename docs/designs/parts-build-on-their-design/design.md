@@ -24,7 +24,10 @@ Linear, which /board copies: a sub-issue names its parent. Deviation: the name i
   the same function: what the design's thread must hold
 - stage=build, and an answer from Jordan
 + stage=review or stage=build, and what a thread needs to build itself: an accepted verdict on its latest design, or an answer from Jordan since
-+ no rejected verdict
+
+  the same file, rejected: when a rejection counts, for a release too
+- the last verdict is a rejection
++ the last verdict is a rejection, and Jordan has not answered since
 ```
 The refusal will say which of the two an agent is in: the owner of the design filed this thread, so add the line, or someone else did, so ask that owner to file it.
 ### Depends on
@@ -46,7 +49,7 @@ nothing new
 ## Overlaps
 - **#th_6htk6b2dcuht** made the block the link, and wrote that a verdict on a parent does not carry over to its tasks. Both lines change. That verdict covered one Proposal split over several projects. Here one reviewer read the whole design, its parts included.
 - **A block is still a wait.** A design's thread may be blocked on its parts, and that no longer approves anything.
-- **Three open threads hold the old link.** The project manager filed #th_dj26xjjzq2bo and #th_7ah7mti7vawl from its own #th_an2i7ox2wbnh, so each needs only the line. #th_iknmiemlnfgj is at triage and was filed by another agent, so it follows its own review.
+- **Three open threads hold the old link.** The project manager filed #th_dj26xjjzq2bo and #th_7ah7mti7vawl from its own #th_an2i7ox2wbnh, so each needs only the line. cmod-web-ui filed #th_iknmiemlnfgj and owns its design, #th_a2fcilq7wtid, so it needs only the line too.
 
 ## UX changes
 none
@@ -65,10 +68,14 @@ none
 | A task that only names that design | refused | refused |
 | A task its builder filed as a part of it | refused | refused |
 | A part of a rejected design | refused | refused |
+| A part of a rejected design Jordan then answered | refused | passed |
 | A part of a design its own owner accepted | refused | refused |
 | A part of an accepted design that went back to design | refused | refused |
+| A release of a finished thread that was rejected and then answered by Jordan | refused | passed |
 
 Every other case of that file gives the same answer before and after.
+
+The check, run read-only on the four open parts that hold the old link, each with its line added, passes all four.
 
 The path that got stuck in revision 1 is run again: a part the owner filed without the line is refused, its builder adds the line the refusal names, and it passes.
 
@@ -79,3 +86,5 @@ The path that got stuck in revision 1 is run again: a part the owner filed witho
 ## Revisions
 1. The first design.
 2. Jarvis's gap: a block keeps the author of its first try, so a part whose builder ran the command stayed refused for good. The line `Part of:` replaces the block as the link.
+3. The design says who may edit a post, so a builder can add the missing line.
+4. Jarvis's second gap: a part passes exactly when its design's own thread would, so Jordan's answer after a rejection counts. The same rejection would have kept #th_a2fcilq7wtid out of every release, so it is lifted there too.
