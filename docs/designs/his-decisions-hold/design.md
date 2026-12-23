@@ -138,7 +138,7 @@ The case, read against the new text:
 | His "No", in another project's channel, left the posts running | It refuses what #th_p6gjgqvvezum had decided. The search for that thread finds the line in cmod-claude-code, which strikes it. Each release then lists it as still running |
 | Artifacts stood 17th | His words in its Source rank it above everything an agent found, and the marked line shows it is open |
 
-`rulebook check` finds no error in any changed file, and none that is new in each project with a Board channel. Jordan reads the result every day, so his next request, refusal, and question show whether it holds.
+`rulebook check` finds no new error in any project. Jordan's next request, refusal, and question show whether the text holds.
 
 ## Done when
 - Jordan approved the one Proposal.
