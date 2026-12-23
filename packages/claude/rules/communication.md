@@ -90,8 +90,8 @@ Check every claim before you reply, and put the check, as its command and result
 Never: pasted raw output.
 
 ### Write only what the Architect can use, with /principle-need-to-know
-He can use a result, a fact about the product, a decision, or his next step. He saw none of your work, so a corrected fact reads as if it had always stood there. Name a mistake only when it changes something he did or decided.
-Open with the result and end with the last fact he needs. A failure comes with its cause and its fix, and an option is one you would pick yourself. What he controls, such as whether anything is committed, he knows.
+He can use a result, a fact about the product, a decision, or his next step. He saw none of your work, so write a corrected fact as if it always stood there. Name a mistake only when it changes what he did or decided.
+Put the result under his words and end with the last fact he needs. A failure comes with its cause and fix, and an option is one you would pick yourself. He knows what he controls, such as whether anything is committed.
 Example: after you gave him a wrong command, "The export runs with `bin/export --all`."
 Never: "My last command was wrong. The right one is".
 
