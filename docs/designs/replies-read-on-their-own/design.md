@@ -1,7 +1,7 @@
 # Jordan understands a reply from the reply alone
 
 ## Problem
-Jordan reads replies from about 20 agents, and has to ask what they mean (#th_zrbnptbna4dr). From 12-17 to 12-23, 165 of his posts corrected how something was written, answered, asked, or presented. One agent sorted them by hand, and one post can count twice. Each correction costs him a round, and the work waits meanwhile.
+Jordan reads replies from about 20 agents, and has to ask what they mean (#th_zrbnptbna4dr). From 12-17 to 12-23, 165 of his posts corrected how something was written, answered, asked, or presented. One agent sorted them by hand, and one post can count twice. Each correction costs him a round.
 
 > I want our cc skill udpated obviously but I generally want to stop the communication & processes be so half-assed all the time
 > <cite>Jordan, 12-23</cite>
@@ -21,7 +21,7 @@ Our own shared lines order each failure:
 | Proposals that don't show what changes, 30 posts: "COMPARED TO F\*CKING WHAT?" | communication.md asks for the difference, and /present forbids "what it replaces" |
 | Things he never said, chose, or did, 13 posts: "I didn't take any f\*cking answer" | communication.md has the agent check the code, and never his words |
 
-More bans did not stop this. communication.md holds 14 "Never" lines and /present 15. The bans on maps, essays, and diaries stood while he corrected maps, essays, and diaries. Decision 0003 measured the same: a list of 20 banned shapes made replies worse, and one ban beside a description of the right output made them better.
+More bans did not stop this. communication.md holds 14 "Never" lines and /present 15. The bans on essays and diaries stood while he corrected essays and diaries. Decision 0003 measured the same: a list of 20 banned shapes made replies worse, and one ban beside a description of the right output made them better.
 
 The part of his first message on processes is #th_zd7qmisi7owe, and the part on /cc is #th_6d2qg3adyoy7.
 
@@ -76,12 +76,15 @@ Completed Staff Work, which /present names today, and Linear for /board. Both ho
 - The Architect corrects or approves it.
 + The Architect corrects or approves it, so **Replies** holds only the words that approve it.
 ```
-The ban on "do it or not" and "change it" stays. Two posts of his bear on this. In #th_bmezrsjpshqe-31rmpj he refuses a list of choices on a Proposal with one design. In #th_a2fcilq7wtid-3672pj he keeps the one press that approves, and refuses the one that corrects: "I correct by replying to hte message". So a single design carries the approving words for that press, and no choice.
+The ban on "do it or not" and "change it" stays. In #th_bmezrsjpshqe-31rmpj he refuses a list of choices on a Proposal with one design. In #th_a2fcilq7wtid-3672pj he keeps the one press that approves, and refuses the one that corrects: "I correct by replying to hte message".
 /board leaves the shape of an answer to communication.md:
 ```diff title="skills/board/SKILL.md"
 - Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. ...
 + Answer every request of his on this thread's work by topic, as communication.md says. A topic adds where its work stands, and its thread, only when he asked for that work.
+- Never: a bare yes or no, a tag in the first post, ...
++ Never: a bare yes or no in place of the words that approve the design, a tag in the first post, ...
 ```
+So a single design carries one reply, the words that approve it, in /present and on /board alike.
 /principle-own-the-outcome sends other work an agent notices to /triage, and no longer to "a list at the end of the reply", which he refused in #th_7pkkw6clfizj-46qkpj.
 
 Every changed line of all seven files stands in [changes.diff](changes.diff), and that text is what gets pushed.
@@ -90,7 +93,7 @@ packages/claude
 
 ## Overlaps
 - How an answer is shaped stood in communication.md and /board. communication.md owns it now.
-- #th_zd7qmisi7owe changes two blocks of communication.md: the line on proposing Solutions, and the one on sending a presentation again. Both stand here word for word as they are today, so its change goes on top. The line of /principle-own-the-outcome is changed here, so that design no longer has to.
+- #th_zd7qmisi7owe changes two blocks of communication.md: the line on proposing Solutions, and the one on sending a presentation again. Both stand here as they are today, so its change goes on top. /principle-own-the-outcome is changed here, so that design no longer has to.
 - His order on the verbs is live since #th_elaacw7i5phg, so it is no part of this Proposal.
 - Jarvis's own file puts a fact and its reason in two paragraphs. Jarvis changes it once Jordan approves this text.
 
@@ -100,7 +103,7 @@ packages/claude
 - An answer to a question holds the answer, and a report on the work only when he asked for that work.
 - A Proposal with one design offers only the words that approve it, and a second answer appears only for a second real design.
 
-Two real replies, each beside the same one by the new text, are in [replies.md](replies.md). They stand in the thread's first post too, so he judges replies and not a description of them.
+A whole answer he got, and the three lines of a Proposal he asked about, each stand beside the same by the new text in [replies.md](replies.md) and in the thread's first post.
 
 ## Architecture
 1. One Precedent for a reply, Minto's, and one for a Proposal, Completed Staff Work. Both stand today.
@@ -127,4 +130,6 @@ Every session loads communication.md. It grows from 7,500 to 8,735 characters, a
 
 ## Revisions
 1. The first design.
-2. Posts between agents keep exact names, and prompt-writing.md no longer sends Prompts through these rules. The Problem counts fake questions and wrong claims as kinds of their own. A single design keeps "corrects or approves it". The text builds on the live words for state. The list at the end goes from /principle-own-the-outcome here. Two real replies stand beside the same ones under the new text.
+2. Posts between agents keep exact names. The Problem has five kinds. A single design keeps "corrects or approves it". Two real replies stand beside the same ones by the new text.
+3. The files revision 2 missed.
+4. The examples are whole, with his quotes and his correction. The first post is a Proposal written to him, with all four UX changes. /board says that one approving reply is no bare yes.
