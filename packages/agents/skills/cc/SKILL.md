@@ -41,12 +41,13 @@ Never: single words cut from unrelated lines until the length check passes.
 
 ## 3. Write only what the Agent cannot know
 
-The reader is a current Claude model. It already knows software engineering, its tools, and how to plan, search, and check its work. A Prompt carries our Processes, our names, our paths, and the corrections to the Agent's Disposition. Keep it short and DRY: each thing said once, in the one Prompt that owns it.
+The reader is a current Claude model. It already knows software engineering, its tools, and how to plan, search, and check its work. A Prompt carries our Processes, our names, our paths, and the corrections to the Agent's Disposition. Keep it short.
 
-- A Process or Principle another Skill owns is named by its command at the step it governs, as in /precedent, and never restated. Never name a `disable-model-invocation` Skill as a step, because Claude Code refuses an Agent's call to it and tells the Agent to ask the Architect to run it.
+- A line that must hold at a step stands at that step, in the Prompt the Agent has open there, because an Agent rarely opens a second Skill the first one names.
+- A Process or Principle has one Skill that holds it whole. Any other Prompt holds only the line its own step needs and names that Skill by its command, as in /precedent. Never name a `disable-model-invocation` Skill as a step, because Claude Code refuses an Agent's call to it and tells the Agent to ask the Architect to run it.
 - A line a script, a lint, or a test can check becomes that check through /rulebook:write-rule, and the line goes. A line on how an Agent writes or answers stays a line, because no script understands speech.
 - A line the code already shows goes.
-- When two Prompts rule on one point, the Prompt that owns it takes the meaning of both, and the other names that owner. Where they disagree, the newer correction holds.
+- When two Prompts disagree on one point, the newer correction holds in both, and no other meaning of either line is lost.
 - A Domain.md word keeps its capitals. A term in neither Domain.md nor the code is coined, so write plain English instead.
 
 Never: a step the Agent takes unprompted, such as "read the file first", "run the tests", or "think step by step"; emphasis in capitals; a version note or an incident story; a general software engineering lesson.

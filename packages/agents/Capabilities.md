@@ -29,6 +29,7 @@
 - A person can read a Goal in their own words.
 - A person can read a whole report in one post.
 - An agent can find which of its instructions caused a mistake.
+- An agent can follow a Prompt without knowing the correction behind it.
 - A person can read each topic of an answer in one place.
 - A person can review the whole API of a system before it is built.
 - A person can read what they can do with a system.
