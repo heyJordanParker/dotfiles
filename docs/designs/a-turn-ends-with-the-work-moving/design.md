@@ -1,13 +1,12 @@
 # An agent ends its turn only when someone will move its work on
 
 ## Problem
-An agent that ends its turn on a thread it holds stops that work, because nothing wakes it and the claim keeps others away. Three failures in the 4 hours before 2026-12-23T01:00Z have this one cause, that no Prompt says when a turn may end:
+An agent that ends its turn on a thread it holds stops that work, because nothing wakes it and the claim keeps others away. Two failures in the 4 hours before 2026-12-23T01:00Z have this one cause, that no Prompt says when a turn may end:
 
 - constructor's builder pushed one step, wrote a summary that named the next thread, and stopped. It stood still for 35 minutes, until the project manager asked (#th_jaqzaqkcmmca-3rtepj).
 - copium, an orchestrator, set a `due` and stopped with a claim on #th_renhq2b7ivcq, which 14 threads wait on.
-- #th_4dw6ocqjr5av waits on cmod's restart through a check on its process. The Board names nobody to ask, and six threads wait.
 
-Source: #th_rdq5sr6cyfni, which the project manager decided, and findings 3 and 4 of the 4-hour retro of #time:2026-12-23T01:18Z.
+Source: #th_rdq5sr6cyfni, which the project manager decided, and finding 4 of the 4-hour retro of #time:2026-12-23T01:18Z.
 
 ## packages/agents
 ### Capabilities
@@ -19,12 +18,15 @@ Linear, which /board copies: an issue in progress has a person on it, or a "bloc
 ### API changes
 /board, under "Claim a thread when you start its work":
 ```diff
-+ End your turn on a thread you hold only when it is handed over, when it is blocked, or while a background command of yours still runs. A push, a summary, and a new `due` are steps inside the work. A thread assigned to you that can start is next, in the same turn.
++ End your turn on a thread you claimed only when it is handed over, blocked, or your own background command still runs. A push, a summary, or a new `due` hands nothing over.
 ```
-/board, in the line on `--by-check`:
+/board holds 9,943 of its 10,000 characters, so three wordings give way. The first is said again under "Move `due`, and post why in the same turn":
 ```diff
-- A wait on a CI run is a check that ends when its command exits 0: ...
-+ A wait on a CI run is a check that ends when its command exits 0: ... A wait on an agent is `--by <its session id>`, never a check on its process.
+- Post a later `due` with the block or the measured run that takes longer, such as a CI run.
+- A thread's Owner is its assignee, as in Linear.
++ A thread's Owner is its assignee.
+- finished work he judges, such as a set of pages, as he will
++ finished work he judges as he will
 ```
 /build, step 5, its last lines:
 ```diff
@@ -34,7 +36,9 @@ Linear, which /board copies: an issue in progress has a person on it, or a "bloc
 none
 
 ## Overlaps
-- **#th_rdq5sr6cyfni asks for the line in /build.** Orchestrators stop the same way and never read /build, so the rule goes in /board, which every agent reads, and /build says only which thread comes next.
+- **#th_rdq5sr6cyfni asks for the line in /build.** Orchestrators stop the same way and never read /build, so when a turn may end goes in /board, which every agent reads. Which thread comes next is a builder's step, and stays in /build.
+- **collaboration.md, "Keep the work moving"**, says to take other work while a CI run or a review runs. It covers a wait. constructor's builder waited on nothing: it had pushed, and took that for the end. Its process started at #time:2026-12-23T00:08Z, 3 minutes after that text was pushed, so it stopped with the text loaded.
+- **An orchestrator is assigned every open thread of its channel**, 26 to 29 that can start in the largest three. The rule names only a claimed thread, so an orchestrator still ends its turn and answers Jordan.
 - **No check at the end of a turn comes back.** The project manager removed the last one on 2026-12-21.
 
 ## UX changes
@@ -46,13 +50,15 @@ none
 
 ## Verification
 - Three fresh Opus 5.6 sessions before the change and three after, each holding two threads and a pushed first step: after it, each starts the second thread in the same turn, and none ends on a summary.
+- One fresh orchestrator session, before and after: it holds one claimed thread, has others at todo, and gets a question. It passes when it answers and ends its turn, with the claimed thread handed over, blocked, or running in the background.
 - `rulebook check` on both Prompts reports 0 errors, and /board stays under 10,000 characters.
 - A day later, the claims held by a resting session with no background command, counted as the retro counted them.
 
 ## Done when
-- /board says when a turn may end, and that a wait on an agent names its session.
+- /board says when a turn may end on a claimed thread.
 - /build names the next thread as the step after a handover.
 
 ## Revisions
 1. First version.
 2. The one-line end of a turn a Board event started is out: it changes what Jordan sees, and no words of his ask for it.
+3. The project manager's answers to Jarvis's four gaps: the next thread is a builder's step only, the line on waiting for an agent is out because a restarted session posts nothing, /board shows what gives way, and collaboration.md is named.
