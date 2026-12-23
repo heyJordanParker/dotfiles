@@ -6,7 +6,7 @@ Jordan corrects the same thing again after its fix was closed, and he pays for c
 Two kinds of change fail in two ways:
 
 - **What he reads every day.** Three of his corrections of that day repeat one whose fix was closed: #th_2gzoirh77k4i, #th_gs4nts7qz6o3, and #th_wd2tslauax5t. Each repeat was taken as new work, and the closed fix stayed as it was.
-- **What he does not read.** #th_qqgdnj7eroyq changed how agents work their inbox. Its first Proposal expected about 3 more wake-ups a day. Jarvis went from 15 wake-ups an hour to 103 in that night, and Jarvis and the project manager together from 9 to 88 dollars an hour at API prices. The thread was closed 46 minutes after the change went live. The fault was fixed about 5 hours later, after 78 wake-ups from one small change were noticed by chance. The jump in cost was first counted about 15 hours after the change, in #th_4ozkn2ym2wru-38o5pj, and nobody linked it to this change.
+- **What he does not read.** #th_qqgdnj7eroyq changed how agents work their inbox. Its first Proposal expected about 3 more wake-ups a day. Jarvis went from 15 wake-ups an hour to 103 in that night, and Jarvis and the project manager together from 9 to 88 dollars an hour at API prices. The thread was closed 46 minutes after the change went live. The fault was fixed about 5 hours later, after an agent noticed it by chance. The cost was first counted about 15 hours after the change, in #th_4ozkn2ym2wru-38o5pj, and nobody linked the two.
 
 He decided on 12-21 how each kind is judged:
 
@@ -94,8 +94,8 @@ none, one line of the design template changes
 
 ## Overlaps
 - /remember step 5 keeps how each kind is judged. /spot-check only says when the thread closes.
-- #th_7nsgv6cw4jqd, at cmod, will show a Prompt's numbers before and after its commit in one command. Nothing here waits for it. `cmod telemetry sum` with `--since` and `--until` gives the cost today.
-- #th_uz2t4m5zmotl owns what the 4-hour retro looks for. A reopened thread is a fix that failed, so the retro can read those without a new count.
+- #th_7nsgv6cw4jqd, at cmod, will show a Prompt's numbers before and after its commit in one command. Nothing here waits for it.
+- #th_uz2t4m5zmotl owns what the 4-hour retro looks for.
 
 ## UX changes
 none. More threads in #channel:how-we-work will stand as waiting, for hours each.
@@ -103,14 +103,14 @@ none. More threads in #channel:how-we-work will stand as waiting, for hours each
 ## Architecture
 1. Everything copies Plan-Do-Study-Act. No second system is mixed in.
 2. The Board still copies Linear: a reopened issue and a blocked issue are Linear's own.
-3. The work needs three facts: what was expected, what came, and which fix a repeat belongs to. The design holds the first, the thread's result the second, and the reopened thread the third. What came is read in single cases, because each case shows what made it happen, and a total does not.
+3. The work needs three facts: what was expected, what came, and which fix a repeat belongs to. The design holds the first, the thread's result the second, and the reopened thread the third.
 4. Today's steps close the thread before the second fact exists. The change is at those steps, with no new Skill, check, report, or schedule.
 5. No call changes.
 
 ### The night to 12-22 with this change
-The design would have named the case: a turn of an agent that starts from a post which does not call it. Jarvis had 37 of those in the 16 hours before. In the third hour after the change there were 122. Each one names the thread its post stands in, and an agent that opens them finds threads that Jarvis had only cleared. That points to one line, `inbox done`, which followed the thread. The line goes. That the owner of a thread hears its replies, which Jordan approved in #th_qqgdnj7eroyq-2onkpj, stays. Neither the new model nor the project manager's own 30-minute wake can produce such a case, so they do not blur it.
+The case is a turn that starts from a post which does not call the agent. Jarvis had 20 of those in the 3.6 hours before the change, and 220 in the 2 hours after it. 184 of the 220 stand in threads Jarvis had cleared or followed itself, and 22 in threads it owned or had started. So one line did it: `inbox done` followed the thread. That line goes. That an owner hears the replies in its thread, which Jordan approved in #th_qqgdnj7eroyq-2onkpj, stays. No other change of that night makes such a case.
 
-What this can not settle is a change with no case of its own, such as a general tone. The agent leaves it in, and says that nothing shows what it did.
+A change with no case of its own, such as a general tone, can not be settled this way. The agent leaves it in, and says so.
 
 ### Order of the work
 1. The project manager decides the /board line.
@@ -120,13 +120,11 @@ What this can not settle is a change with no case of its own, such as a general 
 ### Decision
 `0017-a-change-is-judged-by-real-work.md`:
 
-A change to how agents work is judged by what real work shows. Changes were closed when their text was saved, so the Architect repeated corrections, and one change raised the cost of two agents tenfold before anyone counted. What the Architect reads every day is judged by his next correction, and a repeat reopens the fix. What he does not read is judged by the real cases it acts on, counted before and after and opened to see what made each one happen. A line that did not help is taken out, and one he approved goes only with his answer. Rejected: test sessions with made-up work, a verdict from a total that every other change moves too, and a report of its own.
+A saved text shows nothing about what agents then do. A change to how agents work is judged by the real work after it. What the Architect reads every day is judged by his next correction, and a repeat reopens the fix. What he does not read is judged by the cases it acts on, counted before and after and opened to see what made each one happen. A line that did not help goes, and one he approved goes only with his answer. Rejected: test sessions with made-up work, which show nothing about real work, and a verdict from a total, which every other change moves too.
 
 ### Rejected
 - Keeping every changed Prompt open. For what he reads he is the measure, and an open thread would wait for a correction that may never come.
-- A verdict from cost by the hour. It moves with every change of that day, and with whether Jordan is writing.
 - A script that reverts a change when a number rises. What a number means needs judgment, and one more check of our own is what he refused in #th_qqgdnj7eroyq-2oippj.
-- A daily list of all changes with their numbers. It would be one more report he has to read.
 
 ## Verification
 The output is seen in the threads of #channel:how-we-work. It holds when a change to what Jordan does not read closes with its two counts and the cases, and when a correction he repeats stands in the thread of its first fix.
