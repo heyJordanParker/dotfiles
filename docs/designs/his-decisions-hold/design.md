@@ -141,6 +141,10 @@ The case, read against the new text:
 - Jordan approved the one Proposal.
 - Each project's orchestrator wrote his open decisions into its files, marked.
 - His next refusal is struck in every project that has the thing, in the turn he writes it.
+- His next approved Proposal starts before anything an agent found.
+- His next question gets its answer, with the reason he asked for, before any work on it starts.
+- His next post on several subjects gets each answer in that subject's own thread, in the same project too.
 
 ## Revisions
 1. The first design. It takes in the drafts of #th_yz6yd3q6pbk2, #th_hnh5jc5ohr6t, and #th_47nctfoox424.
+2. Done when covers his yes, his question, and his posts on several subjects.
