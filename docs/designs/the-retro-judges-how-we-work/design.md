@@ -97,9 +97,10 @@ Every 4 hours
 ├── 1. The review brings its own list of causes up to date, with at most three new ones
 ├── 2. Jarvis checks the list
 ├── 3. The review designs the solution of the most costly cause, and Jarvis reviews it
-└── 4. Jordan gets that one Proposal in its own thread, and nothing is built before his yes
+├── 4. Jordan gets that one Proposal in its own thread, and nothing is built before his yes
+└── 5. No review designs or sends another one until he answered it
 ```
-A review whose causes all have a Proposal already sends him nothing. He keeps the order he gave the daily review of each project:
+He holds one Proposal of these reviews at a time. While it waits for his answer, or is being designed, a review only brings the list up to date and sends him nothing. The next one is designed from his answer. A review whose causes all have a Proposal sends him nothing either. He keeps the order he gave the daily review of each project:
 > And I should see the results of that & approve them personally (AFTER you ahve approved) before we act on them. I don't trust any retro process from you yet.
 > <cite>Jordan, 12-23, #th_6w3gk7hc3urn-4gjypj</cite>
 
@@ -136,3 +137,4 @@ It is a scheduled run, so no run is made up for a test.
 3. After Jarvis's round 2: one list in one thread holds each of Jordan's answers, a refusal included. The retro writes to Jarvis under his own post.
 4. After Jarvis's round 3: an approved cause rests until its fix closed. The first question asks him about the new review by itself. One session at a time edits the list, from his replies.
 5. After Jordan's answer to the first list: he gets a Proposal that solves a cause, and the list stays with the reviews.
+7. After Jarvis's round 6: he holds one Proposal of these reviews at a time.
