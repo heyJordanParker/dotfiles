@@ -59,11 +59,11 @@ Template:
   Source: <the Architect's whole message, quoted and cited as /board says, with "..." for a part another thread does and that thread's id, or the Capability Users lost, who hit it, and the run that shows it>
   Problem: <who needs it, how often, until when, and what the business loses without it, each with its Evidence, then what the system does today>
   Module: <the Module that owns the change, by its folder>
-  Capability: <the Capabilities.md line the work adds or changes>
+  Capability: <only the Capabilities.md line the Source asks for>
   User: <the subject of that line>
   Why: <the intent, in the Architect's words>
   Constraints: <what must keep working, and each rejected option with its reason>
-  Done when: <each outcome the User gets, as a check that passes before the release. A limit on what the Architect feels starts from the thing he felt, and is never his Goal, as /goal says>
+  Done when: <each outcome the Source asks for, as a check that passes before the release. A limit on what the Architect feels starts from the thing he felt, and is never his Goal, as /goal says>
 
 ## 2. Pull when a thread of yours moves to todo, is filed from Jordan's request, is closed, or goes to review
 
