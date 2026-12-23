@@ -1,6 +1,6 @@
 diff --color -ruN a/.agents/agents/project-manager.md b/.agents/agents/project-manager.md
---- a/.agents/agents/project-manager.md
-+++ b/.agents/agents/project-manager.md
+--- a/.agents/agents/project-manager.md	2026-12-24 00:10:09
++++ b/.agents/agents/project-manager.md	2026-12-24 00:10:48
 @@ -35,8 +35,8 @@
  ### Run the Kanban Method's cadences
  - /kanban-meeting each turn and 30-minute wake. Agent work takes minutes, so never wait a day.
@@ -13,8 +13,8 @@ diff --color -ruN a/.agents/agents/project-manager.md b/.agents/agents/project-m
  ### Ask in the thread itself
  Reply under the post you ask about, with `cmod board reply <its post id>`, and @mention the project's Orchestrator, for a build step too, never a builder to claim work or set a due. Main replies are for Jordan, so ask in one only when no post holds the subject. Ask one plain question, on your own authority. Jordan's words are only a thread's quoted source, never your asks. Never mail or answer for the owner.
 diff --color -ruN a/.claude/skills/kanban-meeting/SKILL.md b/.claude/skills/kanban-meeting/SKILL.md
---- a/.claude/skills/kanban-meeting/SKILL.md
-+++ b/.claude/skills/kanban-meeting/SKILL.md
+--- a/.claude/skills/kanban-meeting/SKILL.md	2026-12-24 00:10:09
++++ b/.claude/skills/kanban-meeting/SKILL.md	2026-12-24 00:10:48
 @@ -89,7 +89,6 @@
  - a thread missing Jordan's exact words on its part of his request or correction, or holding another project's part. Ask its owner to cut that out.
  - a dotfiles commit since the last walk that changes which Roles exist or what each decides, read with `git -C ~/dotfiles log --since=<last walk> -- packages/claude/CLAUDE.md packages/claude/rules/roles.md`, with no post of Jordan's approving it in its thread. Ask its owner to propose it to him, as /board says.
@@ -24,9 +24,9 @@ diff --color -ruN a/.claude/skills/kanban-meeting/SKILL.md b/.claude/skills/kanb
  ## 5. Walk Jordan's Needs you
  Read every task assigned to `person`, and every post of Jordan's. Find:
 diff --color -ruN a/.claude/skills/operations-review/SKILL.md b/.claude/skills/operations-review/SKILL.md
---- a/.claude/skills/operations-review/SKILL.md
-+++ b/.claude/skills/operations-review/SKILL.md
-@@ -1,46 +1,79 @@
+--- a/.claude/skills/operations-review/SKILL.md	2026-12-24 00:10:09
++++ b/.claude/skills/operations-review/SKILL.md	2026-12-24 00:10:48
+@@ -1,46 +1,85 @@
  ---
  name: operations-review
 -description: The retro of how every project works on the Board, a copy of the Kanban Method's Operations Review. Use in the fresh session the 4-hour retro schedule starts, and never in the project manager's own session.
@@ -121,6 +121,12 @@ diff --color -ruN a/.claude/skills/operations-review/SKILL.md b/.claude/skills/o
 +Write "@[person+ag_aqvskuv4gw6s] The list is up to date: <what changed, and what you could not find out>" under Jarvis's newest post in the thread, with `cmod board reply <that post's id>`, or in the thread itself while it holds no reply. End your turn. His answer wakes you. Correct the list, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
 +
 +## 8. Bring Jordan the most costly cause as a Proposal that solves it
++IF a Proposal of an earlier review waits for his answer, or is being designed:
++### Go to step 9
++He decides one at a time, and his answer can change what the next one has to solve. The list keeps the causes until then.
++
++IF none does:
++### Design the solution of the most costly cause, and ask him
 +Take the most costly cause with no Proposal. Read `~/.claude/CLAUDE.md` and every file in `~/.claude/rules` now, because you change the way of working they hold. Then file the cause in `how-we-work` with /triage, assigned to yourself, and take it through /shaping, /write-design, and Jarvis's design review. @mention the project manager in it when the design changes the Pipeline, /board, /triage, /write-design, /goal, or what the project manager does, because those are its decisions.
 +
 +The solution changes the decision behind the cause, and deletes first. It says what each Role and project does differently, and what Jordan will see once the cause is gone.
@@ -136,8 +142,8 @@ diff --color -ruN a/.claude/skills/operations-review/SKILL.md b/.claude/skills/o
 +## 9. End your session
 +Run `cmod board inbox unfollow <the list's id>`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, once Jordan was asked or nothing is left to ask. His reply wakes you with all you read here. Correct the Proposal as he says, or answer him from the Evidence, and end your session again.
 diff --color -ruN a/.claude/skills/service-delivery-review/SKILL.md b/.claude/skills/service-delivery-review/SKILL.md
---- a/.claude/skills/service-delivery-review/SKILL.md
-+++ b/.claude/skills/service-delivery-review/SKILL.md
+--- a/.claude/skills/service-delivery-review/SKILL.md	2026-12-24 00:10:09
++++ b/.claude/skills/service-delivery-review/SKILL.md	2026-12-24 00:10:48
 @@ -1,20 +1,20 @@
  ---
  name: service-delivery-review
