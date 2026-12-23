@@ -34,10 +34,10 @@ index dc582df..81baeff 100644
  | Evidence | docs/agents/<YYYYMMDD>-<task-slug>/ |
  | session state | sessions root <id>/state.json |
 diff --git a/packages/agents/Capabilities.md b/packages/agents/Capabilities.md
-index f9b650a..f4d5a67 100644
+index 4ed3f01..d5d3fb9 100644
 --- a/packages/agents/Capabilities.md
 +++ b/packages/agents/Capabilities.md
-@@ -39,3 +39,8 @@
+@@ -40,3 +40,8 @@
  - A person can order work once and see it started.
  - A person can have what they asked for done before what an agent found.
  - A person can work with an agent the way they work with a professional who does that job.
@@ -75,7 +75,7 @@ index 6d2589d..11e6f12 100644
  IF the work will finish after its `due`:
  ### Move `due`, and post why in the same turn
 diff --git a/packages/agents/skills/build/SKILL.md b/packages/agents/skills/build/SKILL.md
-index ec75f39..39ec190 100644
+index ec75f39..b9c9b14 100644
 --- a/packages/agents/skills/build/SKILL.md
 +++ b/packages/agents/skills/build/SKILL.md
 @@ -5,7 +5,7 @@ description: Build one thread from its accepted design, test first, prove it, pu
@@ -83,7 +83,7 @@ index ec75f39..39ec190 100644
  # Build
  
 -- The accepted design.md and the thread's body are the contract. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
-+- The accepted design.md, and the lines of `Capabilities.md` and `UX.md` marked with your thread, are the contract. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
++- The accepted design.md, and the lines of `Capabilities.md` and `UX.md` it changes, are the contract. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
  - You own the work until it is verified and pushed. Nobody else tests it for you.
  
  ## 1. Take the thread
@@ -106,7 +106,7 @@ index ec75f39..39ec190 100644
  ## 4. Commit with /commit, and push it to the development branch yourself
  
 diff --git a/packages/agents/skills/capabilities/SKILL.md b/packages/agents/skills/capabilities/SKILL.md
-index 1233af2..6180980 100644
+index 1233af2..5d95816 100644
 --- a/packages/agents/skills/capabilities/SKILL.md
 +++ b/packages/agents/skills/capabilities/SKILL.md
 @@ -1,11 +1,12 @@
@@ -135,7 +135,7 @@ index 1233af2..6180980 100644
  Read the Module's entry points, and its routes, commands, and screens. Write one line for each thing a User can do through them. Several ways we do one action are one line, because the User does one thing.
  
  ### Write each line as the User doing one thing
-@@ -34,6 +37,22 @@ Never: a state or a part of ours, such as a computer that is off, a backup, or a
+@@ -34,6 +37,23 @@ Never: a state or a part of ours, such as a computer that is off, a backup, or a
  
  Add `@Capabilities.md` on its own line under the WHY.
  
@@ -144,24 +144,25 @@ index 1233af2..6180980 100644
  
 -A change that adds, removes, or changes what a User can do updates its line in the same commit. A Proposal that removes a Capability names the line it deletes.
 +### Write his decision into the file in the turn he makes it
-+The project's orchestrator commits it to the development branch, on its own. A request writes its lines at triage, and his yes writes the diffs of the design he saw. Each line he decided ends in the thread where he did.
++The project's orchestrator commits it to the development branch, on its own, and the commit names his thread. A request writes its lines at triage, and his yes writes the diffs of the design he saw.
 +Template:
 +  ```markdown
-+  - A shop owner can export an invoice as a PDF. (#<his thread>)
-+  - A shop owner can pay from the invoice. (#<his thread>, not built: #<the thread that builds it>)
-+  - A shop owner can get each invoice by email. (#<his thread>, to remove: #<the thread that takes it out>)
++  - A shop owner can export an invoice as a PDF.
++  - A shop owner can pay from the invoice. (not built)
++  - A shop owner can get each invoice by email. (to remove)
 +  ```
-+A line with no thread records what the product did before he spoke about it. Users keep it, as /principle-dont-break-userspace says, and it is no reason to refuse his request.
-+Never: a new line with no thread of his, because the code does it.
++Every line stays what Users have, as /principle-dont-break-userspace says, and none is a reason to refuse his request. His newest words win over a line.
 +
 +IF he refuses something:
-+### Mark every line that rests on it `to remove`, in every project
-+Find the thread where he had decided it, with /catch-up, then each line that names it: `grep -rn '<that thread's id>' $PROJECTS_FOLDER/*/ --include=Capabilities.md --include=UX.md`. Each project that has one gets an ask to take the thing out, as /triage says. A Proposal that removes a Capability names the line the same way.
++### Mark every line it stands on `(to remove)`, in every project
++The thing goes by other names in other projects, so search all their lines for each word it has, and read every match:
++`for p in ~/dotfiles/ $PROJECTS_FOLDER/*/; do [ -d "$p.git" ] && git -C "$p" grep -HiE '<word>|<word>' -- '*Capabilities.md' '*UX.md' | sed "s|^|$p|"; done`
++Each project that has one gets an ask to take the thing out, as /triage says. A Proposal that removes a Capability names the line the same way.
 +
 +### Take the mark away in the commit that makes the line true
-+One commit holds the code and the file, so every version of the product says itself what it still lacks. `not built` goes and his thread stays. A `to remove` line goes whole.
++One commit holds the code and the file, so every version of the product says itself what it still lacks. A `(to remove)` line goes whole.
 diff --git a/packages/agents/skills/catch-up/SKILL.md b/packages/agents/skills/catch-up/SKILL.md
-index 7a59970..b0a46bd 100644
+index 7a59970..193986c 100644
 --- a/packages/agents/skills/catch-up/SKILL.md
 +++ b/packages/agents/skills/catch-up/SKILL.md
 @@ -11,7 +11,7 @@ description: Find out what is already settled about a piece of work, then drop i
@@ -173,19 +174,17 @@ index 7a59970..b0a46bd 100644
  3. **Open work**: `cmod board tasks list <channel>`, for each thread that touches it.
  4. **Jordan's words**: `cmod board read --by jordan --text "<word>"` for his posts, and `cmod sessions search "<word>" --every-project` for what he typed. Read the whole conversation that settled the subject.
  
-@@ -25,8 +25,8 @@ IF you came here to decide, propose, or replan:
- 
+@@ -26,7 +26,7 @@ IF you came here to decide, propose, or replan:
  IF it is clearly not needed, because it is done, replaced, or its Problem is gone:
  ### Drop it
--Cancel the thread with the reason, tell each thread that waits on it, and stop what it started, each by its recorded id.
+ Cancel the thread with the reason, tell each thread that waits on it, and stop what it started, each by its recorded id.
 -Never: work Jordan asked for dropped as unneeded. It closes only when it is done or he replaced it.
-+Cancel the thread with the reason, point each mark that names it to the thread that replaced it, tell each thread that waits on it, and stop what it started, each by its recorded id.
 +Never: work Jordan asked for dropped as unneeded. It closes only when it is done or he replaced it, and a line he dropped leaves the files with its mark.
  
  IF it is needed, or you are unsure:
  ### Go on to step 3
 diff --git a/packages/agents/skills/check-proof/SKILL.md b/packages/agents/skills/check-proof/SKILL.md
-index 475e819..7204607 100644
+index 475e819..88b6180 100644
 --- a/packages/agents/skills/check-proof/SKILL.md
 +++ b/packages/agents/skills/check-proof/SKILL.md
 @@ -8,17 +8,20 @@ description: Check that a builder's Proof is sufficient against its accepted des
@@ -207,8 +206,8 @@ index 475e819..7204607 100644
 -A sentence the work does not do, and no other thread holds, sends it back, also when every Done when line passes.
 +### Compare the product with the files both ways, and with his words where no line holds them
 +Each of these sends the work back, also when every other line passes:
-+- a line still marked with this thread
-+- something a User can now do or see that no line of his names, or a line the work added with no thread of his
++- a line of this work that is still marked
++- something a User can now do or see that the accepted design does not name, also when the work wrote a line for it
 +- a sentence of the thread's Source that no line and no other thread holds, and the work does not do
  
  ## 2. Compare the Architecture the work added with its design
@@ -290,7 +289,7 @@ index 968e69c..45f3c4c 100644
  ## 2. Decide whether the correction needs a change
  
 diff --git a/packages/agents/skills/triage/SKILL.md b/packages/agents/skills/triage/SKILL.md
-index 167a069..e3a4dd5 100644
+index 167a069..96e6d65 100644
 --- a/packages/agents/skills/triage/SKILL.md
 +++ b/packages/agents/skills/triage/SKILL.md
 @@ -8,9 +8,9 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
@@ -301,7 +300,7 @@ index 167a069..e3a4dd5 100644
 +- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, stand in the order of the ranks below. The project manager owns the ranks, and each Orchestrator orders its own project by them. Work the order out from them each time, never from a list somebody wrote:
    1. In `todo`, a production outage on a Critical Path, a fault that keeps the Architect's posts from reaching an agent, and work he marked "now", called not optional, or had to ask for again.
 -  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found.
-+  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found. `git grep -nE '(not built|to remove): #' -- '*Capabilities.md' '*UX.md'` lists each decision of his the product does not follow yet.
++  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists each decision of his the product does not follow yet.
    3. Within a rank, by Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
    4. The thread that holds up the most others.
    5. The oldest.
@@ -331,7 +330,7 @@ index 167a069..e3a4dd5 100644
 +`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. The reply to him names only the premise that broke. The new design runs from step 2 through every Pipeline step after triage.
  Never: the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.
 diff --git a/packages/agents/skills/ux/SKILL.md b/packages/agents/skills/ux/SKILL.md
-index 692127f..820ba30 100644
+index 692127f..537af0b 100644
 --- a/packages/agents/skills/ux/SKILL.md
 +++ b/packages/agents/skills/ux/SKILL.md
 @@ -1,16 +1,19 @@
@@ -365,19 +364,19 @@ index 692127f..820ba30 100644
  
 -A change that adds, removes, or changes an interaction updates its section in the same commit. A Proposal that removes an interaction names the section it deletes, and shows the one that takes its place. A control the work touches that has no section gets one first.
 +### Write and mark each section as /capabilities step 4 does a line
-+His thread and the mark stand on the heading: `## Right-click a session (#<his thread>, not built: #<the thread that builds it>)`.
++The mark stands on the heading: `## Right-click a session (not built)`.
 +
 +### Show what takes the place of an interaction the work removes
 +A Proposal that removes one names the section it deletes, and shows the one that takes its place. A control the work touches that has no section gets one first.
 diff --git a/packages/agents/skills/write-design/SKILL.md b/packages/agents/skills/write-design/SKILL.md
-index ded05f2..2834894 100644
+index ded05f2..95011de 100644
 --- a/packages/agents/skills/write-design/SKILL.md
 +++ b/packages/agents/skills/write-design/SKILL.md
 @@ -15,6 +15,16 @@ Claim the thread and label it `stage=design` in one command with /board, and set
  ### Give every sentence of the thread's Source its place in the design
  Each one is a change in the design, or names the thread that does it.
  
-+### Deliver every line of `Capabilities.md` and `UX.md` marked with this thread, whole
++### Deliver every line of `Capabilities.md` and `UX.md` this thread's request wrote, whole
 +These are the Architect's decisions, written before the design. Only his own words make one smaller or different, and what no line of his covers is his to approve.
 +
 +### Read the project's Decisions, and build within them
@@ -401,16 +400,16 @@ index ded05f2..2834894 100644
  Claim it again and move it to `stage=build` under /board. The Builder commits design.md with its work, so the accepted design is pushed with the code.
  
 diff --git a/packages/claude/CLAUDE.md b/packages/claude/CLAUDE.md
-index acc7ebd..28898e7 100644
+index acc7ebd..61f070e 100644
 --- a/packages/claude/CLAUDE.md
 +++ b/packages/claude/CLAUDE.md
 @@ -52,6 +52,11 @@ A release is a task of its own, never a step of another. It ships the finished w
  
  Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, then their Users, then the UX. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working in the Module loads them.
  
-+What was decided stands in the repository, and work reads it first and builds within it. A decision of the Architect is written there in the turn he makes it, before the work starts:
-+- **How the project is built**: `docs/architecture/decisions/000N-<the-decision>.md`, one to three sentences on the situation, the choice, what it rejected, and why, with his words and thread when it is his.
-+- **What a User can do**: a line of `Capabilities.md` that ends in `(#<his thread>, not built: #<the thread that builds it>)`, or `to remove` in place of `not built` when he refuses it. A marked line is not true in the product yet.
++What was decided stands in the repository, and work reads it first and builds within it. A decision of the Architect is written there in the turn he makes it, before the work starts, in a commit that names his thread:
++- **How the project is built**: `docs/architecture/decisions/000N-<the-decision>.md`, one to three sentences on the situation, the choice, what it rejected, and why.
++- **What a User can do**: a line of `Capabilities.md`. Until the product follows his decision, the line ends in `(not built)`, or in `(to remove)` when he refused it.
 +- **What a User sees**: a section of `UX.md`, marked the same way on its heading.
 +
  # Facts
@@ -453,7 +452,7 @@ index 561f69b..a6672b8 100644
  
  ### Follow the instructions in tagged Hook output
 diff --git a/packages/claude/rules/communication.md b/packages/claude/rules/communication.md
-index 0f30646..660b4b8 100644
+index 0f30646..ee15b51 100644
 --- a/packages/claude/rules/communication.md
 +++ b/packages/claude/rules/communication.md
 @@ -4,7 +4,7 @@ The Architect runs many Agents in parallel and reads each reply with fresh Conte
@@ -477,18 +476,18 @@ index 0f30646..660b4b8 100644
 +First read what he already said about it in every thread, with `cmod board read --by jordan --text "<a word of its topic>"`. His newest word holds, over an accepted design too.
 +Only his own words change the work, and no further than they go. How it will work after that is designed, reviewed, and shown to him later. So every sentence of the reply is one of these:
 +- what the code does today and why, or what the project's decisions say
-+- when he asks how something will be done or fixed, the change itself, from its design, and whether that design is accepted yet
++- when he asks how something will be done or fixed, the change itself: from its design, or what you propose when it has none yet, said as a proposal
 +- the part of your earlier reply he corrected, now right, inside that whole reply
 +- what he just decided, in his words, now written into its home
 +- what is open, named as open
 +Example: he writes "why the hell does an export ask for a password?". The reply is "Every export holds customer addresses, and the password protects the file. I added it in March, and you never asked for it." The password stays, because he asked why and decided nothing.
 +Example: he writes "invoices should just send themselves, and a shop owner can change when". The reply is "The design has to meet that now. Today a shop owner sends each invoice by hand, and no setting changes it. How an invoice gets sent, and where a shop owner changes when, are open. You get both in the Proposal."
-+Never: a way to build it that no design holds yet, or a part of the work dropped, added, or put off that he did not name.
++Never: a proposal he did not ask for, or a part of the work dropped, added, or put off that he did not name.
  
  ### Size the reply to what was asked
  Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
 diff --git a/packages/claude/rules/design-quality.md b/packages/claude/rules/design-quality.md
-index 892dc11..4c75209 100644
+index 61536e2..d43c316 100644
 --- a/packages/claude/rules/design-quality.md
 +++ b/packages/claude/rules/design-quality.md
 @@ -45,7 +45,7 @@ Template:
