@@ -1,11 +1,11 @@
 ---
 name: show-me
-description: Draw one topic's Public API, code or Prompt change, flow, Capability, or UX as a diffed tree or a diagram, inside that topic's section of a reply or a Board post. Use on every reply section that explains code, Architecture, a change, a name, or a finding.
+description: Draw one topic's Architecture, Public API, flow, Capability, or UX as a diffed tree or a diagram, inside that topic's section of a reply or a Board post. Use on every reply section that explains code, Architecture, a change, a name, or a finding.
 ---
 
 # Show Me
 
-- The Architect reviews Capabilities and UX, never code, and scans a reply instead of reading it word for word.
+- The Architect reviews Capabilities, UX, and Architecture, never the lines that changed, and scans a reply instead of reading it word for word.
 - This Skill owns every drawing in a reply. communication.md owns its sentences, and /present owns its structure when it holds a Proposal or a report.
 - Every drawing in a terminal reply lives in the reply, in a code block the terminal renders.
 - Each drawing shows one topic, inside that topic's section, as communication.md groups a reply.
@@ -65,9 +65,9 @@ Example:
 
 The same tree shows a database table with every column, and a name under review among its neighbours.
 
-## 3. Show code and Prompt changes as diffs
+## 3. Show the lines of code he asks for, or of a Prompt whose wording he decides or corrects, as diffs
 
-Above each diff, write what the diff cannot show, ending in a colon. Open the fence as `diff`, with `lang` set to the file's language and `title` set to its path from the working folder, one file per diff. Summarize the code around the change in comments, and mark skipped lines with `⋯`.
+Every other change is drawn as the system it leaves, by the sections around this one. Above each diff, write what the diff cannot show, ending in a colon. Open the fence as `diff`, with `lang` set to the file's language and `title` set to its path from the working folder, one file per diff. Summarize the code around the change in comments, and mark skipped lines with `⋯`.
 Example:
   The check before any grant:
   ```diff lang="php" title="app/Billing/AccessService.php"

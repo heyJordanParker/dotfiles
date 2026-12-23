@@ -78,14 +78,16 @@ Never: meta commentary, a map, an index, an overview of every topic, a callout t
 Every sentence says what a User, a system, or the change does.
 Never: what the post is, what it replaces, how it differs from an earlier revision, "here is", "as you approved", or "it asks you nothing".
 
-### Show every change as a diff, with its reason on the line it explains
-Each changed line of code, a Prompt, an API, a Capability, or UI is copied from its file into a `diff` block titled with that file, the old line `-`, the new line `+`. The reason for a line follows it as `  <- why`. A drawing carries each note on the part it explains.
+### Show the system as it stands after the change, never the lines that changed
+Draw its parts, what each one does, and how they connect, with `-` and `+` on each part, API call, Capability, or UX step it removes or adds, and the reason on it as `  <- why`.
 Example:
-  ```diff lang="csharp" title="app/Thumbnails.sharp"
-  -    return images.map(image => image.resize(200, 200));
-  +    return images.parallel().map(image => image.resize(200, 200));  <- every core
+  ```diff title="A shop's pictures"
+    Upload   <- keeps the original
+  - Page     <- resized it on every visit
+  + Resizer  <- makes each size once
   ```
-Never: a paragraph beside a diff that explains its lines, a new line without the old one, or a retold change.
+Code stands in it only when he asks for it. A Prompt's lines do only when he decides or corrects their wording, copied old and new.
+Never: a list of edits, a paragraph that explains a drawing, or a story of what an agent did and now does.
 
 ### Keep each fact inside the group of the system it explains
 Never: a heading of its own for a Precedent, a release, a cost, a risk, or an example.

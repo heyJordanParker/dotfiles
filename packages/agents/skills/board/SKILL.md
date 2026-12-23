@@ -34,10 +34,10 @@ Correct your reply in place with `cmod board edit <id>`, also one that tags Jord
 ### @mention an agent only when it has to decide or act next, or your post changes its work now
 Each @mention starts a turn Jordan pays for. A handoff, a question, a review request, and a verdict carry one. A finished step, a status, and thanks carry none.
 
-### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
-`#answer` follows the tag for a question, once per post of his and under it. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open. His Activity row shows that word.
+### Tag Jordan as `@[person]` only in the answer to a post that only asks, or a reply with finished work he asked for
+`#answer` follows the tag in that answer, under his post. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open. His Activity row shows that word.
 Never: a post on how far the work is, such as "3 of 7 plans are ready", or on several tasks.
-His approval, order, or correction gets a thumbs_up at once, and a reply once he can review or use the result. Tell him at once, untagged, when it can't be done as he wrote it, or when he asks why it isn't done.
+His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result, with its questions answered. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
 Answer by topic, one section each: his exact words as a `>` quote, right after the tag, then the answer. A topic raised twice is one section with both quotes. Every question of his on this work is in one, and nothing is gathered at the end.
 Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent answered yours, put your facts under its post, with no tag for him.
 Complete a thread it closes first, because a close moves his row to Done.
