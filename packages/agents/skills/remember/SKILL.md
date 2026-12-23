@@ -54,7 +54,7 @@ Check its file type and structure against /cc, and whether it holds this correct
 
 IF the shape holds:
 ### Update it, and keep every meaning
-Read the history of each line you change with `git log -L <line>,<line>:<file>`, and write down its meaning with the correction it came from. Make room by rewording more efficiently, restructuring, and cutting symbols and Fluff, and leave each sentence its subject, its verb, and its reason. The new line speaks to an Agent that never saw the correction, so it says what holds now and leaves out what went wrong. /cc holds the rest of how a line is written.
+Read the history of each line you change with `git log -L <line>,<line>:<file>`, and write down its meaning with the correction it came from. Make room by rewording more efficiently, restructuring, and cutting symbols and Fluff, and leave each sentence its subject, its verb, and its reason. Open /cc before you write the new line, because it holds how a line is written. The line speaks to an Agent that never saw the correction, so it says what holds now and leaves out the work it came from: what went wrong, who refused it, and its numbers.
 Never: a line deleted as a duplicate, as old, or to fit the limit.
 
 IF the shape does not hold:
@@ -90,4 +90,4 @@ Each repository's Owner commits its own changes.
 
 The Architect reads the reply with no memory of the correction.
 
-Reply with the correction, the lines that caused it, the question that settled it, the level, the change as a diff, and its proof.
+Reply with what he said, quoted, then what holds now, and draw how the instructions or the code it changed fit together, as /present says. The lines that caused the mistake and the question that settled it stay in the commit and the thread.
