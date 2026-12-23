@@ -26,7 +26,15 @@ Template:
   # <Design name>
 
   ## Problem
-  <the thread's Problem line: who needs it, how often, until when, and what the business loses without it, then what the system does today, and the Source. For a bug in code, its cause, with the run where it is taken away and the bug is gone, and the run where it is back and the bug returns. Without both runs it is a guess, and /debug finds the right one. An event that happened once is shown from its logs. For a mistake a Prompt caused, the lines that caused it, as /remember step 1 finds them>
+  <the thread's Problem line: who needs it, how often, until when, and what the business loses without it, then what the system does today, and the Source.>
+
+  ### Cause   <- only in a design that fixes a bug, and before anything is planned on it
+  <what makes the bug happen>
+  With it taken away: <the run you made, and that the bug is gone>
+  With it back: <the run you made, and that the bug returns>
+  <- a cause read in the code and not run is a guess, so find the right one with /debug
+  <- an event that happened once: its logs, in place of the two runs
+  <- a mistake a Prompt caused: the lines that caused it, as /remember step 1 finds them, in place of the two runs
 
   ## <Module>   <- one section per Module the work changes
   ### Capabilities

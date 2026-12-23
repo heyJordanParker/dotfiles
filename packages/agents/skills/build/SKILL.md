@@ -25,8 +25,9 @@ IF the change touches anything a User sees:
 Open the same screen in the Precedent's app or its docs, or read its code in `$REFERENCES_FOLDER`. Match it in every state a User can reach, such as the pointer on a row, a row selected, an open menu, an empty list, and data still on its way.
 Never: a screen built from memory.
 
-IF a test fails for a reason you did not expect:
-### Find the cause with /debug
+IF a test fails for a reason you did not expect, or you find a bug the design does not name:
+### Take its cause away and see the bug gone, then put it back and see the bug return, before you fix it
+Post the cause with both runs in the thread. Without them it is a guess, so find the right one with /debug.
 
 IF a check fails again after your fix:
 ### Compare its first error with the one before
