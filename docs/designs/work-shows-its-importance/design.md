@@ -54,10 +54,8 @@ The Board stores any label today, so cmod changes nothing.
 +   - `low`: something within its limit gets even better.
 +   A level the Architect gave stands until he gives another.
 + - The next thread is one that can start now, those at `todo` before the backlog, in this order, which the project manager owns:
-+   1. `urgent`, which goes straight to `todo`.
-+   2. What the Architect asked for or approved, `high` before `medium`.
-+   3. What an agent found, `high` before `medium`.
-+   4. `low`.
++   1. The level, highest first. An `urgent` thread goes straight to `todo`.
++   2. Within a level, what the Architect asked for or approved, before what an agent found.
 +   Equal threads go by Goal, then by how many others they hold up, then the oldest, as today.
 ```
 ```diff title="skills/triage/SKILL.md, the template of a first post"
@@ -119,7 +117,7 @@ No other screen changes. The cards keep today's order, and Activity shows no lev
 4. **Does today's Architecture support it?** Yes. The Board stores, lists, and filters labels, and keeps who set each.
 5. **One simple call?** Yes, `cmod board label <thread id> priority=<level>`.
 
-**What changes in the order of work:** work that makes a good thing even better goes last, also when he asked for it, because he calls it what "we can chase all the rest of the time". What he asked for still goes before what an agent found. Within each, a fault goes before a feature. Tests past his limit no longer go first because of the limit alone.
+**What changes in the order of work:** work that makes a good thing even better goes last, also when he asked for it, because he calls it what "we can chase all the rest of the time". The level he sees decides, so a fault he raises to High goes before every Medium. Within a level, what he asked for goes before what an agent found. Tests past his limit no longer go first because of the limit alone.
 
 **The wait:** one label on a new task. No screen or command gets slower.
 
@@ -138,4 +136,5 @@ No other screen changes. The cards keep today's order, and Activity shows no lev
 - The next Proposal for something slow holds the measured state, the target, the distance, and what was tried.
 
 ## Revisions
+- 8: the level decides the order of work, and who asked decides only within a level.
 - 7: only what he asked for. The list of all tasks, its tabs, who asked, the reason in a row, and the new order of the cards are out.
