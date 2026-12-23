@@ -28,7 +28,7 @@ Never: reading the diff for bugs.
 
 IF a line falls short:
 ### Send the thread back to the same builder at `stage=build`
-Name each line and what its Evidence lacks, assign the thread to the builder, and @mention it. The builder runs /build from step 2.
+Name each line and what its Evidence lacks, assign the thread to the builder, and @mention it. When it is the same failure as last time, with the same first error, say so, and the builder starts with /debug. Otherwise it runs /build from step 2.
 
 IF every line holds:
 ### Say so in a reply under the DONE post

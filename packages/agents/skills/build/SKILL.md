@@ -28,6 +28,12 @@ Never: a screen built from memory.
 IF a test fails for a reason you did not expect:
 ### Find the cause with /debug
 
+IF a check fails again after your fix:
+### Compare its first error with the one before
+- The same check with the same first error means the fix changed nothing. Find the cause with /debug before another fix.
+- A different failure is new. Fix it and go on.
+- A failure of the test setup is no failure of the product. Repair the setup, and do not count it.
+
 ## 3. Prove it with /prove
 
 Every Done when line gets its Evidence after your last edit, and the full suite passes. A changed screen gets a picture of each state a User can reach, beside its Precedent's.

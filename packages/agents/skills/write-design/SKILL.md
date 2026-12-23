@@ -21,6 +21,12 @@ Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module 
 ### Write each change as a diff of the Module file it changes
 Read the Module's `Module.md`, `Capabilities.md`, and `UX.md`, and write the lines the work adds, changes, or removes as a diff of each. A Module with no such file gets it written with /module, /capabilities, or /ux, as part of the design.
 
+IF the work adds, changes, or removes a control:
+### Write the whole interaction from its Capability, and take each control and icon from the Precedent's own screen
+Write the control's section in `UX.md` first when it has none, so the design shows what it does for the User today. Then give every state the User can be in, where they see which one they are in, and how they move to each other one.
+While you design, open the app `Precedent.md` names, find the control and its icon there, and name that app and screen beside each in the design. One that app does not have is your invention, so leave it out. A control the Architect asked for stays, and its icon still needs a source.
+A design that removes a control shows what takes its place, and the Architect hears of both together, with the picture.
+
 ### Design connected Problems together, and unconnected ones apart
 /precedent says when Problems connect. Connected ones get one design, however big. Its build is split into versions of the product we can release, the system parts before the UX part. You file each part as its own thread, with the line `Part of: #<this thread>` in its first post, and it builds on this design's verdict. Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen.
 
@@ -38,6 +44,10 @@ Labels and copy, styling inside the existing design system, and fixes that bring
 ### Commit it to its own branch, link it in the thread's first post, label `stage=review`, then post "@<jarvis's handle> Revision <n> is up: <what changed>"
 `~/.claude/skills/write-design/scripts/commit-design.sh <thread id> <the design.md>` pushes each revision to the branch `designs/<thread id>` and prints the `Design:` line for the first post. Your checkout stays on its own branch.
 Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`. A rejected verdict sends the thread back to step 1 with the gaps that hold. Answer each gap that does not hold in the thread, with the fact that shows it.
+
+IF a review refuses the design for the same gap as the review before:
+### Find why your first fix left that gap, and replan from that cause
+Never: a third patch of the same fix.
 
 IF the accepted design holds a Capability change the Architect did not request, a meaningful UX change his words leave open, a major architectural decision, or major spending, and is not a bug fix:
 ### Present it to the Architect with /present, and block the thread on him as /board says

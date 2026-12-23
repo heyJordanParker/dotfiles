@@ -1,6 +1,6 @@
 ---
 name: principle-solve-the-root-cause
-description: "Apply when something fails, runs slow, or a fix starts to work around the code instead of changing it. Ask why until the answer is an Architecture decision, and fix it there."
+description: "Apply when something fails, runs slow, a check refuses correct work, or a fix starts to work around the code instead of changing it. Ask why until the answer is an Architecture decision, and fix it there."
 user-invocable: false
 ---
 
@@ -14,6 +14,8 @@ A hack fixes the place where a failure shows and leaves its cause to fail again.
   Example: a draft synced to the server on every keystroke moves to local state, so no measurement of the sync is needed.
 - A guard, a retry, a fallback, a special case, or a flag that hides the failing state is a hack.
 - A wait, a timer, or a test change that stops the failure from showing is a hack.
+- A broken check is a failure like any other. Its owner fixes it, redesigns it, or removes it at once. When a check refuses your correct work, @mention its owner in your thread with the call it refused. The dotfiles orchestrator owns every rule named `global/`, and a project's orchestrator owns that project's rules and tests.
+  Never: a broken check that is silenced, skipped, or gone around.
 - More threads, workers, memory, or a bigger machine that hides slow work is a hack. /optimize finds what limits it and deletes it.
   Never: "raise the thread count", "add workers", "about 3 hours instead of 7" before /optimize names the limiter.
 

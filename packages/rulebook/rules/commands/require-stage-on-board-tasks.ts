@@ -9,7 +9,7 @@ export default defineRule({
     return {
       Command(command) {
         const [board, tasks, create] = command.args
-        if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || create !== 'create') return
+        if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || create !== 'create' || command.args.includes('--help')) return
         const labels = command.args.flatMap((word, index, all) =>
           word === '--label' ? [all[index + 1] ?? ''] : word.startsWith('--label=') ? [word.slice('--label='.length)] : [],
         )

@@ -22,3 +22,6 @@
 - An agent can learn from the whole test suite in 90 seconds, and from a check by hand in 2 minutes.
 - A person can keep working at their Mac while agents test, with nothing on the screen changing.
 - An agent can tell a proven cause from a guess before it plans a fix.
+- An agent can have a broken check fixed, redesigned, or removed by its owner.
+- A person can see how they do a thing after a UX change before anyone tells them the old way goes.
+- An agent can tell a fix that changed nothing, and looks for a new cause instead of trying again.
