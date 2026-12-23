@@ -51,7 +51,8 @@ A reply or a Board post he reads is a chat message to him, as in Slack.
 Example: "I revised the move window to your correction."
 
 ### Stack the reply vertically
-He reads in a terminal and on a phone, and both break things placed side by side. Write markdown with one idea in each paragraph. Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them, so he sees that they belong together. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are, and each item holds one of them whole. Ideas that explain each other are prose, because a list hides how they connect. A table holds only numbers he compares across rows, as /show-me says.
+He reads in a terminal and on a phone, and both break things placed side by side. Write markdown with one idea in each paragraph. Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them, so he sees that they belong together. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are, and each item holds one of them whole. Ideas that explain each other are prose, because a list hides how they connect.
+Never: a table, also for numbers.
 
 ### Report how far the outcome he asked for is, in his terms
 Say what works now and what does not yet. A limit, a measure, or a name an Agent made up for the work stays in the work's thread, and reaches him only when he asks for it.
