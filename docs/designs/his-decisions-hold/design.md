@@ -34,11 +34,14 @@ Linear stays the Precedent of /board and /triage, where the talk and the order l
 **The files hold what he wants.** /capabilities and /ux, in the turn he decides:
 ```diff title="skills/capabilities/SKILL.md, step 4"
 - A change that adds, removes, or changes what a User can do updates its line in the same commit.
-+ - A line the product does not do yet ends in the thread that builds it.
-+ - A line he refuses is struck through, and ends in the thread that takes it out of the product.
-+ The commit that makes a line true takes its mark away.
-+ What the product does and no words of his ask for stands under `## Recorded from the product`.
++ - A shop owner can export an invoice as a PDF. (#<his thread>)
++ - A shop owner can pay from the invoice. (#<his thread>, not built: #<the thread that builds it>)
++ - ~~A shop owner can get each invoice by email.~~ (#<his thread>, still runs: #<the thread that takes it out>)
 ```
+- The commit that makes a line true takes its mark away. His thread stays on the line.
+- When he refuses something, every line that names the thread where he had decided it is struck, in every project.
+- A line with no thread records what the product did before he spoke about it. Users keep it.
+
 **/triage** writes them, splits them by project, and takes the order from them:
 ```diff title="skills/triage/SKILL.md"
 + IF the Architect asks for, approves, or refuses something:
@@ -63,10 +66,10 @@ Linear stays the Precedent of /board and /triage, where the talk and the order l
 **/write-design, /build, /check-proof, /spot-check** work from the files:
 ```diff title="skills/check-proof/SKILL.md"
 - ### Compare the work with the thread's Source, sentence by sentence
-+ ### Compare the product with the files both ways
-+ A line that still carries this thread's mark is not done ... So does something a User can now do or see that no line names.
++ ### Compare the product with the files both ways, and with his words where no line holds them
++ - something a User can now do or see that no line of his names, or a line the work added with no thread of his
 ```
-/catch-up, /present, /remember, the Principle on owning the outcome, and the orchestrator role change one or two lines each, to agree.
+/catch-up moves a dropped thread's mark to the thread that replaced it. /present, /remember, the Principle on owning the outcome, and the orchestrator role change a line or two, to agree. A correction of his still fixes the instruction behind it in that turn, after his answer.
 
 Every changed line stands in [changes.diff](changes.diff), and that text is what gets pushed.
 ### Depends on
@@ -107,7 +110,7 @@ nothing new
 - Jarvis's map in parkerlabs names which project owns a Capability. It holds no line of a file.
 
 ## UX changes
-- An answer from an agent comes before its work, and says what is true now, what he decided, and what is open.
+- An answer from an agent comes before its work, and says what is true now, what he decided, and what is open. When he asks how, it says the change itself, and whether its design is accepted yet.
 - An answer on separate work reaches him from that work's own thread.
 - When he corrects a Proposal and its design has to change, he first sees one line with no tag that names the part.
 
@@ -120,7 +123,7 @@ nothing new
 
 It adds one short commit to a decision, and no step to the Pipeline.
 
-**The first day:** every line that exists today moves under `## Recorded from the product`, because it was written from the product. Each orchestrator does it in one commit per project, then writes his open decisions above it, marked. An old line moves up when his words for it are found, so no agent takes one for his wish before that.
+**The first day:** the lines that exist stay as they are. They name no thread, so none reads as his wish, and Users keep each one. Each orchestrator adds his open decisions, marked, and his thread to each line it finds his words for.
 
 ### Rejected
 - A second review, or a check on top of a step that fails. He refused both.
@@ -133,15 +136,15 @@ The case, read against the new text:
 | What happened | What the text says now |
 | --- | --- |
 | cmod offered a Board reply for the UI he asked for | His line stands in the file. An option that gives him something else needs a fact that rules his out |
-| Printed posts were accepted on "all good then" | The answer approves only what the question showed, and it never named his terminals |
-| His "No" left the posts running | Their line is struck in that turn, and the released version's own file lists what is wrong |
-| Artifacts stood 17th | Their line is marked, so the thread ranks above everything an agent found |
+| Printed posts were accepted on "all good then" | The answer approves only what the question showed, and it never named his terminals. A line for them would name that thread, so the review sees it |
+| His "No", in another project's channel, left the posts running | It refuses what #th_p6gjgqvvezum had decided. The search for that thread finds the line in cmod-claude-code, which strikes it. Each release then lists it as still running |
+| Artifacts stood 17th | His words in its Source rank it above everything an agent found, and the marked line shows it is open |
 
 `rulebook check` finds no error in any changed file, and none that is new in each project with a Board channel. Jordan reads the result every day, so his next request, refusal, and question show whether it holds.
 
 ## Done when
 - Jordan approved the one Proposal.
-- In each project, the old lines stand as recorded, and his open decisions stand above them, marked.
+- In each project, his open decisions stand in the files, marked.
 - His next refusal is struck in every project that has the thing, in the turn he writes it.
 - His next approved Proposal starts before anything an agent found.
 - His next question gets its answer, with the reason he asked for, before any work on it starts.
@@ -151,3 +154,4 @@ The case, read against the new text:
 1. The first design. It takes in the drafts of #th_yz6yd3q6pbk2, #th_hnh5jc5ohr6t, and #th_47nctfoox424.
 2. Done when covers his yes, his question, and his posts on several subjects.
 3. An order of his that changes nothing a User can do keeps its rank through his words in its Source. The lines of today start as recorded. In /write-design, writing the files is a step of its own, after his answer.
+4. Each line he decided names his thread, so his refusal finds it in every project, and a line with no thread stays what Users have. /check-proof keeps the comparison with his words. A question about how gets the change itself. /remember stays as it is.
