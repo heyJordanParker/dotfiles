@@ -184,6 +184,15 @@
  Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent has answered yours, give it your facts under its post, with no tag for him.
  When it closes the thread, complete the thread first, because a close moves his row to Done.
  
+@@ -83,7 +83,7 @@
+ Any other question is one main reply with `#question` or `#options` that holds all of it, or part of the answer it belongs to.
+ Until he answers, correct a mistake where it stands. His next post wakes you. When it does not answer, ask again. Delete one you no longer need. His answer holds until the work changes what he answered.
+ He approves all UX added, changed, or removed before it is built, however small, unless he asked for it or approved it before.
+-Never: a bare yes or no, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
++Never: a bare yes or no in place of the words that approve the design, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
+ 
+ IF the work will finish after its `due`:
+ ### Move `due`, and post why in the same turn
 --- a/packages/agents/skills/present/SKILL.md
 +++ b/packages/agents/skills/present/SKILL.md
 @@ -44,10 +44,10 @@
