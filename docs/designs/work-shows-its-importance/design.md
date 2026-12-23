@@ -15,7 +15,7 @@ The ranks know neither kind nor size. A fault, a new feature, and an improvement
 ```diff title="packages/agents/Capabilities.md"
   A person can have what they asked for done before what an agent found.
 + A person can see how important a piece of work is, and who started it, before anyone builds it.
-+ A person can have software that doesn't work fixed before the new features they asked for.
++ A person can have a fault they reported fixed before the new features they asked for.
 + A person can change how important a piece of work is, and the agents follow it.
 + A person can judge work on something that is slow or weak by how far off it is.
 ```
