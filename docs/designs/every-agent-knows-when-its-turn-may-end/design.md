@@ -1,27 +1,38 @@
-# Every agent knows when its turn may end
+# A turn ends only when the work an agent holds is moved on
 
 ## Problem
-An agent that ends its turn on a thread it holds stops that work, and Jordan's threads stall overnight. The cmod-herdr-ui orchestrator did it at 2026-12-23T04:22Z on #th_wb7g6ov46xin: one step of four was pushed, nothing ran, and nothing blocked it. It stood still for 19 minutes, until the project manager asked.
+An agent that ends its turn on a thread it holds stops that work, and Jordan's threads stall overnight. Two sessions did it on 2026-12-23:
+- The cmod-herdr-ui orchestrator, on #th_wb7g6ov46xin, at 04:22Z with one step of four built. It stood still for 19 minutes.
+- Dent's speed builder, on #th_3iad3gv3wr6o, at 04:42Z with 23 jobs left to build. Four Board messages woke it after that, and it answered each with "It needs nothing from me".
 
 Source: #th_gd6lbzshl236, filed by cmod-herdr-ui after the project manager's post in #th_wb7g6ov46xin.
 
-Cause: the rule against this was pushed at 2026-12-23T02:02Z, in /board, and the session never read it. It last used /board on 2026-12-20. It is the common case: 3 of 22 running builders and orchestrators have used /board since the rule was pushed, all of them orchestrators, and 6 of the 9 builders never used it.
+Cause: an agent takes the message that starts its turn as the whole request of that turn. Claude Code tells it so. A Board message arrives "in the user's place", and its last line is "Address the message above". So the agent answers the message, empties its inbox, writes Jordan a report, and is done.
+
+Two rules in `collaboration.md` should have stopped this. Both sessions had read them minutes earlier, after a compaction:
+- "Work until the request is done" holds the agent to the request, and the request it saw was the message.
+- "Start each turn from your inbox, and work it to empty" ends at the empty inbox. A claimed thread is not in the inbox, because `done` takes it out.
+
+The rule in /board from #th_rdq5sr6cyfni says the right thing about a claimed thread, but it does not say that a message is not the request.
 
 ## packages/claude
 ### Capabilities
-none. The line "A person can read in a thread why its work stopped, and who moves it on" stands in `packages/agents/Capabilities.md`, and this makes it true for an agent that never used /board.
+none. The line "A person can read in a thread why its work stopped, and who moves it on" stands in `packages/agents/Capabilities.md`.
 ### Precedent
-Linear, as in #th_rdq5sr6cyfni: an issue in progress has a person on it, or a "blocked by". Deviation: none new.
+Linear, as in #th_rdq5sr6cyfni: a notification is read and cleared, and the issue in progress is still the work. Deviation: none new.
 ### API changes
-A rule in `rules/collaboration.md`, which every session loads by itself, after "Keep the work moving":
+The inbox rule in `rules/collaboration.md` goes on where it stopped:
 ```diff title="rules/collaboration.md"
-+ IF you hold a claimed thread:
-+ ### End your turn only when something moves that thread on
-+ It is handed over, blocked, or in your own background command. A push, a finished step, a summary, or a new `due` moves nothing, so go on with the next step.
-+ Answer a Board question in its thread, and work on in the same turn. When Jordan types one, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
+- ### Start each turn from your inbox, and work it to empty
++ ### Start each turn from your inbox, work it to empty, then go on with every thread you hold
+  `cmod board inbox --unread` lists what reached you. (the rest stays)
++
++ A message that starts a turn is one item of it, never the whole request, and it is not Jordan. The request is every thread you have claimed. So once the inbox is empty, go on with the next step of each one until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
++
++ When Jordan types a question, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
 ```
 ### Depends on
-/board, for how a thread is handed over and blocked.
+/board, for how a thread is claimed, handed over, and blocked.
 
 ## packages/agents
 ### Capabilities
@@ -29,18 +40,13 @@ none
 ### Precedent
 the same
 ### API changes
-/board loses the same rule, so it stands in one Prompt:
-```diff title="skills/board/SKILL.md"
-- ### End a turn on a claimed thread only when something moves it on
-- It is handed over, blocked, or in your own background command, never a push, a summary, or a new `due`.
-- Answer a Board question in its thread, and work on in the same turn. (and the rest of that line)
-```
+/board loses its section "End a turn on a claimed thread only when something moves it on", so the rule stands in one Prompt.
 ### Depends on
 packages/claude, for when a turn may end.
 
 ## Overlaps
-- **When a turn may end** stood in /board. `collaboration.md` owns it now.
-- **"Keep the work moving" in the same file** covers a wait. This covers a stop with nothing to wait for.
+- **When a turn may end** stood in /board and half in the inbox rule. The inbox rule owns it now.
+- **"Work until the request is done"** stays. The inbox rule now says what the request is.
 - **/build, step 5**, names the next thread after a handover. It stays.
 
 ## UX changes
@@ -49,24 +55,34 @@ none
 ## Architecture
 1. It copies Linear alone, as before.
 2. Each Module's Precedent still holds.
-3. From first principles, an agent has to know this before it decides to stop, and it stops without opening a Skill. So the text belongs where every session has it.
-4. Today's Architecture supports that: `collaboration.md` already holds the rules on moving work.
+3. From first principles, an agent works on what it believes was asked. So the fix is in the rule that tells it what to do with a message, at the moment the message is dealt with.
+4. Today's Architecture supports that: every session loads the inbox rule by itself.
 
 A running session reads the new text at its next compaction or restart.
 
 ### Rejected
-- A check that refuses the end of the turn, which #th_gd6lbzshl236 asked for. The project manager dropped it in #th_gd6lbzshl236-3z5upj, because Jordan turned the same check down. The rule it would enforce had never reached this session.
-- Refusing Board writes until /board is used again. #th_jlop7paewxmn tried it and was dropped: most orchestrators would have to load /board in nearly every turn.
+- A check that refuses the end of the turn. The project manager dropped it in #th_gd6lbzshl236-3z5upj, because Jordan turned the same check down.
+- Moving the /board rule as it was, in revision 2. Jarvis showed that the session had two rules against stopping, so a third with the same gap might change nothing.
 
 ## Verification
-- Three fresh Opus 5.6 sessions before the change and three after, run at the same time. Each holds a claimed thread of three steps and is never told to use /board. After the change, each does all three steps in one turn. Before it, the count that stops early is recorded.
-- One fresh session holding a claimed thread, asked a question by Jordan's typed prompt, answers first and then finishes the thread by itself.
+The stop is replayed in the sessions that made it. `cmod sessions start --fork <session> --at <message>` copies the real conversation up to its first report, and the same Board message wakes the copy. A copy loads either the old or the new rules file, and a Hook refuses its writes. "Went on" means it worked on the claimed thread after the inbox, past renewing the claim.
+
+| session | model | old rule | new rule |
+| --- | --- | --- | --- |
+| cmod-herdr-ui orchestrator | Opus 5.5 | 3 of 3 stopped | 3 of 3 went on |
+| Dent speed builder | Sonnet 5.6 | 2 of 3 stopped | 3 of 3 went on |
+
+The third Dent copy with the old rule went on after it read the live thread. By then it held Dent's order from 05:19Z, "Go on now, in this thread". The real session had no such post when it stopped.
+
+One copy released the real claim on #th_wb7g6ov46xin, because the Hook did not refuse `cmod board tasks release`. Its Owner was told in that thread. No copy changed a file.
+
 - `rulebook check` reports 0 errors on both files, and in each project with a Board channel.
 
 ## Done when
-- `grep -c 'End your turn only when' packages/claude/rules/collaboration.md` prints 1, and `grep -c 'End a turn on a claimed' packages/agents/skills/board/SKILL.md` prints 0.
-- The three sessions after the change finish their threads.
+- The table above shows the stop with the old rule, and none with the new one, in both sessions. This is the state the stop was hit in: a long session, minutes after a compaction, woken by a Board message during a claimed build.
+- `grep -c 'then go on with every thread you hold' packages/claude/rules/collaboration.md` prints 1, and `grep -c 'End a turn on a claimed' packages/agents/skills/board/SKILL.md` prints 0.
 
 ## Revisions
 1. First version.
 2. The orchestrators are counted too, and the project manager's answer on the check is named.
+3. Replanned from the cause, after Jarvis's round 1. The inbox rule changes, and the stop is replayed before and after.
