@@ -6,6 +6,7 @@ description: Run a Mac app or a terminal program, Claude Code included, and scre
 # Test app
 
 - The Architect works on this screen while Agents test, so a window that appears or takes focus interrupts the Architect.
+- A test leaves the displays as they are: it adds none, removes none, and changes no mode, color, or arrangement, because each change turns the monitor off and on.
 - Peekaboo captures a hidden window through ScreenCaptureKit, and tuistory runs a terminal program in a pseudo-terminal inside its own daemon. Neither shows a window.
 - A web page or an Electron app goes through /test-website.
 

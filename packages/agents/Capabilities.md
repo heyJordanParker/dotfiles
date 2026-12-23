@@ -20,3 +20,4 @@
 - An agent can tell a wait that protects something from one that does not, and keeps working through the second kind.
 - A person can read in a thread why its work stopped, and who moves it on.
 - An agent can learn from the whole test suite in 90 seconds, and from a check by hand in 2 minutes.
+- A person can keep working at their Mac while agents test, with nothing on the screen changing.
