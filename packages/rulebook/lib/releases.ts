@@ -62,22 +62,44 @@ export function releasingChannel(folder: string): string | undefined {
   return channel !== undefined && RELEASES_FINISHED_WORK_ALONE.has(channel) ? channel : undefined
 }
 
+// Each commit a push sends, with the branch it goes to.
+export function pushes(folder: string, args: readonly string[]): readonly { readonly from: string; readonly branch: string }[] {
+  const words = args.slice(args.indexOf('push') + 1)
+  if (words.includes('--dry-run') || words.includes('-n') || words.includes('--delete')) return []
+  const current = git(folder, 'branch', '--show-current') ?? ''
+  const specs = words.filter((word) => !word.startsWith('-')).slice(1)
+  return (specs.length > 0 ? specs : [current]).map((spec) => {
+    const [from = '', to = from] = spec.replace(/^\+/, '').split(':')
+    return { from, branch: (to === 'HEAD' ? current : to).replace(/^refs\/heads\//, '') }
+  })
+}
+
 // The commit a push releases: it moves the production branch forward, or it goes to a release branch and its
 // version has no tag yet. A push to a development branch never releases.
 export function pushedRelease(folder: string, args: readonly string[]): string | undefined {
-  const words = args.slice(args.indexOf('push') + 1)
-  if (words.includes('--dry-run') || words.includes('-n') || words.includes('--delete')) return undefined
-  const current = git(folder, 'branch', '--show-current') ?? ''
-  const specs = words.filter((word) => !word.startsWith('-')).slice(1)
-  for (const spec of specs.length > 0 ? specs : [current]) {
-    const [from = '', to = from] = spec.replace(/^\+/, '').split(':')
-    const branch = (to === 'HEAD' ? current : to).replace(/^refs\/heads\//, '')
+  for (const { from, branch } of pushes(folder, args)) {
     if (branch === 'production' && !isReleased(folder, from)) return from
     if (!branch.startsWith('release-')) continue
     const version = versionAt(folder, from)
     if (version !== undefined && git(folder, 'rev-parse', '--verify', '--quiet', `refs/tags/v${version}`) === undefined) return from
   }
   return undefined
+}
+
+// The commits a push adds to the development branch.
+export function commitsToDevelopment(folder: string, args: readonly string[]): readonly Commit[] {
+  const development = git(folder, 'rev-parse', '--abbrev-ref', 'origin/HEAD')
+  const sent = pushes(folder, args).find(({ branch }) => development === `origin/${branch}`)
+  return development && sent ? commitsIn(folder, `${development}..${sent.from}`) : []
+}
+
+function commitsIn(folder: string, range: string, ...options: string[]): readonly Commit[] {
+  const log = git(folder, 'log', '--no-merges', ...options, '--format=%H%x1f%s%x1f%b%x1e', range) ?? ''
+  return log.split('\x1e').map((entry) => entry.trim().split('\x1f')).filter(([id]) => id).map(([id = '', subject = '', body = '']) => ({ id, subject, body }))
+}
+
+export function filesOf(folder: string, commit: Commit): readonly string[] {
+  return (git(folder, 'show', '--name-only', '--format=', commit.id) ?? '').split('\n').filter(Boolean)
 }
 
 // A rollback goes to an older commit of production, and a version with a tag passed this check when it was deployed.
@@ -98,8 +120,7 @@ function versionAt(folder: string, commit: string): string | undefined {
 export function commitsSinceLastVersion(folder: string, commit: string): readonly Commit[] {
   const last = git(folder, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/production') || git(folder, 'tag', '--list', 'v*', '--sort=-v:refname')?.split('\n')[0]
   if (!last) return []
-  const log = git(folder, 'log', '--no-merges', '--cherry-pick', '--right-only', '--format=%H%x1f%s%x1f%b%x1e', `${last}...${commit}`) ?? ''
-  const commits = log.split('\x1e').map((entry) => entry.trim().split('\x1f')).filter(([id]) => id).map(([id = '', subject = '', body = '']) => ({ id, subject, body }))
+  const commits = commitsIn(folder, `${last}...${commit}`, '--cherry-pick', '--right-only')
   const undone = new Set<string>()
   for (const { id, body } of commits) {
     const reverted = /This reverts commit ([0-9a-f]{7,40})/.exec(body)?.[1]
@@ -110,6 +131,6 @@ export function commitsSinceLastVersion(folder: string, commit: string): readonl
 }
 
 export function onlyRaisesTheVersion(folder: string, commit: Commit): boolean {
-  const files = (git(folder, 'show', '--name-only', '--format=', commit.id) ?? '').split('\n').filter(Boolean)
+  const files = filesOf(folder, commit)
   return files.length > 0 && files.every((file) => VERSION_FILES.test(file))
 }

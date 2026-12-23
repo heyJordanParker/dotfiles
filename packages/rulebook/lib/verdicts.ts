@@ -32,6 +32,14 @@ export function acceptedByOwner(read: Read, named: readonly string[]): boolean {
   return parent.message?.labels?.stage !== 'design' && buildable(parent)
 }
 
+const BEFORE_BUILD: ReadonlySet<string> = new Set(['triage', 'backlog', 'todo', 'design', 'review'])
+
+// Whether a thread's design still waits to be accepted, so nothing it builds is pushed yet.
+export function waitsForBuild(read: Read): boolean {
+  const { labels, task } = read.message ?? {}
+  return task?.state !== 'completed' && BEFORE_BUILD.has(labels?.stage ?? '') && !buildable(read)
+}
+
 // The threads on the first post's "Ships:" line, or in the list under it.
 export function shipped(read: Read): string[] {
   const lists = [...(read.message?.text ?? '').matchAll(/^Ships:.*(?:\n+[ \t]*[-*] .*)*/gm)].map((match) => match[0]).join('\n')
