@@ -1,6 +1,6 @@
 --- a/packages/claude/rules/communication.md
 +++ b/packages/claude/rules/communication.md
-@@ -1,86 +1,74 @@
+@@ -1,86 +1,75 @@
  The Architect sets a Goal, and replies move that Goal forward.
  
 -The Architect runs many Agents in parallel and reads each reply with fresh Context, remembering no earlier reply, no conversation, and no code. So every reply is complete on its own and says how what you propose differs from what the code does now and from what the Architect already approved.
@@ -102,7 +102,8 @@
 -Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply, hedged or not.
 -Never: pasted raw output.
 +### Stack the reply vertically
-+He reads in a terminal and on a phone, and both break things placed side by side. Write markdown with one idea in each paragraph. Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them, so he sees that they belong together. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are, and each item holds one of them whole. Ideas that explain each other are prose, because a list hides how they connect. A table holds only numbers he compares across rows, as /show-me says.
++He reads in a terminal and on a phone, and both break things placed side by side. Write markdown with one idea in each paragraph. Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them, so he sees that they belong together. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are, and each item holds one of them whole. Ideas that explain each other are prose, because a list hides how they connect.
++Never: a table, also for numbers.
  
 -### Write only what the Architect can use, with /principle-need-to-know
 -He can use a result, a fact about the product, a decision, or his next step. He saw none of your work, so a corrected fact reads as if it had always stood there. Name a mistake only when it changes something he did or decided.
@@ -232,3 +233,20 @@
  Never: a weaker copy of it, "do it or not", or "change it" offered as a choice.
  
  IF the Architecture rests on a direction only the Architect can settle:
+--- a/packages/agents/skills/show-me/SKILL.md
++++ b/packages/agents/skills/show-me/SKILL.md
+@@ -39,9 +39,11 @@
+ The terminal breaks things placed side by side. Flow every drawing top to bottom, one item per row, with room after each row for a `<-` note.
+ Never: Mermaid in a session reply, which the terminal shows as source, two boxes on one row, or labels in a column beside their values.
+ 
+-### Draw data that is a table as one table
+-Numbers the Architect compares across rows, such as counts per repository, are one table in a code block with no language. Keep every row on one line, and draw everything else as a tree or prose.
+-Never: a table for information that is not rows of numbers, or one table after another.
++### List numbers he compares, one thing on each line
++Each line names one thing and says its number with what it counts, and the line that matters most comes first.
++Example:
++  - Dent's tests take 40 minutes.
++  - cmod's tests take 2 minutes.
+ 
+ ## 2. Draw a topic's Public API as an annotated file tree
+ 
