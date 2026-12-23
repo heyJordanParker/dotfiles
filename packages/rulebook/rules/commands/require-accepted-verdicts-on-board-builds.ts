@@ -2,9 +2,9 @@ import { defineRule } from '@cmodjs/rulebook'
 import { approvedInParent, buildable, lackOf, readOf, rejected, shipped } from '../../lib/verdicts.ts'
 
 export default defineRule({
-  description: 'Move a thread to build only from a design Jarvis accepted, or after Jordan answered its latest design or approved the thread it was split from, and a release once every thread it ships is approved and complete.',
-  message: 'A build runs from an accepted design, as the Pipeline says. This thread has no accepted verdict since it last moved to review, no answer from Jordan since, and no parent thread he approved.{{ unapproved }}',
-  fix: "Link the design in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted. For a task split from work Jordan approved, name that thread in the first post, and its assignee blocks it on this task. For a release, list every thread it ships under `Ships:` in the first post, and it moves once each of those is approved and complete.",
+  description: 'Move a thread to build only from a design Jarvis accepted, or after Jordan answered its latest design or as a part of a thread approved that way, and a release once every thread it ships is approved and complete.',
+  message: 'A build runs from an accepted design, as the Pipeline says. This thread has no accepted verdict since it last moved to review, no answer from Jordan since, and no approved thread it is a part of.{{ unapproved }}',
+  fix: "Link the design in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted. A part of an approved design has the line `Part of: #<the design's thread>` in its first post, and the owner of the design's thread files it. When that owner filed this thread, add the line with cmod board edit. When someone else did, ask that owner in the design's thread to file it. For a release, list every thread it ships under `Ships:` in the first post, and it moves once each of those is approved and complete.",
   files: ['@command'],
   create(context) {
     const { ast } = context.sourceCode

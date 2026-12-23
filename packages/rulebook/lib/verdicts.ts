@@ -6,8 +6,7 @@ export type Read = {
   readonly message?: Post & {
     readonly id?: string
     readonly labels?: Readonly<Record<string, string>>
-    readonly references?: readonly { readonly kind?: string; readonly id?: string }[]
-    readonly task?: { readonly state?: string; readonly for?: string | null; readonly blockedBy?: readonly { readonly thread?: string; readonly by?: string }[] } | null
+    readonly task?: { readonly state?: string; readonly for?: string | null } | null
   }
   readonly replies?: readonly Post[]
   readonly labelChanges?: readonly Change[]
@@ -23,16 +22,16 @@ export function buildable(read: Read): boolean {
   return reviewed || answered(read)
 }
 
-// A parent is a thread its own assignee blocked on this task, so naming an approved thread alone approves nothing.
+// A parent still waiting on Jordan stays at review while its other parts build.
+const BUILDING: ReadonlySet<string> = new Set(['review', 'build'])
+
+// A part names its design's thread on a "Part of:" line of its first post, and the owner of that thread wrote the post.
 export function approvedInParent(read: Read, named: readonly string[]): boolean {
   if (handoverOf(read) !== undefined) return false
-  const parents = new Set((read.message?.references ?? []).filter((reference) => reference.kind === 'thread').map((reference) => (reference.id ?? '').split('-')[0] as string))
-  return [...parents].some((id) => {
-    const parent = readOf(id, named)
-    const task = parent?.message?.task
-    const waits = task?.blockedBy?.some((block) => block.thread === read.message?.id && block.by === task.for) ?? false
-    return parent !== undefined && waits && parent.message?.labels?.stage === 'build' && answered(parent)
-  })
+  const id = /^Part of:\s*#(th_[a-z0-9]+)/m.exec(read.message?.text ?? '')?.[1]
+  const parent = id === undefined ? undefined : readOf(id, named)
+  if (parent === undefined || parent.message?.task?.for !== read.message?.by?.actor) return false
+  return BUILDING.has(parent.message?.labels?.stage ?? '') && buildable(parent)
 }
 
 // The threads on the first post's "Ships:" line, or in the list under it.
@@ -48,7 +47,7 @@ export function lackOf(id: string, named: readonly string[]): string | undefined
   return read?.message?.task?.state === 'completed' ? undefined : 'is not complete'
 }
 
-// A completed part of an approved thread no longer links to it, so its own move to build is what still shows the approval.
+// Its own move to build still shows the approval once its design's thread has moved on.
 function approvedToShip(read: Read | undefined, named: readonly string[]): boolean {
   if (read === undefined || rejected(read)) return false
   const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
@@ -56,8 +55,10 @@ function approvedToShip(read: Read | undefined, named: readonly string[]): boole
   return built || buildable(read) || approvedInParent(read, named)
 }
 
+// Jordan has the last word, so his answer after a rejection lifts it.
 export function rejected(read: Read): boolean {
-  return verdictOf(read)?.value === 'rejected'
+  const verdict = verdictOf(read)
+  return verdict?.value === 'rejected' && !answeredSince(read, verdict.at ?? '')
 }
 
 function verdictOf(read: Read): Change | undefined {
@@ -69,8 +70,11 @@ function handoverOf(read: Read): Change | undefined {
 }
 
 function answered(read: Read): boolean {
-  const handedAt = handoverOf(read)?.at ?? ''
-  return [read.message as Post, ...(read.replies ?? [])].some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > handedAt)
+  return answeredSince(read, handoverOf(read)?.at ?? '')
+}
+
+function answeredSince(read: Read, at: string): boolean {
+  return [read.message as Post, ...(read.replies ?? [])].some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > at)
 }
 
 export function readOf(thread: string, named: readonly string[]): Read | undefined {

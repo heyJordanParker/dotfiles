@@ -16,17 +16,34 @@ other() { CLAUDE_CODE_SESSION_ID=22222222-2222-4222-8222-222222222222 cmod board
 person() { env -u CLAUDE_CODE_SESSION_ID cmod board $B "$@"; }
 new() { me tasks create splitcheck "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 parent() { local id=$(new 'A Proposal'); [[ $1 == answered ]] && person reply $id 'yes' >/dev/null; me label $id stage=${2:-build} >/dev/null; echo $id; }
-split() { local id=$(new "A part of #$1"); $2 tasks block $1 --by $id >/dev/null; echo $id; }
+split() { $2 tasks create splitcheck "A part"$'\n\n'"Part of: #$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 b() { r "cmod board --board splitcheck label $1 stage=build"; }
 approved=$(parent answered)
 part=$(split $approved me)
 echo "a task split from an approved thread: $(b $part)"
 echo "a task that only names the approved thread: $(b $(new "Like #$approved"))"
-echo "a task another agent linked to the approved thread: $(b $(split $approved other))"
+echo "a task another agent filed as a part of the approved thread: $(b $(split $approved other))"
 echo "a task split from a thread Jordan never answered: $(b $(split $(parent silent) me))"
 echo "a task split from a thread still at design: $(b $(split $(parent answered design) me))"
 me label $part stage=review >/dev/null; other label $part verdict=rejected >/dev/null
 echo "a split task whose own design was rejected: $(b $part)"
+
+# A part of a design Jarvis accepted, while its parent still waits on Jordan for something else, #th_ny5prtnxpv6h.
+judged() { local id=$(new 'A design'); me label $id stage=review >/dev/null; ${2:-other} label $id verdict=$1 >/dev/null; echo $id; }
+sound=$(judged accepted)
+echo "a part of an accepted design: $(b $(split $sound me))"
+echo "a task that only names the accepted design: $(b $(new "Like #$sound"))"
+echo "a task its builder filed as a part of the accepted design: $(b $(split $sound other))"
+echo "a part of a rejected design: $(b $(split $(judged rejected) me))"
+overruled=$(judged rejected); person reply $overruled 'Build it.' >/dev/null
+echo "a part of a rejected design Jordan then answered: $(b $(split $overruled me))"
+echo "a part of a design its owner accepted: $(b $(split $(judged accepted me) me))"
+unnamed=$(me tasks create splitcheck "A part whose owner forgot the line" --for 22222222-2222-4222-8222-222222222222 --json | jq -r .task.id)
+echo "a part its owner filed without the line: $(b $unnamed)"
+other edit $unnamed "A part whose owner forgot the line"$'\n\n'"Part of: #$sound" >/dev/null
+echo "the same part once its builder added the line: $(b $unnamed)"
+returned=$(judged accepted); me label $returned stage=design >/dev/null
+echo "a part of an accepted design that went back to design: $(b $(split $returned me))"
 
 # The reviewer of another agent's design sends its work back, #th_al4ahwktt4zf.
 owner=11111111-1111-4111-8111-111111111111; reviewer=22222222-2222-4222-8222-222222222222; third=33333333-3333-4333-8333-333333333333
@@ -66,6 +83,8 @@ said=$(named $mixed)
 [[ $said == *$designing* && $said != *$fixed* ]] && echo "its refusal names the one at design only: yes" || echo "its refusal names the one at design only: no"
 echo "a release of a thread that went to verify with no verdict: $(b $(release "Ships: #$unjudged"))"
 echo "a release of a thread rejected after its build: $(b $(release "Ships: #$rejected"))"
+person reply $rejected 'Ship it.' >/dev/null; me label $rejected stage=verify >/dev/null; finish $rejected
+echo "a release of a thread rejected after its build that Jordan then answered: $(b $(release "Ships: #$rejected"))"
 none=$(release "Ships: the newest fixes")
 echo "a release that lists no thread: $(b $none)"
 echo "a release with no Ships line that names an accepted thread: $(b $(release "It ships #$fixed"))"

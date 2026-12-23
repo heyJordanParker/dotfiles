@@ -12,7 +12,7 @@
 - An agent can have a Board reply refused, with the posts it can belong under, when it puts agents' talk in a main reply.
 - An architect can have an answer to them refused when it holds none of their words.
 - An architect can see in a task where a quote of theirs leaves something out.
-- An orchestrator can move a task to build when Jordan approved its work in the thread it was split from.
+- An orchestrator can move a part of an approved design to build, when Jarvis accepted the design or Jordan approved it.
 - A reviewer can send work back to build when its Proof falls short.
 - An orchestrator can move a release to build once every thread it ships is approved and finished.
 - An agent can have a release refused when it ships work nobody finished checking.
