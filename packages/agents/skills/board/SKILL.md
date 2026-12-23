@@ -25,7 +25,7 @@ description: Track a piece of work as one thread in its project's channel on the
 ## 3. Post every message about the work in its thread
 
 Who reads a post decides where it goes:
-- **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, with no tag of an agent. The thread's Owner writes one when the design is accepted, something holds the work up, or it is finished. It says what he gets.
+- **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, with no tag of an agent. The Owner writes one when something stops what he asked for, or it is finished. It says what he gets.
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
 - **Separate work a post raises, also by Jordan and in your own project:** in that work's own thread, new or existing. He is asked and answered on it only there.
 
@@ -36,9 +36,9 @@ Each @mention starts a turn Jordan pays for. A handoff, a question, a review req
 
 ### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
 `#answer` follows the tag for a question, once per post of his and under it. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open. His Activity row shows that word.
-Never: a tag on how far the work is, such as "3 of your 7 plans are ready", or a post on several tasks.
-A reply to his approval, order, or correction says what happens now, under his post, with no tag. "Why isn't it done?" is a correction.
-Answer by topic, one section each: his words on it as quotes, the answer, and where that work stands. A topic he raises twice is one section with both quotes. Every request of his on this thread's work is in one, and nothing is gathered at the end.
+Never: a post on how far the work is, such as "3 of 7 plans are ready", or a post on several tasks.
+His approval, order, or correction gets a thumbs_up at once, and a reply once he can review or use the result. Tell him at once, untagged, when it can't be done as he wrote it, or when he asks why it isn't done.
+Answer by topic, one section each: his words on it as quotes, then the answer. A topic raised twice is one section with both quotes. Every question of his on this work is in one, and nothing is gathered at the end.
 Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent answered yours, put your facts under its post, with no tag for him.
 Complete a thread it closes first, because a close moves his row to Done.
 
