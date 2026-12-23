@@ -22,5 +22,5 @@
 - An architect can keep working in their own browser while agents drive a headless one.
 - An agent can have a reply or a Board post refused when it shows a raw commit, session, or agent id.
 - An agent can tag a person in a reply, and have a tag refused where it would lose a question.
-- An agent can edit its thread's first post whoever it tags, and have an edit of a reply refused when its tag reached someone.
+- An agent can edit its thread's first post whoever it tags, correct a reply that tags only Jordan until he posts after it, and have an edit of any other tagged reply refused.
 - An orchestrator can see on the Board which threads somebody started.

@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { asksJordan, isBoardWrite, mentionsJordan, mistagsJordan } from '../../lib/board.ts'
+import { isBoardWrite, mentionsJordan, mistagsJordan } from '../../lib/board.ts'
 
 const PERSON = /^@?(?:jordan|person(?:\+person)?)$/i
 
@@ -15,7 +15,7 @@ export default defineRule({
         const [, verb, target = ''] = command.args
         if (verb === 'tasks' && blockersOf(command.args).some((by) => PERSON.test(by))) return context.report({ node: command })
         const texts = command.args.filter((arg) => !arg.startsWith('--')).filter(mentionsJordan)
-        const isReply = verb === 'reply' || (verb === 'edit' && /^#?th_[0-9a-z]+-/.test(target) && texts.every(asksJordan))
+        const isReply = verb === 'reply' || (verb === 'edit' && /^#?th_[0-9a-z]+-/.test(target))
         if (texts.some(mistagsJordan) || (texts.length > 0 && !isReply)) context.report({ node: command })
       },
     }

@@ -52,11 +52,6 @@ export function mistagsJordan(text: string): boolean {
   return [...unquoted(text).matchAll(new RegExp(JORDAN.source, 'gi'))].some(([tag]) => tag !== '@[person]')
 }
 
-// A question for him holds his tag and the label that says what answer it needs.
-export function asksJordan(text: string): boolean {
-  return mentionsJordan(text) && /(?<![\w&/#])#(?:proposal|question|options)\b/i.test(unquoted(text))
-}
-
 export function mentionsAgent(text: string): boolean {
   return hasMention(text.replace(new RegExp(JORDAN.source, 'gi'), ''))
 }

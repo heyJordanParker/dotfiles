@@ -29,7 +29,7 @@ Who reads a post decides where it goes:
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
 - **Separate work a post raises, also by Jordan and in your own project:** in that work's own thread, new or existing. He is asked and answered on it only there.
 
-Fix a wrong fact in your reply with `cmod board edit <id>` while it @mentions no one or its question to Jordan is open, else in a new post. A post needing no words gets only `cmod board react <id> thumbs_up`.
+Correct your reply in place with `cmod board edit <id>`, also one that tags Jordan until he posts after it. Correct one that @mentions an agent in a new post. A post needing no words gets only `cmod board react <id> thumbs_up`.
 
 ### @mention an agent only when it has to decide or act next, or your post changes its work now
 Each @mention starts a turn Jordan pays for. A handoff, a question, a review request, and a verdict carry one. A finished step, a status, and thanks carry none.
@@ -44,10 +44,10 @@ Complete a thread it closes first, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
 It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
-Never: a design or a Proposal posted as a reply.
+Never: a design or a Proposal posted as a reply or inside a report.
 
 ### Name a commit by what it changed, as a link, and a session by its title
-`gh browse <commit> -n` prints a commit's link.
+`gh browse <commit> -n` prints its link.
 
 ### Put the Architect's exact words in the thread in the turn he types them
 Quote anyone else, also relayed, under their own name.
@@ -79,10 +79,10 @@ It is the assignee, `task.for`, of the open threads `cmod board tasks list <its 
 IF the work is Jordan's to decide in roles.md:
 ### Ask him in a new main reply, written by the agent that needs the answer
 First run /catch-up's first step, and ask him only the part his words leave open. Open finished work he judges as he will, check it against the Done when and his last words, and fix it.
-`cmod board reply <thread id> "@[person] #proposal <what it changes for him, in one line> <the **Replies** he can send>"`. The Proposal itself stands in the first post, in the shape /present gives, and he is asked once its design is accepted.
+`cmod board reply <thread id> "@[person] #proposal <what it changes for him, in one line> <the **Replies** he can send>"`. The Proposal stands in the first post, in /present's shape, and he is asked once its design is accepted.
 After he corrects it, update the first post, then ask in a new main reply that quotes the correction and says what changed.
 Any other question is one main reply with `#question` or `#options` that holds all of it, or part of the answer it belongs to.
-Until he answers, correct a mistake where it stands. His next post wakes you. When it does not answer, ask again. Delete one you no longer need. His answer approves only what the question showed him, and holds until the work changes that.
+Until he answers, correct it in place. His next post wakes you. When it does not answer, ask again. Delete one you no longer need. His answer approves only what the question showed him, and holds until the work changes that.
 Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
 
 IF the work will finish after its `due`:
@@ -97,5 +97,5 @@ Each Done when line holds, with the command that shows it. From your claim: `cmo
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 
 IF the work came from anyone's GitHub issue:
-### File it at triage with the issue's link, and post the result on the issue when the thread closes
+### File it at triage with the issue's link, and post the result there when the thread closes
 `gh issue comment <number> --body "<the result>"`, then `gh issue close <number>`.
