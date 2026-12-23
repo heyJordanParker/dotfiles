@@ -55,7 +55,7 @@ IF a review refuses the design for the same gap as the review before:
 ### Find why your first fix left that gap, and replan from that cause
 Never: a third patch of the same fix.
 
-IF the accepted design adds, changes, or removes UX the Architect did not ask for or approve, or holds a Capability change he did not request, a major architectural decision, or major spending:
+IF the accepted design adds, changes, or removes UX the Architect did not ask for or approve, or holds a Capability change he did not request, a major architectural decision, or major spending, each where roles.md makes it his:
 ### Present it to the Architect with /present in the thread's first post, and ask him in a reply that tags him, as /board says
 The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
 The system parts build while he decides. The UX parts wait for his answer and are pushed last.

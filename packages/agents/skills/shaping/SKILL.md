@@ -6,7 +6,7 @@ description: "Shape a piece of work before it is built, as Shape Up does: requir
 # Shaping
 
 - Shaping copies Ryan Singer's Shape Up. It defines the Problem and compares shapes before Execution, and it ends in the shape that passes the fit check, which /write-design turns into design.md.
-- The Orchestrator shapes alone, and the Architect reviews only what changes a Capability he did not request or the UX. Shaping is where Agents fight their own tunnel vision: every option gets a fair sketch before one wins.
+- The Orchestrator shapes alone, and the Architect reviews only the Capability changes he did not request and the UX, where roles.md makes them his. Shaping is where Agents fight their own tunnel vision: every option gets a fair sketch before one wins.
 - Requirements, boundaries, and shapes can change each other in any order; every checkpoint shows the current state of all three.
 - `CURRENT` is the reserved shape name for the existing system.
 

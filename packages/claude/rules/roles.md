@@ -2,7 +2,8 @@ Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only
 
 | Decision | Its one Owner | Everyone else |
 | --- | --- | --- |
-| A Capability added, changed, or removed, the UX, money, and how we work | Jordan | proposes or comments |
+| A Capability added, changed, or removed, a major architectural decision, the UX, money, and how we work | Jordan | proposes or comments |
+| In Dent, a backend Capability added or extended, its whole Architecture, and the smallest UX fix that keeps an existing screen working with it | the dent orchestrator | Jarvis gives the verdict. New UX that shows the Capability is a thread of its own, and Jordan's |
 | Which project owns a Capability, and another project's Public API or stored data | Jarvis | proposes |
 | A project's Solution, Precedent, design, order, due, done when, and releases | its orchestrator | Jarvis gives the design review's verdict on every design |
 | A project's own Prompts: its CLAUDE.md files, rules, Skills, and agent files, the one its orchestrator runs from included | its orchestrator | Jordan corrects it. A permission or a refused call still waits for a person |
