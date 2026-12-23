@@ -106,7 +106,7 @@ index ec75f39..b9c9b14 100644
  ## 4. Commit with /commit, and push it to the development branch yourself
  
 diff --git a/packages/agents/skills/capabilities/SKILL.md b/packages/agents/skills/capabilities/SKILL.md
-index 1233af2..c83625a 100644
+index 1233af2..91b7c84 100644
 --- a/packages/agents/skills/capabilities/SKILL.md
 +++ b/packages/agents/skills/capabilities/SKILL.md
 @@ -1,11 +1,12 @@
@@ -154,10 +154,10 @@ index 1233af2..c83625a 100644
 +Every line stays what Users have, as /principle-dont-break-userspace says, and none is a reason to refuse his request. His newest words win over a line.
 +
 +IF he refuses something:
-+### Mark every line it stands on `(to remove)`, in every project
-+The thing goes by other names in other projects, so search all their lines for each word it has, and read every match:
-+`for p in ~/dotfiles/ $PROJECTS_FOLDER/*/; do [ -d "$p.git" ] && git -C "$p" grep -HiE '<word>|<word>' -- '*Capabilities.md' '*UX.md' | sed "s|^|$p|"; done`
-+Each project that has one gets an ask to take the thing out, as /triage says. A Proposal that removes a Capability names the line the same way.
++### Mark it `(to remove)` in every project that has it
++What an agent built without asking him often stands in no list, so search the code and the lists of every project, for each word the thing goes by:
++`for p in ~/dotfiles/ $PROJECTS_FOLDER/*/; do [ -d "$p.git" ] && git -C "$p" grep -liE '<word>|<word>' -- ':!*CHANGELOG*' ':!*.lock' | sed "s|^|$p|"; done`
++Open the matches, and give each project that has the thing an ask to take it out, as /triage says. Its orchestrator marks the line, and writes the line first when no list has it. A Proposal that removes a Capability names the line the same way.
 +
 +### Take the mark away in the commit that makes the line true
 +One commit holds the code and the file, so every version of the product says itself what it still lacks. A `(to remove)` line goes whole.
@@ -282,7 +282,7 @@ index 41587a5..ac13b72 100644
  
  IF the Architecture rests on a direction only the Architect can settle:
 diff --git a/packages/agents/skills/principle-own-the-outcome/SKILL.md b/packages/agents/skills/principle-own-the-outcome/SKILL.md
-index 485d9b1..6587404 100644
+index 485d9b1..bead3b3 100644
 --- a/packages/agents/skills/principle-own-the-outcome/SKILL.md
 +++ b/packages/agents/skills/principle-own-the-outcome/SKILL.md
 @@ -8,10 +8,10 @@ user-invocable: false
@@ -292,10 +292,10 @@ index 485d9b1..6587404 100644
 -- Bring a Proposal, never a question the code answers. The Architect corrects Proposals and does not decide for you.
 -- All code is our code. A bug your work runs into is yours to fix, or to propose when it changes a Capability. Other work you notice goes in a list at the end of the reply, and you leave it alone.
 +- Never ask what the code or the files answer. Work it out in the design. The Architect corrects the Proposal that comes from it.
-+- All code is our code. A bug your work runs into is yours to fix, or to propose when it changes a Capability. Other work you notice is filed with /triage, and you leave it alone.
++- All code is our code. A bug your work runs into is yours to fix, or to propose when it changes a Capability. Leave other work alone, and file it with /triage only when somebody hit it.
  - Finish the work. "Out of scope", "pre-existing", and "a future task" hand your work back to the Architect.
 -- Keep to the scope the Architect approved. A Capability or UX change nobody asked for goes in the reply as a Proposal.
-+- Keep to the scope the Architect approved. A Capability or UX change nobody asked for is filed with /triage.
++- Keep to the scope the Architect approved. A Capability or UX change nobody asked for stays out of it.
  - Wait for the Architect only on a Capability, the UX, or money. The push, the deploy, and the production change are yours.
  
  Related: principle-solve-the-root-cause, principle-prove-by-running.
@@ -448,7 +448,7 @@ index acc7ebd..61f070e 100644
  
  - @Domain.md contains the domain language every project shares.
 diff --git a/packages/claude/rules/collaboration.md b/packages/claude/rules/collaboration.md
-index 561f69b..a6672b8 100644
+index 561f69b..47be628 100644
 --- a/packages/claude/rules/collaboration.md
 +++ b/packages/claude/rules/collaboration.md
 @@ -10,10 +10,11 @@ IF you change a shared rule, Skill, or CLAUDE.md that every project loads:
@@ -479,12 +479,12 @@ index 561f69b..a6672b8 100644
  
  ### Work until the request is done with /principle-own-the-outcome
 -Finish every part of it this turn. A Capability or UX change the request does not name goes in the reply as a Problem with its proposed Solution.
-+Finish every part of it this turn. A Capability or UX change the request does not name is filed with /triage.
++Finish every part of it this turn. A Capability or UX change the request does not name stays out of it.
  Never: "I'll do X next" for an X you could do now, "future passes", or "just X for now".
  
  ### Follow the instructions in tagged Hook output
 diff --git a/packages/claude/rules/communication.md b/packages/claude/rules/communication.md
-index 0f30646..ee15b51 100644
+index 0f30646..65a8aa3 100644
 --- a/packages/claude/rules/communication.md
 +++ b/packages/claude/rules/communication.md
 @@ -4,7 +4,7 @@ The Architect runs many Agents in parallel and reads each reply with fresh Conte
@@ -492,7 +492,7 @@ index 0f30646..ee15b51 100644
  Repeat yourself. Say again every name and fact the Architect needs to understand this answer, and no other.
  
 -Research and propose Solutions to the Problems you, the Architect, and other Agents find, without waiting to be asked. The Architect cannot find Solutions without reading the code.
-+File each Problem you, the Architect, and other Agents find with /triage, without waiting to be asked. Its Solution reaches him as a Proposal, once its design is accepted.
++File a Problem somebody hit with /triage, without waiting to be asked. Its Solution reaches the Architect only when the Pipeline's step 5 makes it his to approve.
  
  The Architect decides what the product does. So a reply explains a change through the Users, Capabilities, and maintenance it affects, never through details found in the code. It opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
  
