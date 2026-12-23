@@ -28,11 +28,13 @@ Claude Code as it ships: no default agent, and `--agent` names one.
 - "agent": "cto",
 ```
 ### Depends on
-Both of these ship first, so no session Jordan opens loses its agent:
-- **anyhost**: a new Claude pane in Herdr starts as `cto`. Its install writes the command `cmod sessions start --attach` into Herdr's `programs.json`, and writes it again over any flag added by hand.
+All of these ship first, so no session Jordan opens loses its agent:
+- **anyhost, a new Claude pane in Herdr**: its install writes `cmod sessions start --attach` into Herdr's `programs.json`. It will keep what follows that command, where today it writes over it. I then add `--agent-type cto` there on each Mac.
+- **anyhost, `anyhost new`**: it takes the agent to run. That is #th_zfv6p3m2bees.
+- **cmod-herdr-ui**: New session in the Herdr sidebar names `cto`. It runs `anyhost new`, so it needs the line above first.
 - **cmod-web-ui**: a new session in the web app starts as `cto`. Its menu shows the default agent today and names none when Jordan picks nothing.
 
-Each project's orchestrator decides how. Each gets a task once this design is accepted.
+Each project's orchestrator decides how. cmod-herdr-ui, cmod-web-ui, and anyhost's install each get a task once this design is accepted.
 
 ## packages/zsh
 ### Capabilities
@@ -63,10 +65,10 @@ nothing new
 ## Overlaps
 - **#th_ma4wwm3t6qgu** decides which roles exist and which agents list them. This design adds no role and needs no answer from there.
 - **#th_lfnxpnuxglkf** decides how long each role's sessions are kept. A session with no role is always kept, so a start that names no agent costs storage and never loses a session.
-- **#th_zfv6p3m2bees** lets anyhost's `start_agent` and `anyhost new` name an agent. Until it ships, their sessions run as no agent, and no longer as `cto`.
+- **#th_zfv6p3m2bees** lets anyhost's `start_agent` and `anyhost new` name an agent. This design waits for it.
 
 ## UX changes
-None for the sessions Jordan opens in Herdr, in the web app, or with `cld`. They keep the name `cto`, its color, and its crown.
+None for the sessions Jordan opens in a Herdr pane, in the Herdr sidebar, in the web app, or with `cld`. They keep the name `cto`, its color, and its crown.
 
 A session he opens by typing plain `claude` runs with no agent name, color, or crown. `cto.md` has no instructions of its own, so what the session knows stays the same.
 
@@ -93,6 +95,7 @@ Each on the pushed setting, reading the agent from `cmod sessions list --json`:
 | `cmod sessions start --agent-type engineer` | `engineer` |
 | `cld` in a terminal | `cto` |
 | a new Claude pane in Herdr | `cto` |
+| New session in the Herdr sidebar | `cto` |
 | a new session in the web app, nothing picked | `cto` |
 | a `cto` session from before the change, resumed | `cto` |
 
@@ -107,3 +110,4 @@ A fresh orchestrator session is told to start a builder, and the builder runs as
 1. The first design, with four roles of its own.
 2. The roles are out, because #th_ma4wwm3t6qgu already asks Jordan for them under other names. What stayed was a check on typed commands.
 3. The check is out. It missed scripts, tools, and `claude -p`. This removes the cause instead: the machine-wide default agent.
+4. anyhost's gap: New session in the Herdr sidebar starts through `anyhost new`, so cmod-herdr-ui and #th_zfv6p3m2bees come first too.
