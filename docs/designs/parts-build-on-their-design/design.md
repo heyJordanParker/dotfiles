@@ -27,6 +27,8 @@ Linear, which /board copies: a sub-issue names its parent. Deviation: the name i
 + no rejected verdict
 ```
 The refusal will say which of the two an agent is in: the owner of the design filed this thread, so add the line, or someone else did, so ask that owner to file it.
+### Depends on
+The Board lets the author and the assignee of a thread edit its first post, and no one else.
 
 ## packages/agents
 ### Capabilities
@@ -52,7 +54,7 @@ none
 ## Architecture
 1. One function answers whether a design may be built, for the thread itself and for its parts.
 2. A part whose own design went to review still follows its own verdict.
-3. The link is one line of text in one post, so nothing about it is hidden, and the refusal can say what is missing. The author of a post never changes, so no other agent makes a part.
+3. The link is one line of text in one post, so nothing about it is hidden, and the refusal can say what is missing. Editing a post never changes its author, so no other agent makes a part.
 
 ## Verification
 `packages/rulebook/tests/build-verdicts.sh`, on a scratch Board, before and after:
