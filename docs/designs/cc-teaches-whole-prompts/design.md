@@ -23,7 +23,7 @@ An audit read /cc against the Claude guides for Opus 5.6, 5.5, and 5, the Skills
 This design covers /cc and the lines that lead to it. His last sentence, on replies and processes, is the Proposal for the other shared Prompts, which this thread brings him next.
 
 ## packages/agents
-The full text is on this branch, as the real files: /cc with its `building-skills.md` and a new Precedent file, /prompt-audit, and /remember. The verdict is on that text.
+The full text is on this branch, as the real files: /cc with its `building-skills.md` and a new Precedent file, /prompt-audit, /remember, /write-design, and the length rule. The verdict is on that text.
 
 ### Capabilities
 ```diff title="packages/agents/Capabilities.md"
@@ -32,7 +32,26 @@ The full text is on this branch, as the real files: /cc with its `building-skill
 ### Precedent
 Anthropic's guide to writing Skills, copied whole. The new `Precedent.md` holds its four deviations. The outsider's read and the split by what only some runs reach are the guide's own, so nothing is taken from a second system.
 ### API changes
-/cc grows from 6,247 to 8,159 characters, about 480 tokens, paid only by an agent that opens it to change a Prompt. Each addition answers a failure somebody hit:
+**A line that must hold stands in the Prompt the agent already has open.** The dotfiles agent counted four days of sessions in #th_ewb6uya6ikmx-4eqcpj. 93 had /remember open, and 7 of them then opened /cc. 19 had /write-design open, and none did. An agent opens /critical-path more often, because an always-loaded order meets it at a push, and that order still got 0 loads over about 35 push commands from 12-17 to 12-21. So this design moves the lines that must hold, and never counts on a name:
+
+| Where the agent is | The line it meets there |
+| --- | --- |
+| /remember, step 4, with a correction in hand | Leave each sentence its subject, its verb, and its reason. Write for an Agent that never saw the correction |
+| /write-design, step 1, with a planned change | Write each line for an Agent that saw none of this work |
+| The refusal of a Prompt that is too long | Reword and restructure around its meanings, and never cut single words |
+
+/cc teaches the same for every Skill we write:
+```diff title="skills/cc/SKILL.md, step 3"
+- - A Process or Principle another Skill owns is named by its command at the step it governs, ... never restated.
++ - A line that must hold at a step stands at that step, in the Prompt the Agent has open there, because ...
++ - A Process or Principle has one Skill that holds it whole. Any other Prompt holds only the line its own
++   step needs and names that Skill by its command ...
+- - Two Prompts that rule on one point: keep the newer and delete the other.
++ - When two Prompts disagree on one point, the newer correction holds in both, and no other meaning is lost.
+```
+It holds for each line written from now on. No sweep changes the Skills we have. One gets its line when an agent is seen to miss it, as /debug does in #th_ewb6uya6ikmx.
+
+/cc grows from 6,247 to 8,252 characters, about 500 tokens, paid only by an agent that opens it. Each other addition answers a failure somebody hit:
 
 | Added to /cc | The failure |
 | --- | --- |
@@ -42,57 +61,46 @@ Anthropic's guide to writing Skills, copied whole. The new `Precedent.md` holds 
 | Step 5: write for an Agent that saw none of the work | Cause 2 |
 | Step 7: reread the changed lines as that Agent | It replaces a 331-line guide on a one-line edit, skipped ten times out of ten |
 
-Step 1 shows how to find what a line corrects by that line alone:
-```diff title="skills/cc/SKILL.md, step 1"
-- ### Work out what each line corrects before you change it
-+ ### Work out what each line you change corrects
-+ ... `git log -L <line>,<line>:<file>` shows the history of that line alone.
+/cc and /remember read the same history, that of the changed line:
+```diff title="skills/remember/SKILL.md, step 4"
+- Read `git log -p` of the file and write down each meaning with the correction it came from.
++ Read the history of each line you change with `git log -L <line>,<line>:<file>`, and write down its meaning ...
 ```
-The history of all of /board is 430,000 characters. That of two of its lines is 33,000 and 6,000.
+The history of all of /board is 430,000 characters. That of two of its lines is 33,000 and 6,000. Only a redesign lists the meanings of the whole file. /remember's Never on deleting a duplicate stays as he approved it.
 
-Three lines change direction:
-```diff title="skills/cc/SKILL.md, steps 3, 5, and 8"
-- Two Prompts that rule on one point: keep the newer and delete the other.
-+ When two Prompts rule on one point, the Prompt that owns it takes the meaning of both ...
+Two more lines change direction:
+```diff title="skills/cc/SKILL.md, steps 5 and 8"
 - An Example or a Never is a labeled line under its Rule.
 + An Example or a Never is a labeled line under its Rule, written only when step 6 asks for it.
 - ## 8. Run the changed Prompts in a fresh claude-opus-5-6 session ...
 + ## 8. Judge it by how its output is observed, as /remember's step 5 says
 ```
-Two Skills follow it:
-```diff title="skills/remember/SKILL.md, step 4, and skills/prompt-audit/SKILL.md"
-- ### Update it, and keep every meaning
-+ ### Update it with /cc, and keep every meaning
-- ... Make room by rewording lines shorter, restructuring them into a list, and cutting symbols ...
-+ ... Make room as /cc's step 2 says: reword more efficiently, restructure, and cut symbols and Fluff.
-+ ## 3. Name what holds the meaning of each line a finding removes
-```
-/remember's Never on deleting a duplicate stays as he approved it, and /cc's step no longer says to look for one.
+/prompt-audit runs on a new or redesigned Prompt, and names what holds the meaning of each line a finding removes.
 ### Depends on
-/claude-api for the audit guide, /remember, and /rulebook:write-rule, as today
+/claude-api for the audit guide, and /rulebook:write-rule, as today
 
-## packages/claude
+## packages/rulebook
 ### Capabilities
-none
+```diff title="packages/rulebook/Capabilities.md"
+  An agent can have a Prompt refused when it is too long to survive compaction.
++ An agent can read how to make room in a Prompt when its length is refused.
+```
 ### Precedent
-none yet, because the change is open
+ESLint, through rulebook, as today
 ### API changes
-**How an agent comes to open /cc is open.** A better /cc changes nothing while the agent that writes the shared Prompts does not open it.
-
-What the loads show, read from that agent's session:
-- It opened /critical-path 10 times since the morning of 12-22, each time by itself, right before a push or a build. collaboration.md orders it at that moment.
-- The same order, in the same place, got 0 loads over about 35 push commands from 12-17 to 12-21.
-- The line that names /cc gives no moment. It says /cc "is the Process for writing Prompts", a fact.
-
-So a reworded line is not enough, and revision 1 was wrong to rest on one. Agents skip /debug in the same way, and #th_ewb6uya6ikmx is at design to find why. One cause gets one answer, so this part comes from there.
+```diff lang="ts" title="rules/block-long-prompts.ts"
++  fix: 'Reword and restructure the Prompt around its meanings, with every sentence whole, and move a Process
++    only some runs reach into a Reference. Never cut single words until this passes.',
+```
+The rule refuses what it refused before. The agent that trims words does it to pass this check, so it reads the line each time, whichever tool it edits with.
 ### Depends on
-#th_ewb6uya6ikmx
+rulebook's `fix`, as other rules here use it
 
 ## Overlaps
-- How to make room in a full Prompt stands in /remember and would stand in /cc. /cc owns it, and /remember names it.
-- How a changed Prompt is judged stands in both, and they disagree. /remember owns it, and /cc names it.
-- Why agents do not open a Skill belongs to #th_ewb6uya6ikmx.
-- #th_yz6yd3q6pbk2 changes other lines of /remember: its description and its step 6. Whichever is pushed second rebases on the first.
+- How to make room in a full Prompt: /cc holds it whole. /remember and the length rule hold the one line an agent needs there.
+- How a changed Prompt is judged stands in /cc and /remember, and they disagree. /remember owns it, and /cc names it.
+- #th_ewb6uya6ikmx also adds a line to step 1 of /write-design, on the cause of a bug. Whichever is pushed second rebases on the first.
+- #th_yz6yd3q6pbk2 changes other lines of /remember: its description and its step 6. The same holds there.
 
 ## UX changes
 none
@@ -100,20 +108,21 @@ none
 ## Architecture
 1. It copies one Precedent, Anthropic's guide.
 2. The Precedent holds for all of /cc once this ships, with the four deviations its file names.
-3. From first principles, a Prompt needs one owner for each meaning, a reader who can follow each line alone, and a writer who opens /cc. The first two are now steps. The third is open above.
-4. Today's structure supports the first two. One file is added, the Precedent.
+3. From first principles, a line needs a reader who can follow it alone, and it needs to be in front of that reader when the moment comes. The first is step 5 of /cc, and the second is steps 3 and 4.
+4. Today's structure worked against the second, because /cc told every writer to leave only a name. That line changes.
 5. Each question has one place to go: /cc for how to write a line, /remember for whether to write it and how to judge it.
 
 ## Verification
-- `rulebook check` on the five files reports 0 errors, and no project with a Board channel gains one.
-- The branch's diff of `skills/cc/SKILL.md` shows each line that left, with the line that holds its meaning beside it.
-- The next ten Prompt commits are read against the steps, as the audit read the last ten.
+- `rulebook check` on the changed files reports 0 errors, and no project with a Board channel gains one.
+- A Prompt of 10,500 characters is refused, and the refusal shows the new `fix`. Tried with this rule's text: it does.
+- The branch's diff of each Skill shows each line that left, with the line that holds its meaning beside it.
+- The next ten Prompt commits are read against the steps, as the audit read the last ten. No Prompt is run in a made-up situation.
 
 ## Done when
-- The new /cc is on `master`.
-- `cmod sessions` shows the next Prompt changes made with /cc open.
+- The new text is on `master`.
 - No line the next ten Prompt commits write loses its subject or answers an agent its reader never met.
 
 ## Revisions
 1. The first design.
-2. The text is on the branch, each addition names its failure, and /cc is about 670 characters shorter than in revision 1. A full Prompt is reworded around its meanings. A line for rare and costly work stays. The Example on UX approval is gone. How an agent comes to open /cc is open.
+2. The text is on the branch, and each addition names its failure. A full Prompt is reworded around its meanings. A line for rare and costly work stays. The Example on UX approval is gone.
+3. The lines that must hold stand in /remember, /write-design, and the length refusal, where the agent already is. /cc teaches that for every Skill. /remember reads the history of the changed line.
