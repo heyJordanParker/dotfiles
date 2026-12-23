@@ -37,11 +37,13 @@ Linear, which /triage copies already. The Board had no priority, so its Preceden
 The Board stores, lists, and filters any label today, and keeps who set each one. So `cmod board tasks list <channel> --label priority=high` works with no change in cmod.
 
 ```diff title="skills/triage/SKILL.md, the levels and the order"
+-- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
++- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done.
 -- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, stand in the order of the ranks below. The project manager owns the ranks, and each Orchestrator orders its own project by them. Work the order out each time, never from a list somebody wrote:
 -  1. In `todo`, a production outage on a Critical Path, a development branch whose tests fail by chance or on every run, a fault that keeps the Architect's posts from reaching an agent, and work he marked "now", called not optional, or had to ask for again.
 -  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists each decision of his the product does not follow yet.
 -  3. Within a rank, by Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
-+- `priority` is how important the work is, in Linear's four levels. What the work is gives its level, and how far off it is moves it. A level the Architect gave stands until he changes it:
++- `priority` is how important the work is, in Linear's four levels. What the work is gives its level, and how far off it is moves it. A level the Architect gave stands until he changes it, and the `Priority:` line keeps the agent's reason:
 +  - `urgent`: what has to work is down for Users or for him, or he said "now". A builder stops for it.
 +  - `high`: what has to work fails, or is slow enough to hold people up, such as a test that fails by chance. So is work he called not optional or asked for again, with his new words added to its Source.
 +  - `medium`: a problem gets solved better, or a new one gets solved.
@@ -167,3 +169,4 @@ The Decision it adds, `0017-the-architect-sets-how-important-work-is.md`:
 ## Revisions
 1. The first design.
 2. Who asked for the work is a label too. Both labels are set when a task is filed, not when it leaves triage. No agent can change a level he set. The Capability on work he asked for changes openly. Every Prompt line stands here finished.
+3. When he changes a level, the `Priority:` line keeps the agent's reason, so he can read what it was.
