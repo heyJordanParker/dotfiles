@@ -13,7 +13,8 @@ description: Turn the shape that passed the fit check into the design.md the bui
 Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it is verified>`. Most work is done within 2 hours of its start. A later `due` is posted with the measured run that takes longer, and a wait is a block, never padding.
 
 ### Give every sentence of the thread's Source its place in the design
-Each one is a change in the design, or names the thread that does it.
+Each one is a change in the design, or names the thread that does it. A design whose result falls short of a sentence is the wrong design, also when it names the shortfall as a loss, a difference, or a side effect. Find how the User gets that result today, or how the Precedent gives it, and deliver it that way.
+Only when no design can deliver it, ask the Architect, with the fact that rules it out, the measured number of Users it reaches, and each way to make it smaller.
 
 ### Deliver every line of `Capabilities.md` and `UX.md` this thread's request wrote, whole
 These are the Architect's decisions, written before the design. Only his own words make one smaller or different. What they leave open is decided by its Owner in roles.md.
