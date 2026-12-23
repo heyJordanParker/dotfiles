@@ -49,7 +49,7 @@ Template, as the thread's first post, in words Jordan already has, per /present:
   <what goes wrong because of it, for whom, and how often since when>
   <one /show-me drawing of how it is built today>
   I propose: <what gets deleted or replaced, and what stays>
-  <mark>New</mark>, <mark>Waits for your answer</mark>, <mark>Approved</mark> with its thread, or <mark>Refused</mark> with his words
+  <mark>New</mark>, <mark>Waits for your answer</mark>, <mark>Ordered</mark> with his words and its thread, where he asked for the result and has not approved this way to it, <mark>Approved</mark> with the answer that approved this way, or <mark>Refused</mark> with his words
 
   <details><summary>Evidence</summary>, holding each fix and thread it was counted from
 
@@ -58,13 +58,14 @@ Create it once with `cmod board post <your channel> "<the list>"`, and change it
 IF nothing on the list changed:
 ### Say so in one reply in the thread, and stop here
 
-## 5. Have Jarvis check it, then ask Jordan
+## 5. Have Jarvis check it, then show it to Jordan
 
 ### Post "@<jarvis's handle> The list is up to date: <what changed>" in the thread, and block the thread on him as /write-design step 3 does
 He sends back what is wrong or missing under that post. Correct the list, and answer each point that does not hold with the fact that shows it.
 
-### Once Jarvis accepts the list, ask Jordan in one reply that tags him, as /board says
-It holds `#proposal`, each new problem in one line, and the replies he can send, such as "Fix 1 and 3". While an older question of this thread is still open, correct that one, so he never has two.
+### Once Jarvis accepts the list, show it to Jordan in one reply that tags him, as /board says
+He asked to see what every review finds, so he gets this reply also when nothing needs his yes. It holds each problem in one line, with what is happening to it now.
+With a new problem on the list it is a `#proposal`, with the replies he can send, such as "Fix 1 and 3". With none it is a `#report`. While an older question of this thread is still open, correct that one, so he never has two.
 
 ## 6. File each problem he approved with /triage
 
