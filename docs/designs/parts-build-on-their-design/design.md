@@ -14,20 +14,37 @@ Source: #th_ny5prtnxpv6h.
 + An orchestrator can move a part of an approved design to build, when Jarvis accepted the design or Jordan approved it.
 ```
 ### Precedent
-Linear, which /board copies: a parent issue with sub-issues. Deviation: the parent's "blocked by" makes the link, because the Board has no sub-issues.
+Linear, which /board copies: a sub-issue names its parent. Deviation: the name is a line of the first post, as `Ships:` is for a release, because the Board has no sub-issues.
 ### API changes
 ```diff
-  lib/verdicts.ts, approvedInParent: what the parent must hold
+  lib/verdicts.ts, approvedInParent: what makes a thread a part
+- the parent's assignee blocked the parent on it
++ its first post holds "Part of: #<the design's thread>", and the assignee of the design's thread wrote that post
+
+  the same function: what the design's thread must hold
 - stage=build, and an answer from Jordan
 + stage=review or stage=build, and what a thread needs to build itself: an accepted verdict on its latest design, or an answer from Jordan since
 + no rejected verdict
 ```
-A thread stays a real part of its design the way it is today: the part names the design's thread in its first post, and the assignee of that thread blocked it on the part. The refusal will show that command.
+The refusal will say which of the two an agent is in: the owner of the design filed this thread, so add the line, or someone else did, so ask that owner to file it.
+
+## packages/agents
+### Capabilities
+none
+### Precedent
+Linear, as /board.
+### API changes
+/write-design, under "Design connected Problems together, and unconnected ones apart":
+```diff
++ You file each part as its own thread, with the line `Part of: #<this thread>` in its first post, and it builds on this design's verdict.
+```
 ### Depends on
 nothing new
 
 ## Overlaps
-#th_6htk6b2dcuht wrote that a verdict on a parent does not carry over to its tasks. This changes that line. The parts it had in mind were tasks for several projects under one Proposal. Here one reviewer read the whole design, its parts included.
+- **#th_6htk6b2dcuht** made the block the link, and wrote that a verdict on a parent does not carry over to its tasks. Both lines change. That verdict covered one Proposal split over several projects. Here one reviewer read the whole design, its parts included.
+- **A block is still a wait.** A design's thread may be blocked on its parts, and that no longer approves anything.
+- **Three open threads hold the old link.** The project manager filed #th_dj26xjjzq2bo and #th_7ah7mti7vawl from its own #th_an2i7ox2wbnh, so each needs only the line. #th_iknmiemlnfgj is at triage and was filed by another agent, so it follows its own review.
 
 ## UX changes
 none
@@ -35,7 +52,7 @@ none
 ## Architecture
 1. One function answers whether a design may be built, for the thread itself and for its parts.
 2. A part whose own design went to review still follows its own verdict.
-3. The link needs the assignee of the design's thread, so no other agent makes a part, and naming the thread is not enough.
+3. The link is one line of text in one post, so nothing about it is hidden, and the refusal can say what is missing. The author of a post never changes, so no other agent makes a part.
 
 ## Verification
 `packages/rulebook/tests/build-verdicts.sh`, on a scratch Board, before and after:
@@ -44,16 +61,19 @@ none
 | --- | --- | --- |
 | A part of a design Jarvis accepted, parent at review | refused | passed |
 | A task that only names that design | refused | refused |
-| A task another agent linked to it | refused | refused |
+| A task its builder filed as a part of it | refused | refused |
 | A part of a rejected design | refused | refused |
 | A part of a design its own owner accepted | refused | refused |
 | A part of an accepted design that went back to design | refused | refused |
 
 Every other case of that file gives the same answer before and after.
 
+The path that got stuck in revision 1 is run again: a part the owner filed without the line is refused, its builder adds the line the refusal names, and it passes.
+
 ## Done when
-- constructor blocks #th_6zsttuuik6kv on #th_jaqzaqkcmmca, and `stage=build` passes there with no verdict of its own.
+- #th_jaqzaqkcmmca gets its line, and `stage=build` passes there with no verdict of its own.
 - A task that no accepted design or approval covers is still refused.
 
 ## Revisions
 1. The first design.
+2. Jarvis's gap: a block keeps the author of its first try, so a part whose builder ran the command stayed refused for good. The line `Part of:` replaces the block as the link.
