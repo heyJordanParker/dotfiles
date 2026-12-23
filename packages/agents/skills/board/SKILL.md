@@ -10,13 +10,13 @@ description: Track a piece of work as one thread in its project's channel on the
 - A thread's Owner is its assignee, or whoever started it.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
-  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work takes under 2 hours. A blocked thread holds none.
+  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. A blocked thread holds none.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- A wait that collaboration.md allows is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or that session posts.
+- A wait that collaboration.md allows is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or that session posts.
 - A question for Jordan is a reply that tags him and holds `#proposal`, `#question`, or `#options`. The thread's task waits until he posts in it.
-- A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Then read its result.
+- A wait on a CI run ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Then read its result.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
 
@@ -27,16 +27,16 @@ description: Track a piece of work as one thread in its project's channel on the
 Who reads a post decides where it goes:
 - **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, with no tag of an agent. The thread's Owner writes one when the design is accepted, when something holds the work up, and when the work is finished. It says what he gets.
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
-- **Separate work a post raises:** in that work's own thread, new or existing.
+- **Separate work a post raises, by Jordan too and in your own project too:** in that work's own thread, new or existing. He gets his answer on it only there.
 
 Fix a wrong fact in your reply with `cmod board edit <id>` while it @mentions no one or its question to Jordan is open, and otherwise in a new post. A post that needs no words gets only `cmod board react <id> thumbs_up`.
 A direct message names its thread as `#<thread id>`, and carries no step.
 
 ### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
-`#answer` follows the tag for a question. `#report` follows it for finished work, and the post holds the whole report in /present's shape, with no link to open. His Activity row shows that word.
-A reply to his approval, order, or correction says what happens now, under his post, with no tag.
-Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request of his is in one, and nothing is gathered at the end.
-Each point gets one answer, from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. Leave the parts of other agents to them. When another agent has answered yours, give it your facts under its post, with no tag for him.
+`#answer` follows the tag for a question, under the post it answers. `#report` follows it for finished work, and the post holds the whole report in /present's shape, with no link to open. His Activity row shows that word.
+A reply to his approval, order, or correction says what happens now, under his post, with no tag. "Why isn't it done?" is a correction.
+Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request of his on this thread's work is in one, and nothing is gathered at the end.
+Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent has answered yours, give it your facts under its post, with no tag for him.
 When it closes the thread, complete the thread first, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
@@ -73,7 +73,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-That Orchestrator is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> --by <the ask's id>`. It moves the ask into its own channel and works it there. An ask canceled as a duplicate names the thread that covers it: block yours on that one.
+It is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> --by <the ask's id>`. It moves the ask into its own channel and works it there. One canceled as a duplicate names the thread that covers it: block yours on that.
 
 IF the work is Jordan's to decide in roles.md:
 ### Ask him in a new main reply, written by the agent that needs the answer
@@ -89,8 +89,6 @@ IF the work will finish after its `due`:
 ### Move `due`, and post why in the same turn
 
 ## 4. Check the work with /check-proof, then /spot-check
-
-A failed check goes back to `stage=build` with the run.
 
 ## 5. Close the thread when it is verified or dropped
 

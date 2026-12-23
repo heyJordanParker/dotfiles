@@ -32,9 +32,12 @@
 - An agent can follow a Prompt without knowing the correction behind it.
 - A person can read each topic of an answer in one place.
 - A person can review the whole API of a system before it is built.
+- A person can see every day what slows a project down, and decide what is done about it.
 - A person can read what they can do with a system.
 - An agent can ask a person a question.
 - A person can trust that every row in Activity needs their eyes.
 - A person can ask how something will be done, and get the change itself.
+- A person can tell work that is done, approved, and proposed apart by its verb.
 - A person can order work once and see it started.
 - A person can have what they asked for done before what an agent found.
+- A person can work with an agent the way they work with a professional who does that job.

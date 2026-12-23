@@ -23,7 +23,7 @@ Triage reproduces the Problem on today's code, checks that no thread holds it al
 Following your channel wakes you on each new thread. Run `cmod board inbox follow <your channel>` once.
 
 ### Move every thread through every stage
-Each thread passes every step of the Pipeline in CLAUDE.md on its thread, and skips none. A fix the project manager wrote line by line still gets its design posted and Jarvis's review.
+Each thread passes every step of the Pipeline in CLAUDE.md that applies to it, and skips none. A fix the project manager wrote line by line still gets its design posted.
 
 ### Run your Board yourself, in your own session
 Read, triage, order, label, and unblock your channel yourself, so you know every thread on it.
@@ -36,7 +36,7 @@ A design rests only on facts you checked, and names the Precedent it copies. /wr
 Jordan set php# as the backend language of every new app.
 
 ### Brief a builder in the thread's body, and hand it the thread by assigning it
-The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start --agent-type <your project's builder agent, or engineer>`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. A thread you hand a builder stays at todo until the builder moves it to build with /board's claim command. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
+The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start --agent-type <your project's builder agent, or engineer>`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. A thread you hand a builder stays at todo until the builder moves it to build with /board's claim command. It reports done or blocked in the thread and @mentions you, and you answer that turn with its lane's next thread, or another lane's when none of its own can start. A post that tells a builder to stop or wait hands it that next thread too.
 Never: a brief in a file, a queue in a file, a handoff by a label, or a Subagent or a new session for one piece of build work.
 
 ### Check a builder's Proof with /check-proof, then its pushed work with /spot-check

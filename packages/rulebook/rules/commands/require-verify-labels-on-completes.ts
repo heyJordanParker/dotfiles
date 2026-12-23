@@ -17,7 +17,7 @@ export default defineRule({
     return {
       Command(command) {
         const [board, tasks, complete, id] = words(command.args)
-        if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || complete !== 'complete' || !id) return
+        if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || complete !== 'complete' || !id || command.args.includes('--help')) return
         if (verified.has(id)) return
         const at = command.args.indexOf('--board')
         if (readThread(id, at < 0 ? [] : command.args.slice(at, at + 2))?.labels?.stage !== 'verify') context.report({ node: command })

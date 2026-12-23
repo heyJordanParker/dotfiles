@@ -33,13 +33,13 @@ mixed=$(release "Ships:"$'\n'"- #$fixed"$'\n'"- #$designing")
 echo "a release of an accepted thread and one still at design: $(b $mixed)"
 said=$(named $mixed)
 [[ $said == *$designing* && $said != *$fixed* ]] && echo "its refusal names the one at design only: yes" || echo "its refusal names the one at design only: no"
-echo "a release of a thread that went to verify with no verdict: $(b $(release "Ships: #$unjudged"))"
+echo "a release of a finished fix its orchestrator owned, which never went to review: $(b $(release "Ships: #$unjudged"))"
 echo "a release of a thread rejected after its build: $(b $(release "Ships: #$rejected"))"
 person reply $rejected 'Ship it.' >/dev/null; me label $rejected stage=verify >/dev/null; finish $rejected
 echo "a release of a thread rejected after its build that Jordan then answered: $(b $(release "Ships: #$rejected"))"
 none=$(release "Ships: the newest fixes")
 echo "a release that lists no thread: $(b $none)"
-echo "a release with no Ships line that names an accepted thread: $(b $(release "It ships #$fixed"))"
+echo "a release with no Ships line, which the check on publishing refuses: $(b $(release "It ships #$fixed"))"
 [[ $(named $none) == *'Ships:'* ]] && echo "the refusal asks for the list: yes" || echo "the refusal asks for the list: no"
 own=$(release "Ships: #$fixed"); me label $own stage=review >/dev/null; other label $own verdict=rejected >/dev/null
 echo "a release that was itself rejected: $(b $own)"

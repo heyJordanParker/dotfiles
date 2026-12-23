@@ -9,7 +9,7 @@ Module's four files do. For an Architectural Goal, the developer working on the 
 the User.
 
 ### Solve every open Problem before writing the design with /principle-work-backwards
-Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. A design under review lives on the branch `designs/<thread id>`, as /write-design says, and is committed here with the Builder's work once Jarvis accepts it.
+Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. A design under review lives on the branch `designs/<thread id>`, as /write-design says, and is committed here with the Builder's work once it is accepted.
 
 ### Answer the Architect's five questions on every change, at the top of `## Architecture`
 Each answer is checked against the code and the Precedent's own docs. An answer that finds a hack changes the design before the design goes to review.
@@ -48,7 +48,7 @@ Template:
   <how the Modules fit together: the data and files the work adds, moves, or deletes; the system, front end included, is pushed first and the UX last>
 
   ## Verification
-  <one check at the core of each system the design changes, with its command and expected result>
+  <one check at the core of each system the design changes, with its command and expected result. For a changed Prompt, where its output is seen and what that shows when it holds, as /remember step 5 says, and never a session started to test it>
 
   ## Done when
   <each outcome the User gets, with the command that shows it before the release>

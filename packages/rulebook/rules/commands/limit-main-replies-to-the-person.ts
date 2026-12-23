@@ -7,7 +7,7 @@ type Post = { readonly id?: string; readonly text?: string; readonly replyTo?: s
 const AGENTS = /@\[person\+([\w-]+)\]|@([0-9a-f]{8})\b/g
 
 export default defineRule({
-  description: "Write a main reply on the Board for Jordan, and a post to an agent under the post it is about.",
+  description: "Answer a Board post under it, Jordan's included, and write a main reply only to ask Jordan or tell him how the work goes.",
   message: 'Jordan follows a thread by its main replies, and this one speaks to an agent. The posts it can be about: {{ posts }}.',
   fix: 'cmod board reply <the id of the post it is about> "<the same text>"',
   files: ['@command'],
