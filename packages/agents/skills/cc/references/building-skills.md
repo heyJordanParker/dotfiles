@@ -20,8 +20,8 @@ Template:
   IF <observable Condition>:
   ### <Rule title, written as the action>
   <Explanation.>
-  Example: <correct behavior>
-  Never: <the wrong behavior it replaces>
+  Example: <correct behavior>   <- only when /cc's step 6 asks for one
+  Never: <the wrong behavior it replaces>   <- the same
 
   ## References
 

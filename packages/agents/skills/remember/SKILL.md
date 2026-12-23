@@ -53,8 +53,8 @@ Step 1 found it. Change that one, and write a new Prompt only when none covers t
 Check its file type and structure against /cc, and whether it holds this correction and the next ones under its limit of 10,000 characters.
 
 IF the shape holds:
-### Update it, and keep every meaning
-Read `git log -p` of the file and write down each meaning with the correction it came from. Make room by rewording lines shorter, restructuring them into a list, and cutting symbols and Fluff.
+### Update it with /cc, and keep every meaning
+Read `git log -p` of the file and write down each meaning with the correction it came from. Make room as /cc's step 2 says: reword more efficiently, restructure, and cut symbols and Fluff.
 Never: a line deleted as a duplicate, as old, or to fit the limit.
 
 IF the shape does not hold:

@@ -1,6 +1,6 @@
 ---
 name: prompt-audit
-description: Audit our Prompts for dated wording and breaks of our /cc rules. Use after changing a Prompt, or when asked to audit Prompts.
+description: Audit our Prompts for dated wording and breaks of our /cc rules. Use when a Prompt is new or redesigned, and when asked to audit Prompts.
 ---
 
 # Prompt Audit
@@ -13,4 +13,8 @@ description: Audit our Prompts for dated wording and breaks of our /cc rules. Us
 
 Find each wrong file type, wrong block shape, word outside Domain.md, restated Process or Principle, and line a rulebook rule could check.
 
-## 3. Report every finding in the claude-api report shape, then the diff
+## 3. Name what holds the meaning of each line a finding removes
+
+Each line holds an earlier correction, and `git log -L` shows which. Another line, a check, or the code holds its meaning, or the finding is a rewrite and never a removal.
+
+## 4. Report every finding in the claude-api report shape, then the diff
