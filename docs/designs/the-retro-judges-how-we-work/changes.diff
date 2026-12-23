@@ -1,6 +1,6 @@
 --- a/.claude/skills/operations-review/SKILL.md
 +++ b/.claude/skills/operations-review/SKILL.md
-@@ -1,46 +1,55 @@
+@@ -1,46 +1,68 @@
  ---
  name: operations-review
 -description: The retro of how every project works on the Board, a copy of the Kanban Method's Operations Review. Use in the fresh session the 4-hour retro schedule starts, and never in the project manager's own session.
@@ -14,7 +14,8 @@
 +- The way we work is what you judge, so none of it is given: each Role, step, Skill, limit, and schedule has to earn its place, this review included. Your session starts without our instructions, so that they are not your standard.
 +- One late, idle, or unowned thread is Evidence, never a finding. /kanban-meeting finds those every 30 minutes, and /service-delivery-review checks each Goal and due.
 +- Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
-+- Change nothing: edit no file, file no thread, message no session. You write only the report and its answers, in the retro thread.
++- The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one.
++- Change nothing else: edit no file, file no thread, message no session. Nothing on the list is filed, designed, or fixed before Jordan approves it.
  
 -Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
 +The window is the last 4 hours. Go back further when a cause is older than that.
@@ -55,36 +56,48 @@
  
 -## 4. Check every running session
 -Run `cmod sessions list --every-project --running`. For every session, read `cmod sessions read messages <id> --last 40`. Find work kept off the Board (mail, GitHub issues, queue files), sessions idle with ready work, and sessions waiting on Jordan for something an agent can decide.
-+## 5. Take out what Jordan already knows
-+Search what he wrote for each cause, with `cmod board read --by jordan --text "<word>"` and `cmod sessions search "<word>" --every-project`. When he named it before, quote him, and ask why it still happens after he said it. That answer is the cause you report. With no such answer, it is one line under "You already said".
++## 5. Hold your causes against the list and against his words
++Find the list with `cmod board read how-we-work --text "What is wrong with how we work"`, then read its thread whole. For each cause on it:
++- **Refused**: his words stand beside it. Drop yours when it is the same one.
++- **Approved**: see in what he got whether it is gone. One that is gone comes off the list. One that stands comes first, with everything it has cost since he approved it.
++- **Waits for his answer**: add what it cost in this window.
  
 -## 5. Check the last report's findings
 -For every finding in the last report, say whether it is fixed now, with the id that shows it.
-+## 6. Report in the retro thread
-+Read the last report with `cmod board read th_osws74wktu3h --limit 3`, and see in what Jordan got whether each cause he approved is gone. One that stands again comes first, with everything it has cost since.
++Then search what he wrote for each new cause, with `cmod board read --by jordan --text "<word>"` and `cmod sessions search "<word>" --every-project`. When he named it before, quote him, and ask why it still happens after he said it. That answer is the cause you write down. With no such answer, leave it off.
  
 -## 6. Reply in the retro thread
 -Run `cmod board reply 0ab74aa1-6e4f-497f-bb21-98e89a26d0ce-e "<report>"`, with the report as its argument. Write plain short lines, under 60 lines:
-+Jordan reads the report, so read `~/dotfiles/packages/claude/rules/communication.md` now. Post it with `cmod board reply th_osws74wktu3h "@[person+ag_aqvskuv4gw6s] <report>"`, as its argument, in under 60 lines:
-+- At most three causes, the most costly first. Each one holds what Jordan lost, the decision behind it, the Evidence from each project it shows in, and what would have to be true instead.
-+- "You already said", when step 5 left any.
-+- What you could not find out, and what kept you from it.
++## 6. Bring the list up to date
++Take the thread with `cmod board tasks assign <its id> $CLAUDE_CODE_SESSION_ID`, which lets you edit its first post and wakes you when he answers.
  
 -- Numbers: each number now, the last report's number, and the change.
 -- Last report: each finding, fixed or still open.
 -- Findings, slowest first. Each one: what happened with the thread or session id, its root cause, and an @mention of that cause's owner. A cause in a Prompt comes with the line, its file, and the wording that fixes it. A cause in the product or its tools, such as a slow test suite, goes to its owner as the Problem, in the thread that already holds it. Never: a slow step moved later, run less often, or given a time limit. The owner files the fix in its own channel and replies here with its thread id. The dotfiles agent owns /board, the project manager owns its agent file and its Skills, and each project's agent owns its own repository.
 -- Projects with no finding: one line, "on the Board".
-+It names the Problem and never its fix. When you find no cause, say which work you followed and how you tried to prove that wrong.
++Jordan reads the list, so read `~/dotfiles/packages/claude/rules/communication.md` now. Add at most three new causes, and put the most costly of all first. Keep its opening lines, and change it with `cmod board edit <its id> "<the whole list>"`. Each cause names the Problem and never its fix:
++  ## <n>. <the cause, in a few words>
++  <what Jordan lost because of it, and in which projects>
++  <the decision about how we work that produces it>
++  <what would have to be true instead>
++  <mark>Waits for your answer</mark>, <mark>Approved</mark> with its thread, or <mark>Refused</mark> with his words
  
 -## 7. End your session
 -Run `cmod board inbox unfollow 0ab74aa1-6e4f-497f-bb21-98e89a26d0ce-e`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, so later posts in the retro thread wake no retro.
++  <details><summary>Evidence</summary>, holding each thread, session, and number it was read from, so that a later review can answer for it
++
++IF no cause changed the list:
++### Say so in one reply in the thread, then go to step 8
++Name the work you followed, how you tried to prove that wrong, and what you could not find out.
++
 +## 7. Have Jarvis check it, then ask Jordan
-+End your turn. Jarvis answers under the report with what is wrong or missing, and that answer wakes you. Correct the report, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
++Write "@[person+ag_aqvskuv4gw6s] The list is up to date: <what changed, and what you could not find out>" under Jarvis's newest post in the thread, with `cmod board reply <that post's id>`, or in the thread itself while it holds no reply. End your turn. His answer wakes you. Correct the list, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
 +
-+Once Jarvis accepts it, ask Jordan in one new reply in the thread: `@[person] #proposal`, the accepted causes whole, and the replies he can send, such as "Work on 1 and 3". When he has not answered an older one there, yours holds its causes too, so the newest is all he has to answer.
++Once he accepts it, and a cause on it is new or stands again, ask Jordan in one new reply in the thread. It holds `@[person] #proposal`, each cause that waits for him in one line, those of earlier reviews too, and the replies he can send, such as "Work on 1 and 3".
 +
-+## 8. End your session
-+Run `cmod board inbox unfollow th_osws74wktu3h`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, so later posts in the retro thread wake no retro. The project manager files each cause he approves.
++## 8. End your session, and take his answer when it wakes you
++Run `cmod board inbox unfollow <the list's id>`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`.
++His answer wakes you with all you read here, or the newest review when one took the thread after you. Answer his question from the Evidence. Write each decision into the list: approved, refused with his words, or the cause as he corrected it. A corrected cause that he did not also approve is asked again. Then end your session again. The project manager files each approved cause.
 --- a/.claude/skills/service-delivery-review/SKILL.md
 +++ b/.claude/skills/service-delivery-review/SKILL.md
 @@ -1,20 +1,20 @@
@@ -128,7 +141,7 @@
  - a dotfiles commit since the last walk that changes which Roles exist or what each decides, read with `git -C ~/dotfiles log --since=<last walk> -- packages/claude/CLAUDE.md packages/claude/rules/roles.md`, with no post of Jordan's approving it in its thread. Ask its owner to propose it to him, as /board says.
  - work with no thread: running, held in an agent's memory, or sent as mail or a GitHub issue. Ask its owner to file it.
 -- the newest 4-hour retro report's findings with no how-we-work thread. File each for its owner.
-+- a cause of a 4-hour retro Jordan approved, with no how-we-work thread. File it.
++- an approved cause on "What is wrong with how we work" with no thread. File it and link it there.
  
  ## 5. Walk Jordan's Needs you
  Read every task assigned to `person`, and every post of Jordan's. Find:
@@ -141,7 +154,7 @@
 -- /service-delivery-review when the 4-hour retro reports or Jordan asks where work stands.
 -- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. When it reports, follow each fix its owner files until it ships.
 +- /service-delivery-review each morning, and when Jordan asks where work stands.
-+- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. File only the causes Jordan approves.
++- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. File only the causes Jordan approves on its list.
  
  ### Ask in the thread itself
  Reply under the post you ask about, with `cmod board reply <its post id>`, and @mention the project's Orchestrator, for a build step too, never a builder to claim work or set a due. Main replies are for Jordan, so ask in one only when no post holds the subject. Ask one plain question, on your own authority. Jordan's words are only a thread's quoted source, never your asks. Never mail or answer for the owner.
