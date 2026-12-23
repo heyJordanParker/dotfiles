@@ -16,6 +16,10 @@ Pick what you doubt, and what would hurt Users most if the Proof is wrong. No co
 Run it on the pushed code, from another device through cmod sessions, in a headless browser, or in Jordan's own browser through `ardia browse`. A project's verify Skill drives its Critical Paths.
 Never: the builder's whole verification run again, a Subagent sent to verify it again, or a wait on Jordan to test.
 
+### Have your answer within the limit /optimize sets for checks by hand
+When it takes longer, find what the walk waits on with /optimize, and fix that or file it with /triage. Run checks that share nothing at the same time.
+Never: one slow walk counted as several short checks.
+
 ## 3. Close the thread, or send it back
 
 IF a check fails:

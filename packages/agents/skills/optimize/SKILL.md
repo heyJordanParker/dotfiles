@@ -10,6 +10,13 @@ Fast means Jakob Nielsen's response-time limits, for whoever waits:
 - 1 s for what runs on every edit, such as one test, one test file, or a lint of the changed files.
 - 10 s for what runs once per iteration, such as the full suite, a build, CI, or a User's longest Process.
 
+Jordan set the most two of them may ever take:
+- 90 s for a full test suite, every kind of test in it. Under it, keep making the suite faster toward the 10 s.
+- 2 minutes for everything one agent checks by hand before it has its answer.
+
+Fix what makes the run slow.
+Never: a check, a script, or a time limit that stops or fails a slow run whose tests pass, or a test or check dropped, moved later, or run less often to meet the number.
+
 Measure only an Architecture that is sound. When the Architecture makes the slow work exist at all, change it so the work never runs, with /principle-solve-the-root-cause, and skip the measuring.
 
 ## 1. Measure the whole run the way its waiter sees it with /benchmark

@@ -26,15 +26,15 @@ Record the concrete input and the observed output.
 Example: "POSTed `{email: a@b.co}` to `/api/v1/form-submit`; got 200; redirect to `/thanks`."
 Never: "build succeeds", "types check", "logic is sound", or a confidence level in place of a run.
 
+### Run the full suite first, then check by hand
+The suite is faster and cheaper, so it finds what it can before anyone walks the app. The Agent that pushes the code runs it, so its Proof holds the result. A suite or a check past its limit in /optimize is a defect: name what makes it slow, and file it with /triage when it is not your thread's work.
+
 ### Run every Critical Path the change reaches through the verify Skill
 Screenshot each step the User takes, numbered in order, into the Evidence directory, through /test-app or /test-website so no window reaches the Architect's screen. A repository without `.claude/skills/verify/` gets one from /create-verification first.
 
 ### Look at every screenshot against the claim it backs
 A screenshot that shows the failure kills the claim. Fix the work.
 Work that copies a drawing, a screen, or a Precedent goes beside it, and you list what doesn't match.
-
-### Run the full suite before the code is pushed
-The Agent that pushes the code runs it, so its Proof holds the result.
 
 ## 3. Report
 
