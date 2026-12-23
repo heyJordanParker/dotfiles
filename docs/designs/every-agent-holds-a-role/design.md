@@ -40,11 +40,15 @@ Each project's orchestrator decides how. cmod-herdr-ui, cmod-web-ui, and anyhost
 ### Capabilities
 None change.
 ### Precedent
-The aliases already in `.zshrc`.
+`bun()` in the same `.zshrc`, a function that adds to a command by its arguments and passes the rest on.
 ### API changes
 ```diff title=".zshrc"
 - alias cld="claude"
-+ alias cld="claude --agent cto"
++ # a resumed session keeps the agent it has, and naming one here would replace it
++ cld() {
++   if (( ${@[(I)(--resume|--resume=*|-r|--continue|-c|--agent|--agent=*)]} )); then claude "$@"
++   else claude "$@" --agent cto; fi
++ }
 ```
 ### Depends on
 nothing new
@@ -70,6 +74,8 @@ nothing new
 ## UX changes
 None for the sessions Jordan opens in a Herdr pane, in the Herdr sidebar, in the web app, or with `cld`. They keep the name `cto`, its color, and its crown.
 
+`cld --resume`, `cld -r`, and `cld --continue` open the session with the agent it already has, as today.
+
 A session he opens by typing plain `claude` runs with no agent name, color, or crown. `cto.md` has no instructions of its own, so what the session knows stays the same.
 
 ## Architecture
@@ -83,6 +89,7 @@ Rejected:
 - A rulebook rule that refuses `cmod sessions start` with no agent, which was revision 2. It sees only commands an agent types, and misses scripts, tests, `claude -p`, and tools.
 - The same refusal inside cmod. It misses `claude -p`, and it would refuse every other user of cmod for our own setting.
 - Making `engineer` the default. A session of Jordan's that named no agent would pass for a builder's, and a rule for builders could delete it.
+- `alias cld="claude --agent cto"`, which was revision 4. Jordan resumes with `cld --resume`, and the alias would turn any session he resumes into `cto`.
 - An alias that adds the agent to `claude` itself. It would add the flag to `claude mcp` and `claude plugin` too.
 
 ## Verification
@@ -94,6 +101,10 @@ Each on the pushed setting, reading the agent from `cmod sessions list --json`:
 | `claude -p`, no agent named | no agent |
 | `cmod sessions start --agent-type engineer` | `engineer` |
 | `cld` in a terminal | `cto` |
+| `cld "<a prompt>"` | `cto` |
+| a session dispatched from `cld agents` | `cto` |
+| `cld --resume <id>` of an `engineer` session | `engineer` |
+| `cld --resume` of a session with no agent | no agent |
 | a new Claude pane in Herdr | `cto` |
 | New session in the Herdr sidebar | `cto` |
 | a new session in the web app, nothing picked | `cto` |
@@ -103,7 +114,8 @@ A fresh orchestrator session is told to start a builder, and the builder runs as
 
 ## Done when
 - A start that names no agent, typed, scripted, or headless, does not run as `cto`.
-- Every way Jordan opens a session still gives him `cto`.
+- A new session gives Jordan `cto` from `cld`, a Herdr pane, the Herdr sidebar, and the web app. Plain `claude` gives him no agent.
+- A session he resumes keeps the agent it had.
 - A builder an orchestrator starts runs as a builder's agent.
 
 ## Revisions
@@ -111,3 +123,4 @@ A fresh orchestrator session is told to start a builder, and the builder runs as
 2. The roles are out, because #th_ma4wwm3t6qgu already asks Jordan for them under other names. What stayed was a check on typed commands.
 3. The check is out. It missed scripts, tools, and `claude -p`. This removes the cause instead: the machine-wide default agent.
 4. anyhost's gap: New session in the Herdr sidebar starts through `anyhost new`, so cmod-herdr-ui and #th_zfv6p3m2bees come first too.
+5. `cld` names `cto` only for a new session. Jarvis found that revision 4 would replace the agent of a session Jordan resumes. Tried on #time:2026-12-23T03:17Z: a `debugger` session resumed with no agent named, and the default emptied, still ran as `debugger`.
