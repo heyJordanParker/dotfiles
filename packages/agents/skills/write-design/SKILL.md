@@ -14,7 +14,7 @@ Claim the thread and label it `stage=design` in one command with /board, and set
 
 ### Give every sentence of the thread's Source its place in the design
 Each one is a change in the design, or names the thread that does it. A design whose result falls short of a sentence is the wrong design, also when it names the shortfall as a loss, a difference, or a side effect. Find how the User gets that result today, or how the Precedent gives it, and deliver it that way.
-Only when no design can deliver it, ask the Architect, with the fact that rules it out, the measured number of Users it reaches, and each way to make it smaller.
+Only when no design can deliver it, the Proposal opens with that: the fact that rules it out, how many Users or events it hits, counted on today's data, and each way you tried to keep it.
 
 ### Deliver every line of `Capabilities.md` and `UX.md` this thread's request wrote, whole
 These are the Architect's decisions, written before the design. Only his own words make one smaller or different. What they leave open is decided by its Owner in roles.md.
@@ -49,7 +49,10 @@ The line says what holds now, in whole sentences, and git and the thread keep th
 Under `## Architecture`, name the wait and its measured time today, such as the test suite, a page, or a command, and what the design adds to it. When that is slow, the design removes the cause.
 
 ### Design connected Problems together, and unconnected ones apart
-/precedent says when Problems connect. Connected ones get one design, however big. Its build is split into versions of the product we can release, the system parts before the UX part. You file each part as its own thread, with the line `Part of: #<this thread>` in its first post, and it builds on this design's verdict. Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen.
+/precedent says when Problems connect. Connected ones get one design, however big, and its whole build is one piece of work in this thread, which stays at build until all of it is verified. The design gives the order the systems are built in, with the UX last, and the Builder pushes each system once its checks pass. The Architect follows what he asked for in that one thread.
+What another project has to build is an ask to its Orchestrator, as /board says, with the line `Part of: #<this thread>` in its first post, so it builds on this design's verdict.
+Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen.
+Never: a thread of its own for a step, a system, or a version of your own project's build.
 
 IF a Capability change turns up that the source did not request:
 ### File it as its own thread at triage with /triage
