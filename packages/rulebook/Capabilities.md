@@ -6,12 +6,8 @@
 - An agent can have a delete refused outside the folders agents may clean.
 - An agent can have a command refused when it only waits.
 - An agent can have a commit refused when its message has the wrong shape or credits Claude.
-- An agent can have a reply refused when it hedges, apologizes, excuses a failure, or hands work back to Jordan.
-- An agent can have a reply or a Board post refused when it says that code lands.
 - An agent can have a Board command refused, with the right command, when it breaks the flow /board gives.
 - An agent can have a Board reply refused, with the posts it can belong under, when it puts agents' talk in a main reply.
-- An architect can have an answer to them refused when it leaves out a sentence of their post.
-- An architect can see in a task where a quote of theirs leaves something out.
 - An orchestrator can move a part of an approved design to build, when Jarvis accepted the design or Jordan approved it.
 - A reviewer can send work back to build when its Proof falls short.
 - An orchestrator can move a release to build once every thread it ships is approved and finished.
@@ -21,8 +17,8 @@
 - An architect can keep an agent other agents start off other machines, unless its file allows them.
 - An agent can trust that no Subagent changes the branch of the folder they share.
 - An agent can have a Module file or a design refused when it lacks a section.
-- An architect can trust that each quote of theirs on the Board is what they typed, in a session or in a post.
 - An architect can keep working in their own browser while agents drive a headless one.
 - An agent can have a reply or a Board post refused when it shows a raw commit, session, or agent id.
 - An agent can tag a person in a reply, and have a tag refused where it would lose a question.
 - An agent can edit its thread's first post whoever it tags, and have an edit of a reply refused when its tag reached someone.
+- An orchestrator can see on the Board which threads somebody started.
