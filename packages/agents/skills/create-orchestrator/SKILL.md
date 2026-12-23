@@ -62,7 +62,7 @@ IF a session already orchestrates the project:
 
 IF no session orchestrates the project:
 ### Start one as the agent
-`cmod sessions start "You are <project>'s orchestrator. Work your Board yourself, in this session." --agent-type <project>-orchestrator --title <project> --cwd <repository>`.
+`cmod sessions start "You are <project>'s orchestrator. Work your Board yourself, in this session." --agent-type <project>-orchestrator --title <project> --cwd <repository>`, then `cmod sessions update <session> --parent ''`, so it stands in the Architect's own list and not under your session.
 
 ## 5. Prove it and post the Evidence
 
