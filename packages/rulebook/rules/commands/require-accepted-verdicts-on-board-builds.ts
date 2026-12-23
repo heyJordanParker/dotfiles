@@ -1,10 +1,10 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { approvedInParent, buildable, lackOf, readOf, rejected, shipped } from '../../lib/verdicts.ts'
+import { acceptedByOwner, buildable, lackOf, readOf, rejected, shipped } from '../../lib/verdicts.ts'
 
 export default defineRule({
-  description: 'Move a thread to build only from a design Jarvis accepted, or after Jordan answered its latest design or as a part of a thread approved that way, and a release once every thread it ships is approved and complete.',
-  message: 'A build runs from an accepted design, as the Pipeline says. This thread has no accepted verdict since it last moved to review, no answer from Jordan since, and no approved thread it is a part of.{{ unapproved }}',
-  fix: "Link the design in the thread's first post, label stage=review, and move to build once Jarvis labels verdict=accepted. A part of an approved design has the line `Part of: #<the design's thread>` in its first post, and the owner of the design's thread files it. When that owner filed this thread, add the line with cmod board edit. When someone else did, ask that owner in the design's thread to file it. For a release, list every thread it ships under `Ships:` in the first post, and it moves once each of those is approved and complete.",
+  description: 'Move a thread that went to review, or a part of one, to build only once Jarvis accepted its design or Jordan answered it, and a release once every thread it ships is approved and complete.',
+  message: 'A build runs from an accepted design, as the Pipeline says. This thread, or the one it is a part of, went to review and has no accepted verdict and no answer from Jordan since, or it is a release with unfinished threads.{{ unapproved }}',
+  fix: "Move it to build once Jarvis labels verdict=accepted on the thread that went to review. For a release, list every thread it ships under `Ships:` in the first post, and it moves once each of those is approved and complete.",
   files: ['@command'],
   create(context) {
     const { ast } = context.sourceCode
@@ -34,8 +34,9 @@ export default defineRule({
           context.report({ node: command, data: { unapproved: '' } })
           return
         }
-        if (buildable(read) || approvedInParent(read, named)) return
         const ships = shipped(read)
+        const releases = /^Ships:/m.test(read.message.text ?? '')
+        if (buildable(read) || (!releases && acceptedByOwner(read, named))) return
         const lacks = ships.map((id) => [id, lackOf(id, named)] as const).filter(([, lack]) => lack !== undefined)
         if (ships.length > 0 && lacks.length === 0 && !rejected(read)) return
         const names = lacks.map(([id, lack]) => `#${id} ${lack}`).join(', ')

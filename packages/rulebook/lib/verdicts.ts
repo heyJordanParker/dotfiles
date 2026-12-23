@@ -22,16 +22,14 @@ export function buildable(read: Read): boolean {
   return reviewed || answered(read)
 }
 
-// A parent still waiting on Jordan stays at review while its other parts build.
-const BUILDING: ReadonlySet<string> = new Set(['review', 'build'])
-
-// A part names its design's thread on a "Part of:" line of its first post, and the owner of that thread wrote the post.
-export function approvedInParent(read: Read, named: readonly string[]): boolean {
+// Its orchestrator accepts a design it never handed to review. A part names its design's thread on a "Part of:" line of its first post,
+// and waits while that design waits for its own verdict or went back to design.
+export function acceptedByOwner(read: Read, named: readonly string[]): boolean {
   if (handoverOf(read) !== undefined) return false
   const id = /^Part of:\s*#(th_[a-z0-9]+)/m.exec(read.message?.text ?? '')?.[1]
   const parent = id === undefined ? undefined : readOf(id, named)
-  if (parent === undefined || parent.message?.task?.for !== read.message?.by?.actor) return false
-  return BUILDING.has(parent.message?.labels?.stage ?? '') && buildable(parent)
+  if (parent === undefined || handoverOf(parent) === undefined) return true
+  return parent.message?.labels?.stage !== 'design' && buildable(parent)
 }
 
 // The threads on the first post's "Ships:" line, or in the list under it.
@@ -52,7 +50,7 @@ function approvedToShip(read: Read | undefined, named: readonly string[]): boole
   if (read === undefined || rejected(read)) return false
   const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
   const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('design'), steps.lastIndexOf('review'))
-  return built || buildable(read) || approvedInParent(read, named)
+  return built || buildable(read) || acceptedByOwner(read, named)
 }
 
 // Jordan has the last word, so his answer after a rejection lifts it.

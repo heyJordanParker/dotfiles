@@ -79,7 +79,7 @@ Never: a Prompt run in made-up situations to test it.
 Each repository's Owner commits its own changes.
 
 - This repository: change it here, and commit it with /commit.
-- The dotfiles or a global Prompt, from another repository: file it in the `dotfiles` Board channel with /board.
+- The dotfiles or a global Prompt, from another repository: file it in the `dotfiles` Board channel with /board. Jarvis changes and commits it there itself.
 - Another repository we own: file it in that project's Board channel with /board.
 - A repository we do not own: change nothing and send no feedback.
 

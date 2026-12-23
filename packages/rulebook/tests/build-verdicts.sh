@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Moving a thread to build passes only from a design Jarvis accepted after its latest design, or after Jordan answered it.
+# A thread that went to Jarvis's review moves to build only once Jarvis accepted its latest design, or Jordan answered it. One that never went is its orchestrator's own, #th_tuxluc5eb27w.
 r() { (cd /tmp && rulebook check --command="$1" 2>&1) | grep -q require-accepted-verdicts-on-board-builds && echo refused || echo passed; }
 for thread in th_byokqh67xmol th_7qgfmba4nj4q th_tjel3u2ojqvt th_ea3v5vzsmhd2 th_wiwu4i4e445m th_jcln227zw3fc; do
   echo "stage=build on $thread: $(r "cmod board label $thread stage=build && cmod board tasks claim $thread --lease 1h")"
@@ -20,11 +20,16 @@ split() { $2 tasks create $name "A part"$'\n\n'"Part of: #$1" --for 11111111-111
 b() { r "cmod board --board $name label $1 stage=build"; }
 approved=$(parent answered)
 part=$(split $approved me)
+fix=$(new 'A test fails on a busy Mac'); me label $fix stage=design >/dev/null
+echo "a fix its orchestrator owns, never handed to review: $(b $fix)"
+ux=$(new 'A button moves'); me label $ux stage=review >/dev/null
+echo "a UX change at review with no verdict: $(b $ux)"
+me label $ux stage=design >/dev/null
+echo "the same UX change taken back to design before its verdict: $(b $ux)"
 echo "a task split from an approved thread: $(b $part)"
-echo "a task that only names the approved thread: $(b $(new "Like #$approved"))"
 echo "a task another agent filed as a part of the approved thread: $(b $(split $approved other))"
-echo "a task split from a thread Jordan never answered: $(b $(split $(parent silent) me))"
-echo "a task split from a thread still at design: $(b $(split $(parent answered design) me))"
+echo "a part of a thread that never went to review: $(b $(split $(parent silent) me))"
+echo "a part of a thread still at design, which never went to review: $(b $(split $(parent answered design) me))"
 me label $part stage=review >/dev/null; other label $part verdict=rejected >/dev/null
 echo "a split task whose own design was rejected: $(b $part)"
 
@@ -32,16 +37,11 @@ echo "a split task whose own design was rejected: $(b $part)"
 judged() { local id=$(new 'A design'); me label $id stage=review >/dev/null; ${2:-other} label $id verdict=$1 >/dev/null; echo $id; }
 sound=$(judged accepted)
 echo "a part of an accepted design: $(b $(split $sound me))"
-echo "a task that only names the accepted design: $(b $(new "Like #$sound"))"
 echo "a task its builder filed as a part of the accepted design: $(b $(split $sound other))"
 echo "a part of a rejected design: $(b $(split $(judged rejected) me))"
 overruled=$(judged rejected); person reply $overruled 'Build it.' >/dev/null
 echo "a part of a rejected design Jordan then answered: $(b $(split $overruled me))"
 echo "a part of a design its owner accepted: $(b $(split $(judged accepted me) me))"
-unnamed=$(me tasks create $name "A part whose owner forgot the line" --for 22222222-2222-4222-8222-222222222222 --json | jq -r .task.id)
-echo "a part its owner filed without the line: $(b $unnamed)"
-other edit $unnamed "A part whose owner forgot the line"$'\n\n'"Part of: #$sound" >/dev/null
-echo "the same part once its builder added the line: $(b $unnamed)"
 returned=$(judged accepted); me label $returned stage=design >/dev/null
 echo "a part of an accepted design that went back to design: $(b $(split $returned me))"
 

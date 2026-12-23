@@ -44,7 +44,7 @@ echo "the finished commits, cherry-picked onto the last version: $(r 'cmod publi
 echo "the same, as a push of its release branch: $(r 'git push origin release-1.0.1')"
 [[ -e $REPO/unfinished.txt ]] && echo "the version holds the unfinished commit: yes" || echo "the version holds the unfinished commit: no"
 me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n'"- #$open" >/dev/null
-[[ $(said 'cmod publish') == *"#$open, which was never approved"* ]] && echo "a list with an unfinished thread is refused by its name: yes" || echo "a list with an unfinished thread is refused by its name: no"
+[[ $(said 'cmod publish') == *"#$open, which is not complete"* ]] && echo "a list with an unfinished thread is refused by its name: yes" || echo "a list with an unfinished thread is refused by its name: no"
 g switch -q main; g tag v1.0.1 release-1.0.1
 echo "a release branch whose version is already tagged: $(r 'git push origin release-1.0.1')"
 

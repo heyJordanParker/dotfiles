@@ -34,9 +34,9 @@ A direct message names its thread as `#<thread id>`, and carries no step.
 
 ### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
 `#answer` follows the tag for a question. `#report` follows it for finished work, and the post holds the whole report in /present's shape, with no link to open. His Activity row shows that word.
-A reply to his approval, order, or correction says what happens now, under his post, with no tag.
+A reply to his approval, order, or correction says what happens now, under his post, with no tag. "Why isn't it done?" is a correction.
 Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request of his is in one, and nothing is gathered at the end.
-Each point gets one answer, from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. Leave the parts of other agents to them. When another agent has answered yours, give it your facts under its post, with no tag for him.
+Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent has answered yours, give it your facts under its post, with no tag for him.
 When it closes the thread, complete the thread first, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place

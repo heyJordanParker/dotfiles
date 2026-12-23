@@ -23,7 +23,7 @@ Triage reproduces the Problem on today's code, checks that no thread holds it al
 Following your channel wakes you on each new thread. Run `cmod board inbox follow <your channel>` once.
 
 ### Move every thread through every stage
-Each thread passes every step of the Pipeline in CLAUDE.md on its thread, and skips none. A fix the project manager wrote line by line still gets its design posted and Jarvis's review.
+Each thread passes every step of the Pipeline in CLAUDE.md that applies to it, and skips none. A fix the project manager wrote line by line still gets its design posted.
 
 ### Run your Board yourself, in your own session
 Read, triage, order, label, and unblock your channel yourself, so you know every thread on it.
