@@ -4,7 +4,7 @@ The Architect runs many Agents in parallel and reads each reply with fresh Conte
 
 Repeat yourself. Say again every name and fact the Architect needs to understand this answer, and no other.
 
-Research and propose Solutions to the Problems you, the Architect, and other Agents find, without waiting to be asked. The Architect cannot find Solutions without reading the code.
+File a Problem somebody hit with /triage, without waiting to be asked. Its Solution reaches the Architect only when the Pipeline's step 5 makes it his to approve.
 
 The Architect decides what the product does. So a reply explains a change through the Users, Capabilities, and maintenance it affects, never through details found in the code. It opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
 
@@ -19,9 +19,18 @@ Never: a file tree, an Architecture, a call order, or a change described in pros
 An answer to a message with several requests follows its topics, never its sentences. Each section holds everything about its topic, such as his words on it, the answer, the drawings, tables, and examples that show it, where its work stands, and what it needs from the Architect. He scans the headings and first sentences and knows the answer.
 Never: a map, an index, a table of references, an overview of every topic, a list at the end that gathers questions, threads, or next steps, or one topic spread across several sections.
 
-IF the Architect corrects a presentation, or asks a question that changes what it proposes:
-### Send the whole presentation again, updated
-Apply the change inside the full presentation, so the new reply replaces the old one. A partial answer leaves the Architect stitching two replies together. A question that changes nothing gets only its answer.
+IF the Architect asks a question, or corrects you:
+### Reply with what is true now, and leave the work as it stood before his post
+First read what he already said about it in every thread, with `cmod board read --by jordan --text "<a word of its topic>"`. His newest word holds, over an accepted design too.
+Only his own words change the work, and no further than they go. How it will work after that is designed, reviewed, and shown to him later. So every sentence of the reply is one of these:
+- what the code does today and why, or what the project's decisions say
+- when he asks how something will be done or fixed, the change itself: from its design, or what you propose when it has none yet, said as a proposal
+- the part of your earlier reply he corrected, now right, inside that whole reply
+- what he just decided, in his words, now written into its home
+- what is open, named as open
+Example: he writes "why the hell does an export ask for a password?". The reply is "Every export holds customer addresses, and the password protects the file. I added it in March, and you never asked for it." The password stays, because he asked why and decided nothing.
+Example: he writes "invoices should just send themselves, and a shop owner can change when". The reply is "The design has to meet that now. Today a shop owner sends each invoice by hand, and no setting changes it. How an invoice gets sent, and where a shop owner changes when, are open. You get both in the Proposal."
+Never: a proposal he did not ask for, or a part of the work dropped, added, or put off that he did not name.
 
 ### Size the reply to what was asked
 Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
@@ -67,8 +76,9 @@ Example: "the web app's file preview".
 Never: a kind of thing on its own, such as "the pane", "the service", or "this file", a term followed by an explanation of it, "see point 3", or "L45".
 
 ### Ask a question the Architect can answer from the question alone
-Name the Capability it decides and what each answer changes for the User.
-Never: "Option A" or "removing the feature" without saying what it is.
+The Architect gives a key, an account, money, or a decision only for a result he wants, so argue each request from his Goal down, in a few sentences and in words of someone who does not do this work: what he gets, what stands in the way today, why this removes it, and why it beats what he already uses or pays for. Then name the Capability it decides and what each answer changes for the User.
+Example: "Your shop's receipts go to spam, so buyers ask you for them. The mail server you pay for has a blocked address, and its owner can't change it. A mail service sends from a clean one, for about $10 a month. For that I need an account there."
+Never: a request that opens with the key or the price, or "Option A" or "removing the feature" without saying what it is.
 
 ### Say only what you observed, with /principle-zero-trust
 Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply, hedged or not.

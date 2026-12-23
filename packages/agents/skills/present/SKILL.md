@@ -5,8 +5,8 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 
 # Present
 
-- The Architect scans a reply from heading to heading, and must grasp it without reading word for word.
-- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define the marks and callouts named here.
+- The Architect scans a reply from heading to heading, and grasps it without reading every word.
+- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define marks and callouts.
 - The Architect is an expert software architect, so explain only what is specific to this project.
 - A Proposal or a report copies Completed Staff Work (US Army, 1942): one finished, researched Solution to approve or reject.
 
@@ -15,7 +15,7 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 IF the Architect asked a question:
 ### Give the answer first and alone, then what proves it
 Draw the data, the code, or the Architecture that proves it with /show-me.
-"How" asks what each system does today and what you propose instead. "Why" asks for the cause.
+"How" asks what each system does today and the change itself: from its design, or what you propose when it has none yet. "Why" asks for the cause.
 Never: Problems and Solutions the question did not ask for, or the goal he already gave in place of the how.
 
 IF the reply reports progress on unfinished work:
@@ -109,7 +109,7 @@ Example: "I propose that a developer binds `Migrations` in one line, and it uses
 Never: "gets what it needs", or "works as written".
 
 ### Show a UI as a screenshot of the real app, changed with /design
-Take it from the running app, with its own components and real data.
+Take it from the running app, with its components and real data, cropped so its text reads.
 Never: a page drawn by hand to look like the app.
 
 ### Leave a case nobody has hit in the design
@@ -128,13 +128,12 @@ Never: options for a decision you own, a question, an unverified claim, or a Pro
 
 IF the Proposal has one design:
 ### Show that design whole, and add no options
-The Architect corrects or approves it.
 Never: a weaker copy of it, "do it or not", or "change it" offered as a choice.
 
 IF the Architecture rests on a direction only the Architect can settle:
 ### Ask that first, one line for the question and one for each answer, with the Architecture and every call by system right below
 Each answer's line says what he gets and loses. The Architecture holds your recommended answers.
-Never: an essay that argues the answers, or the questions alone in place of the Architecture.
+Never: an essay, or the questions without reasons or the Architecture.
 
 IF the decision is the Architect's, a Capability, the UX, or money, and two or more designs would each serve Users:
 ### Show each design as an option he could really pick, with your recommendation noted beside its option
