@@ -43,19 +43,21 @@ my job. Not fixed yet
 > why the f*ck are we braindumping everything left & right instead of ORCHESTRATING & PROJECT
 > MANAGING SHIT?
 
-cmod cares about the whole bell because its thread holds the whole bell. Its own part is small: the
-Board has to remember which replies of a thread you want, and send you only those. The menu you
-press belongs to the web app.
+cmod cares about the whole bell today.
+Its thread holds the whole bell.
 
-The threads don't fit together because I put the same text in each one, your words on the menu and
-what I had found about it. Two thirds of the text in cmod's thread is mine.
+cmod's own part is small: the Board has to remember which replies of a thread you want.
+The menu you press belongs to the web app.
 
-I was dumping instead of orchestrating because I passed on each thing the moment I found it, and
-left every agent to work out which part was its own.
+The threads don't fit together.
+I put the same text in each one, your words on the menu and what I had found about it.
 
-I am cutting cmod's thread down to its part now, and then I change my instructions. The project
-that owns what you asked for gets your whole request. Every other project gets only the part it
-has to build, and why you need it.
+I was dumping instead of orchestrating.
+I passed on each thing the moment I found it, and left every agent to work out its own part.
+
+I am cutting cmod's thread down to its part now. I will change my instructions after that.
+The project that owns what you asked for will get your whole request.
+Every other project will get only the part it has to build, and why you need it.
 ```
 Your three questions were one topic, so they stand together, and each one still has its answer. The sentence on the "walk" is left out, because none of the three asked about it.
 
@@ -63,20 +65,23 @@ Your three questions were one topic, so they stand together, and each one still 
 
 ```diff title="The menu, where you added: or besides the title/author row"
 - The post's menu moves. You will open it from "…" in that bar, or by holding the post beside its text.
-+ Today, holding a post anywhere opens its menu. I propose that holding the text selects it, so the
-+ menu opens from "…" next to your selection, or when you hold the post beside its text or on the
-+ row with its title and author.
++ Today, holding a post on the phone opens its menu. You can't select its text there.
++ I propose that holding the text selects it, so you can quote just that part.
++ The menu can open from "…" next to your selection, or when you hold the post beside its text or
++ on the row with its title and author.
 ```
 ```diff title="The box, where you asked: what the f*ck is special about 4 lines?"
 - That box stops at four lines once it holds a quote. It scrolls after that, and more than half of
 - the thread stays in view.
-+ Today your message box grows with everything you put in it, so on the phone a few quotes make it
-+ cover the post you are quoting from. I propose that a box with a quote in it stays small and
-+ scrolls inside, so you always see the post and can pick the next part.
++ Today, your message box grows with everything you put in it.
++ On the phone, a few quotes make it cover the post you are quoting from.
++ I propose that a box with a quote in it stays small and scrolls inside.
++ You can then always see the post, and pick the next part.
 ```
 ```diff title="The two boxes, where you asked: HOW THE F*CK IS THIS A CHANGE?"
 - Your phone shows one message box at a time. While you write under a post, the box at the end of
 - the thread is gone.
-+ Today, pressing Reply under a post on the phone opens a box there, and the box at the end of the
-+ thread stays on the screen below it. That is a bug, and the end box goes away while you write.
++ Today, pressing Reply under a post on the phone opens a box there.
++ The box at the end of the thread stays on the screen below it. That is a bug.
++ I propose that the end box goes away while you write, so you see one box.
 ```
