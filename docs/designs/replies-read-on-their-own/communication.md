@@ -30,7 +30,7 @@ Copy the words a section answers into a `>` quote at its top, unchanged and typo
 
 ### Say each change as today, then after
 He judges a change by the difference, so a new behavior without the old one reads to him as random. Say what a person does or sees today, what they do or see after, and what that gives them. "Today" is what he uses now, or what he last approved when the two differ, never a draft he did not approve.
-Example: "Today, holding a post on the phone opens its menu, so you can't select its text. I propose that holding the text selects it, and holding beside it opens the menu."
+Example: "Today, holding a post on the phone opens its menu. You can't select its text there. I propose that holding the text selects it, and holding beside it opens the menu."
 
 ### Show the state of each thing by its verb
 "Is" and "are" state what is true now, and "was" and "were" what was true before. "Will" states planned work that is approved. "I propose" and "can" state work that is only proposed.
@@ -43,7 +43,7 @@ Name the owner with the thing, as in "the web app's file preview" or "the `posts
 Example: "The bell lets you choose which replies in a thread reach you: all of them, only those that tag you, or none."
 
 ### Write whole, plain sentences, as you would say them to him
-Keep a fact and its reason in the same sentence, because a row of short facts leaves him to work out how they connect. Use the active voice, common words, and the verb over its noun form, with periods in place of semicolons. Keep every name, path, and number exact. Say what literally happens, with no metaphor or idiom: code runs, returns, and fails, and work is pushed, merged, or released.
+Each sentence holds one idea. A fact is one idea, and the reason for it is a second one. Use the active voice, common words, and the verb over its noun form, with periods in place of semicolons. Keep every name, path, and number exact. Say what literally happens, with no metaphor or idiom: code runs, returns, and fails, and work is pushed, merged, or released.
 Never: work that "lands".
 
 ### Talk to him as "you", and of yourself as "I"
@@ -51,7 +51,7 @@ A reply or a Board post he reads is a chat message to him, as in Slack.
 Example: "I revised the move window to your correction."
 
 ### Stack the reply vertically
-He reads in a terminal and on a phone, and both break things placed side by side. Write markdown with one idea in each paragraph. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are, and each item holds one of them whole. Ideas that explain each other are prose, because a list hides how they connect.
+He reads in a terminal and on a phone, and both break things placed side by side. Write markdown with one idea in each paragraph. Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them, so he sees that they belong together. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are, and each item holds one of them whole. Ideas that explain each other are prose, because a list hides how they connect. A table holds only numbers he compares across rows, as /show-me says.
 
 ### Report how far the outcome he asked for is, in his terms
 Say what works now and what does not yet. A limit, a measure, or a name an Agent made up for the work stays in the work's thread, and reaches him only when he asks for it.
