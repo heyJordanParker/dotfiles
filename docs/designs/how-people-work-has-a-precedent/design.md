@@ -1,14 +1,29 @@
-# How a person works with an agent has a Precedent
+# How people and agents work together has a Precedent
 
 ## Problem
-/precedent accepts only software, so an agent that decides how a person works with it finds no Precedent (#th_yiysjunlsczt). copium designed the brief for its copywriter as fields to fill in, and the review of drafts as marks sorted into two kinds. It named no Precedent for either. People have briefed copywriters and corrected their drafts for decades. How often this happens in other projects is unknown.
+An agent that designs how a person works with it copies nothing (#th_yiysjunlsczt). copium designed the brief for its copywriter as fields to fill in, and the review of drafts as marks sorted into two kinds. It named no Precedent for either until Jordan asked. People have briefed copywriters and corrected their drafts for decades. How often this happens in other projects is unknown.
 
 > ALL of our processes are precedented & how we work with the copywriter agent is ALSO system precedented by the human way of doing so
+>
+> I need to have a sensible brief, not a fill-the-blanks bullshit
 > <cite>Jordan, 12-23, #th_renhq2b7ivcq-4b0v</cite>
 
-Two lines cause it:
-- /precedent lists what a Precedent covers, "a job queue, an auth flow, a plugin API, or a CLI".
-- Its third test asks for "modern, established software".
+Two causes:
+- copium never opened /precedent. Since 12-22 it opened /round and /verify, and none of the Pipeline's design Skills, because its agent file gave it a flow of its own. copium removed that flow in #th_hyrtfb6fhqxo.
+- What every agent loads names only software. The user-global CLAUDE.md says "Before you design, add, or reshape a system" and "Copy one modern industry system". An agent that decides what a brief looks like does not see itself in that line. An agent that does open /precedent finds a third test for "modern, established software", which no Process passes. Our design review copies Google's and the Board's walk copies the Kanban Method, and both fail it.
+
+## packages/claude
+### Capabilities
+none
+### Precedent
+none, because the Principle stays the same
+### API changes
+```diff title="packages/claude/CLAUDE.md"
+- Before you design, add, or reshape a system. Copy one modern industry system whole. Never mix several systems.
++ Before you design, add, or reshape a system, or how people and agents work together. Copy one modern system whole, from its industry or its profession. Never mix several systems.
+```
+### Depends on
+/precedent
 
 ## packages/agents
 ### Capabilities
@@ -20,46 +35,44 @@ none, because the Skill's own Process stays as it is
 ### API changes
 ```diff title="skills/precedent/SKILL.md"
 - - A Precedent covers a system, such as a job queue, an auth flow, a plugin API, or a CLI. It never covers ...
-+ - A Precedent covers a system, such as a job queue, an auth flow, a plugin API, or how a client briefs a copywriter. It never covers ...
-```
-```diff title="skills/precedent/SKILL.md"
++ - A Precedent covers a system, such as a job queue, an auth flow, a plugin API, or how a homeowner works with an architect. It never covers ...
 - 3. It is modern, established software that solves the Problem the way current software does.
-+ 3. It is modern and established. For software, it solves the Problem the way current software does. For how a person works with an agent, it is how people do that work with each other.
++ 3. It is modern and established. Software solves the Problem the way current software does. A Process, run by people or agents, is how its profession does that work today.
 ```
-The examples under the tests gain one:
-```diff title="skills/precedent/SKILL.md"
-- ... VS Code's extension API for plugins.
-+ ... VS Code's extension API for plugins, an agency's creative brief for briefing a writer.
+```diff title="skills/principle-one-system-precedent/SKILL.md"
+- ... taken whole with minimal adjustment.
++ ... taken whole with minimal adjustment. A Process copies how its profession does that work.
 ```
 ### Depends on
 nothing new
 
 ## Overlaps
-None. /present already copies Completed Staff Work, and /goal and /board copy how teams work in Linear, so this writes down what those do.
+Jarvis's design review asks the same since #th_wzgo2tfs2efv, at review. This asks it before the design.
 
 ## UX changes
 none
 
 ## Architecture
-1. The Skill keeps one Process for both kinds of system.
-2. Every Precedent picked before still passes the three tests.
+1. One Principle holds for software and for a Process.
+2. Every Precedent picked before still passes the three tests, and Google's design review and the Kanban Method pass now too.
 3. One fact changes: what counts as established.
 4. Today's text leaves out half of the systems agents design. This adds them.
 5. No call changes.
 
-Software still copies modern software, and one system still has one Precedent.
+Working with a copywriter is one system, from the brief to the approved draft, so it has one Precedent.
 
 ### Rejected
-- A second Skill for how people work. It would be the same steps with another list of examples.
+- A creative brief as the example, as revision 1 had it. A brief is one document inside that work, and an agency's is often the form Jordan refused.
 
 ## Verification
-A fresh session gets copium's real task, how Jordan briefs the copywriter and corrects its drafts, and runs /precedent. Three runs with today's text and three with the new one. It passes when all three new runs end at how a client briefs a copywriter and an editor marks a draft.
+Jordan reads each Proposal on how he works with an agent, so the next one shows whether the text holds. /remember rules out running a Prompt in made-up situations.
 
-`rulebook check packages/agents/skills/precedent/SKILL.md` finds no error.
+`rulebook check` finds no error in the four files, and none that is new in each project with a Board channel.
 
 ## Done when
-- The three new runs pass, before the push.
-- /precedent on `master` holds the change.
+- /precedent, its Principle, and CLAUDE.md on `master` hold the change.
+- copium's next design of the brief names its one Precedent.
 
 ## Revisions
 1. The first design.
+2. The line every agent loads changes too, because copium never opened the Skill. The third test covers a Process that agents run among themselves, and the example is the whole work with a copywriter.
