@@ -9,12 +9,14 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
 - A builder is the Owner when it works alone, or each builder's lane. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
 - The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, are ordered this way, and the project manager owns the order:
-  1. In `todo`, work the Architect marked "now" and a production outage on a Critical Path.
-  2. By Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
-  3. The thread that holds up the most others.
-  4. The oldest.
+  1. In `todo`, a production outage on a Critical Path, a fault that keeps the Architect's posts from reaching an agent, and work he marked "now", called not optional, or had to ask for again.
+  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found.
+  3. Within a rank, by Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
+  4. The thread that holds up the most others.
+  5. The oldest.
   Threads from one message of the Architect take the rank of the highest one among them, and start in his order.
-- A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
+- Work of the first rank goes straight to `todo`, from the backlog too. A request he repeats is already late, so its Owner adds his new words to its Source.
+- A time you give the Architect is a `due`, so give one only for a thread you start in that turn. For work that waits, tell him what it waits for, and block the thread `--by` that.
 
 ## 1. File new work at triage, and keep working
 
@@ -75,7 +77,7 @@ Assign it to yourself and follow it, as /board says.
 
 IF your project's full test suite is past its limit in /optimize:
 ### Take the thread that fixes its cause before any feature
-File it when none holds it. Only work the Architect marked "now" and a production outage go first.
+File it when none holds it. Only work of the first rank goes first.
 
 ### Take the next thread when a builder is free
 With `todo` threads of yours that can start now, take the first in that order. With none, move your first such backlog thread to `todo`, and take it. Next: run /shaping on it.

@@ -35,3 +35,5 @@
 - An agent can ask a person a question.
 - A person can trust that every row in Activity needs their eyes.
 - A person can ask how something will be done, and get the change itself.
+- A person can order work once and see it started.
+- A person can have what they asked for done before what an agent found.
