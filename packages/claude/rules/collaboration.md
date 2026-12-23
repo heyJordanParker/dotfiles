@@ -47,7 +47,6 @@ Before you hold any work, yours or a builder's, name what breaks if it goes on n
 ### Work in your own folder, on its own branch
 Every project has the same folders and branches, GitLab Flow with a production branch:
 - The orchestrator and the architect work in the root folder, `$PROJECTS_FOLDER/<project>`, on the development branch, and keep every worktree busy. They write no code there when the project has builders.
-- Each builder works in its own worktree. The builder, its folder, and its branch share one name.
 - The development branch holds the newest finished code and the newest instructions for every agent. It changes when a builder pushes a commit that passed its checks.
 - The production branch holds exactly the code Users run now. It changes only when a release deploys or a rollback puts the previous version back.
 
@@ -66,7 +65,7 @@ Validate in your checkout, then `git pull --rebase origin <development branch>` 
 Never: a merge queue or a squash for our own work.
 
 ### Move the production branch only in the step that deploys or rolls back
-That step sets it to the commit production now runs, backward on a rollback. A Builder never writes it.
+That step sets it to the commit production now runs, backward on a rollback.
 
 ### Run each Goal as one goal thread with /goal
 The Architect's "set a goal" is a goal thread on the Board, and every thread that serves it names it.
