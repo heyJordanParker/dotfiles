@@ -1,4 +1,4 @@
-import { realpathSync } from 'node:fs'
+import { lstatSync, realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, normalize, resolve } from 'node:path'
 import type { Command, Context } from '@cmodjs/rulebook'
@@ -59,11 +59,18 @@ function judgedPath(operand: string, folder: string, cwd: string): string | unde
   const where = expanded(folder)
   if (UNPROVABLE.test(target) || UNPROVABLE.test(where)) return undefined
   const glob = target.search(GLOB)
-  if (glob < 0) return resolve(cwd, where, target)
+  if (glob < 0) {
+    const path = resolve(cwd, where, target)
+    return deletesOnlyALink(target, path) ? dirname(path) : path
+  }
   const literal = target.slice(0, glob)
   if (target.slice(glob).split('/').includes('..')) return undefined
   const path = resolve(cwd, where, literal)
   return literal === '' || literal.endsWith('/') ? path : dirname(path)
+}
+
+function deletesOnlyALink(target: string, path: string): boolean {
+  return !/\/\.?$/.test(target) && lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink() === true
 }
 
 function expanded(path: string): string {
