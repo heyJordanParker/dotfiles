@@ -32,7 +32,7 @@ The first five moments get their whole answer in the lines every session loads:
 ```
 ```diff title="rules/collaboration.md"
 - The Architect decides the Capabilities, the UX, and every spend of money.
-+ The Architect decides the Capabilities, the UX, and every new spend of money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run on something the business already pays for, such as its Claude subscription, is not new money.
++ The Architect decides the Capabilities, the UX, and every new spend of money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run that adds nothing to a bill, such as one on the Claude subscription, is not new money. A run on a service that charges for each use is.
 ```
 A plan and a slow command get theirs where that moment is. design-quality.md, which loads with every design, says when one is finished: every failure somebody hit is gone, every Capability the thread asks for is there, and the five questions hold.
 ### Depends on
@@ -74,6 +74,7 @@ Each new line, read against the case it came from:
 | Dent asked again for "both" pixels and the server | What he asked for is settled |
 | copium stopped at $1.21 more | It finishes the round, and reports the cost |
 | A cmod builder stopped a check on his subscription | That is not new money |
+| copium's GPU account charges for each use | A round he has not approved is new money, so the agent asks first, as /critical-path says |
 | The bell was to go because Slack has none | He saw no replacement, so it stays |
 | He ordered the progress bars gone | He ordered it, so nobody asks what replaces them |
 | totalrecall fixed cases nobody hit | They come from no cause somebody hit, so they stay out |
@@ -87,3 +88,4 @@ Each new line, read against the case it came from:
 ## Revisions
 1. The first design, from the review in #th_6d2qg3adyoy7.
 2. An approval covers its work to the end, and what the business already pays for is not new money. UX he ordered gone goes. "Ask first whether we should do it at all" stays in the short list. One line says who fixes a slow command.
+3. A run is not new money only when it adds nothing to a bill. A service that charges for each use waits for him, unless he approved that work.
