@@ -31,7 +31,7 @@ none
 2. The question runs only for a label on a thread outside the session's own channel.
 
 ## Verification
-- `tests/board-task-assignees.sh`: a session with 0 items in its inbox labels the task it is assigned, in a channel that is not its folder. Another session is refused on that task. A task that is already complete still passes for its assignee.
+- `packages/rulebook/tests/board-task-assignees.sh`: a session with 0 items in its inbox labels the task it is assigned, in a channel that is not its folder. Another session is refused on that task. A task that is already complete still passes for its assignee.
 - The old check on the same empty inbox answers that the session is not the assignee.
 
 ## Done when
