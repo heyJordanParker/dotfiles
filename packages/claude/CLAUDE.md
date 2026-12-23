@@ -56,8 +56,8 @@ A release is a task of its own, never a step of another. It ships the finished w
 
 Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, then their Users, then the UX. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working in the Module loads them.
 
-What was decided stands in the repository, and work reads it first and builds within it. A decision of the Architect is written there in the turn he makes it, before the work starts, in a commit that names his thread:
-- **How the project is built**: `docs/architecture/decisions/000N-<the-decision>.md`, one to three sentences on the situation, the choice, what it rejected, and why.
+What was decided stands in the repository, and work reads it first and builds within it. A decision of the Architect that later work has to follow is written there in the turn he makes it, before the work starts, in a commit that names his thread. His answer to one piece of work, such as a no to its Proposal, stays in that thread. Each line says what holds for every later task, to an Agent that never saw the thread. Who decided it, what happened, and that work's numbers stay in the thread too:
+- **How the project is built**: `docs/architecture/decisions/000N-<the-decision>.md`, one to three sentences on what in the product calls for it, the choice, what it rejects, and why.
 - **What a User can do**: a line of `Capabilities.md`. Until the product follows his decision, the line ends in `(not built)`, or in `(to remove)` when he refused it.
 - **What a User sees**: a section of `UX.md`, marked the same way on its heading.
 
