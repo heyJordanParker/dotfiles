@@ -46,7 +46,7 @@ IF a thread you triage serves an open Goal:
 ## 3. Keep the status current
 
 ### Post an update in the goal thread each time a serving thread releases, blocks, or misses its `due`
-An update says how far his outcome is, in his words, then what is next and the status. A measure appears only when he asked for it. Change the label in the same turn with `cmod board label <goal thread id> status=<status>`.
+An update says how far his outcome is, in his words, then what is next and the status. It never tags him, because he hears once, when all he asked for is done. A measure appears only when he asked for it. Change the label in the same turn with `cmod board label <goal thread id> status=<status>`.
 - `on-track`: every serving thread is moving and none is past its `due`.
 - `at-risk`: a serving thread is blocked, past its `due`, or a Done-when line has no thread.
 Never: `on-track` while a serving thread is late or blocked.
