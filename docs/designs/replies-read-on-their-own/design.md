@@ -22,9 +22,9 @@ Our own shared lines order each failure:
 - Proposals that don't show what changes, 30 posts: "COMPARED TO F\*CKING WHAT?"
   Cause: communication.md asks for the difference, and /present forbids "what it replaces"
 - Things he never said, chose, or did, 13 posts: "I didn't take any f\*cking answer"
-  Cause: communication.md has the agent check the code, and never his words
+  Cause: communication.md has the agent look for his words only when he asks or corrects
 
-More bans did not stop this. communication.md holds 14 "Never" lines and /present 15. He corrected essays and diaries while both were banned. Decision 0003 measured the same: a list of 20 banned shapes made replies worse.
+More bans did not stop this. communication.md holds 15 "Never" lines and /present 15. He corrected essays and diaries while both were banned. Decision 0003 measured the same: a list of 20 banned shapes made replies worse.
 
 ## packages/claude
 ### Capabilities
@@ -32,7 +32,7 @@ none
 ### Precedent
 Barbara Minto's Pyramid Principle, which communication.md names today: the answer first, then one group per idea. It still holds for the whole file. Deviation: the verbs for state, the exact quotes, and the links are Jordan's own orders.
 ### API changes
-communication.md is written new around its reader. The whole text is [communication.md](communication.md), 8,887 characters. The parts that turn an order around:
+communication.md is written new around its reader. The whole text is [communication.md](communication.md), 9,987 characters. The parts that turn an order around:
 ```diff title="rules/communication.md"
 - ### Call things by their exact names from code, Domain.md, or the Architect ...
 - Never: ... a term followed by an explanation of it ...
@@ -44,13 +44,15 @@ communication.md is written new around its reader. The whole text is [communicat
 + Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them ...
 + Never: a table, also for numbers.
 ```
-The last two are his orders, in no shared text until now: "One idea. ONE PARAGRAPH" and "AN EXPLANATION OF WHY that is IS A SECOND F\*CKING IDEA" (12-13), and "No f\*cking tables" (12-19), after "stop using f\*cking tables" (11-11) and "I don't want f\*cking TABLES" (12-15).
+The last two are his orders, in no shared text yet: "One idea. ONE PARAGRAPH" and "AN EXPLANATION OF WHY that is IS A SECOND F\*CKING IDEA" (12-13), and "No f\*cking tables" (12-19), after "stop using f\*cking tables" (11-11) and "I don't want f\*cking TABLES" (12-15).
 
 It is for what he reads: "A post to an agent gives it the exact names, calls, and paths its work needs".
 
 [His four words for the state of work](https://github.com/heyJordanParker/dotfiles/commit/54ed5b4) stand in it as they are live. One sentence is new there: a line of `Capabilities.md` says "can" for what works today, so a proposed one carries its `+`.
 
-Of its 14 "Never" lines, 3 stay, each for one thing that came back: work that "lands", the list at the end, and "My last command was wrong". One is new, on tables.
+Two sections went live today and stay whole: [a request argued from his Goal down, and a question that gets its answer while the work stays as it was](https://github.com/heyJordanParker/dotfiles/commit/aeac4f1). He approved the second in #th_zd7qmisi7owe-4n0jpj. The first answers "I need f\*cking argumentation from agents" (#th_renhq2b7ivcq-4mt2).
+
+Of its 15 "Never" lines, 5 stay: those two sections' own, work that "lands", the list at the end, and "My last command was wrong". One is new, on tables.
 
 collaboration.md names a part that can not be done yet "in its topic's section", and no longer "under its quote".
 
@@ -76,8 +78,7 @@ Completed Staff Work, which /present names today, and Linear for /board. Both ho
 + What differs from what he uses or last approved shows as a diff or `<ins>` and `<del>` ...
 -   2. <each other answer he could really give, in the words he would type>
 +   2. <another design he could really pick>   <- only when a second one serves Users
-- The Architect corrects or approves it.
-+ The Architect corrects or approves it, so **Replies** holds only the words that approve it.
++ **Replies** holds only the words that approve it.
 ```
 The ban on "do it or not" and "change it" stays. In #th_bmezrsjpshqe-31rmpj he refuses a list of choices on a Proposal with one design. In #th_a2fcilq7wtid-3672pj he keeps the one press that approves, and refuses the one that corrects: "I correct by replying to hte message".
 /show-me told agents to draw numbers as a table. An agent added that on 11-25, and no words of his allow it:
@@ -89,18 +90,16 @@ The ban on "do it or not" and "change it" stays. In #th_bmezrsjpshqe-31rmpj he r
 ```diff title="skills/board/SKILL.md"
 - Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. ...
 + Answer every request of his on this thread's work by topic, as communication.md says. A topic adds where its work stands, and its thread, only when he asked for that work.
-- Never: a bare yes or no, a tag in the first post, ...
-+ Never: a bare yes or no in place of the words that approve the design, a tag in the first post, ...
+- Never: a bare yes or no, ...
++ Never: a bare yes or no in place of the words that approve the design, ...
 ```
-/principle-own-the-outcome sends other work an agent notices to /triage, and no longer to "a list at the end of the reply", which he refused in #th_7pkkw6clfizj-46qkpj.
-
-Every changed line of all eight files stands in [changes.diff](changes.diff), and that text is what gets pushed.
+Every changed line of all seven files stands in [changes.diff](changes.diff), and that text is what gets pushed.
 ### Depends on
 packages/claude
 
 ## Overlaps
 - How an answer is shaped stood in communication.md and /board. communication.md owns it now.
-- #th_zd7qmisi7owe changes two blocks of communication.md: the line on proposing Solutions, and the one on sending a presentation again. Both stand here as they are today, so its change goes on top. /principle-own-the-outcome is changed here, so that design no longer has to.
+- #th_zd7qmisi7owe is live since today. Its lines in communication.md, collaboration.md, /present, and /board all stay, and /principle-own-the-outcome needs no change here.
 
 ## UX changes
 - A reply uses words he has. Anything else is said by what it does for a person.
@@ -118,7 +117,7 @@ A whole answer he got, and the three lines of a Proposal he asked about, each st
 4. Today's text worked against that, because it asked for exact names first. That order turns around.
 5. Each question has one place: communication.md for what a reply says, /present for the shape of a Proposal or a report, /board for where it is posted.
 
-Every session loads communication.md. It grows from 7,500 to 8,887 characters, about 400 tokens a session.
+Every session loads communication.md. It grows from 9,481 to 9,987 characters, about 130 tokens a session.
 
 ### Rejected
 - A check that finds unknown words in a reply. He ruled out scripts that read what an agent says.
@@ -141,3 +140,4 @@ Every session loads communication.md. It grows from 7,500 to 8,887 characters, a
 4. The examples are whole, and the first post is a Proposal written to him.
 5. A fact and its reason stand on two lines, as he ordered.
 6. No table reaches him, also none of numbers, and /show-me no longer asks for one.
+7. On the `master` of today: the two sections that went live since stay whole.
