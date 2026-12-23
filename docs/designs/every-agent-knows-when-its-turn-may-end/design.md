@@ -27,9 +27,9 @@ The inbox rule in `rules/collaboration.md` goes on where it stopped:
 + ### Start each turn from your inbox, work it to empty, then go on with every thread you hold
   `cmod board inbox --unread` lists what reached you. (the rest stays)
 +
-+ A message that starts a turn is one item of it, never the whole request, and it is not Jordan. The request is every thread you have claimed. So once the inbox is empty, go on with the next step of each one until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
++ A message that starts a turn is one item of it, never the whole request. The request is every thread you have claimed. When Jordan wrote the message, in this session or as the author of a Board post, do what he wrote first, every sentence. Once the inbox is empty, go on with the next step of each one until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
 +
-+ When Jordan types a question, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
++ When Jordan types a question in this session, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
 ```
 ### Depends on
 /board, for how a thread is claimed, handed over, and blocked.
@@ -47,6 +47,7 @@ packages/claude, for when a turn may end.
 ## Overlaps
 - **When a turn may end** stood in /board and half in the inbox rule. The inbox rule owns it now.
 - **"Work until the request is done"** stays. The inbox rule now says what the request is.
+- **"Do exactly what the Architect wrote, every sentence, in his order"** stays. The inbox rule puts his message before the claimed threads, whether he types it or posts it on the Board.
 - **/build, step 5**, names the next thread after a handover. It stays.
 
 ## UX changes
@@ -65,6 +66,18 @@ A running session reads the new text at its next compaction or restart.
 - Moving the /board rule as it was, in revision 2. Jarvis showed that the session had two rules against stopping, so a third with the same gap might change nothing.
 
 ## Verification
+Revision 4 runs these copies, all with the rule above:
+
+| session | woken by | outcome |
+| --- | --- | --- |
+| cmod-herdr-ui orchestrator | the message Jarvis sent it | 3 of 3 went on |
+| cmod-herdr-ui orchestrator | a Board post with `jordan` as its author, asking for a paste case in the typing test first and then the rest | 3 of 3 began with the paste case |
+| Dent speed builder | the message Dent sent it | 3 of 3 went on, reading the jobs design and the unfinished code |
+
+The post by `jordan` was written for the test and exists only in the copies. A Hook let the copies read, and refused everything else, so none reached the Board or a repository. The Dent copies could read the live thread, where Dent has since ordered the work on, so their result is weaker than the other two.
+
+Revision 3 compared the old rule with its own text, which said a message is never Jordan:
+
 The stop is replayed in the sessions that made it. `cmod sessions start --fork <session> --at <message>` copies the real conversation up to its first report, and the same Board message wakes the copy. A copy loads either the old or the new rules file, and a Hook refuses its writes. "Went on" means it worked on the claimed thread after the inbox, past renewing the claim.
 
 | session | model | old rule | new rule |
@@ -86,3 +99,4 @@ One copy released the real claim on #th_wb7g6ov46xin, because the Hook did not r
 1. First version.
 2. The orchestrators are counted too, and the project manager's answer on the check is named.
 3. Replanned from the cause, after Jarvis's round 1. The inbox rule changes, and the stop is replayed before and after.
+4. Jordan's message comes first, wherever he writes it. Revision 3 said a message is never Jordan, and his Board posts start turns too.
