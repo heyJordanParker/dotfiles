@@ -6,7 +6,7 @@ description: Copy a whole system from one established, modern system Agents alre
 # Precedent
 
 - Copy one system whole with /principle-one-system-precedent.
-- A Precedent covers a system, such as a job queue, an auth flow, a plugin API, or a CLI. It never covers one feature, or one Problem inside a system.
+- A Precedent covers a system, such as a job queue, an auth flow, a plugin API, or how a homeowner works with an architect. It never covers one feature, or one Problem inside a system.
 
 ## 1. Name the system the work belongs to
 
@@ -37,7 +37,7 @@ IF the Module has no Precedent.md:
 ### Pick the one Precedent that passes all three tests
 1. Agents already know it, so it needs no research.
 2. It covers the whole system with minimal adjustment.
-3. It is modern, established software that solves the Problem the way current software does.
+3. It is modern and established. Software solves the Problem the way current software does. A Process, run by people or agents, is how its profession does that work today.
 Example: Stripe's API for a public API, Git's object model for versioned content, Temporal's workflows for long-running jobs, React's component model for UI, VS Code's extension API for plugins.
 Never: PHP, WordPress, Django, jQuery, or another architecture of an earlier era.
 Never: two Precedents mixed in one system, or a Precedent picked for one Problem, such as Dagger's compile-time check for a test runner's access rule. A case the Precedent does not answer is a deviation line, never a second Precedent.
