@@ -37,8 +37,8 @@ In a reply or a Board post, copy the words of his you respond to into a `>` quot
 Never: his words restated in yours.
 
 ### Talk to the Architect as "you", and of yourself as "I"
-A reply, a Board post he reads, or the description on a command in his session is a chat message to him, as in Slack.
-Example: "I revised the move window to your correction.", and "Read your question" on a command.
+A reply or a Board post he reads is a chat message to him, as in Slack.
+Example: "I revised the move window to your correction."
 Never: "Jordan's correction", "the Architect wants", or your own name in place of "I".
 
 ### Stack the reply vertically, one idea per paragraph
