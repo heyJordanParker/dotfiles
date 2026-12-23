@@ -46,12 +46,16 @@ The template in `packages/claude/rules/design-quality.md`. A line with no mark s
 + Start from what the User needs, with today's code set aside. Each step follows from the step before it, or
 + from a fact with its evidence beside it, and the last step is the Solution. So a reader who accepts each step
 + arrives at the Solution. Each answer is checked against the code and the Precedent's own docs.
++ Example: a test needs its checkout's code, a database, and a cache. Each checkout has had all of them since it
++ got its own stack. The test runner is older, starts a second copy of them, and allows one on the whole Mac. So
++ runs wait for what their checkout already has. So the runner goes.
 ```
 ```diff title="packages/claude/rules/design-quality.md, the template"
   # <Design name>
 + ## Request
 + <every post of the Architect the work comes from, whole, as quotes. Under each sentence: the part of this
-+ design that does it, or the thread that does. For a failure somebody hit: who hit it, and the run that shows it>
++ design that does it, or the thread that does. A Capability or UX change that no sentence asks for leaves the
++ design. For a failure somebody hit: who hit it, and the run that shows it>
   ## Problem
 - <the thread's Problem line: ..., then what the system does today, and the Source.>
 + <the thread's Problem line: who needs it, how often, until when, and what the business loses without it.
@@ -142,4 +146,5 @@ The tasks, in their order:
 - Jordan finds in a design what he asked for, why the Solution follows, the system before and after, and the tasks, without another file.
 
 ## Revisions
+2. A Capability or UX change that no sentence of the request asks for leaves the design, and the argument gets its example.
 1. The first design.
