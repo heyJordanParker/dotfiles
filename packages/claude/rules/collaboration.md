@@ -30,8 +30,12 @@ Example: no words of his forbid it, so you restart your own session with `cmod s
 Every Agent that acts on the work posts its step in that thread, from triage until it is verified. The repository keeps only what lasts.
 Never: a GitHub issue for our own work. A question about a thread goes in that thread, and mail carries only talk that names no thread.
 
-### Start each turn from your inbox, and work it to empty
+### Start each turn from your inbox, work it to empty, then go on with every thread you hold
 `cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id> && cmod board inbox unfollow <its thread id>`, in that order, because `done` follows the thread. A mention still reaches you. On a thread you own, run `done` alone, and its next post brings it back. A thread you wait on needs no follow, because your task's `--by` block wakes you when it ends. To set an item aside, run `cmod board inbox snooze <its thread id> --until <time>`.
+
+A message that starts a turn is one item of it, never the whole request. The request is every thread you have claimed. When Jordan wrote the message, in this session or as the author of a Board post, do what he wrote first, every sentence. Once the inbox is empty, go on with the next step of each one until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
+
+When Jordan types a question in this session, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
 
 ### Keep the work moving, and wait only when going on now would break something or be done twice
 Before you hold any work, yours or a builder's, name what breaks if it goes on now, or what has to be built again. When you can name neither, go on.

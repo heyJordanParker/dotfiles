@@ -54,10 +54,6 @@ Template:
 ### Claim a thread when you start its work
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim renews itself while your session runs. Release the one you stop working with `cmod board tasks release <thread id>`, and move that thread back to `todo`.
 
-### End a turn on a claimed thread only when something moves it on
-It is handed over, blocked, or in your own background command, never a push, a summary, or a new `due`.
-Answer a Board question in its thread, and work on in the same turn. When Jordan types one, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
-
 ### Resume work that Jordan interrupted, in your next turn
 
 ### Hand a thread to the session that works it next by assigning it, then @mentioning it
