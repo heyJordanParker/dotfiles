@@ -14,6 +14,7 @@ Cause: the checks infer who started an agent from how Claude Code runs it. cmod 
 ```diff
 + An architect can let an agent other agents start read a project and never change it.
 + An architect can keep an agent other agents start off other machines, unless its file allows them.
++ An agent can trust that no Subagent changes the branch of the folder they share.
 ```
 ### Precedent
 none changed
@@ -26,11 +27,15 @@ none changed
 +   cmod's session has `openedBy`, or                            <- the Agent tool started it
 +   cmod's session has `parent`, and definition declares readonly <- any other start by an agent
 ```
-It will read the session with `askCmod('Sessions.session', call.session)`, which two turn-end rules already use. `block-writes-by-readonly-agents`, `block-ssh-without-access`, and `block-branch-changes-by-subagents` will call it. The first two read the definition first, so a call by an agent with nothing to check costs no question to cmod.
+It will read the session with `askCmod('Sessions.session', call.session)`, which two turn-end rules already use. `block-writes-by-readonly-agents`, `block-ssh-without-access`, and `block-branch-changes-by-subagents` will call it.
+
+**Each check asks cmod last, and only about a call it would refuse:** an `ssh`, a branch change, or a write by an agent whose file is read-only. Every other call asks nothing, so an ordinary command costs what it costs today. Jarvis timed the question at 8 to 64 ms at a load of 220.
 
 A session with a `parent` and no `openedBy` is also how an orchestrator starts a builder, which connects to machines and works on its own branch. So only a read-only definition is held by `parent` alone.
 ### Depends on
-cmod, for `openedBy` on a session. cmod stores it already and gives it to no one. Until it does, the read-only agents are held in full, and every other agent the Agent tool starts is not.
+cmod, for `openedBy` on a session, in #th_kgupltwm4a7z. It ships in two parts:
+1. **Now:** the read-only agents, by `parent`.
+2. **Once cmod gives `openedBy`:** the SSH and branch checks for every agent the Agent tool starts. Of the 18 such sessions whose agent is known, 10 ran as `cto` and 7 as `Explore`, so this is the larger part. The thread stays open and blocked on #th_kgupltwm4a7z until it works.
 
 ## Overlaps
 #th_raormkozaras gives rules to roles. It will replace the names in the three agent files, and it needs the same answer to who started a session.
@@ -47,12 +52,15 @@ none
 ## Verification
 - `packages/rulebook/tests/started-agents.sh`, new, on real sessions: explorer started with a parent is refused `touch`, a Write, and `ssh`, and reads a file. explorer started with none is refused neither. A `cto` started with a parent passes `ssh -V` and `git switch`.
 - `packages/rulebook/tests/agent-files.sh` passes unchanged, so an agent inside a session is held as today.
-- After cmod gives `openedBy`: `general-purpose` started by the Agent tool, with a definition that has no `ssh: enabled`, is refused `ssh`.
+- After cmod gives `openedBy`: `cto` started by the Agent tool is refused `ssh` and `git switch`, and `cto` started by `cmod sessions start` is refused neither.
+- `git status` by explorer and by `cto` sends cmod no question, counted on a stand-in for `cmod serve`.
 
 ## Done when
 - A session another agent started as explorer is refused a file write and an `ssh` command.
 - A session a person started as explorer is refused neither.
 - An agent the Agent tool started with no `ssh: enabled` in its file is refused `ssh`.
+- An agent the Agent tool started is refused a branch change.
 
 ## Revisions
 1. First version.
+2. Jarvis's three gaps: the branch check is in, the two parts and what the second waits for are named, and cmod is asked only about a call that would be refused.
