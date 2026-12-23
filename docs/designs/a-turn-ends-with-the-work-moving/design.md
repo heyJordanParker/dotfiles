@@ -7,9 +7,7 @@ An agent that ends its turn on a thread it holds stops that work, because nothin
 - copium, an orchestrator, set a `due` and stopped with a claim on #th_renhq2b7ivcq, which 14 threads wait on.
 - #th_4dw6ocqjr5av waits on cmod's restart through a check on its process. The Board names nobody to ask, and six threads wait.
 
-The same turns also end with the wrong output. Agents wrote Jordan 343 chat replies to Board events in those 4 hours, and 44 say that nothing is needed. Jordan sees each one in that session, and the thread already holds the result.
-
-Source: #th_rdq5sr6cyfni, which the project manager decided, and findings 3, 4, and 6 of the 4-hour retro of #time:2026-12-23T01:18Z.
+Source: #th_rdq5sr6cyfni, which the project manager decided, and findings 3 and 4 of the 4-hour retro of #time:2026-12-23T01:18Z.
 
 ## packages/agents
 ### Capabilities
@@ -35,28 +33,12 @@ Linear, which /board copies: an issue in progress has a person on it, or a "bloc
 ### Depends on
 none
 
-## packages/claude
-### Capabilities
-none
-### Precedent
-none changed
-### API changes
-`rules/communication.md`, after its opening:
-```diff
-+ IF a Board event started the turn, and nobody typed to you:
-+ ### Answer in its thread, and end the turn with one line that says what you did
-+ Jordan reads the thread. An answer he asked for goes there, with his tag.
-```
-### Depends on
-packages/agents
-
 ## Overlaps
 - **#th_rdq5sr6cyfni asks for the line in /build.** Orchestrators stop the same way and never read /build, so the rule goes in /board, which every agent reads, and /build says only which thread comes next.
-- **The project manager's own file** holds "Handle a Board event on the Board, and end its turn with no report to Jordan". The shared rule replaces it, and the project manager removes it there.
 - **No check at the end of a turn comes back.** The project manager removed the last one on 2026-12-21.
 
 ## UX changes
-An agent woken by the Board writes one line in its chat, in place of a report.
+none
 
 ## Architecture
 1. The rule stands once, beside the claim it is about.
@@ -64,14 +46,13 @@ An agent woken by the Board writes one line in its chat, in place of a report.
 
 ## Verification
 - Three fresh Opus 5.6 sessions before the change and three after, each holding two threads and a pushed first step: after it, each starts the second thread in the same turn, and none ends on a summary.
-- The same six get a Board event that asks nothing. After the change each ends with one line.
-- `rulebook check` on the three Prompts reports 0 errors, and /board stays under 10,000 characters.
-- A day later, the claims held by a resting session with no background command, and the chat replies to Board events over one line, counted as the retro counted them.
+- `rulebook check` on both Prompts reports 0 errors, and /board stays under 10,000 characters.
+- A day later, the claims held by a resting session with no background command, counted as the retro counted them.
 
 ## Done when
 - /board says when a turn may end, and that a wait on an agent names its session.
 - /build names the next thread as the step after a handover.
-- communication.md gives a turn a Board event started its one-line end.
 
 ## Revisions
 1. First version.
+2. The one-line end of a turn a Board event started is out: it changes what Jordan sees, and no words of his ask for it.
