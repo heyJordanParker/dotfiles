@@ -39,5 +39,6 @@ Push as collaboration.md says, without waiting for anyone. After a conflict, fix
 ## 5. Hand it over
 
 Post once in the thread: `DONE [<what the commit changed>](<its link>) <the Evidence> @<the Orchestrator's handle>`, or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`. Then assign the thread to the Orchestrator, release your claim, and stop following it, as /board says. A thread that comes back from a failed check starts again at step 2.
+Then take the next thread assigned to you, from step 1. With none, end your turn.
 
 Next: the Architect role runs /check-proof.

@@ -18,3 +18,4 @@
 - A person can follow a thread by its main replies alone.
 - A person can read one answer to each post they write, in the thread of the work it is about.
 - An agent can tell a wait that protects something from one that does not, and keeps working through the second kind.
+- A person can read in a thread why its work stopped, and who moves it on.

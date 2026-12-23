@@ -7,10 +7,10 @@ description: Track a piece of work as one thread in its project's channel on the
 
 - The thread copies a Linear issue whole: one record per piece of work, holding every comment. Starting a thread follows it, and a reply or an @mention follows nothing.
 - Each project has one channel, named after its repository folder. A change to how we work goes in `how-we-work`.
-- A thread's Owner is its assignee, as in Linear. Whoever starts a thread owns it until it is assigned to another.
+- A thread's Owner is its assignee. Whoever starts a thread owns it until it is assigned to another.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
-  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work is done within 2 hours of its start. Post a later `due` with the block or the measured run that takes longer, such as a CI run.
+  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work takes under 2 hours.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
@@ -29,7 +29,7 @@ Who reads a post decides where it goes:
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
 - **Separate work a post raises:** in that work's own thread, new or existing. When Jordan's post holds more than that one request, the answer under it takes each in his order, and for separate work says what he gets and names its thread, once.
 
-Fix a wrong fact in your post with `cmod board edit <id>` while it @mentions no one, and otherwise in a new post. A post that needs no words gets `cmod board react <id> thumbs_up` and no reply.
+Fix a wrong fact in your post with `cmod board edit <id>` while it @mentions no one, and otherwise in a new post. A post that needs no words gets only `cmod board react <id> thumbs_up`.
 A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
 
 ### Tag Jordan as `@[person]` in the reply that answers him or gives the result he asked for
@@ -54,6 +54,7 @@ Template:
 
 ### Claim a thread when you start its work
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and completes the thread. Release the one you stop working with `cmod board tasks release <thread id>`, and move that thread back to `todo`.
+Work on a thread you claimed ends a turn only once it is handed over, blocked, or in your own background command, never on a push, a summary, or a new `due`. An answer to a question ends its turn.
 
 ### Resume work that Jordan interrupted, in your next turn
 
@@ -74,7 +75,7 @@ That Orchestrator is the assignee, `task.for`, of the open threads `cmod board t
 
 IF the work is Jordan's to decide in roles.md:
 ### Block it on him, with the Proposal in the thread's first post
-First run /catch-up's first step, which finds his words on each part of the question. Ask him only the part they leave open. The Orchestrator first opens finished work he judges, such as a set of pages, as he will, checks it against the Done when and his last words, and fixes what it finds.
+First run /catch-up's first step, which finds his words on each part of the question. Ask him only the part they leave open. The Orchestrator first opens finished work he judges as he will, checks it against the Done when and his last words, and fixes what it finds.
 `cmod board tasks block <thread id> --by jordan`, with the whole Proposal in the shape /present gives. The first post also holds one label in its text: `#proposal`, `#question`, or `#options`. His next post in the thread ends the block. When that post does not answer the question, block it on him again. His answer holds until the work changes what he answered.
 Never: a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its design adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
 
