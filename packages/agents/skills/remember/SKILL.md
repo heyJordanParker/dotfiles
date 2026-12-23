@@ -38,7 +38,7 @@ A deterministic check holds on every run, and a Prompt holds only when the agent
 2. A rulebook pattern or script rule, written with /rulebook:write-rule, with a test built from the real mistake.
 3. A test of the behavior.
 4. A step in the repository Skill that runs at that moment.
-5. A line in the repository's CLAUDE.md or the Agent's INSTRUCTIONS.md, only for a Fact or a Principle the code cannot show.
+5. A line in the repository's CLAUDE.md or the Agent's own file, only for a Fact or a Principle the code cannot show.
 6. An agentic rulebook rule, only with the Architect's approval, set to `runs: manual`.
 
 ## 4. Change the existing Prompt before you write a new one
@@ -49,7 +49,7 @@ Each line of a Prompt holds an earlier correction, so a new file beside it or a 
 Step 1 found it. Change that one, and write a new Prompt only when none covers the behavior.
 
 ### Judge whether its shape is correct and holds for the long term
-Check its file type and structure against /cc, and whether it holds this correction and the next ones under its limit: 10,000 characters for a Prompt, 9,500 for an INSTRUCTIONS.md.
+Check its file type and structure against /cc, and whether it holds this correction and the next ones under its limit of 10,000 characters.
 
 IF the shape holds:
 ### Update it, and keep every meaning

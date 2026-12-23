@@ -1,9 +1,9 @@
 """Read the YAML frontmatter of a Prompt file, at build time and at hook time.
 
 Every definition in this repository declares itself the same way: an agent file,
-a SKILL.md, a rules file. Reading that block was written four times over, once
-here as `parse` for the codex generator, once in `agent_definition` for the gates,
-once in `reload_stale_skills` for `disable-model-invocation` and a Skill's own
+a SKILL.md, a rules file. Reading that block was written several times over, once
+here as `parse` for the codex generator, once for the gates, once in
+`reload_stale_skills` for `disable-model-invocation` and a Skill's own
 `reload-every`, because this module used to live in `scripts/`, which is a
 build-time path and is never stowed to ~/.agents where the hooks run from.
 
@@ -60,8 +60,7 @@ def declared(text, key):
 
     A trailing `# comment` is stripped and a matching pair of quotes is removed,
     so `readonly: "true"` and `readonly: true  # reviewer` are the same declaration.
-    Reading the second as anything but a restriction is the failure `agent_definition`
-    exists to stop, and the same widening is harmless everywhere else.
+    The second is still a restriction.
     """
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":

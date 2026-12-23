@@ -47,7 +47,7 @@ Create each builder's worktree from the root folder, with the builder's name as 
 Never: a builder count changed from the one the Architect set up.
 
 ### Move the project's orchestrator Facts here in the same commit
-Facts in an older agent file, such as `.claude/agents/<project>-orchestrator/INSTRUCTIONS.md` or `.claude/agents/orchestrator.md`, or in a loop's `loop.md`, move here, and the old file or folder is deleted in the same commit. Drop its `@~/.agents/orchestrator.md` line and its role line, which the roles now say. A loop's tick, queue, status script, and hooks go: Board posts wake the orchestrator. Restart every running session of the project with `cmod sessions restart <session>` in the turn the loop's files go, because a running session still calls the hooks it loaded.
+Facts in an older agent file, such as `.claude/agents/orchestrator.md`, or in a loop's `loop.md`, move here, and the old file is deleted in the same commit. Drop its role line, which the roles now say. A loop's tick, queue, status script, and hooks go: Board posts wake the orchestrator. Restart every running session of the project with `cmod sessions restart <session>` in the turn the loop's files go, because a running session still calls the hooks it loaded.
 Never: a line of either role repeated in the file.
 
 ## 3. Check what the orchestrator's sessions receive
