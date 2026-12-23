@@ -63,6 +63,12 @@ Name the work you followed, how you tried to prove that wrong, and what you coul
 Write "@[person+ag_aqvskuv4gw6s] The list is up to date: <what changed, and what you could not find out>" under Jarvis's newest post in the thread, with `cmod board reply <that post's id>`, or in the thread itself while it holds no reply. End your turn. His answer wakes you. Correct the list, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
 
 ## 8. Bring Jordan the most costly cause as a Proposal that solves it
+IF a Proposal of an earlier review waits for his answer, or is being designed:
+### Go to step 9
+He decides one at a time, and his answer can change what the next one has to solve. The list keeps the causes until then.
+
+IF none does:
+### Design the solution of the most costly cause, and ask him
 Take the most costly cause with no Proposal. Read `~/.claude/CLAUDE.md` and every file in `~/.claude/rules` now, because you change the way of working they hold. Then file the cause in `how-we-work` with /triage, assigned to yourself, and take it through /shaping, /write-design, and Jarvis's design review. @mention the project manager in it when the design changes the Pipeline, /board, /triage, /write-design, /goal, or what the project manager does, because those are its decisions.
 
 The solution changes the decision behind the cause, and deletes first. It says what each Role and project does differently, and what Jordan will see once the cause is gone.
