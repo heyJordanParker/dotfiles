@@ -84,6 +84,51 @@ export function leftOut(quote: readonly string[], said: Said): { readonly before
   return { before: parts[0] === '' ? '' : whole.slice(0, start).trim(), after: parts.at(-1) === '' ? '' : whole.slice(end).trim() }
 }
 
+// The parts of his post that no quote of these answers holds. A cut marked "..." counts only in the answer being written,
+// and only when that answer names the thread, post, or agent that has the part. A line he pasted from an agent's post in
+// the thread is not his, and a tag alone asks nothing.
+export function unanswered(answer: string, earlier: readonly string[], said: Said, agents: readonly string[] = []): string[] {
+  const pasted = agents.map((text) => unstyled(text))
+  const isPasted = (line: string) => line.trim().split(/\s+/).length >= 4 && pasted.some((text) => text.includes(unstyled(line)))
+  const own = said.text.split('\n').filter((line) => !line.startsWith('>') && !isPasted(line)).join('\n')
+  const whole = plain(own, said).toLowerCase()
+  const open = Array.from(whole, () => true)
+  const close = (from: number, to: number) => open.fill(false, from, to)
+  for (const part of earlier.flatMap((text) => partsOf(text, said))) {
+    const at = part.words === '' ? -1 : whole.indexOf(part.words)
+    if (at >= 0) close(at, at + part.words.length)
+  }
+  const mayCut = /#th_|@\w|@\[person\+/.test(answer.replace(/^>.*$/gm, ''))
+  let end = 0
+  let cut = false
+  for (const { words, afterCut } of partsOf(answer, said)) {
+    cut ||= afterCut
+    if (words === '') continue
+    const at = whole.indexOf(words, end)
+    const found = at < 0 ? whole.indexOf(words) : at
+    if (found < 0) continue
+    if (cut && mayCut && found >= end) close(end, found)
+    close(found, found + words.length)
+    end = found + words.length
+    cut = false
+  }
+  if (cut && mayCut) close(end, whole.length)
+  const text = plain(own, said)
+  return open.map((isOpen, index) => (isOpen ? text[index] : '\n')).join('').split(/\n+/).map((part) => part.trim()).filter((part) => /[\p{L}\p{N}]/u.test(Object.values(said.tags).reduce((rest, name) => rest.replaceAll(name, ''), part)))
+}
+
+function unstyled(text: string): string {
+  return text.replace(/[*_`~]|<\/?\w+>/g, '').replace(/^[>\s]+|^\s*[-+]\s+/gm, '').replace(/\s+/g, ' ').trim().toLowerCase()
+}
+
+function partsOf(text: string, said: Said): { readonly words: string; readonly afterCut: boolean }[] {
+  return text.split('\n').filter(isQuoted).flatMap((line) => plain(line, said).toLowerCase().split(CUT).map((part, index) => ({ words: part.trim(), afterCut: index > 0 })))
+}
+
+export function isQuoted(line: string): boolean {
+  return line.startsWith('>') && !/^>\s*(?:\[!|<cite>)/.test(line)
+}
+
 export function holdsWordsOf(line: string, said: Said): boolean {
   const words = plain(line, said)
   return words !== '' && leftOut([words], said) !== undefined

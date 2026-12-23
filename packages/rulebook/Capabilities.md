@@ -10,7 +10,7 @@
 - An agent can have a reply or a Board post refused when it says that code lands.
 - An agent can have a Board command refused, with the right command, when it breaks the flow /board gives.
 - An agent can have a Board reply refused, with the posts it can belong under, when it puts agents' talk in a main reply.
-- An architect can have an answer to them refused when it holds none of their words.
+- An architect can have an answer to them refused when it leaves out a sentence of their post.
 - An architect can see in a task where a quote of theirs leaves something out.
 - An orchestrator can move a part of an approved design to build, when Jarvis accepted the design or Jordan approved it.
 - A reviewer can send work back to build when its Proof falls short.

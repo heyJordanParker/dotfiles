@@ -33,6 +33,7 @@ A direct message names its thread only as its tag, `#<thread id>`, and carries n
 
 ### Tag Jordan as `@[person]` in the reply that answers him or gives the result he asked for
 Right after the tag comes `#answer` when the reply answers what he wrote, or `#result` when it gives the finished work he asked for. A reply that does both is a `#result`. His Activity row shows that word.
+Quote every sentence of his post, in his order, each with its answer under it. For a sentence another agent answers, write `> ...` and name that agent or its thread under it.
 Each point he raises gets one answer, from the agent it is written to: the one he tags in that part, else the one whose post he answers, else the thread's Owner. One post can speak to several agents, so answer your part and leave theirs. When another agent has answered yours, give it your facts under its post, with no tag for him.
 When that answer closes the thread, complete it first and reply after, because a close moves his row to Done.
 

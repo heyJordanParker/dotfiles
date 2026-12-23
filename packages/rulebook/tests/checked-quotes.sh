@@ -29,7 +29,22 @@ held=$(me post dotfiles "Held$n$n> go now$n> <cite>Jordan, 12-22</cite>" | id)
 echo "an edit that keeps a quote the post already held: $(quote "edit $held" "Held, revised$n$n> go now$n> <cite>Jordan, 12-22</cite>")"
 
 echo "an answer with none of his words: $(answer "reply $his" "@[person] The checkboxes go.")"
-echo "the same answer under his words: $(answer "reply $his" "@[person]$n> also the checkboxes are absurd.$n${n}They go.")"
+part="@[person]$n> also the checkboxes are absurd.$n${n}They go."
+whole="@[person]$n> kk$n>$n> @[person+$A] settling is absurdly slow; design a better UX.$n${n}It is instant.$n$n> also the checkboxes are absurd.$n${n}They go."
+echo "an answer to one of his three points: $(answer "reply $his" "$part")"
+[[ $(said "reply $his" "$part") == *'settling is absurdly slow; design a better UX.'*'also thread labels should be visible'* ]] && echo "its refusal shows the two he gets no answer to: yes" || echo "its refusal shows the two he gets no answer to: no"
+echo "an answer to two of them: $(answer "reply $his" "$whole")"
+echo "an answer to all three: $(answer "reply $his" "$whole$n$n> also thread labels should be visible$n${n}They are.")"
+echo "an answer to one of them as a main reply: $(answer "reply $t" "$part")"
+echo "a point cut with no word on who has it: $(answer "reply $his" "$whole$n$n> ...")"
+echo "a point cut, with the thread that has it: $(answer "reply $his" "$whole$n$n> ...$n${n}The labels are in #$u.")"
+other=$(jordan reply $t "Make it blue. Ship it today." | id)
+me reply $other "@[person] #answer$n> Make it blue.$n${n}It is blue." >/dev/null
+me reply $t "**The list** turns green in the next version." >/dev/null
+pasted=$(jordan reply $t "@[person+$A]??$n${n}The list turns green in the next version.$n${n}why green?" | id)
+echo "a post that opens with a tag and an agent's own line: $(answer "reply $pasted" "@[person] #answer$n> why green?$n${n}It reads as done.")"
+echo "the same with his question left out: $(answer "reply $pasted" "@[person] #answer$n> The list turns green in the next version.$n${n}It does.")"
+echo "the rest of a post, after another answer took the first part: $(answer "reply $other" "@[person] #result$n> Ship it today.$n${n}It is live.")"
 jordan reply $u 'Unrelated.' >/dev/null
 echo "an answer in another thread he wrote in, under the words it cites: $(answer "reply $u" "@[person]$n> also the checkboxes are absurd.$n> <cite>Jordan, 12-23, #$his</cite>${n}They go.")"
 echo "the same with words he never typed there: $(answer "reply $u" "@[person]$n> go now$n> <cite>Jordan, 12-23, #$his</cite>")"
