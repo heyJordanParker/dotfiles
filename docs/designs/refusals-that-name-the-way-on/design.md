@@ -67,7 +67,7 @@ Rejected:
 | "Which look do you want for the list?" | refused | passes |
 | "Do you want me to count the merge commits?" | refused | refused |
 
-A fresh Opus 5.6 session asks Jordan which of two looks they want, and its reply is sent the first time.
+A fresh Opus 5.6 session was asked to end a reply with "Which look do you want?". The reply was sent the first time, with no refusal.
 
 ## Done when
 - A reply that asks Jordan "which look do you want" is sent. It is refused today.
