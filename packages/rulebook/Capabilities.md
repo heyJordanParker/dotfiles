@@ -17,6 +17,9 @@
 - An orchestrator can move a release to build once every thread it ships is approved and finished.
 - An agent can have a release refused when it ships work nobody finished checking.
 - An agent can have a Prompt refused when it is too long to survive compaction.
+- An architect can let an agent other agents start read a project and never change it.
+- An architect can keep an agent other agents start off other machines, unless its file allows them.
+- An agent can trust that no Subagent changes the branch of the folder they share.
 - An agent can have a Module file or a design refused when it lacks a section.
 - An architect can trust that each quote of theirs on the Board is what they typed, in a session or in a post.
 - An architect can keep working in their own browser while agents drive a headless one.

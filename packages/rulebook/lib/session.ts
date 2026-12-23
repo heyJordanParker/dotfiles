@@ -2,6 +2,7 @@ import { readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { Call } from '@cmodjs/rulebook'
+import { askCmod } from './cmod.ts'
 
 const SESSION_ID = /^[A-Za-z0-9_][A-Za-z0-9_-]*$/
 
@@ -9,8 +10,16 @@ const KEY = /^([A-Za-z_][\w-]*):\s?(.*)$/
 
 const WRITE_TOOLS: readonly string[] = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit']
 
-export function isDispatched(call: Call): boolean {
-  return call.agentId !== undefined
+type Started = { agentType?: string; parent?: string | null; openedBy?: string | null }
+
+// The definition of an agent another agent started, and nothing for one a person started.
+// An orchestrator's builder has a parent too, and keeps its SSH and its own branch, so a parent alone holds only a read-only agent.
+export async function startedDefinition(call: Call): Promise<string | undefined> {
+  if (call.agentId !== undefined) return definitionPath(call, agentName(call))
+  if (call.session === undefined) return undefined
+  const started = await askCmod<Started>('Sessions.session', call.session)
+  const definition = definitionPath(call, call.agentType ?? started?.agentType ?? '')
+  return started?.openedBy != null || (started?.parent != null && isReadonly(definition)) ? definition : undefined
 }
 
 export function agentName(call: Call): string {
