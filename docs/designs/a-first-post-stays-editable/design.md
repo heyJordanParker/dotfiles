@@ -61,12 +61,12 @@ none
 
 An old thread whose first post is itself a request loses the refusal. `cmod board versions <id>` still shows every version of it, with its author and time.
 
-## Rejected
+### Rejected
 - Taking the link from a reply. Jordan and the reviewer would then search the thread for the current design.
 - Refusing an @mention in a new first post. It leaves the three threads that already have one stuck.
 
 ## Verification
-`tests/board-edits.sh` gains one case, the first post of #th_nawk7qoa27fj, which tags cmod. It prints refused before the change and passed after. The two replies that tag someone still print refused.
+`packages/rulebook/tests/board-edits.sh` gains one case, the first post of #th_nawk7qoa27fj, which tags cmod. It prints refused before the change and passed after. The two replies that tag someone still print refused.
 
 ## Done when
 - The Owner of #th_nawk7qoa27fj adds its Design line to the first post and labels it stage=review.
@@ -74,3 +74,4 @@ An old thread whose first post is itself a request loses the refusal. `cmod boar
 
 ## Revisions
 1. The first design.
+2. The rejected options sit under Architecture, and the test is named by its whole path.
