@@ -28,6 +28,17 @@ echo "a task split from a thread still at design: $(b $(split $(parent answered 
 me label $part stage=review >/dev/null; other label $part verdict=rejected >/dev/null
 echo "a split task whose own design was rejected: $(b $part)"
 
+# The reviewer of another agent's design sends its work back, #th_al4ahwktt4zf.
+owner=11111111-1111-4111-8111-111111111111; reviewer=22222222-2222-4222-8222-222222222222; third=33333333-3333-4333-8333-333333333333
+as() { (cd /tmp && jq -nc --arg s $1 --arg c "cmod board --board splitcheck label $2 stage=build" '{hook_event_name:"PreToolUse",session_id:$s,tool_name:"Bash",tool_input:{command:$c},cwd:"/tmp"}' | CLAUDE_CODE_SESSION_ID=$1 rulebook hook PreToolUse 2>&1) | grep -q require-accepted-verdicts-on-board-builds && echo refused || echo passed; }
+checked=$(new 'A design another agent accepted'); me label $checked stage=review >/dev/null; other label $checked verdict=accepted >/dev/null; me label $checked stage=build >/dev/null; me label $checked stage=verify >/dev/null
+me reply $checked "@[person+$reviewer] The Proof is up." >/dev/null;
+echo "its reviewer sends it from verify back to build: $(as $reviewer $checked)"
+echo "its owner sends it back: $(as $owner $checked)"
+self=$(new 'A design its owner accepted'); me label $self stage=review >/dev/null; me label $self verdict=accepted >/dev/null
+echo "the owner builds on a verdict it gave itself: $(as $owner $self)"
+echo "a third agent builds on that verdict: $(as $third $self)"
+
 # A release moves to build once every thread its first post lists under "Ships:" is approved and complete.
 finish() { me tasks claim $1 >/dev/null; me tasks complete $1 'done' >/dev/null; }
 accepted() { local id=$(new "$1"); me label $id stage=review >/dev/null; other label $id verdict=accepted >/dev/null; echo $id; }

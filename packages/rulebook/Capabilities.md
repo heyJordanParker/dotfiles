@@ -13,6 +13,7 @@
 - An architect can have an answer to them refused when it holds none of their words.
 - An architect can see in a task where a quote of theirs leaves something out.
 - An orchestrator can move a task to build when Jordan approved its work in the thread it was split from.
+- A reviewer can send work back to build when its Proof falls short.
 - An orchestrator can move a release to build once every thread it ships is approved and finished.
 - An agent can have a release refused when it ships work nobody finished checking.
 - An agent can have a Prompt refused when it is too long to survive compaction.

@@ -1,5 +1,4 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardReader } from '../../lib/board.ts'
 import { approvedInParent, buildable, lackOf, readOf, rejected, shipped } from '../../lib/verdicts.ts'
 
 export default defineRule({
@@ -35,10 +34,9 @@ export default defineRule({
           context.report({ node: command, data: { unapproved: '' } })
           return
         }
-        const mover = boardReader(context.call?.session, named)
-        if (buildable(read, mover) || approvedInParent(read, named)) return
+        if (buildable(read) || approvedInParent(read, named)) return
         const ships = shipped(read)
-        const lacks = ships.map((id) => [id, lackOf(id, mover, named)] as const).filter(([, lack]) => lack !== undefined)
+        const lacks = ships.map((id) => [id, lackOf(id, named)] as const).filter(([, lack]) => lack !== undefined)
         if (ships.length > 0 && lacks.length === 0 && !rejected(read)) return
         const names = lacks.map(([id, lack]) => `#${id} ${lack}`).join(', ')
         context.report({ node: command, data: { unapproved: names && ` It ships threads that are not finished: ${names}.` } })

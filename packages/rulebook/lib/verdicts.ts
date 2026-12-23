@@ -13,12 +13,12 @@ export type Read = {
   readonly labelChanges?: readonly Change[]
 }
 
-export function buildable(read: Read, mover: string | undefined): boolean {
+export function buildable(read: Read): boolean {
   const verdict = verdictOf(read)
   const handover = handoverOf(read)
   const handedAt = handover?.at ?? ''
   const reviewer = verdict?.by?.actor
-  const working = [mover, read.message?.task?.for, handover?.by?.actor]
+  const working = [read.message?.task?.for, handover?.by?.actor]
   const reviewed = verdict?.value === 'accepted' && (verdict.at ?? '') > handedAt && !working.includes(reviewer)
   return reviewed || answered(read)
 }
@@ -42,18 +42,18 @@ export function shipped(read: Read): string[] {
 }
 
 // What keeps a thread out of a release, or undefined when it can ship.
-export function lackOf(id: string, mover: string | undefined, named: readonly string[]): string | undefined {
+export function lackOf(id: string, named: readonly string[]): string | undefined {
   const read = readOf(id, named)
-  if (!approvedToShip(read, mover, named)) return 'was never approved'
+  if (!approvedToShip(read, named)) return 'was never approved'
   return read?.message?.task?.state === 'completed' ? undefined : 'is not complete'
 }
 
 // A completed part of an approved thread no longer links to it, so its own move to build is what still shows the approval.
-function approvedToShip(read: Read | undefined, mover: string | undefined, named: readonly string[]): boolean {
+function approvedToShip(read: Read | undefined, named: readonly string[]): boolean {
   if (read === undefined || rejected(read)) return false
   const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
   const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('design'), steps.lastIndexOf('review'))
-  return built || buildable(read, mover) || approvedInParent(read, named)
+  return built || buildable(read) || approvedInParent(read, named)
 }
 
 export function rejected(read: Read): boolean {

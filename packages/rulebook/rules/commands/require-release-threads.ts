@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardJson, boardNamed, boardReader } from '../../lib/board.ts'
+import { boardJson, boardNamed } from '../../lib/board.ts'
 import { commitsSinceLastVersion, deployedRelease, onlyRaisesTheVersion, pushedRelease, releasingChannel } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
 import { lackOf, readOf, shipped } from '../../lib/verdicts.ts'
@@ -24,19 +24,18 @@ export default defineRule({
         const commit = publishes ? 'HEAD' : deployed ? deployed : project && pushedRelease(folder, command.args)
         if (project === undefined || !commit) return
         const named = boardNamed(context.sourceCode.text)
-        const lack = releaseLack(project, folder, commit, context.call?.session, named)
+        const lack = releaseLack(project, folder, commit, named)
         if (lack !== undefined) context.report({ node: command, data: { project, lack } })
       },
     }
   },
 })
 
-function releaseLack(project: string, folder: string, commit: string, session: string | undefined, named: readonly string[]): string | undefined {
+function releaseLack(project: string, folder: string, commit: string, named: readonly string[]): string | undefined {
   const release = releaseThread(project, named)
   if (release === undefined) return 'No open thread at build lists what it ships under `Ships:`.'
-  const mover = boardReader(session, named)
   const ships = shipped(release)
-  const unfinished = ships.map((id) => [id, lackOf(id, mover, named)] as const).filter(([, lack]) => lack !== undefined)
+  const unfinished = ships.map((id) => [id, lackOf(id, named)] as const).filter(([, lack]) => lack !== undefined)
   if (unfinished.length > 0) return `Its thread lists ${unfinished.map(([id, lack]) => `#${id}, which ${lack}`).join(', and ')}.`
   const text = release.message?.text ?? ''
   const left = commitsSinceLastVersion(folder, commit).filter(({ id, subject, body }) => {
