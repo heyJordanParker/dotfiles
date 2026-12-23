@@ -120,6 +120,8 @@ nothing new
 
 It adds one short commit to a decision, and no step to the Pipeline.
 
+**The first day:** every line that exists today moves under `## Recorded from the product`, because it was written from the product. Each orchestrator does it in one commit per project, then writes his open decisions above it, marked. An old line moves up when his words for it are found, so no agent takes one for his wish before that.
+
 ### Rejected
 - A second review, or a check on top of a step that fails. He refused both.
 - A script that reads his words. He ruled it out.
@@ -139,7 +141,7 @@ The case, read against the new text:
 
 ## Done when
 - Jordan approved the one Proposal.
-- Each project's orchestrator wrote his open decisions into its files, marked.
+- In each project, the old lines stand as recorded, and his open decisions stand above them, marked.
 - His next refusal is struck in every project that has the thing, in the turn he writes it.
 - His next approved Proposal starts before anything an agent found.
 - His next question gets its answer, with the reason he asked for, before any work on it starts.
@@ -148,3 +150,4 @@ The case, read against the new text:
 ## Revisions
 1. The first design. It takes in the drafts of #th_yz6yd3q6pbk2, #th_hnh5jc5ohr6t, and #th_47nctfoox424.
 2. Done when covers his yes, his question, and his posts on several subjects.
+3. An order of his that changes nothing a User can do keeps its rank through his words in its Source. The lines of today start as recorded. In /write-design, writing the files is a step of its own, after his answer.
