@@ -102,7 +102,7 @@ Its next work waits on the Board, never in a file or a message. You are the only
 Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the first dispatch, the resume after the Owner returns, or a verification failure. An Owner that has not posted DONE is still working. Resume it early only when a design change invalidated its Goal, with a `GOAL INVALIDATED` post in its thread.
 
 ### Read an Owner's post as DONE or BLOCKED
-Anything else it posts is progress you did not ask for: answer nothing, and judge the work once it says DONE.
+An Owner that waits for a test run, another thread, or an answer is BLOCKED, whatever words it uses, and it is free for other work. Anything else it posts is progress you did not ask for: answer nothing, and judge the work once it says DONE.
 
 ### Resume only to finish or correct the Task it was dispatched for
 Handing the Subagent its thread with an @mention, as /board says, resumes it. A new finding, failure, or changed Goal gets a new Task. `cmod sessions read subagents` lists every Subagent this session dispatched.
