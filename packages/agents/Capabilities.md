@@ -31,6 +31,7 @@
 - An agent can find which of its instructions caused a mistake.
 - A person can read each topic of an answer in one place.
 - A person can review the whole API of a system before it is built.
+- A person can see every day what slows a project down, and decide what is done about it.
 - A person can read what they can do with a system.
 - An agent can ask a person a question.
 - A person can trust that every row in Activity needs their eyes.

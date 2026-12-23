@@ -1,25 +1,32 @@
 ---
 name: architecture-review
-description: Review a whole repository's architecture quality, as ponytail's audit does, from measured structure: code smells, import cycles, stability, change coupling, and public API surface. Ranked findings in plain words, each with a concrete case, plus the baseline of each measure. Changes nothing. Use when the Architect or an Agent asks for an architecture review, or before a measure becomes a rulebook rule.
+description: Review a whole project for the junk that slows its agents down, such as fixes that needed more fixes, two ways to do one thing, and old code nobody removed, and keep one ranked list of it that Jarvis checks and Jordan approves before anything is fixed. Use when the project manager's daily review asks for it, and when the Architect asks for an architecture review.
 ---
 
 # Architecture Review
 
-- It copies ponytail's `/ponytail-audit` whole: map first, look, check each finding, then report ranked findings with concrete cases. It looks at measured structure instead of bugs and load.
-- A number is a lead, never a finding. A lead becomes a finding only with its cost on this code: the change it makes harder, the bug it hid, or the two files that must change together and why. A threshold with no measured baseline proves nothing, so the report gives the baseline that a later rulebook rule needs.
-- A Module is a package its build tool declares, a Cargo crate, a package.json, a composer.json, or a folder holding a Module.md. Only our code counts: files git tracks, minus vendored paths and outside packages.
+- It copies how Google's engineers manage technical debt: they ask their engineers what slows them down, keep one list of it, and pay it off by cost. Google tried 117 measures, and none predicted what its engineers reported, so a number here is a lead, never a problem by itself.
+- The project's orchestrator runs it on its own project. It judges the code and its shape, and /retro judges how the work ran.
+- The list lives in one thread in the project's channel, `What slows <project> down`. Every review updates that list, and none starts a second one.
+- Nothing on the list is fixed, filed, or designed before Jordan approves it.
 
-## 1. Install what the measures need
+## 1. Find what slowed the project's agents down since the last review
 
-`command -v qlty || brew install qltysh/tap/qlty` installs qlty, which the Brewfile also lists. `npx -y` fetches dependency-cruiser on first use. The scripts beside this file need only `python3`.
+Read the list's thread for when that was, then what the agents left behind since:
+- **Fixes that needed more fixes**: `git log --since=<then> --oneline`, grouped by the system each one touched.
+- **Faults that share a system**: `cmod board tasks <your channel>`, and with `--state completed` the finished ones. Each came as its own thread, so nobody has seen them together.
+- **Designs refused for a cause in the system, and work that took far longer than its `due`**: those threads, whole.
+- **What the builders say**: their posts in these threads. Ask a running builder under its post only when the thread does not say what held it up.
 
-## 2. Map first
+Look for the system several of them share, for two ways to do one thing, and for old code nobody removed.
 
-Review what the person names, a folder or the whole repository. Read the README, the build config, and each Module's CLAUDE.md, Module.md, and Capabilities.md. Trace the main flows end to end, and say which parts you did not read.
+## 2. Look at the whole project
 
-## 3. Measure every check
+Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`, the project's Decisions, and every call its Users have. For each system step 1 found, ask what you would build from zero for its Users today. A difference the project planned, with its reason written down, is not a problem.
 
-Run each command from the repository root, and keep its command and its counts for the baseline table:
+## 3. Measure a problem whose cost or place is not clear yet
+
+Run only the measure that answers it, from the repository root. `command -v qlty || brew install qltysh/tap/qlty` installs qlty, `npx -y` fetches dependency-cruiser, and the scripts beside this file need only `python3`.
 
 - Code smells, in a throwaway clone so the repository gets no qlty files: `copy=$(mktemp -d) && git clone -q --depth 1 "file://$PWD" "$copy" && cd "$copy" && qlty init --yes --skip-plugins && RUST_MIN_STACK=536870912 qlty smells --all --sarif`, with a large stack because a big C file overflows the default one, with qlty's defaults: boolean logic, nested control flow, parameters, returns, function and file complexity, identical and similar code.
 - Public API surface, cycles between Modules, and stability: `python3 <this folder>/graph.py .`, which counts each Module's exported declarations, finds cycles, and lists each dependency on a less stable Module.
@@ -27,41 +34,38 @@ Run each command from the repository root, and keep its command and its counts f
 - Change coupling: `python3 <this folder>/coupling.py .`, code-maat's coupling over the last year.
 
 IF a language here has no tool that reads it, such as C:
-### Write "not measured: <the language>" in that row
+### Say that this language was not measured
 A missing tool is installed, never reported as unmeasured.
 
-## 4. Turn leads into findings
+## 4. Bring the list up to date
 
-- Read the code behind each lead. Keep it only with a concrete case: "changing X here forces Y there", "this cycle means neither Module ships alone", "these two files changed together in 40 commits because Z".
-- Rank by cost: what blocks change or hides bugs first, size and taste last.
-- Propose the smallest fix, deleting first, per /principle-good-architecture-deletes. Name the Module that owns each fix.
-- Generated, test, and fixture code is a lead only when people edit it by hand.
+### Write each problem as what it costs the agents and what goes away
+Read the code behind it. It stands on the list only with a case that happened, and with the smallest fix, deleting first, per /principle-good-architecture-deletes. Several faults with one cause are one problem. The most costly stands first. Taste, and a case nobody has hit, stays off it.
+Take a problem off once it is gone, and say so in the thread.
+Template, as the thread's first post, in words Jordan already has, per /present:
+  **What slows <project> down**
 
-## 5. Report
+  ## 1. <the problem, in a few words>
+  <what goes wrong because of it, for whom, and how often since when>
+  <one /show-me drawing of how it is built today>
+  I propose: <what gets deleted or replaced, and what stays>
+  <mark>New</mark>, <mark>Waits for your answer</mark>, <mark>Approved</mark> with its thread, or <mark>Refused</mark> with his words
 
-Plain words, short sentences. Open with `What this repository does:` in two sentences.
+  <details><summary>Evidence</summary>, holding each fix and thread it was counted from
 
-Then the findings, numbered across groups, at most 20:
-- **Must fix:** a cycle or coupling that blocks independent change of a Critical Path.
-- **Should fix:** duplication that must change together, a Module whose surface or complexity makes it hard to change.
-- **Nice to have:** the rest.
+Create it once with `cmod board post <your channel> "<the list>"`, and change it with `cmod board edit` after that.
 
-Template:
-  3. **<the problem in a few words>** (`<path>`)
-     - **What this is:** <the Module and what it does>
-     - **Problem:** <the measure, and its concrete cost on this code>
-     - **Fix:** <the smallest change, and the Module that owns it>
-     - **If we skip it:** <what gets slower or breaks>
+IF nothing on the list changed:
+### Say so in one reply in the thread, and stop here
 
-Then the baseline, one row per check:
+## 5. Have Jarvis check it, then ask Jordan
 
-Template:
-  | Check | Command | Count | Worst cases |
-  |---|---|---|---|
-  | Code smells | `RUST_MIN_STACK=536870912 qlty smells --all --sarif` | <per smell> | <top 3 paths> |
-  | Public API surface | `graph.py .` | <per Module> | <largest 3> |
-  | Module cycles and stability | `graph.py .` | <cycles, breaks> | <each> |
-  | File import cycles | `dependency-cruiser` | <cycles, orphans> | <top 3> |
-  | Change coupling | `coupling.py .` | <pairs, across Modules> | <top 3 pairs> |
+### Post "@<jarvis's handle> The list is up to date: <what changed>" in the thread
+He sends back what is wrong or missing under that post. Correct the list, and answer each point that does not hold with the fact that shows it.
 
-End with `Verdict:` in one line, and `Not checked:` for each part you did not read.
+### Once Jarvis accepts the list, ask Jordan in one reply that tags him, as /board says
+It holds `#proposal`, each new problem in one line, and the replies he can send, such as "Fix 1 and 3". While an older question of this thread is still open, correct that one, so he never has two.
+
+## 6. File each problem he approved with /triage
+
+Its Source is his answer, and it is normal work from there. A problem he refused stays on the list with his words, so no later review brings it again.
