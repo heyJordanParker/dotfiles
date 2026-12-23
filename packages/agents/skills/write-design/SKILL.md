@@ -12,6 +12,9 @@ description: Turn the shape that passed the fit check into the design.md the bui
 
 Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it is verified>`. Most work is done within 2 hours of its start. A later `due` is posted with the block or the measured run that takes longer, and a wait is a block, never padding.
 
+### Give every sentence of the thread's Source its place in the design
+Each one is a change in the design, or names the thread that does it.
+
 ### Give each Module the work changes its own section, with its Capabilities, Precedent, API changes, and dependencies
 Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module with no Precedent.md gets one with /precedent before the design goes to review. A Capability or a fact that two Modules claim is an overlap. Give it to one Module in the design, and name it under `Overlaps`.
 

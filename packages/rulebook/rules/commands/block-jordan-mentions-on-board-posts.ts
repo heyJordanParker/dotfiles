@@ -1,8 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { isBoardWrite } from '../../lib/board.ts'
+import { isBoardWrite, mentionsJordan } from '../../lib/board.ts'
 import { unquoted } from '../../lib/prose.ts'
-
-const JORDAN = /@(?:\[person(?:\+(?:person|jordan))?\]|person(?:\+(?:person|jordan))?|jordan)(?![\w+\-\]])/i
 
 const ASKS = /(?<![\w&/#])#(?:proposal|question|options)\b/i
 
@@ -15,7 +13,7 @@ export default defineRule({
     return {
       Command(command) {
         if (!isBoardWrite(command)) return
-        const tagged = command.args.filter((arg) => !arg.startsWith('--')).map(unquoted).filter((text) => JORDAN.test(text))
+        const tagged = command.args.filter((arg) => !arg.startsWith('--')).filter(mentionsJordan).map(unquoted)
         if (tagged.length === 0 || (command.args[1] === 'reply' && !tagged.some((text) => ASKS.test(text)))) return
         context.report({ node: command })
       },

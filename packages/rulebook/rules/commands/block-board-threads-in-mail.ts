@@ -5,7 +5,7 @@ const THREAD_ID = /(?<![#\w])th_[0-9a-z]{8,}\b|(?<![#\w-])[0-9a-f]{8}-[0-9a-z]{1
 export default defineRule({
   description: 'Move Board work in its thread, and name a thread in mail only by its tag.',
   message: 'A bare id in mail draws as text, and a step sent by mail skips the thread, so its Owner and followers never see it.',
-  fix: 'Name the thread as #<thread id> in the message, and post the step itself with cmod board reply <thread id> "<text>", @mentioning the session it is for.',
+  fix: 'Name the thread as #<thread id> in the message, and post the step itself with cmod board reply <the id of the post it is about> "<text>", @mentioning the session it is for.',
   files: ['@command', '@mail'],
   create(context) {
     const call = context.call

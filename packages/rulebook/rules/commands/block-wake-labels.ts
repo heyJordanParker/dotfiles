@@ -9,7 +9,7 @@ const setsWake = (args: readonly string[]) =>
 export default defineRule({
   description: 'Hand a Board thread to a session by @mentioning it, never with a wake label.',
   message: 'A post that @mentions a session reaches it and resumes it when it has ended, so the wake label is a second way to do the same thing.',
-  fix: 'cmod board reply <thread id> "@<its handle, the first 8 characters of its session id> <the step it takes>"',
+  fix: 'cmod board reply <the id of the post it is about> "@<its handle, the first 8 characters of its session id> <the step it takes>"',
   files: ['@command'],
   create(context) {
     return {

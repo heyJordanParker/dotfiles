@@ -13,6 +13,7 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
   2. By Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
   3. The thread that holds up the most others.
   4. The oldest.
+  Threads from one message of the Architect take the rank of the highest one among them, and start in his order.
 - A production outage on a Critical Path, or the Architect saying "now", goes straight to `todo`.
 
 ## 1. File new work at triage, and keep working
@@ -44,7 +45,7 @@ Template:
 
   <the Problem in the User's words>
 
-  Source: <the Architect's exact message, quoted and cited as /board says, or the Capability Users lost, who hit it, and the run that shows it>
+  Source: <the Architect's whole message, quoted and cited as /board says, with "..." for a part another thread does and that thread's id, or the Capability Users lost, who hit it, and the run that shows it>
   Problem: <who needs it, how often, until when, and what the business loses without it, each with its Evidence, then what the system does today>
   Module: <the Module that owns the change, by its folder>
   Capability: <the Capabilities.md line the work adds or changes>

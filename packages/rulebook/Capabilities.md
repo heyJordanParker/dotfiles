@@ -9,12 +9,15 @@
 - An agent can have a reply refused when it hedges, apologizes, excuses a failure, or hands work back to Jordan.
 - An agent can have a reply or a Board post refused when it says that code lands.
 - An agent can have a Board command refused, with the right command, when it breaks the flow /board gives.
+- An agent can have a Board reply refused, with the posts it can belong under, when it puts agents' talk in a main reply.
+- An architect can have an answer to them refused when it holds none of their words.
+- An architect can see in a task where a quote of theirs leaves something out.
 - An orchestrator can move a task to build when Jordan approved its work in the thread it was split from.
 - An orchestrator can move a release to build once every thread it ships is approved and finished.
 - An agent can have a release refused when it ships work nobody finished checking.
 - An agent can have a Prompt refused when it is too long to survive compaction.
 - An agent can have a Module file or a design refused when it lacks a section.
-- An architect can trust that each quote of theirs on the Board is what they typed.
+- An architect can trust that each quote of theirs on the Board is what they typed, in a session or in a post.
 - An architect can keep working in their own browser while agents drive a headless one.
 - An agent can have a reply or a Board post refused when it shows a raw commit, session, or agent id.
 - An agent can tag a person in a reply, and have a tag refused where it would lose a question.

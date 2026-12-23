@@ -1,6 +1,6 @@
 import { basename, dirname, join, resolve } from 'node:path'
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { withoutCode } from './prose.ts'
+import { unquoted, withoutCode } from './prose.ts'
 
 const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 
@@ -39,6 +39,18 @@ export function isBoardWrite(command: { readonly program: string; readonly args:
 
 export function hasMention(text: string): boolean {
   return /@\[person|@[0-9a-f]{8}\b/.test(withoutCode(text))
+}
+
+const JORDAN = /@(?:\[person(?:\+(?:person|jordan))?\]|person(?:\+(?:person|jordan))?|jordan)(?![\w+\-\]])/i
+
+export function mentionsJordan(text: string): boolean {
+  return JORDAN.test(unquoted(text))
+}
+
+// A command can name another Board than the one every session shares.
+export function boardNamed(command: string): readonly string[] {
+  const board = /(?:^|\s)CMOD_BOARD=(\S+)/.exec(command)?.[1]
+  return board === undefined ? [] : ['--board', board]
 }
 
 export function boardJson(args: readonly string[]): any {

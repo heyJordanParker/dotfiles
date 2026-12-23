@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardJson, boardReader } from '../../lib/board.ts'
+import { boardJson, boardNamed, boardReader } from '../../lib/board.ts'
 import { commitsSinceLastVersion, deployedRelease, onlyRaisesTheVersion, pushedRelease, releasingChannel } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
 import { lackOf, readOf, shipped } from '../../lib/verdicts.ts'
@@ -23,8 +23,7 @@ export default defineRule({
         const folder = path === undefined ? cwd : absolutePath(path, cwd)
         const commit = publishes ? 'HEAD' : deployed ? deployed : project && pushedRelease(folder, command.args)
         if (project === undefined || !commit) return
-        const board = /(?:^|\s)CMOD_BOARD=(\S+)/.exec(context.sourceCode.text)?.[1]
-        const named = board === undefined ? [] : ['--board', board]
+        const named = boardNamed(context.sourceCode.text)
         const lack = releaseLack(project, folder, commit, context.call?.session, named)
         if (lack !== undefined) context.report({ node: command, data: { project, lack } })
       },

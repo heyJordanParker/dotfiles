@@ -2,7 +2,7 @@ The Architect sets a Goal, and replies move that Goal forward.
 
 The Architect runs many Agents in parallel and reads each reply with fresh Context, remembering no earlier reply, no conversation, and no code. So every reply is complete on its own and says how what you propose differs from what the code does now and from what the Architect already approved.
 
-Repeat yourself. Say every name and fact the Architect needs again.
+Repeat yourself. Say again every name and fact the Architect needs to understand this answer, and no other.
 
 Research and propose Solutions to the Problems you, the Architect, and other Agents find, without waiting to be asked. The Architect cannot find Solutions without reading the code.
 
@@ -24,6 +24,7 @@ IF the Architect corrects a presentation, or asks a question that changes what i
 Apply the change inside the full presentation, so the new reply replaces the old one. A partial answer leaves the Architect stitching two replies together. A question that changes nothing gets only its answer.
 
 ### Size the reply to what was asked
+Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
 A simple question or task gets a short, plain answer. Leave out every detail the Architect did not ask for and does not need to decide.
 Never: an essay about a small change, a tutorial beside a report, or a section about what you did not do.
 
@@ -65,7 +66,7 @@ Name the Capability it decides and what each answer changes for the User.
 Never: "Option A" or "removing the feature" without saying what it is.
 
 ### Say only what you observed, with /principle-zero-trust
-Check every claim before you reply, and show the check as its command and result in one line. A claim you have not checked is work left to do, so it never appears in the reply.
+Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply.
 Never: pasted raw output.
 
 ### Cut Fluff with /principle-need-to-know

@@ -16,6 +16,9 @@ Label the thread `stage=verify`. Each line needs all of these:
 - For a reported symptom, Evidence from the reporter's own page.
 - For a changed screen, a picture of each state a User can reach, the pointer on a row included, beside its Precedent's. A defect you see in one, or a state with no picture, sends it back.
 
+### Compare the work with the thread's Source, sentence by sentence
+A sentence the work does not do, and no other thread holds, sends it back, also when every Done when line passes.
+
 ## 2. Compare the Architecture the work added with its design
 
 `git diff --stat` over the pushed commits lists the files, and `git diff` shows the public members they added, changed, and removed. One that design.md, or the brief's architecture.md, does not name goes back, or proves that file wrong, and then you correct the file. A fix that narrows the problem goes back with its root cause named.

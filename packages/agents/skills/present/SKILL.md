@@ -60,7 +60,7 @@ Template:
   <the group's main idea, in one sentence>   <- plain text, never highlighted
   <one /show-me drawing, its changes marked + and ->
   <small>Copies <Precedent>: <the part copied></small>
-  <mark>Verified</mark> <command> → <result>
+  <details><summary>Evidence</summary>, holding <command> → <result>
 
   ## Not building   <- only when a reader could expect this change to build something it will not
   <small>One line per Non-goal.</small>

@@ -15,3 +15,6 @@
 - An orchestrator can pull next the thread that moves the most urgent Goal, counting the work that waits on it.
 - A person can see in a design which system makes each decision, and that no two make the same one.
 - A person can read in a commit which thread it belongs to.
+- A person can follow a thread by its main replies alone.
+- A person can read one answer to each post they write, in the thread of the work it is about.
+- An agent can tell a wait that protects something from one that does not, and keeps working through the second kind.

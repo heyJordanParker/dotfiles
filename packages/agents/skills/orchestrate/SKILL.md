@@ -13,12 +13,12 @@ architecture.md is what you wrote down for the Subagents, so it never outranks t
 The Architect's words and a Subagent's return are claims until a run or a read of the code confirms them.
 
 ### Own every Decision, and write it into the brief as a Decision block
-Work out what the Architect's words mean against the code: what they reach, what already owns that job, and what they break. A statement the code contradicts gets a reply showing what the code does today and what building it would break. A Subagent's report, eval result, option, recommendation, or pushback is a finding. You decide every Architecture change from first principles and /precedent before any work builds on it, and write it into the brief in your own words. A Subagent changes an Architecture file only under a Decision block that names it.
+Work out what the Architect's words mean against the code: what they reach, what already owns that job, and what they break. A statement the code contradicts gets a reply showing what the code does today and what building it would break. A Subagent's report, eval result, option, recommendation, or pushback is a finding. You decide every Architecture change from first principles and /precedent before any work builds on it, and write it into the brief under the Architect's words, which the thread's Source quotes whole. A Subagent changes an Architecture file only under a Decision block that names it.
 Template:
   Decision: <the Architecture file it changes>
   Precedent: <the one established system it copies>
   First principles: <why it holds for this product: its Users, its costs, and the Capability it keeps>
-Never: a brief that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words in a message to a Subagent, or a flag or second path added so the Architect's words and the working system can both be true.
+Never: a brief that asks a Subagent to pick, choose, decide, or recommend, a rule a Subagent applies to pick a winner, Decision text a Subagent drafted, the Architect's words restated in yours, or a flag or second path added so the Architect's words and the working system can both be true.
 
 ### Judge a build's DONE post with /check-proof, then /spot-check, and a prototype's with /prototype
 A build's Subagent verified its own work and pushed it. A failed item goes back to the same Subagent, named.
@@ -96,7 +96,7 @@ IF a second Subagent is running on the code you are about to correct:
 ## 4. Resume and recover
 
 ### File work that arrives while an Owner is busy as a backlog thread with /triage
-Its next work waits on the Board, never in a file or a message. You are the only one who talks with the Architect: an Owner never gets the Architect's messages, your reasoning, or another Owner's status.
+Its next work waits on the Board, never in a file or a message. You are the only one who talks with the Architect. An Owner reads the Architect's words in its thread's Source, and never gets your reasoning or another Owner's status.
 
 ### Hand an Owner its Task's Board thread only at the start or end of a Task
 Each Task a session works gets its own thread in the project's channel, through /board. Those moments are the first dispatch, the resume after the Owner returns, or a verification failure. An Owner that has not posted DONE is still working. Resume it early only when a design change invalidated its Goal, with a `GOAL INVALIDATED` post in its thread.
