@@ -85,7 +85,8 @@ IF the accepted design adds, changes, or removes UX the Architect did not ask fo
 ### Present it to the Architect with /present in the thread's first post, and ask him in a reply that tags him, as /board says
 The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
 When the User in the Module's `Capabilities.md` is only he, his request covers each detail it can't work without, such as where a menu opens once a long press selects text. Those are built with it, and he corrects them in use. UX his request works without, and UX he has today that would go away, still go to him first.
-The system parts build while he decides. The UX parts wait for his answer and are pushed last.
+When how a whole system is built is his to decide, nothing of the design is built before he approves it. His order, or his yes to a direction, came before the design and approves nothing in it, so ask him also then, with the whole architecture in the post.
+In every other design, the system parts build while he decides. The UX parts wait for his answer and are pushed last.
 
 ### Write the design's lines and Decisions into the project before the build starts
 Do it in the turn he approves the Proposal, or in the turn the design is accepted when nothing in it is his to approve. From then on the design's Done when replaces the thread's.

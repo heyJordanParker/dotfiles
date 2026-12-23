@@ -74,5 +74,6 @@ Never: a list of problems as a Proposal, a problem with one line on its fix, or 
 IF he already ordered or approved what ends it:
 ### Finish it in that thread, and ask him nothing
 Reopen the thread when it was closed with a part missing.
+When finishing it takes a new design of how a whole system is built, he reviews that design before the build, as /write-design says.
 
 A problem he refused stays on the list with his words, so no later review brings it again.
