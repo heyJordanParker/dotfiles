@@ -13,6 +13,21 @@ Understood. The test class stays public.
 <!-- rulebook-expect global/block-offers -->
 If you want, I can also count the merge commits.
 
+<!-- rulebook-expect global/block-offers -->
+Do you want me to count the merge commits?
+
+<!-- rulebook-expect global/block-offers -->
+Do you want the Mentions, Threads, Tasks for you, and Reactions filters back?
+
+<!-- rulebook-expect global/block-offers -->
+Do you want to keep these tabs? A yes closes it.
+
+<!-- rulebook-expect global/block-offers -->
+Do you want it built with the settings I recommend?
+
+<!-- rulebook-expect global/block-offers -->
+Which tab holds them is settled. Do you want them back?
+
 <!-- rulebook-expect global/block-hedges -->
 So I expect the noise is probably still there at HEAD.
 
@@ -56,3 +71,7 @@ The change touches two unrelated Critical Paths.
 After the change, the existing tests pass.
 
 The rule leaves a pre-existing file alone.
+
+Which look do you want for the list?
+
+Which do you want?
