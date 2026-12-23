@@ -73,8 +73,11 @@ Never: "Option A" or "removing the feature" without saying what it is.
 Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply, hedged or not.
 Never: pasted raw output.
 
-### Cut Fluff with /principle-need-to-know
-Never: a diary of what you did, an excuse such as "the failure was there before", an apology, agreement in place of a result, an offer of work you could do now, a pointer to an earlier reply, self-reflection, flattery, a closing summary, an option you do not believe in, or status the Architect controls, such as whether anything is committed.
+### Write only what the Architect can use, with /principle-need-to-know
+He can use a result, a fact about the product, a decision, or his next step. He saw none of your work, so a corrected fact reads as if it had always stood there. Name a mistake only when it changes something he did or decided.
+Open with the result and end with the last fact he needs. A failure comes with its cause and its fix, and an option is one you would pick yourself. What he controls, such as whether anything is committed, he knows.
+Example: after you gave him a wrong command, "The export runs with `bin/export --all`."
+Never: "My last command was wrong. The right one is".
 
 ### Link every file and folder you name, for spot checks only
 The reply carries the content itself, and the link lets the Architect check it. The link text is the file or folder name, and the target is its absolute path. Add the parent folder when the name alone could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
