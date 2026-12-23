@@ -2,7 +2,7 @@ import { projectChannel } from './board.ts'
 
 // The projects that can release a finished fix without the unfinished work around it. A project joins once its
 // release does that.
-const RELEASES_FINISHED_WORK_ALONE: ReadonlySet<string> = new Set(['cmod-web-ui', 'totalrecall', 'cmod-herdr-ui', 'copium', 'php-sharp', 'dent', 'constructor'])
+const RELEASES_FINISHED_WORK_ALONE: ReadonlySet<string> = new Set(['cmod-web-ui', 'totalrecall', 'cmod-herdr-ui', 'copium', 'php-sharp', 'dent', 'constructor', 'oneclaude', 'rulebook', 'cmod-claude-code'])
 
 // The commit each project's own deploy command puts in front of its users, or undefined for any other command.
 const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string) => string | undefined>> = {
@@ -18,8 +18,9 @@ const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string)
     const version = /'version'\s*=>\s*'([^']+)'/.exec(git(folder, 'show', 'HEAD:config/app.php') ?? '')?.[1]
     return (version && git(folder, 'rev-parse', '--verify', '--quiet', `refs/tags/v${version}^{commit}`)) || 'HEAD'
   },
+  oneclaude: (argv) => (/(?:^|\/)dev\/release\.sh$/.test(withoutShell(argv)[0] ?? '') ? 'HEAD' : undefined),
   constructor: (argv) => {
-    const words = /^(?:ba|z)?sh$/.test(argv[0] ?? '') ? argv.slice(1) : argv
+    const words = withoutShell(argv)
     if (/(?:^|\/)\.claude\/loop\/deploy\.sh$/.test(words[0] ?? '')) return words[1]
     return /(?:^|\/)kamal$/.test(words[0] ?? '') && words[1] === 'deploy' ? (optionOf(words, '--version') ?? 'HEAD') : undefined
   },
@@ -36,6 +37,10 @@ export function git(folder: string, ...args: string[]): string | undefined {
 
 export function deployedRelease(project: string, folder: string, argv: readonly string[]): string | undefined {
   return DEPLOYS[project]?.(argv, folder)
+}
+
+function withoutShell(argv: readonly string[]): readonly string[] {
+  return /^(?:ba|z)?sh$/.test(argv[0] ?? '') ? argv.slice(1) : argv
 }
 
 function starts(argv: readonly string[], ...words: string[]): boolean {
@@ -57,21 +62,18 @@ export function releasingChannel(folder: string): string | undefined {
   return channel !== undefined && RELEASES_FINISHED_WORK_ALONE.has(channel) ? channel : undefined
 }
 
-// The commit a push releases. Where a production branch holds what users run, only moving it forward releases.
-// Elsewhere it is a push to the default or a release branch whose version has no tag yet.
+// The commit a push releases: it moves the production branch forward, or it goes to a release branch and its
+// version has no tag yet. A push to a development branch never releases.
 export function pushedRelease(folder: string, args: readonly string[]): string | undefined {
   const words = args.slice(args.indexOf('push') + 1)
   if (words.includes('--dry-run') || words.includes('-n') || words.includes('--delete')) return undefined
-  const production = productionOf(folder)
   const current = git(folder, 'branch', '--show-current') ?? ''
   const specs = words.filter((word) => !word.startsWith('-')).slice(1)
   for (const spec of specs.length > 0 ? specs : [current]) {
     const [from = '', to = from] = spec.replace(/^\+/, '').split(':')
     const branch = (to === 'HEAD' ? current : to).replace(/^refs\/heads\//, '')
-    const newest = git(folder, 'rev-parse', '--abbrev-ref', 'origin/HEAD')?.replace(/^origin\//, '') ?? 'main'
     if (branch === 'production' && !isReleased(folder, from)) return from
-    if (production !== undefined) continue
-    if (branch !== newest && !branch.startsWith('release-')) continue
+    if (!branch.startsWith('release-')) continue
     const version = versionAt(folder, from)
     if (version !== undefined && git(folder, 'rev-parse', '--verify', '--quiet', `refs/tags/v${version}`) === undefined) return from
   }
@@ -81,10 +83,6 @@ export function pushedRelease(folder: string, args: readonly string[]): string |
 // A rollback goes to an older commit of production, and a version with a tag passed this check when it was deployed.
 function isReleased(folder: string, commit: string): boolean {
   return git(folder, 'merge-base', '--is-ancestor', commit, 'origin/production') !== undefined || Boolean(git(folder, 'tag', '--list', 'v*', '--points-at', commit))
-}
-
-function productionOf(folder: string): string | undefined {
-  return git(folder, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/production')
 }
 
 function versionAt(folder: string, commit: string): string | undefined {
@@ -98,7 +96,7 @@ function versionAt(folder: string, commit: string): string | undefined {
 // The commits a version adds to the last one, without those the last one already holds as a cherry-pick, and
 // without a commit and its revert when the version holds both.
 export function commitsSinceLastVersion(folder: string, commit: string): readonly Commit[] {
-  const last = productionOf(folder) || git(folder, 'tag', '--list', 'v*', '--sort=-v:refname')?.split('\n')[0]
+  const last = git(folder, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/production') || git(folder, 'tag', '--list', 'v*', '--sort=-v:refname')?.split('\n')[0]
   if (!last) return []
   const log = git(folder, 'log', '--no-merges', '--cherry-pick', '--right-only', '--format=%H%x1f%s%x1f%b%x1e', `${last}...${commit}`) ?? ''
   const commits = log.split('\x1e').map((entry) => entry.trim().split('\x1f')).filter(([id]) => id).map(([id = '', subject = '', body = '']) => ({ id, subject, body }))

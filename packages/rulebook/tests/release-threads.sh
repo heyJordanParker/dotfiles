@@ -19,8 +19,8 @@ one=$(finished 'A fix'); two=$(finished 'Another fix'); open=$(new 'A fix still 
 change one "Part of #$one"; change two "Part of #$two"; version 1.0.1
 
 echo "cmod publish with no release thread: $(r 'cmod publish')"
-echo "a push to main that raises the version, with no release thread: $(r 'git push origin main')"
-echo "a push of HEAD to main that raises the version: $(r 'git push origin HEAD:main')"
+echo "a push to main that raises the version, which releases nothing: $(r 'git push origin main')"
+echo "a push of a release branch with no release thread: $(r 'git push origin HEAD:release-1.0.1')"
 echo "a push to land/x: $(r 'git push origin HEAD:land/x')"
 echo "a dry run: $(r 'cmod publish --dry-run')"
 
@@ -30,7 +30,7 @@ echo "a list that leaves one commit's thread out: $(r 'cmod publish')"
 [[ $said == *'"fix: two"'* && $said != *'"fix: one"'* && $said != *'raise the version'* ]] && echo "its refusal names that commit only: yes" || echo "its refusal names that commit only: no"
 me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two" >/dev/null
 echo "a list that holds both commits' finished threads: $(r 'cmod publish')"
-echo "the same, as a push to main: $(r 'git push origin main')"
+echo "the same, as a push of its release branch: $(r 'git push origin HEAD:release-1.0.1')"
 
 change loose
 echo "a commit that names no thread: $(r 'cmod publish')"
@@ -46,7 +46,7 @@ echo "the same, as a push of its release branch: $(r 'git push origin release-1.
 me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n'"- #$open" >/dev/null
 [[ $(said 'cmod publish') == *"#$open, which was never approved"* ]] && echo "a list with an unfinished thread is refused by its name: yes" || echo "a list with an unfinished thread is refused by its name: no"
 g switch -q main; g tag v1.0.1 release-1.0.1
-echo "a push to main whose version is already tagged: $(r 'git push origin main')"
+echo "a release branch whose version is already tagged: $(r 'git push origin release-1.0.1')"
 
 # A project whose production branch holds what its users run releases by moving that branch.
 mv $REPO $ROOT/cmod-herdr-ui; REPO=$ROOT/cmod-herdr-ui
@@ -79,6 +79,8 @@ mv $REPO $ROOT/constructor; REPO=$ROOT/constructor
 echo "constructor's deploy script with no release thread: $(r '.claude/loop/deploy.sh HEAD')"
 echo "constructor's kamal deploy with no release thread: $(r 'bin/kamal deploy')"
 echo "constructor's kamal logs: $(r 'bin/kamal app logs')"
-mv $REPO $ROOT/rulebook; REPO=$ROOT/rulebook
+mv $REPO $ROOT/oneclaude; REPO=$ROOT/oneclaude
+echo "oneclaude's release script with no release thread: $(r 'dev/release.sh')"
+mv $REPO $ROOT/anyhost; REPO=$ROOT/anyhost
 echo "a project that cannot leave unfinished work out yet: $(r 'cmod publish')"
 rm -rf $ROOT

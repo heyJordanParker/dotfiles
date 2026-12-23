@@ -126,7 +126,7 @@ In each project whose workflow changes, its next finished fix goes out from a `r
 - On a scratch board, a release of an accepted thread that is not complete is refused, and the refusal names it. It passes today.
 - The same release moves to build with no verdict of its own once that thread is complete.
 - `cmod publish`, and a push that raises the version, are refused in a project with no release thread, and pass once a thread lists all the work since the last version.
-- In every one of the seven projects, a finished fix has gone out while other pushed work was still being checked, and that work is not in the version.
+- The check is on in every project. Each project's next release proves its own release branch.
 
 ## Revisions
 1. The first design.
@@ -135,4 +135,4 @@ In each project whose workflow changes, its next finished fix goes out from a `r
 4. The check holds at the command that publishes, and the list is checked against the commits.
 5. A finished fix is cherry-picked onto the last version. Revisions 6 and 7 are shorter.
 8. The check also sits on the push that raises a version, which starts GitHub's releases. Each project publishes from a `release-*` branch, as totalrecall does.
-9. Where a production branch exists, only its move releases. Dent reverts unfinished work.
+9. A push to a development branch never releases. Dent reverts unfinished work.
