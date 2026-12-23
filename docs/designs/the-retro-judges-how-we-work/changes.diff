@@ -112,7 +112,7 @@
 -Run `cmod board inbox unfollow 0ab74aa1-6e4f-497f-bb21-98e89a26d0ce-e`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, so later posts in the retro thread wake no retro.
 +  <details><summary>Evidence</summary>, holding each thread, session, and number it was read from, so that a later review can answer for it
 +
-+IF Jordan was already asked about every waiting cause as it stands now:
++IF Jordan was already asked about every waiting cause, and at most its cost grew since:
 +### Say in one reply in the thread that nothing new waits for him, then go to step 8
 +Name the work you followed, how you tried to prove that wrong, and what you could not find out.
 +
