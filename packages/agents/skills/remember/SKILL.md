@@ -26,7 +26,7 @@ Ask each question in order, and stop at the first answer that settles it:
 
 1. Would an agent repeat the mistake without a change? A repeat step 1 found says yes. No: change nothing.
 2. Did step 1 find an instruction that is wrong or caused the mistake? Yes: fix or delete that one.
-3. Does a Prompt, a rule, or a test already cover it? Yes: enforce that one harder, by moving it to the moment the agent acts, or by turning it into a check when a program can decide it. Never add a second copy.
+3. Does a Prompt, a rule, or a test already cover it? Yes: enforce that one harder. Put its line in the Prompt the agent has open when it acts, beside the name of the Skill that holds the whole, or turn it into a check when a program can decide it. Never write the whole a second time, or a line beside one that already says it in the same Prompt.
 4. Can the code show it, through a name, a type, or one path? Yes: change the code instead of writing a sentence.
 5. Would deleting something fix it? Yes: delete it.
 

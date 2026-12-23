@@ -5,7 +5,7 @@ The Architect-approved architecture for the prompt system: agents, skills, hooks
 ## The allowance per Prompt file
 
 - **`packages/agents/agents/<name>.md`**: description gate, config frontmatter, one Frame, its Principles. No Process. Every Process is a Skill the agent names.
-- **`packages/agents/skills/<name>/SKILL.md`**: a description that says what it does and when to use it, one Process as ordered steps, each step its Rules (with Conditions as needed), Examples, and Templates. Steps, tables, catalogs, and Templates stay in SKILL.md. Only a Process becomes a Reference, and a Process another Skill owns is named, never restated. A `disable-model-invocation` Skill can name others but cannot be named: the Architect fires it, Agents cannot use it.
+- **`packages/agents/skills/<name>/SKILL.md`**: a description that says what it does and when to use it, one Process as ordered steps, each step its Rules (with Conditions as needed), Examples, and Templates. Steps, tables, catalogs, and Templates stay in SKILL.md. Only a Process becomes a Reference, and a Process another Skill owns stays in that Skill, as "One home per block" says. A `disable-model-invocation` Skill can name others but cannot be named: the Architect fires it, Agents cannot use it.
 - **`packages/agents/skills/principle-<name>/SKILL.md`**: one Principle every Agent shares. `user-invocable: false`, a description that opens with "Apply when" and then states the Principle, a paragraph with its WHY, bullets that apply it, and a `Related:` line naming the Principles it leans on. The global CLAUDE.md indexes every one in a line.
 - **`packages/agents/skills/<name>/references/<problem>.md`**: one Process that one pointer names. Unreached References are deleted.
 - **`packages/agents/commands/<name>.md`**: a Skill's shape; the Architect fires it.
@@ -37,7 +37,9 @@ Skills depend on Rules freely. A Skill names a Rule, builds on it, and is writte
 
 ## One home per block
 
-A block has exactly one home. Every other Prompt that needs it names that home instead of carrying a copy, so Skills compose: a Process is written once, changes in one place, and any step that needs it says `/skill-name`. Both Harnesses take the named Skill whole, including its `!` autorun output.
+A block has exactly one home, which holds it whole. A Process is written once, and any step that needs it says `/skill-name`, so Skills compose. Both Harnesses take the named Skill whole, including its `!` autorun output.
+
+An Agent rarely opens a Skill that the Prompt in front of it only names. So a step that fails without one line of another Skill holds that line itself, beside the name of the Skill that holds the whole. The name is what keeps the two together: whoever changes the line searches for `/skill-name` and changes it at each step that holds it.
 
 | block | home |
 |---|---|

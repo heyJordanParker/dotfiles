@@ -44,7 +44,7 @@ Never: single words cut from unrelated lines until the length check passes.
 The reader is a current Claude model. It already knows software engineering, its tools, and how to plan, search, and check its work. A Prompt carries our Processes, our names, our paths, and the corrections to the Agent's Disposition. Keep it short.
 
 - A line that must hold at a step stands at that step, in the Prompt the Agent has open there, because an Agent rarely opens a second Skill the first one names.
-- A Process or Principle has one Skill that holds it whole. Any other Prompt holds only the line its own step needs and names that Skill by its command, as in /precedent. Never name a `disable-model-invocation` Skill as a step, because Claude Code refuses an Agent's call to it and tells the Agent to ask the Architect to run it.
+- A Process or Principle has one Skill that holds it whole. Any other Prompt holds only the line its own step fails without, and names that Skill by its command, as in /precedent. A change to the line is made at every step that holds it, which a search for the command finds. Never name a `disable-model-invocation` Skill as a step, because Claude Code refuses an Agent's call to it and tells the Agent to ask the Architect to run it.
 - A line a script, a lint, or a test can check becomes that check through /rulebook:write-rule, and the line goes. A line on how an Agent writes or answers stays a line, because no script understands speech.
 - A line the code already shows goes.
 - When two Prompts disagree on one point, the newer correction holds in both, and no other meaning of either line is lost.
