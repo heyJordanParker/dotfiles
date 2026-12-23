@@ -54,8 +54,9 @@ One idea per sentence. Use the active voice, common words, and the verb over its
 Example: "Run the sync script. It restows every package."
 Never: a metaphor, an idiom, code that "asks" or "argues", or work that "lands" where it was pushed, merged, or released.
 
-### Put existing code in the present tense and proposed code in the future tense
-Example: "`MediaFolder::resolve` runs this:" above code in the tree today, and "`MediaFolder::resolve` will run this:" above code the Solution writes.
+### Show the state of each thing by its verb
+"Is" and "are" state what is true now, and "was" and "were" what was true before. "Will" states planned work that is approved. "I propose" and "can" state work that is only proposed.
+Example: "`MediaFolder::resolve` runs this:" above code in the tree today, "`MediaFolder::resolve` will run this:" above code from an approved design, and "I propose that `MediaFolder::resolve` runs this:" above code nobody has approved.
 
 ### Answer "every X" with every X
 Never: a sample, a summary, a category, or "and others".

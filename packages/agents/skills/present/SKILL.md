@@ -15,7 +15,7 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 IF the Architect asked a question:
 ### Give the answer first and alone, then what proves it
 Draw the data, the code, or the Architecture that proves it with /show-me.
-"How" asks what each system does today and what it will do instead. "Why" asks for the cause.
+"How" asks what each system does today and what you propose instead. "Why" asks for the cause.
 Never: Problems and Solutions the question did not ask for, or the goal he already gave in place of the how.
 
 IF the reply reports progress on unfinished work:
@@ -105,7 +105,7 @@ Example: "## PHP#'s dependency injection", then "The compiler, `sharp/mago`, rep
 
 ### Write each sentence so it is true and complete without the design
 Its subject is a person or a named thing, and its verb says what that person or thing does.
-Example: "A developer will bind `Migrations` in one line, and it will use the database they bound above it."
+Example: "I propose that a developer binds `Migrations` in one line, and it uses the database bound above it."
 Never: "gets what it needs", or "works as written".
 
 ### Show a UI as a screenshot of the real app, changed with /design
