@@ -1,5 +1,5 @@
---- packages/agents/Capabilities.md
-+++ packages/agents/Capabilities.md
+--- a/packages/agents/Capabilities.md
++++ b/packages/agents/Capabilities.md
 @@ -38,3 +38,8 @@
  - A person can order work once and see it started.
  - A person can have what they asked for done before what an agent found.
@@ -9,8 +9,8 @@
 +- A person can ask a question or correct an agent, and get only the answer or the corrected part.
 +- A person can find everything about one piece of work in its own thread.
 +- An agent can work from only its project's part of a request.
---- packages/agents/roles/orchestrator.md
-+++ packages/agents/roles/orchestrator.md
+--- a/packages/agents/roles/orchestrator.md
++++ b/packages/agents/roles/orchestrator.md
 @@ -46,6 +46,6 @@
  ### Ask Jordan only what changes a Capability, the UX, or the money
  Ask in the thread, in a reply that tags him, as /board says. Every other decision is yours.
@@ -19,8 +19,8 @@
 +### Run /remember in the turn Jordan corrects you, right after your corrected reply
  It finds the instruction that caused the mistake. A fix made without it patches one line and leaves the cause.
  A mistake a program can catch becomes a check, such as a rulebook rule or a test. A mistake in how an agent writes is fixed in its Prompt. A correction never adds one line for one mistake.
---- packages/agents/skills/board/SKILL.md
-+++ packages/agents/skills/board/SKILL.md
+--- a/packages/agents/skills/board/SKILL.md
++++ b/packages/agents/skills/board/SKILL.md
 @@ -5,7 +5,7 @@
  
  # Board
@@ -87,8 +87,8 @@
  Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
  
  IF the work came from anyone's GitHub issue:
---- packages/agents/skills/board/references/ask-jordan.md
-+++ packages/agents/skills/board/references/ask-jordan.md
+--- a/packages/agents/skills/board/references/ask-jordan.md
++++ b/packages/agents/skills/board/references/ask-jordan.md
 @@ -0,0 +1,24 @@
 +# Ask Jordan
 +
@@ -114,8 +114,8 @@
 +
 +### Until he answers, correct a mistake where it stands
 +His next post wakes you. Act on what it decides, and ask again only what is still open. Delete a question you no longer need.
---- packages/agents/skills/build/SKILL.md
-+++ packages/agents/skills/build/SKILL.md
+--- a/packages/agents/skills/build/SKILL.md
++++ b/packages/agents/skills/build/SKILL.md
 @@ -5,7 +5,7 @@
  
  # Build
@@ -143,8 +143,8 @@
  
  ## 4. Commit with /commit, and push it to the development branch yourself
  
---- packages/agents/skills/capabilities/SKILL.md
-+++ packages/agents/skills/capabilities/SKILL.md
+--- a/packages/agents/skills/capabilities/SKILL.md
++++ b/packages/agents/skills/capabilities/SKILL.md
 @@ -1,11 +1,13 @@
  ---
  name: capabilities
@@ -197,8 +197,8 @@
 +
 +### Take the mark away in the commit that makes the line true
 +One commit holds the code and the file, so every version of the product says itself what it still lacks. `not built` goes and his thread stays. A struck line goes whole.
---- packages/agents/skills/catch-up/SKILL.md
-+++ packages/agents/skills/catch-up/SKILL.md
+--- a/packages/agents/skills/catch-up/SKILL.md
++++ b/packages/agents/skills/catch-up/SKILL.md
 @@ -11,7 +11,7 @@
  
  Read all four on the subject, under several words each:
@@ -219,8 +219,8 @@
  
  IF it is needed, or you are unsure:
  ### Go on to step 3
---- packages/agents/skills/check-proof/SKILL.md
-+++ packages/agents/skills/check-proof/SKILL.md
+--- a/packages/agents/skills/check-proof/SKILL.md
++++ b/packages/agents/skills/check-proof/SKILL.md
 @@ -8,17 +8,20 @@
  - The builder verified its own work and pushed it. You judge whether what it posted shows that, and you run nothing the builder ran.
  - The Architect role runs this. An Orchestrator that holds both roles goes straight on to /spot-check.
@@ -246,8 +246,8 @@
  
  ## 2. Compare the Architecture the work added with its design
  
---- packages/agents/skills/present/SKILL.md
-+++ packages/agents/skills/present/SKILL.md
+--- a/packages/agents/skills/present/SKILL.md
++++ b/packages/agents/skills/present/SKILL.md
 @@ -5,8 +5,8 @@
  
  # Present
@@ -277,8 +277,8 @@
  
  ### Name whose work, project, and folder each one is
  "You" means the Architect, so it fits only what he uses himself. Every other User is named by who they are and what they are doing, and their project and its folders are named as theirs.
---- packages/agents/skills/principle-own-the-outcome/SKILL.md
-+++ packages/agents/skills/principle-own-the-outcome/SKILL.md
+--- a/packages/agents/skills/principle-own-the-outcome/SKILL.md
++++ b/packages/agents/skills/principle-own-the-outcome/SKILL.md
 @@ -8,10 +8,10 @@
  
  The Architect owns the Capabilities and the UX. Everything else is yours: the Architecture, the research, the technical decisions, the code, the tests, and every failure your work runs into, whoever wrote the code.
@@ -293,8 +293,27 @@
  - Wait for the Architect only on a Capability, the UX, or money. The push, the deploy, and the production change are yours.
  
  Related: principle-solve-the-root-cause, principle-prove-by-running.
---- packages/agents/skills/spot-check/SKILL.md
-+++ packages/agents/skills/spot-check/SKILL.md
+--- a/packages/agents/skills/remember/SKILL.md
++++ b/packages/agents/skills/remember/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: remember
+-description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use in the turn the Architect corrects you, in chat or on the Board, before any answer or edit, when he says "remember this", and when /retro hands you a finding.
++description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use in the turn the Architect corrects you, in chat or on the Board, right after your corrected reply, when he says "remember this", and when /retro hands you a finding.
+ ---
+ 
+ # Remember
+@@ -16,7 +16,7 @@
+ Search past sessions with /cmod:search-history for the words the mistake would use, and read `git log -p` of the instruction files that should have prevented it. A mistake found before is a repeat.
+ 
+ ### Search all your instructions for what caused the mistake
+-The cause often stands in a line about something else, so read them whole before you answer or edit anything: your agent file and its roles, the user-global CLAUDE.md and its rules, this repository's CLAUDE.md, and each Skill, rulebook rule, and test that ran in the turn of the mistake. For each line, ask whether an agent that follows it makes this mistake. Write down every line that caused it, allowed it, or covers it, with its file. "None caused it" is an answer only once every one of them is read.
++The cause often stands in a line about something else, so read them whole before you change any of them: your agent file and its roles, the user-global CLAUDE.md and its rules, this repository's CLAUDE.md, and each Skill, rulebook rule, and test that ran in the turn of the mistake. For each line, ask whether an agent that follows it makes this mistake. Write down every line that caused it, allowed it, or covers it, with its file. "None caused it" is an answer only once every one of them is read.
+ 
+ ## 2. Decide whether the correction needs a change
+ 
+--- a/packages/agents/skills/spot-check/SKILL.md
++++ b/packages/agents/skills/spot-check/SKILL.md
 @@ -9,7 +9,7 @@
  
  ## 1. Pick what to check
@@ -304,8 +323,8 @@
  
  ## 2. Check it the way the User does
  
---- packages/agents/skills/triage/SKILL.md
-+++ packages/agents/skills/triage/SKILL.md
+--- a/packages/agents/skills/triage/SKILL.md
++++ b/packages/agents/skills/triage/SKILL.md
 @@ -8,9 +8,9 @@
  - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
  - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
@@ -343,8 +362,8 @@
 +### Take the whole design back, and hold every build on it
 +`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. The reply to him names only the premise that broke. The new design runs from step 2 through every Pipeline step after triage.
  Never: the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.
---- packages/agents/skills/ux/SKILL.md
-+++ packages/agents/skills/ux/SKILL.md
+--- a/packages/agents/skills/ux/SKILL.md
++++ b/packages/agents/skills/ux/SKILL.md
 @@ -1,16 +1,19 @@
  ---
  name: ux
@@ -380,8 +399,8 @@
 +
 +### Show what takes the place of an interaction the work removes
 +A Proposal that removes one names the section it deletes, and shows the one that takes its place. A control the work touches that has no section gets one first.
---- packages/agents/skills/write-design/SKILL.md
-+++ packages/agents/skills/write-design/SKILL.md
+--- a/packages/agents/skills/write-design/SKILL.md
++++ b/packages/agents/skills/write-design/SKILL.md
 @@ -15,6 +15,9 @@
  ### Give every sentence of the thread's Source its place in the design
  Each one is a change in the design, or names the thread that does it.
@@ -402,8 +421,8 @@
  
  ### Move it to build once nothing blocks it and a builder is free
  Claim it again and move it to `stage=build` under /board. The Builder commits design.md with its work, so the accepted design is pushed with the code.
---- packages/agents/skills/write-design/SKILL.md.orig
-+++ packages/agents/skills/write-design/SKILL.md.orig
+--- a/packages/agents/skills/write-design/SKILL.md.orig
++++ b/packages/agents/skills/write-design/SKILL.md.orig
 @@ -0,0 +1,70 @@
 +---
 +name: write-design
@@ -475,8 +494,8 @@
 +Claim it again and move it to `stage=build` under /board. The Builder commits design.md with its work, so the accepted design is pushed with the code.
 +
 +Next: the Builder runs /build.
---- packages/claude/CLAUDE.md
-+++ packages/claude/CLAUDE.md
+--- a/packages/claude/CLAUDE.md
++++ b/packages/claude/CLAUDE.md
 @@ -50,7 +50,7 @@
  
  A release is a task of its own, never a step of another. It ships the finished work the development branch gained since the last release, through the project's own release Skill and validation, once every thread it ships is approved and complete, so no check waits for the release. Its first post lists those threads under `Ships:`. It needs no design and no verdict of its own. No version goes out without that thread.
@@ -486,8 +505,8 @@
  
  # Facts
  
---- packages/claude/rules/collaboration.md
-+++ packages/claude/rules/collaboration.md
+--- a/packages/claude/rules/collaboration.md
++++ b/packages/claude/rules/collaboration.md
 @@ -10,10 +10,11 @@
  Run `rulebook check` in the folder of each project with a Board channel before and after the change, and search each for every Skill or file name the change deletes or renames. Push it only when no project gains an error or a stale name. Push a change the Architect asked for anyway, and each project it breaks gets a task in your channel addressed to its orchestrator, filed with `--for` in that turn.
  
@@ -520,8 +539,8 @@
  Never: "I'll do X next" for an X you could do now, "future passes", or "just X for now".
  
  ### Follow the instructions in tagged Hook output
---- packages/claude/rules/communication.md
-+++ packages/claude/rules/communication.md
+--- a/packages/claude/rules/communication.md
++++ b/packages/claude/rules/communication.md
 @@ -4,7 +4,7 @@
  
  Repeat yourself. Say again every name and fact the Architect needs to understand this answer, and no other.
@@ -553,8 +572,8 @@
  
  ### Size the reply to what was asked
  Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
---- packages/claude/rules/roles.md
-+++ packages/claude/rules/roles.md
+--- a/packages/claude/rules/roles.md
++++ b/packages/claude/rules/roles.md
 @@ -11,7 +11,7 @@
  | The flow: the Pipeline in CLAUDE.md, /board, /triage, /write-design, and /goal | the project manager | the dotfiles orchestrator or Jarvis writes it |
  | A shared Prompt's wording | the dotfiles orchestrator | Jordan corrects it |
@@ -564,8 +583,8 @@
  A decision in your row sent to Jarvis or Jordan as a question is a breach, and the project manager raises it in the thread.
  
  ### Give a decision outside your row to its Owner in its thread
---- packages/claude/rules/roles.md.orig
-+++ packages/claude/rules/roles.md.orig
+--- a/packages/claude/rules/roles.md.orig
++++ b/packages/claude/rules/roles.md.orig
 @@ -0,0 +1,18 @@
 +Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only the Owner's post decides it. Everyone else proposes or comments, and the Owner takes or drops each comment.
 +
@@ -585,8 +604,8 @@
 +
 +### Give a decision outside your row to its Owner in its thread
 +Post what fails for whom, mentioning the Owner by its handle. Never: the fix written for the Owner, a condition on its design, or a stage, assignee, or due set on its thread.
---- packages/rulebook/rules/require-capability-lines.yml
-+++ packages/rulebook/rules/require-capability-lines.yml
+--- a/packages/rulebook/rules/require-capability-lines.yml
++++ b/packages/rulebook/rules/require-capability-lines.yml
 @@ -1,10 +1,12 @@
  description: Write each Capability as one line of a User doing one thing.
  message: Each list line in Capabilities.md reads "- A <User> can <do one thing>.", as /capabilities says.
