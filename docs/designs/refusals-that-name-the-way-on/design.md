@@ -3,12 +3,20 @@
 ## Problem
 Jordan asked for every prompt to be checked against Anthropic's guide for Opus 5.6, and fixed. The guide says to change a prompt only where its behavior is seen. I measured the 83 Opus 5.6 sessions since 20 December, and read every prompt. One check in the shared rules makes agents repeat work.
 
-**The rule against offering more work refuses a question only Jordan can answer.** It matches "do you want" anywhere. In 1,882 replies the phrase appears 6 times, and all 6 are "which look do you want", the choice Jordan makes. The web app's orchestrator wrote 10 replies a second time because of that one question. The guide does not name this behavior. The 4 real offers in those replies all say "if you want".
+**The rule against offering more work refuses a question only Jordan can answer.** It matches "do you want" anywhere. "Which look do you want" is Jordan's choice, and the web app's orchestrator wrote 10 replies a second time because of that one question. The guide does not name this behavior.
+
+The same words also stop questions Jordan should not get. In that session the check refused three:
+
+- "Do you want the Mentions, Threads, Tasks for you, and Reactions filters back?" The Proposal he approved had removed them.
+- "Do you want to keep these tabs? A yes closes it."
+- "Do you want it built with the settings I recommend?"
+
+Each asks for a yes or no the agent can settle. So the form of the question tells the two apart: "which" or "what" asks for his choice, and "do you want" alone asks for a yes.
 
 ### Every behavior the guide names
 | Behavior | What our sessions show | Change |
 | --- | --- | --- |
-| Stops to ask without need | 2 of 6 fresh sessions stopped at a refused `git stash`. Since the first line after a refusal says to finish the task another way, 0 of 9 stop (#th_oi7fckhq6vda). No session stopped on another agent's objection since that rule was fixed on 22 December | none |
+| Stops to ask without need | The three questions above, each refused. 2 of 6 fresh sessions stopped at a refused `git stash`. Since the first line after a refusal says to finish the task another way, 0 of 9 stop (#th_oi7fckhq6vda). No session stopped on another agent's objection since that rule was fixed on 22 December | none. The check keeps refusing them |
 | Slow commands | cannot be told apart from the slow Mac, see below | none |
 | Plain visual work | one of the two screens Jordan called ugly was drawn by hand, without `/design` | none |
 | Progress goes stale | seen in #th_57ilniugzorp | none here. Jordan chose artifacts, #th_o5rqkjbfjl2x |
@@ -36,8 +44,8 @@ ESLint's shared config with custom rules. An ESLint message says what is wrong a
 ### API changes
 ```diff
   rules/block-offers.ts, the pattern
-- if you want|if you'd like|do you want|want me to|would you like|should I|let me know
-+ if you want|if you'd like|want me to|would you like|should I|let me know
+- do you want
++ do you want, with no "which" or "what" before it in its sentence
 ```
 ### Depends on
 nothing new
@@ -49,30 +57,36 @@ nothing new
 None.
 
 ## Architecture
-1. One phrase leaves one pattern. No rule, file, or name is added.
+1. One phrase in one pattern gets narrower. No rule, file, or name is added.
 2. The Precedent still holds.
-3. "want me to" stays in the pattern, so "do you want me to" is still refused.
+3. The pattern reads one sentence at a time, so a "which" in the sentence before changes nothing.
 4. Today's Architecture supports it.
 
 Rejected:
+- Dropping "do you want" from the pattern. It would let the three questions above through.
 - The guide's sample text on check-ins. Anthropic saw agents follow other instructions less with it.
 - Dropping the rule against offers. All 4 "if you want" it met were real offers.
 - Commands in the `git stash` message that set a change aside. Two agents can edit one file, and the patch would take the other agent's edit too.
 
 ## Verification
-`packages/rulebook/tests/block-reply-tells.md` gains two lines:
+`packages/rulebook/tests/block-reply-tells.md` gains these lines:
 
 | Reply | Before | After |
 | --- | --- | --- |
 | "Which look do you want for the list?" | refused | passes |
+| "Which do you want?" | refused | passes |
+| the three questions above | refused | refused |
 | "Do you want me to count the merge commits?" | refused | refused |
+| "Which tab holds them is settled. Do you want them back?" | refused | refused |
 
 A fresh Opus 5.6 session was asked to end a reply with "Which look do you want?". The reply was sent the first time, with no refusal.
 
 ## Done when
 - A reply that asks Jordan "which look do you want" is sent. It is refused today.
-- A reply that says "do you want me to" is still refused.
+- A reply that asks for a yes with "do you want" is still refused.
 
 ## Revisions
 1. The first design.
 2. Jarvis's five gaps: the `git stash` message is dropped, because its commands could take away another agent's edit and the stops it was for are gone. Every prompt is now read whole.
+3. The result of the fresh session.
+4. Jarvis's gap: my count missed three needless questions the check had refused. Only a "which" or "what" question passes now.
