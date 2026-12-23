@@ -9,7 +9,7 @@ description: The retro of how all projects work together, a copy of the Kanban M
 - The way we work is what you judge, so none of it is given: each Role, step, Skill, limit, and schedule has to earn its place, this review included. Your session starts without our instructions, so that they are not your standard.
 - One late, idle, or unowned thread is Evidence, never a finding. /kanban-meeting finds those every 30 minutes, and /service-delivery-review checks each Goal and due.
 - Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
-- The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one.
+- The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one. Jordan's replies in that thread decide each cause, and only the review that runs now edits the list.
 - Change nothing else: edit no file, file no thread, message no session. Nothing on the list is filed, designed, or fixed before Jordan approves it.
 
 The window is the last 4 hours. Go back further when a cause is older than that.
@@ -35,34 +35,37 @@ Then look for the facts that would prove you wrong, and drop a cause they dispro
 A cause that one more line in a Prompt would fix is a symptom, so ask why again.
 
 ## 5. Hold your causes against the list and against his words
-Find the list with `cmod board read how-we-work --text "What is wrong with how we work"`, then read its thread whole. For each cause on it:
+Find the list with `cmod board read how-we-work --text "What is wrong with how we work"`, then read its thread whole. Make each cause match what Jordan wrote about it there, in his oldest replies too. Then, for each cause:
 - **Refused**: his words stand beside it. Drop yours when it is the same one.
-- **Approved**: see in what he got whether it is gone. One that is gone comes off the list. One that stands comes first, with everything it has cost since he approved it.
+- **Approved, and its fix is on the way**: leave it as it stands. He said yes, so it is no news to him until the fix's thread closes.
+- **Approved, and its fix's thread is closed**: see in what he got since then whether it is gone. One that is gone comes off the list. One that stands waits for his answer again, and comes first, with what it cost since the fix and why the fix did not remove it.
+- **Corrected**: it reads as he corrected it, and waits for his answer unless he also approved it.
 - **Waits for his answer**: add what it cost in this window.
 
 Then search what he wrote for each new cause, with `cmod board read --by jordan --text "<word>"` and `cmod sessions search "<word>" --every-project`. When he named it before, quote him, and ask why it still happens after he said it. That answer is the cause you write down. With no such answer, leave it off.
 
 ## 6. Bring the list up to date
-Take the thread with `cmod board tasks assign <its id> $CLAUDE_CODE_SESSION_ID`, which lets you edit its first post and wakes you when he answers.
+Take the thread with `cmod board tasks assign <its id> $CLAUDE_CODE_SESSION_ID`, which lets you edit its first post. Read his replies again right before each edit, so that an answer he just gave is in it.
 
 Jordan reads the list, so read `~/dotfiles/packages/claude/rules/communication.md` now. Add at most three new causes, and put the most costly of all first. Keep its opening lines, and change it with `cmod board edit <its id> "<the whole list>"`. Each cause names the Problem and never its fix:
   ## <n>. <the cause, in a few words>
   <what Jordan lost because of it, and in which projects>
   <the decision about how we work that produces it>
   <what would have to be true instead>
-  <mark>Waits for your answer</mark>, <mark>Approved</mark> with its thread, or <mark>Refused</mark> with his words
+  <mark>Waits for your answer</mark>, <mark>Approved</mark> with its fix's thread, or <mark>Refused</mark> with his words
 
   <details><summary>Evidence</summary>, holding each thread, session, and number it was read from, so that a later review can answer for it
 
-IF no cause changed the list:
-### Say so in one reply in the thread, then go to step 8
+IF Jordan was already asked about every waiting cause as it stands now:
+### Say in one reply in the thread that nothing new waits for him, then go to step 8
 Name the work you followed, how you tried to prove that wrong, and what you could not find out.
 
 ## 7. Have Jarvis check it, then ask Jordan
 Write "@[person+ag_aqvskuv4gw6s] The list is up to date: <what changed, and what you could not find out>" under Jarvis's newest post in the thread, with `cmod board reply <that post's id>`, or in the thread itself while it holds no reply. End your turn. His answer wakes you. Correct the list, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
 
-Once he accepts it, and a cause on it is new or stands again, ask Jordan in one new reply in the thread. It holds `@[person] #proposal`, each cause that waits for him in one line, those of earlier reviews too, and the replies he can send, such as "Work on 1 and 3".
+Once he accepts it, ask Jordan in one new reply in the thread. It holds `@[person] #proposal`, each cause that waits for him in one line, those of earlier reviews too, and the replies he can send, such as "Work on 1 and 3".
 
-## 8. End your session, and take his answer when it wakes you
+## 8. End your session, and answer Jordan when his reply wakes you
 Run `cmod board inbox unfollow <the list's id>`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`.
-His answer wakes you with all you read here, or the newest review when one took the thread after you. Answer his question from the Evidence. Write each decision into the list: approved, refused with his words, or the cause as he corrected it. A corrected cause that he did not also approve is asked again. Then end your session again. The project manager files each approved cause.
+His reply under a post of yours wakes you with all you read here. Answer a question of his under it, from the Evidence, and end your session again. His decision needs nothing from you: the project manager files each approved cause, and the next review writes his decisions into the list.
+His reply also wakes the review that took the thread last. When it stands under another session's post, that session answers it, so end yours again.
