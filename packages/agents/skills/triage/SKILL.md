@@ -8,7 +8,7 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
 - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
 - A builder is the Owner when it works alone, or each builder's lane. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
-- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, stand in the order of the ranks below. The project manager owns the ranks, and each Orchestrator orders its own project by them. Work the order out from them each time, never from a list somebody wrote:
+- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, stand in the order of the ranks below. The project manager owns the ranks, and each Orchestrator orders its own project by them. Work the order out each time, never from a list somebody wrote:
   1. In `todo`, a production outage on a Critical Path, a development branch whose tests fail by chance or on every run, a fault that keeps the Architect's posts from reaching an agent, and work he marked "now", called not optional, or had to ask for again.
   2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists each decision of his the product does not follow yet.
   3. Within a rank, by Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
@@ -21,7 +21,7 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 ## 1. File new work at triage, and keep working
 
 IF new work reaches you while you work, from the Architect in chat, another agent, or a check you ran:
-### File it at triage in its Owner's channel, and answer with the thread id
+### File each task as its own thread at triage in its Owner's channel, and answer with its id
 `--for <its Owner's session id>` reaches the Owner, who triages a thread whose source is Jordan in that turn. The body @mentions no one.
 Never: switch to the new work mid-thread, keep a request only in your Context, or set `due` on it.
 

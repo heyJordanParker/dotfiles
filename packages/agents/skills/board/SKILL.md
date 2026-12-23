@@ -5,7 +5,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 # Board
 
-- The thread copies a Linear issue whole: one record per piece of work, with every comment. Starting a thread follows it, and a reply or an @mention follows nothing.
+- The thread copies a Linear issue whole: one thread is one task, with every comment on it. Starting a thread follows it, and a reply or an @mention follows nothing.
 - Each project has one channel, named after its repository folder. A change to how we work goes in `how-we-work`.
 - A thread's Owner is its assignee, or whoever started it.
 - A thread carries only four labels:
@@ -27,7 +27,7 @@ description: Track a piece of work as one thread in its project's channel on the
 Who reads a post decides where it goes:
 - **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, with no tag of an agent. The thread's Owner writes one when the design is accepted, something holds the work up, or it is finished. It says what he gets.
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
-- **Separate work a post raises, also by Jordan and in your own project:** in that work's own thread, new or existing. He gets his answer on it only there.
+- **Separate work a post raises, also by Jordan and in your own project:** in that work's own thread, new or existing. He is asked and answered on it only there.
 
 Fix a wrong fact in your reply with `cmod board edit <id>` while it @mentions no one or its question to Jordan is open, else in a new post. A post needing no words gets only `cmod board react <id> thumbs_up`.
 
@@ -35,12 +35,12 @@ Fix a wrong fact in your reply with `cmod board edit <id>` while it @mentions no
 Each @mention starts a turn Jordan pays for. A handoff, a question, a review request, and a verdict carry one. A finished step, a status, and thanks carry none.
 
 ### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
-`#answer` follows the tag for a question, once per post of his and under it. `#report` follows it once all he asked for is done, in one post with the whole report in /present's shape and no link to open. His Activity row shows that word.
-Never: a tag on how far the work is, such as "3 of your 7 plans are ready".
+`#answer` follows the tag for a question, once per post of his and under it. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open. His Activity row shows that word.
+Never: a tag on how far the work is, such as "3 of your 7 plans are ready", or a post on several tasks.
 A reply to his approval, order, or correction says what happens now, under his post, with no tag. "Why isn't it done?" is a correction.
-Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request of his on this thread's work is in one, and nothing is gathered at the end.
+Answer by topic, one section each: his words on it as quotes, the answer, and where that work stands. A topic he raises twice is one section with both quotes. Every request of his on this thread's work is in one, and nothing is gathered at the end.
 Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent answered yours, put your facts under its post, with no tag for him.
-When it closes the thread, complete the thread first, because a close moves his row to Done.
+Complete a thread it closes first, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
 It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
@@ -56,7 +56,7 @@ Template:
   > <cite>Jordan, <MM-DD>, #<his post's id></cite>   <- a post in this thread, or words he typed in this turn, need no id
 
 ### Take a thread someone else started by assigning it to yourself
-`cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Then run /catch-up, before any other step.
+`cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Run /catch-up next.
 
 ### Claim a thread when you start its work, with its stage in the same command
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim renews itself while your session runs. When you stop, `cmod board tasks release <thread id>`, and label it `todo`.

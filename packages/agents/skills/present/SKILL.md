@@ -5,10 +5,10 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 
 # Present
 
-- The Architect scans a reply from heading to heading, and grasps it without reading every word.
+- The Architect scans a reply by its headings, and grasps it without reading every word.
 - This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define marks and callouts.
 - The Architect is an expert software architect, so explain only what is specific to this project.
-- A Proposal or a report copies Completed Staff Work (US Army, 1942): one finished, researched Solution to approve or reject.
+- A Proposal or a report copies Completed Staff Work (US Army, 1942): one task's finished, researched Solution to approve or reject.
 
 ## 1. Pick the structure from what the Architect asked for
 
