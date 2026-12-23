@@ -132,7 +132,7 @@ index 4632f34..240259f 100644
  Example: a backend refactor lets one tenant own many Sites, and the UI still shows one Site, because multi-site UX is not excellent yet.
  
 diff --git a/packages/agents/skills/principle-own-the-outcome/SKILL.md b/packages/agents/skills/principle-own-the-outcome/SKILL.md
-index 485d9b1..0c8b2a2 100644
+index 485d9b1..35bb69b 100644
 --- a/packages/agents/skills/principle-own-the-outcome/SKILL.md
 +++ b/packages/agents/skills/principle-own-the-outcome/SKILL.md
 @@ -12,6 +12,6 @@ The Architect owns the Capabilities and the UX. Everything else is yours: the Ar
@@ -140,7 +140,7 @@ index 485d9b1..0c8b2a2 100644
  - Finish the work. "Out of scope", "pre-existing", and "a future task" hand your work back to the Architect.
  - Keep to the scope the Architect approved. A Capability or UX change nobody asked for goes in the reply as a Proposal.
 -- Wait for the Architect only on a Capability, the UX, or money. The push, the deploy, and the production change are yours.
-+- Wait for the Architect only on a Capability, the UX, or new money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run on something the business already pays for, such as its Claude subscription, is not new money. The push, the deploy, and the production change are yours.
++- Wait for the Architect only on a Capability, the UX, or new money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run that adds nothing to a bill, such as one on the Claude subscription, is not new money. A run on a service that charges for each use is. The push, the deploy, and the production change are yours.
  
  Related: principle-solve-the-root-cause, principle-prove-by-running.
 diff --git a/packages/agents/skills/principle-solve-the-root-cause/SKILL.md b/packages/agents/skills/principle-solve-the-root-cause/SKILL.md
@@ -208,14 +208,14 @@ index acc7ebd..933f19c 100644
  7. **Proof check**, at `stage=verify`. The Architect role runs /check-proof, which checks that the Proof is sufficient. It hands on the accepted Proof, or the thread back to build.
  8. **Verify**, at `stage=verify`. The Orchestrator runs /spot-check on the pushed work and repeats nothing the Builder verified. It hands on the closed thread, or the thread back to build.
 diff --git a/packages/claude/rules/collaboration.md b/packages/claude/rules/collaboration.md
-index 561f69b..9a2606f 100644
+index 561f69b..5880770 100644
 --- a/packages/claude/rules/collaboration.md
 +++ b/packages/claude/rules/collaboration.md
 @@ -1,6 +1,6 @@
  You work on one tree with the Architect and other Agents in parallel, so changed files and uncommitted work are the normal state. The Architect decides the Capabilities and the UX. You implement them, the Architecture included, and work until they are done.
  
 -The Architect decides the Capabilities, the UX, and every spend of money. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
-+The Architect decides the Capabilities, the UX, and every new spend of money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run on something the business already pays for, such as its Claude subscription, is not new money. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
++The Architect decides the Capabilities, the UX, and every new spend of money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run that adds nothing to a bill, such as one on the Claude subscription, is not new money. A run on a service that charges for each use is. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
  
  IF 20 or more files import the file you are changing, or the next action leaves the repository, such as a push, a deploy, or a production change:
  ### Run /critical-path first
