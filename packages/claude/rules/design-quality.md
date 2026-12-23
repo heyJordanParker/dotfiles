@@ -48,7 +48,7 @@ Template:
   <how the Modules fit together: the data and files the work adds, moves, or deletes; the system, front end included, is pushed first and the UX last>
 
   ## Verification
-  <one check at the core of each system the design changes, with its command and expected result>
+  <one check at the core of each system the design changes, with its command and expected result. For a changed Prompt, where its output is seen and what that shows when it holds, as /remember step 5 says, and never a session started to test it>
 
   ## Done when
   <each outcome the User gets, with the command that shows it before the release>
