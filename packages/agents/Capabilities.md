@@ -34,3 +34,4 @@
 - A person can read what they can do with a system.
 - An agent can ask a person a question.
 - A person can trust that every row in Activity needs their eyes.
+- A person can ask how something will be done, and get the change itself.

@@ -8,14 +8,15 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 - The Architect scans a reply from heading to heading, and must grasp it without reading word for word.
 - This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define the marks and callouts named here.
 - The Architect is an expert software architect, so explain only what is specific to this project.
-- A Proposal or a report copies Completed Staff Work (US Army, 1942): it hands the Architect one finished, researched Solution to approve or reject.
+- A Proposal or a report copies Completed Staff Work (US Army, 1942): one finished, researched Solution to approve or reject.
 
 ## 1. Pick the structure from what the Architect asked for
 
 IF the Architect asked a question:
 ### Give the answer first and alone, then what proves it
 Draw the data, the code, or the Architecture that proves it with /show-me.
-Never: Problems and Solutions the question did not ask for.
+"How" asks what each system does today and what it will do instead. "Why" asks for the cause.
+Never: Problems and Solutions the question did not ask for, or the goal he already gave in place of the how.
 
 IF the reply reports progress on unfinished work:
 ### Say how far the outcome he asked for is, and what changed since his last message
@@ -91,7 +92,7 @@ Never: a heading of its own for a Precedent, a release, a cost, a risk, or an ex
 
 IF a decision is the Architect's:
 ### End its group with the replies he would send, the recommended one first
-He answers from a list on top of his message box, so each reply is the whole answer, in the exact words he would type.
+He picks from a list on top of his message box, so each is the whole answer, in the words he would type.
 Never: a reply that is only there to lose.
 
 ### Name whose work, project, and folder each one is
@@ -99,7 +100,7 @@ Never: a reply that is only there to lose.
 Example: "A developer starts a new console project and adds a database. Their `app/Module.sharp` lists it."
 
 ### Name a system or a Problem in every heading of a Proposal
-The Architect reads the headings first, and a path or a bare word such as "Modules" tells him neither what changes nor why two folders share a section.
+The Architect reads headings first, and a path or a word such as "Modules" tells him neither what changes nor why two folders share a section.
 Example: "## PHP#'s dependency injection", then "The compiler, `sharp/mago`, reports a class whose service is missing. The runtime, `ext/sharp`, builds the class by the same rule."
 
 ### Write each sentence so it is true and complete without the design
@@ -108,11 +109,11 @@ Example: "A developer will bind `Migrations` in one line, and it will use the da
 Never: "gets what it needs", or "works as written".
 
 ### Show a UI as a screenshot of the real app, changed with /design
-Take it from the running app, so the picture has the app's own components and real data.
+Take it from the running app, with its own components and real data.
 Never: a page drawn by hand to look like the app.
 
 ### Leave a case nobody has hit in the design
-A case found by reasoning, or counted at zero, changes nothing the Architect decides, and shown to him it reads as the main risk.
+A case found by reasoning, or counted at zero, changes nothing he decides, and reads to him as the main risk.
 
 ### Write a section only when it holds something
 Never: a section that says "nothing", "none", or "not yet".
@@ -150,11 +151,11 @@ Mark changed words only with `<ins>` and `<del>`, and give each changed group he
 
 ## 3. Check and send
 
-Read only the headings, first sentences, drawings, and callouts, as someone who has seen nothing else about this work. The complete answer must be in them, and in a Proposal that includes whose work is blocked today and what they will be able to do. Restructure a reply that fails this, and never append to it.
+Read only the headings, first sentences, drawings, and callouts, as someone who has seen nothing else about this work. The complete answer must be in them, in a Proposal also whose work is blocked today and what they will be able to do. Restructure a reply that fails this, and never append to it.
 
 IF the reply is a final report:
 ### Check it against everything settled since the session's first message
-A report that drops one item settled earlier in the session is the failure, however clean the rest reads.
+A report that drops one item settled earlier is the failure.
 
 IF invoked as /present:
 ### Re-present the previous reply
