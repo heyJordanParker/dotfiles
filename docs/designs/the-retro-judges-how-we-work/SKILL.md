@@ -56,7 +56,7 @@ Jordan reads the list, so read `~/dotfiles/packages/claude/rules/communication.m
 
   <details><summary>Evidence</summary>, holding each thread, session, and number it was read from, so that a later review can answer for it
 
-IF Jordan was already asked about every waiting cause as it stands now:
+IF Jordan was already asked about every waiting cause, and at most its cost grew since:
 ### Say in one reply in the thread that nothing new waits for him, then go to step 8
 Name the work you followed, how you tried to prove that wrong, and what you could not find out.
 
