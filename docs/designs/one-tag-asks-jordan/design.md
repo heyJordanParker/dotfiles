@@ -6,27 +6,29 @@ An agent answers Jordan with a tag and asks him with a block on the thread. So a
 > shouldn't the agent just tag me?
 > <cite>Jordan, 12-22, #th_a2fcilq7wtid-363lpj</cite>
 
-He also got the question in one post and the tag in another:
-
-> why are you writing your reply in ONE post & tagging me in the NEXT post?
-> <cite>Jordan, 12-22, #th_bmezrsjpshqe-38b6pj</cite>
-
 Cause: until cmod 33.13.0 a tag could not hold a question open, so /board made the block the one way to ask, and the rulebook refuses a tag that asks.
 
 Source: #th_ocqx5rh5di6l. Whether the switch happens is Jordan's to decide in #th_7y6c7l4odmam, which he asked for in #th_sbgaphbzm4bo-3o3upj. The build waits for his answer there.
 
-### What 33.13.0 does, run on a scratch Board
-| Step | Task | His inbox |
-| --- | --- | --- |
-| A reply holds `@[person] #question` | waiting | the question, opened at that reply |
-| Another agent claims it meanwhile | refused | unchanged |
-| He replies | ready, and the asking agent gets his post | the question is gone |
-| An edit puts `@[person] #proposal` in a reply that had no tag | waiting | the question, opened at that reply |
-| An edit corrects that reply before he answers | waiting | the same question with the new text, and its place by the first time |
-| An edit puts the same in the first post | waiting | the question, opened at the first post |
-| After his answer, the first post is edited to a second version, also with the tag taken out and put back | ready | nothing new |
+He keeps the Proposal where it is today, at the top of its thread:
 
-The last row decides the shape: a first post can ask once and never again, and a reply can always ask.
+> why the f*ck can't the agent UPDATE the first item in the thread and then tag me again in a new reply? like in a github PR?
+> <cite>Jordan, 12-23, #th_7y6c7l4odmam-44jlpj</cite>
+
+### What a tag that asks does, run on a scratch Board with cmod 33.14.0
+| Step, in one thread | Task |
+| --- | --- |
+| The first post holds the Proposal, with no tag | ready |
+| An edit puts `@[person] #proposal` in it | waiting on him |
+| An edit corrects it before he answers | waiting on him |
+| He corrects it | ready, and the agent gets his post |
+| The first post is edited to version 2 | ready |
+| A new main reply holds `@[person] #proposal` and says what changed | waiting on him |
+| The first post is corrected while that reply asks | waiting on him |
+| That reply is corrected | waiting on him |
+| He answers | ready |
+
+So the first post asks the first time, and a new reply asks each time after.
 
 ## packages/agents
 ### Capabilities
@@ -42,29 +44,32 @@ Linear, which /board and his Activity already copy. There a person is reached by
 - A wait ... `cmod board tasks block <thread id> --by <jordan, a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or Jordan or that session posts in yours.
 - A question for Jordan exists only as a block with `--by jordan`, which reaches his Activity.
 + A wait ... `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or that session posts in yours.
-+ A question for Jordan exists only as a reply that tags him and holds `#proposal`, `#question`, or `#options`. The thread's task waits until he posts in it.
++ A question for Jordan exists only as a post that tags him and holds `#proposal`, `#question`, or `#options`. The thread's task waits until he posts in it.
 ```
 /board, "IF the work is Jordan's to decide":
 ```diff
 - ### Block it on him, with the Proposal in the thread's first post
-+ ### Ask him in one main reply that holds the whole question
++ ### Ask him with one tag and one label
 - `cmod board tasks block <thread id> --by jordan`, with the whole Proposal in the shape /present gives. The first post also holds one label ... His next post in the thread ends the block. When that post does not answer the question, block it on him again.
-+ `cmod board reply <thread id> "@[person] #proposal <the whole Proposal, in the shape /present gives>"`, or `#question` or `#options`. A question that belongs to an answer goes in that answer, under his post.
-+ A Proposal with a design goes up with the design as the same reply without the tag, so its reviewer reads the text Jordan will get. Once the design is accepted, `cmod board edit <that reply's id>` puts `@[person] #proposal` in front, and that asks him.
-+ Until he answers, correct it with the same edit, so he sees one question with its latest text. His next post in the thread ends the wait and wakes you. When it does not answer the question, or he corrects the Proposal, ask again with a new reply that quotes his answer and holds the whole updated text. Delete a question you no longer need.
-- Never: a bare yes or no, another post that tags him, ...
-+ Never: a bare yes or no, ...
++ **A Proposal** stands in the thread's first post, right under the title, always in its newest version, in the shape /present gives. `cmod board edit <thread id>` puts `@[person] #proposal` above it, or `#options`, and that asks him. A Proposal with a design stands there without the tag until the design is accepted.
++ **After he corrects it,** update the first post, then ask with a new main reply: `cmod board reply <thread id> "@[person] #proposal"`, his correction as a quote, what changed, and the `**Replies**` he can send. The Proposal itself stays in the first post.
++ **Any other question** is one main reply with `#question` or `#options` that holds all of it. A question that belongs to an answer goes in that answer, under his post, and quotes the words it answers.
++ Until he answers, correct a mistake in the same post, so he sees one question with its latest text. His next post in the thread ends the wait and wakes you. When it does not answer the question, ask again with a new reply that quotes it. Delete a reply whose question you no longer need.
+- Never: a bare yes or no, another post that tags him, a link in place of the Proposal, ...
++ Never: a bare yes or no, a link in place of the Proposal, ...
 ```
-/board, "Keep the thread's current state in its first post": the sentence that puts the Proposal under the title and the triage lines in a closed Record goes, and "Never: a design or a Proposal posted as a reply" becomes "Never: a design posted as a reply". The first post holds the triage lines and the `Design:` line on every thread, and right under the title `Proposal: <link to the newest reply that asks>` once one does, updated with each revision, so whoever opens the thread another way finds the current one.
+/board, "Tag Jordan as `@[person]`": its heading and "Fix a wrong fact in your reply" each gain the post that asks.
 
-/present, its last line on the Board:
+"Keep the thread's current state in its first post" stays as it is: the title, the current Proposal, and the lines for agents in the closed Record.
+
+/present, where a reply revises an earlier one:
 ```diff
-- A Proposal on the Board is revised in its thread's first post, as /board says.
-+ A Proposal on the Board is one reply that asks, and each revision is a new one, whole, as /board says.
+  A Proposal on the Board is revised in its thread's first post, as /board says.
++ The reply that then tags him says only what changed, and ends with the same **Replies**.   <- the web app offers him the answers of the post that asks
 ```
 The other lines that name the block will name the tag: `roles/orchestrator.md` "Ask Jordan only what changes ...", /triage's Capability change found inside other work, /create-loop's `needs-info` and `proposal`, /critical-path's spending step, and /write-design's step 3.
 ### Depends on
-cmod 33.13.0, which runs on this Mac.
+cmod 33.13.0 or later. 33.14.0 runs on this Mac.
 
 ## packages/claude
 ### Capabilities
@@ -75,7 +80,7 @@ none changed
 CLAUDE.md, Pipeline step 5:
 ```diff
 - presents it to the Architect with /present in the thread's first post, and blocks the thread on him.
-+ asks the Architect with /present in one reply that tags him, as /board says.
++ presents it to the Architect with /present in the thread's first post, and tags him there, as /board says.
 ```
 ### Depends on
 packages/agents
@@ -86,25 +91,29 @@ none
 ### Precedent
 none changed
 ### API changes
-`block-jordan-mentions-on-board-posts` will pass a reply that asks. A tagged first post stays refused, because it can ask only once. `block-edits-of-board-handoffs` will pass an edit of a post that tags only Jordan, asks, and has no post of his after it. A post that tags an agent, or that he answered, stays refused.
+| Rule | Will pass | Stays refused |
+| --- | --- | --- |
+| `block-jordan-mentions-on-board-posts` | a tag with one of the three labels, in a new thread, an edit, or a reply | a tag with none of them in a first post or an edit |
+| `block-edits-of-board-handoffs` | an edit of a reply that tags only Jordan and asks, while he has not posted after it | a reply that tags an agent, or that he answered |
+| `require-quotes-in-answers` | a main reply that asks, in a thread where nothing has asked him yet | a reply under his post, or a question asked again, with none of his words |
 
-`require-quotes-in-answers` will pass the first question of a thread, because it answers none of his posts. Once a question stands there and he posted after it, the next one has to quote him, as a reply and as an edit that adds the tag.
+An edit of a first post passes `block-edits-of-board-handoffs` today, whoever it tags, so version 2 needs no change there.
 
-`block-jordan-mentions-on-board-posts` will also refuse `cmod board tasks block` and `tasks create` with `--by` or `--blocked-by` naming `jordan` or `person`, and its fix line gives the reply that asks.
+`block-jordan-mentions-on-board-posts` will also refuse `cmod board tasks block` and `tasks create` with `--by` or `--blocked-by` naming `jordan` or `person`, and its fix line gives the tag that asks.
 ### Depends on
 packages/agents
 
 ## Overlaps
-- **The first post opens with the Proposal** (#th_pk2tpncaatqt) existed because a question opened at the first post. A question now opens at the post that asks, so he still sees the Proposal first, and the closed Record goes. The project manager owns that order, and changed it in #th_ocqx5rh5di6l-3s1opj.
+- **The first post opens with the Proposal** (#th_pk2tpncaatqt) stays as it is.
 - **#th_iknmiemlnfgj** takes the block out of cmod after this. Until then the rulebook refuses it.
 - **#th_7pkkw6clfizj** decides what his reaction or Done does to a question. Nothing here depends on it.
 
 ## UX changes
-- Every row of his that asks opens at one post that names him, says what kind of answer it needs, and holds all of it.
-- A correction before his answer changes that post in place, and his Activity keeps one row for it.
-- **Opened from a channel or a link, a thread shows a link to the Proposal under its title,** and then the lines for agents. Today the Proposal itself stands there.
+- Every row of his that asks opens at one post that names him, and says what kind of answer it needs.
+- After his correction, that post is a short reply that says what changed. The whole Proposal stands under the thread's title.
+- A mistake corrected before his answer changes the text in place, and his Activity keeps one row for it.
 
-#th_7y6c7l4odmam, where he decides the switch, has to show him the last one too. Jarvis owns that post.
+#th_7y6c7l4odmam shows him the same, and Jarvis owns that post.
 
 ## Architecture
 1. It copies Linear whole, and removes the one part that was not Linear's.
@@ -113,22 +122,21 @@ packages/agents
 4. dent's /release and four files of parkerlabs name the block. Each gets a task addressed to its orchestrator in the turn this is pushed, and until then the refusal shows them the new command.
 
 ## Verification
-- `packages/rulebook/tests/jordan-mentions.sh`: a reply with the tag and each of the three labels passes, a tagged first post is refused, an edit that adds the tag and label to a reply passes, a block on Jordan is refused in both commands with the reply in its text, and a block on a thread, a session, and a check passes.
-- `packages/rulebook/tests/board-edits.sh`: an open question to Jordan is edited, an answered one and one that also tags an agent are refused.
-- `packages/rulebook/tests/checked-quotes.sh`: in a thread that holds a post of his, a first Proposal passes with none of his words. After his correction, the next one is refused without them, as a reply and as an edit that adds the tag, and passes with them.
+- `packages/rulebook/tests/jordan-mentions.sh`: the tag with each of the three labels passes in a new thread, an edit, and a reply. The tag alone is refused in a new thread and an edit. A block on Jordan is refused in both commands with the tag in its fix, and a block on a thread, a session, and a check passes.
+- `packages/rulebook/tests/board-edits.sh`: an open question to Jordan is edited. One he answered and one that also tags an agent are refused. A first post is edited after he answered.
+- `packages/rulebook/tests/checked-quotes.sh`: in a thread that holds a post of his, a first question as a main reply passes with none of his words, and the same question under his post is refused. After his correction, the reply that asks again is refused without his words and passes with them.
 - `git grep -nE "by jordan"` over `packages` finds only `read --by jordan`.
-- Three fresh Opus 5.6 sessions each get one Proposal to present, one question inside an answer, and one correction from Jordan. All ask by the reply, whole, and none blocks on him.
+- Three fresh Opus 5.6 sessions each get one Proposal to present, one question inside an answer, and one correction from Jordan. The Proposal asks from the first post, the question from its answer, and the corrected Proposal from a new reply after the first post is updated. None blocks on him.
 - `rulebook check` in each project with a channel reports no new error.
 - The next real question gives him a row on top of Unread, and his answer wakes its agent.
 
 ## Done when
-- A reply that tags Jordan with one of the three labels passes the rulebook, and /board names it as the one way to ask.
+- A post that tags Jordan with one of the three labels passes the rulebook, and /board names it as the one way to ask.
 - No Skill, role, or rule in this repository tells an agent to block a thread on Jordan.
 - One real question asked this way wakes its agent on his answer.
 
 ## Revisions
 1. First version.
 2. The scratch Board run moved under Problem.
-3. The project manager took the Proposal out of the first post, and added the line that links the newest one.
-4. Jarvis's four gaps: a Proposal stands untagged while its design is in review, and is corrected in place until Jordan answers. A corrected one quotes him, and the change he sees outside Activity is listed.
-5. The project manager's two changes in #th_ocqx5rh5di6l-3s7wpj: a first Proposal needs no quote, and the `Proposal:` line stands under the title.
+3. to 5. The Proposal moved into replies.
+6. Jordan's words in #th_7y6c7l4odmam-44jlpj: a Proposal stays in the first post, and a new reply tags him after each correction. It replaces revisions 3 to 5, as #th_ocqx5rh5di6l-44r7pj orders.
