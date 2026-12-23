@@ -18,6 +18,10 @@ A deploy names the release it rolls back to. A production data change runs on a 
 The Owner runs the push, the deploy, the delete, or the install.
 Never: a push, a deploy, a delete, or an install handed to the Architect for his yes.
 
+IF the action changes existing data at scale, such as a backfill, a re-tag, or a list publish:
+### Run it on at most 20 items first, and ask the Architect to look at them before the rest
+An Agent misjudges what good output looks like, and the whole run spends a day and a budget before anyone sees one result.
+
 IF the action spends money, such as a paid CI run, a paid API, or a new subscription:
 ### Ask the Architect in the thread with /board before you run it
 

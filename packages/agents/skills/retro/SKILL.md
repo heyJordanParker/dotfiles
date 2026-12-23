@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Run a postmortem of this project's recent sessions. Find each failure in how the work ran and its root cause, check every earlier action item, and file each fix. Use when the Architect says "retro", and when a loop's retro tick fires.
+description: Run a postmortem of this project's recent sessions. Find each failure in how the work ran and its root cause, check every earlier action item, and file each fix. Use when the Architect says "retro", and when the project manager's scheduled retro asks for it.
 ---
 
 # Retro
@@ -33,12 +33,8 @@ Mark each one held, recurred with the session and time, or unfixed.
 
 ## 4. File each finding's action item
 
-IF the repository has `.claude/loop/loop.md`:
-### File it at triage with /board, and change nothing yourself
-The loop's triage gives it an Owner, as every other item gets one.
-
-IF the repository has no loop:
-### Make the change with /remember
+### File it at triage with /board, in the channel of the project that owns the fix
+Its Owner makes the change with /remember.
 
 ## 5. Write the report
 

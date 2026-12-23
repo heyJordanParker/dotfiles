@@ -4,7 +4,7 @@ import { unquoted, withoutCode } from './prose.ts'
 
 const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 
-export const SHARED_CHANNELS: ReadonlySet<string> = new Set(['how-we-work', 'loops'])
+export const SHARED_CHANNELS: ReadonlySet<string> = new Set(['how-we-work'])
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
