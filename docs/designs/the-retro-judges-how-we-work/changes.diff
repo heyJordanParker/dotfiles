@@ -8,7 +8,7 @@ diff --color -ruN a/.agents/agents/project-manager.md b/.agents/agents/project-m
 -- /service-delivery-review when the 4-hour retro reports or Jordan asks where work stands.
 -- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. When it reports, follow each fix its owner files until it ships.
 +- /service-delivery-review each morning, and when Jordan asks where work stands.
-+- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. It brings Jordan each cause as a Proposal that solves it. Decide the flow changes in one when it mentions you.
++- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. It solves each cause in a Proposal. Decide the flow changes in it.
  
  ### Ask in the thread itself
  Reply under the post you ask about, with `cmod board reply <its post id>`, and @mention the project's Orchestrator, for a build step too, never a builder to claim work or set a due. Main replies are for Jordan, so ask in one only when no post holds the subject. Ask one plain question, on your own authority. Jordan's words are only a thread's quoted source, never your asks. Never mail or answer for the owner.
