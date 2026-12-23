@@ -28,7 +28,7 @@ While you design, open the app `Precedent.md` names, find the control and its ic
 A design that removes a control shows what takes its place, and the Architect hears of both together, with the picture.
 
 ### Show the whole API each changed system ends up with
-List every call its Users can make once the work ships, not only the ones that change, so the Architect reviews the API he gets. Join two calls that do one action, as /module says.
+List every call its Users can make once the work ships, not only the ones that change, so the Architect reviews the API he gets. Each action has one call named after it, as /module says.
 
 ### Say what the work costs in time and load wherever someone waits on it
 Under `## Architecture`, name the wait and its measured time today, such as the test suite, a page, or a command, and what the design adds to it. When that is slow, the design removes the cause.

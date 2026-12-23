@@ -17,7 +17,7 @@ Each answer is checked against the code and the Precedent's own docs. An answer 
 2. Does each changed Module's Precedent still hold for the whole system once this ships?
 3. With today's code set aside, what does the work need from first principles: which facts, each stored once, and what is worked out from them?
 4. Does today's Architecture support that, or does this work around it? Change the Architecture where it does not.
-5. Does each action a caller wants have one simple call, with how it is done decided inside? Join calls that differ only in how or when they work.
+5. Does each action a caller wants have one simple call, with how it is done decided inside? Join calls that differ only in how or when they work, and split one that does several actions.
 Example: a web app that folds replies while the Board keeps one read mark per thread works around the Board, so the Board's read record changes first.
 
 ### Write the design in this shape

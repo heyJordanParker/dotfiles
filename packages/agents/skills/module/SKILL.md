@@ -15,7 +15,7 @@ Search the code outside the folder for what it imports and calls from inside it.
 
 ### Give each action one entry point that finds out by itself how to do it
 Example: `move(session, computer)` moves the session. Whether it copies from the running computer or from a backup is decided inside.
-Never: two entry points for one action, one for each way or state, or a check the caller has to make first.
+Never: two entry points for one action, one for each way or state, one entry point whose fields pick between several actions, such as an `update` that also closes, or a check the caller has to make first.
 
 ## 2. List the Modules it depends on
 
