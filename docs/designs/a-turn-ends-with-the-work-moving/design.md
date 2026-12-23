@@ -18,7 +18,7 @@ Linear, which /board copies: an issue in progress has a person on it, or a "bloc
 ### API changes
 /board, under "Claim a thread when you start its work":
 ```diff
-+ End your turn on a thread you claimed only when it is handed over, blocked, or your own background command still runs. A push, a summary, or a new `due` hands nothing over.
++ Work on a thread you claimed ends a turn only once it is handed over, blocked, or in your own background command, never on a push, a summary, or a new `due`. An answer to a question ends its turn.
 ```
 /board holds 9,943 of its 10,000 characters, so three wordings give way. The first is said again under "Move `due`, and post why in the same turn":
 ```diff
@@ -62,3 +62,4 @@ none
 1. First version.
 2. The one-line end of a turn a Board event started is out: it changes what Jordan sees, and no words of his ask for it.
 3. The project manager's answers to Jarvis's four gaps: the next thread is a builder's step only, the line on waiting for an agent is out because a restarted session posts nothing, /board shows what gives way, and collaboration.md is named.
+4. Found while testing: without the last sentence, 3 of 3 orchestrators built two threads before they answered a question. With it, 3 of 3 answered at once.
