@@ -106,20 +106,20 @@ index ec75f39..b9c9b14 100644
  ## 4. Commit with /commit, and push it to the development branch yourself
  
 diff --git a/packages/agents/skills/capabilities/SKILL.md b/packages/agents/skills/capabilities/SKILL.md
-index 1233af2..5d95816 100644
+index 1233af2..c83625a 100644
 --- a/packages/agents/skills/capabilities/SKILL.md
 +++ b/packages/agents/skills/capabilities/SKILL.md
 @@ -1,11 +1,12 @@
  ---
  name: capabilities
 -description: Write or update a Module's Capabilities.md, the list of what the Module lets its Users do, one Capability per line. Use when a Module has no Capabilities.md, and when a change adds, removes, or changes what a Module lets its Users do.
-+description: Write or update a Module's Capabilities.md, the list of what the Architect wants the Module to let its Users do, one Capability per line. Use when he asks for, approves, or refuses a Capability, when a build makes a line true, and when a Module has no Capabilities.md.
++description: Write or update a Module's Capabilities.md, the list of what the Module is to let its Users do, one Capability per line. Use when the Architect asks for, approves, or refuses a Capability, when a build makes a line true, and when a Module has no Capabilities.md.
  ---
  
  # Capabilities
  
  - `Capabilities.md` sits in the repository root, for the whole app, and in each Module's root folder. The CLAUDE.md in the same folder imports it with `@Capabilities.md`, so a deeper folder inherits every one above it.
-+- It holds what he decided the product does, and the product follows it. His decision changes the file first, and from then on whatever runs and differs is wrong, released work included.
++- It holds what was decided, by the Architect or by the Owner roles.md names, and the product follows it. A decision changes the file first, and from then on whatever runs and differs is wrong, released work included.
  - Agents read it before they choose a Solution, so a Capability missing from it gets rebuilt beside the one that exists.
  
  ## 1. Name the Module's Users
@@ -140,11 +140,11 @@ index 1233af2..5d95816 100644
  Add `@Capabilities.md` on its own line under the WHY.
  
 -## 4. Keep it current in the same change
-+## 4. Change it when the Architect decides, before the work
++## 4. Change it when a decision is made, before the work
  
 -A change that adds, removes, or changes what a User can do updates its line in the same commit. A Proposal that removes a Capability names the line it deletes.
-+### Write his decision into the file in the turn he makes it
-+The project's orchestrator commits it to the development branch, on its own, and the commit names his thread. A request writes its lines at triage, and his yes writes the diffs of the design he saw.
++### Write the Architect's decision into the file in the turn he makes it
++The project's orchestrator commits it to the development branch, on its own, and the commit names his thread. A request writes its lines at triage, and his yes writes the diffs of the design he saw. A line that is another Owner's to decide is written when its design is accepted.
 +Template:
 +  ```markdown
 +  - A shop owner can export an invoice as a PDF.
@@ -249,6 +249,38 @@ index f41254e..4a51673 100644
 -
 -    # {The Decision}
 -    {One to three sentences: situation, choice, and WHY, plus measured scores when an experiment produced them.}
+diff --git a/packages/agents/skills/present/SKILL.md b/packages/agents/skills/present/SKILL.md
+index 41587a5..ac13b72 100644
+--- a/packages/agents/skills/present/SKILL.md
++++ b/packages/agents/skills/present/SKILL.md
+@@ -5,8 +5,8 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
+ 
+ # Present
+ 
+-- The Architect scans a reply from heading to heading, and must grasp it without reading word for word.
+-- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define the marks and callouts named here.
++- The Architect scans a reply from heading to heading, and grasps it without reading every word.
++- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define marks and callouts.
+ - The Architect is an expert software architect, so explain only what is specific to this project.
+ - A Proposal or a report copies Completed Staff Work (US Army, 1942): one finished, researched Solution to approve or reject.
+ 
+@@ -15,7 +15,7 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
+ IF the Architect asked a question:
+ ### Give the answer first and alone, then what proves it
+ Draw the data, the code, or the Architecture that proves it with /show-me.
+-"How" asks what each system does today and what you propose instead. "Why" asks for the cause.
++"How" asks what each system does today and the change itself: from its design, or what you propose when it has none yet. "Why" asks for the cause.
+ Never: Problems and Solutions the question did not ask for, or the goal he already gave in place of the how.
+ 
+ IF the reply reports progress on unfinished work:
+@@ -128,7 +128,6 @@ Never: options for a decision you own, a question, an unverified claim, or a Pro
+ 
+ IF the Proposal has one design:
+ ### Show that design whole, and add no options
+-The Architect corrects or approves it.
+ Never: a weaker copy of it, "do it or not", or "change it" offered as a choice.
+ 
+ IF the Architecture rests on a direction only the Architect can settle:
 diff --git a/packages/agents/skills/principle-own-the-outcome/SKILL.md b/packages/agents/skills/principle-own-the-outcome/SKILL.md
 index 485d9b1..6587404 100644
 --- a/packages/agents/skills/principle-own-the-outcome/SKILL.md
@@ -330,14 +362,14 @@ index 167a069..96e6d65 100644
 +`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. The reply to him names only the premise that broke. The new design runs from step 2 through every Pipeline step after triage.
  Never: the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.
 diff --git a/packages/agents/skills/ux/SKILL.md b/packages/agents/skills/ux/SKILL.md
-index 692127f..537af0b 100644
+index 692127f..80d612c 100644
 --- a/packages/agents/skills/ux/SKILL.md
 +++ b/packages/agents/skills/ux/SKILL.md
 @@ -1,16 +1,19 @@
  ---
  name: ux
 -description: Write or update a Module's UX.md, every interaction its Users have with it, one section per interaction, grouped by the screen or place it happens in. Use when a Module with a UI has no UX.md, and when a change adds, removes, or changes what a User sees or does.
-+description: Write or update a Module's UX.md, every interaction the Architect wants its Users to have, one section per interaction, grouped by the screen or place it happens in. Use when he asks for, approves, or refuses UX, when a build makes a section true, and when a Module with a UI has no UX.md.
++description: Write or update a Module's UX.md, every interaction its Users are to have, one section per interaction, grouped by the screen or place it happens in. Use when the Architect asks for, approves, or refuses UX, when a build makes a section true, and when a Module with a UI has no UX.md.
  ---
  
  # UX
@@ -369,7 +401,7 @@ index 692127f..537af0b 100644
 +### Show what takes the place of an interaction the work removes
 +A Proposal that removes one names the section it deletes, and shows the one that takes its place. A control the work touches that has no section gets one first.
 diff --git a/packages/agents/skills/write-design/SKILL.md b/packages/agents/skills/write-design/SKILL.md
-index ded05f2..95011de 100644
+index ded05f2..fca02fe 100644
 --- a/packages/agents/skills/write-design/SKILL.md
 +++ b/packages/agents/skills/write-design/SKILL.md
 @@ -15,6 +15,16 @@ Claim the thread and label it `stage=design` in one command with /board, and set
@@ -377,7 +409,7 @@ index ded05f2..95011de 100644
  Each one is a change in the design, or names the thread that does it.
  
 +### Deliver every line of `Capabilities.md` and `UX.md` this thread's request wrote, whole
-+These are the Architect's decisions, written before the design. Only his own words make one smaller or different, and what no line of his covers is his to approve.
++These are the Architect's decisions, written before the design. Only his own words make one smaller or different. What they leave open is decided by its Owner in roles.md.
 +
 +### Read the project's Decisions, and build within them
 +`ls docs/architecture/decisions/` names each by what it decided. Read every one about the systems the work touches. A design that goes against one says so in its first lines, and replaces it. One that rests on the Architect's words changes only by his words.
