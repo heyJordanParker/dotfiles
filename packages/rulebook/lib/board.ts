@@ -47,6 +47,11 @@ export function mentionsJordan(text: string): boolean {
   return JORDAN.test(unquoted(text))
 }
 
+// Only `@[person]` reaches him. The Board reads `@[person+jordan]` as an agent of that name, and `@jordan` as plain text.
+export function mistagsJordan(text: string): boolean {
+  return [...unquoted(text).matchAll(new RegExp(JORDAN.source, 'gi'))].some(([tag]) => tag !== '@[person]')
+}
+
 // A question for him holds his tag and the label that says what answer it needs.
 export function asksJordan(text: string): boolean {
   return mentionsJordan(text) && /(?<![\w&/#])#(?:proposal|question|options)\b/i.test(unquoted(text))
