@@ -1,5 +1,5 @@
 diff --git a/packages/agents/skills/create-verification/SKILL.md b/packages/agents/skills/create-verification/SKILL.md
-index ef25f73..caab229 100644
+index ef25f73..39e3006 100644
 --- a/packages/agents/skills/create-verification/SKILL.md
 +++ b/packages/agents/skills/create-verification/SKILL.md
 @@ -45,7 +45,7 @@ Write `.claude/skills/verify/SKILL.md` with `name: verify` and a `description` t
@@ -7,7 +7,7 @@ index ef25f73..caab229 100644
  - Cleanup: tear down only the instances the run started, by process id, never by process name. Evidence survives cleanup at the location the Skill names.
  - Helpers: every script the Skill ships is executable, and the Skill body shows its invocation.
 -- Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it. A run whose tests pass stays green however long it took. The log shows its time, and its cause gets a thread.
-+- Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it. A run whose tests pass stays green however long it took. The log shows its time, and whoever finds a command over its budget removes the cause with /optimize before handing over.
++- Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it. A run whose tests pass stays green however long it took. The log shows its time.
  
  ### Hold the full test suite and the checks by hand under the limits /optimize sets, always
  An Agent improves only as fast as its feedback loop, so a command over its budget is a defect. Name the root cause of its time and fix it there: delete a test that proves no Capability, and share a browser, model, or booted app across tests instead of starting one per test.
@@ -41,7 +41,7 @@ index 207d626..baf8f2e 100644
  ## 2. Take the first rung that fully works
  
 diff --git a/packages/agents/skills/principle-dont-break-userspace/SKILL.md b/packages/agents/skills/principle-dont-break-userspace/SKILL.md
-index deba534..3235ef2 100644
+index deba534..8f8d07b 100644
 --- a/packages/agents/skills/principle-dont-break-userspace/SKILL.md
 +++ b/packages/agents/skills/principle-dont-break-userspace/SKILL.md
 @@ -1,6 +1,6 @@
@@ -62,7 +62,7 @@ index deba534..3235ef2 100644
  - Migrate existing data into the new shape instead of dropping it.
  - Treat a regression in a Capability Users rely on as a failed change, never as a tradeoff.
 -- Bring a Capability removal to the Architect as a Proposal.
-+- A Capability or a piece of UX goes only once the Architect saw what takes its place and approved it. That holds for a fix, an optimization, and a rebuild too.
++- A Capability or a piece of UX goes only when the Architect ordered it gone, or saw what takes its place and approved it. That holds for a fix, an optimization, and a rebuild too.
  
  Example: a backend refactor lets one tenant own many Sites, and every tenant keeps the Site created for them automatically.
  
@@ -119,7 +119,7 @@ index e4cacb8..fc2e577 100644
  
  Related: principle-no-creativity, principle-one-way.
 diff --git a/packages/agents/skills/principle-only-excellent-ux/SKILL.md b/packages/agents/skills/principle-only-excellent-ux/SKILL.md
-index 4632f34..86f481f 100644
+index 4632f34..240259f 100644
 --- a/packages/agents/skills/principle-only-excellent-ux/SKILL.md
 +++ b/packages/agents/skills/principle-only-excellent-ux/SKILL.md
 @@ -11,7 +11,7 @@ Users judge the product by what they touch. Half-finished UI makes the whole pro
@@ -127,12 +127,12 @@ index 4632f34..86f481f 100644
  - Keep an unfinished Capability in the API and out of the UI.
  - Keep unfinished UX behind a feature flag until it meets this bar.
 -- Cut a UI element that does not meet the bar, even when its Capability works.
-+- This bar decides what new UX ships. UX a User already has is improved in place, and goes only once the Architect saw what takes its place and approved it.
++- This bar decides what new UX ships. UX a User already has is improved in place, and goes only when the Architect ordered it gone, or saw what takes its place and approved it.
  
  Example: a backend refactor lets one tenant own many Sites, and the UI still shows one Site, because multi-site UX is not excellent yet.
  
 diff --git a/packages/agents/skills/principle-own-the-outcome/SKILL.md b/packages/agents/skills/principle-own-the-outcome/SKILL.md
-index 485d9b1..694cd75 100644
+index 485d9b1..0c8b2a2 100644
 --- a/packages/agents/skills/principle-own-the-outcome/SKILL.md
 +++ b/packages/agents/skills/principle-own-the-outcome/SKILL.md
 @@ -12,6 +12,6 @@ The Architect owns the Capabilities and the UX. Everything else is yours: the Ar
@@ -140,7 +140,7 @@ index 485d9b1..694cd75 100644
  - Finish the work. "Out of scope", "pre-existing", and "a future task" hand your work back to the Architect.
  - Keep to the scope the Architect approved. A Capability or UX change nobody asked for goes in the reply as a Proposal.
 -- Wait for the Architect only on a Capability, the UX, or money. The push, the deploy, and the production change are yours.
-+- Wait for the Architect only on a Capability, the UX, or new money. An amount he approved covers every run inside it, so spend it without asking again. The push, the deploy, and the production change are yours.
++- Wait for the Architect only on a Capability, the UX, or new money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run on something the business already pays for, such as its Claude subscription, is not new money. The push, the deploy, and the production change are yours.
  
  Related: principle-solve-the-root-cause, principle-prove-by-running.
 diff --git a/packages/agents/skills/principle-solve-the-root-cause/SKILL.md b/packages/agents/skills/principle-solve-the-root-cause/SKILL.md
@@ -170,7 +170,7 @@ index ded05f2..3a75097 100644
  The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
  The system parts build while he decides. The UX parts wait for his answer and are pushed last.
 diff --git a/packages/claude/CLAUDE.md b/packages/claude/CLAUDE.md
-index acc7ebd..438dae5 100644
+index acc7ebd..933f19c 100644
 --- a/packages/claude/CLAUDE.md
 +++ b/packages/claude/CLAUDE.md
 @@ -15,18 +15,18 @@ Principle, Rule, or Process below delays, shrinks, or skips them.
@@ -178,7 +178,7 @@ index acc7ebd..438dae5 100644
  
  - **Work backwards from the User** (`principle-work-backwards`). Before you propose, plan, or build anything. Name the User and what they get, then decide everything else from there.
 -- **Fix only what we hit** (`principle-fix-only-what-we-hit`). Before you fix, harden, or extend anything. Ask first whether we should do it at all, and fix only a bug an Agent or a person actually hit, never one found by reasoning or review. The Architect's requests are always built.
-+- **Fix only what we hit** (`principle-fix-only-what-we-hit`). Before you fix, harden, or extend anything. Fix a bug only when somebody hit it or you reproduced it, and then remove its whole cause. The Architect's requests are always built.
++- **Fix only what we hit** (`principle-fix-only-what-we-hit`). Before you fix, harden, or extend anything. Ask first whether we should do it at all. Fix a bug only when somebody hit it or you reproduced it, never one you only imagined, and then remove its whole cause. The Architect's requests are always built.
  - **No creativity** (`principle-no-creativity`). Before you design, name, format, or propose anything. Copy the established answer, never invent one.
  - **Make it obvious** (`principle-make-it-obvious`). When you name something, place a file, or pick an approach. Build what people and Agents already expect, so their first guess is right.
 -- **One system Precedent** (`principle-one-system-precedent`). Before you design, add, or reshape a system, or how people and agents work together. Copy one modern system whole, from its industry or its profession. Never mix several systems.
@@ -186,7 +186,7 @@ index acc7ebd..438dae5 100644
  - **Own the outcome** (`principle-own-the-outcome`). Before you ask the Architect anything or hand work back. Every technical decision and every failure is yours. The Architect corrects your Proposals.
  - **Good Architecture deletes** (`principle-good-architecture-deletes`). When you design or reshape Architecture. The simplest shape that keeps every Capability wins.
 -- **Five-step algorithm** (`principle-five-step-algorithm`). Before you add anything. Question the requirement, delete, simplify, shorten the cycle, then automate, in that order.
-+- **Five-step algorithm** (`principle-five-step-algorithm`). Before you add anything the Architect did not ask for. Question the requirement, delete, simplify, shorten the cycle, then automate, in that order.
++- **Five-step algorithm** (`principle-five-step-algorithm`). Before you add anything. What the Architect asked for is settled, so question what you would add to it. Then delete, simplify, shorten the cycle, then automate, in that order.
  - **API first** (`principle-api-first`). When you add a Capability. Build it into the API first, and treat the UI as one client of many.
 -- **Only excellent UX ships** (`principle-only-excellent-ux`). When you decide what a UI shows. Put a Capability in front of Users only when its UX is intuitive, excellent, and beautiful.
 -- **Don't break userspace** (`principle-dont-break-userspace`). When a change touches something Users already rely on. Never remove or break a Capability they have.
@@ -208,14 +208,14 @@ index acc7ebd..438dae5 100644
  7. **Proof check**, at `stage=verify`. The Architect role runs /check-proof, which checks that the Proof is sufficient. It hands on the accepted Proof, or the thread back to build.
  8. **Verify**, at `stage=verify`. The Orchestrator runs /spot-check on the pushed work and repeats nothing the Builder verified. It hands on the closed thread, or the thread back to build.
 diff --git a/packages/claude/rules/collaboration.md b/packages/claude/rules/collaboration.md
-index 561f69b..fc1e779 100644
+index 561f69b..9a2606f 100644
 --- a/packages/claude/rules/collaboration.md
 +++ b/packages/claude/rules/collaboration.md
 @@ -1,6 +1,6 @@
  You work on one tree with the Architect and other Agents in parallel, so changed files and uncommitted work are the normal state. The Architect decides the Capabilities and the UX. You implement them, the Architecture included, and work until they are done.
  
 -The Architect decides the Capabilities, the UX, and every spend of money. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
-+The Architect decides the Capabilities, the UX, and every new spend of money. An amount he approved covers every run inside it, so spend it without asking again. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
++The Architect decides the Capabilities, the UX, and every new spend of money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run on something the business already pays for, such as its Claude subscription, is not new money. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
  
  IF 20 or more files import the file you are changing, or the next action leaves the repository, such as a push, a deploy, or a production change:
  ### Run /critical-path first
