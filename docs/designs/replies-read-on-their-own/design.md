@@ -127,4 +127,4 @@ Every session loads communication.md. It grows from 7,500 to 8,735 characters, a
 
 ## Revisions
 1. The first design.
-2. Posts between agents keep exact names, and prompt-writing.md no longer sends Prompts through these rules. The Problem counts fake questions and wrong claims as kinds of their own. A single design keeps "corrects or approves". The text builds on the live words for state. The list at the end goes from /principle-own-the-outcome here. Two real replies stand beside the same ones under the new text.
+2. Posts between agents keep exact names, and prompt-writing.md no longer sends Prompts through these rules. The Problem counts fake questions and wrong claims as kinds of their own. A single design keeps "corrects or approves it". The text builds on the live words for state. The list at the end goes from /principle-own-the-outcome here. Two real replies stand beside the same ones under the new text.
