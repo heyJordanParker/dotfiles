@@ -10,7 +10,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - A thread's Owner is its assignee. Whoever starts a thread owns it until it is assigned to another.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
-  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work takes under 2 hours. Take it off while Jordan or another thread blocks it.
+  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work takes under 2 hours. A blocked thread holds none.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
@@ -26,14 +26,14 @@ description: Track a piece of work as one thread in its project's channel on the
 Who reads a post decides where it goes:
 - **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, with no tag of an agent. The thread's Owner writes one when the design is accepted, when something holds the work up, and when the work is finished. It says what he gets.
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
-- **Separate work a post raises:** in that work's own thread, new or existing. When Jordan's post holds more than that one request, the answer under it takes each in his order, and for separate work says what he gets and names its thread, once.
+- **Separate work a post raises:** in that work's own thread, new or existing.
 
 Fix a wrong fact in your reply with `cmod board edit <id>` while it @mentions no one, and otherwise in a new post. A post that needs no words gets only `cmod board react <id> thumbs_up`.
-A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
+A direct message names its thread only as `#<thread id>`, and carries no step.
 
-### Tag Jordan as `@[person]` in the reply that answers him or gives the result he asked for
-Right after the tag comes `#answer` when the reply answers what he wrote, or `#result` when it gives the finished work he asked for. A reply that does both is a `#result`. His Activity row shows that word.
-Quote every sentence of his post, in his order, each with its answer under it. For a sentence another agent answers, write `> ...` and name that agent or its thread under it.
+### Tag Jordan as `@[person]` in the reply that answers him or reports the work he asked for
+Right after the tag comes `#report` when it reports finished work, or `#answer` when it only answers him. His Activity row shows that word. A `#report` holds the whole report in the shape /present gives for finished work, so he opens no link to read it.
+Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request he made is in one of them, and nothing is gathered at the end.
 Each point he raises gets one answer, from the agent it is written to: the one he tags in that part, else the one whose post he answers, else the thread's Owner. One post can speak to several agents, so answer your part and leave theirs. When another agent has answered yours, give it your facts under its post, with no tag for him.
 When that answer closes the thread, complete it first and reply after, because a close moves his row to Done.
 
@@ -53,8 +53,8 @@ Template:
 ### Take a thread someone else started by assigning it to yourself
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Then run /catch-up, before any other step.
 
-### Claim a thread when you start its work
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim renews itself while your session runs. Release the one you stop working with `cmod board tasks release <thread id>`, and move that thread back to `todo`.
+### Claim a thread when you start its work, with its stage in the same command
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim renews itself while your session runs. `cmod board tasks release <thread id>` ends it when you stop, and the thread goes back to `todo`.
 
 ### Resume work that Jordan interrupted, in your next turn
 
@@ -77,7 +77,8 @@ IF the work is Jordan's to decide in roles.md:
 ### Block it on him, with the Proposal in the thread's first post
 First run /catch-up's first step, which finds his words on each part of the question. Ask him only the part they leave open. The Orchestrator first opens finished work he judges as he will, checks it against the Done when and his last words, and fixes what it finds.
 `cmod board tasks block <thread id> --by jordan`, with the whole Proposal in the shape /present gives. The first post also holds one label in its text: `#proposal`, `#question`, or `#options`. His next post in the thread ends the block. When that post does not answer the question, block it on him again. His answer holds until the work changes what he answered.
-Never: a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or a question about a fix for a failure an Agent or a person hit, even when its design adds a line to Capabilities.md. A fix goes to him only when it changes a meaningful UX or the money.
+He approves all UX added, changed, or removed before it is built, however small, unless he asked for it or approved it before.
+Never: a bare yes or no, another post that tags him, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
 
 IF the work will finish after its `due`:
 ### Move `due`, and post why in the same turn

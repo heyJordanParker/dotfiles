@@ -13,6 +13,7 @@ description: Check that a builder's Proof is sufficient against its accepted des
 Label the thread `stage=verify`. Each line needs all of these:
 - Evidence made after the builder's last edit.
 - Evidence that shows what the line claims. Open every screenshot, because one that shows the failure kills the claim.
+- The full suite's time, before the change and after it. A Proof with no time, or with a suite or a product that got slower, sends it back, also when a new thread holds the slowness.
 - For a reported symptom, Evidence from the reporter's own page.
 - For a changed screen, a picture of each state a User can reach, the pointer on a row included, beside its Precedent's. A defect you see in one, or a state with no picture, sends it back.
 

@@ -36,7 +36,7 @@ A near-duplicate Skill is the existing Skill's missing step.
 The reader is a current Claude model. It already knows software engineering, its tools, and how to plan, search, and check its work. A Prompt carries our Processes, our names, our paths, and the corrections to the Agent's Disposition. Keep it short and DRY: each thing said once, in the one Prompt that owns it.
 
 - A Process or Principle another Skill owns is named by its command at the step it governs, as in /precedent, and never restated. Never name a `disable-model-invocation` Skill as a step, because Claude Code refuses an Agent's call to it and tells the Agent to ask the Architect to run it.
-- A line a script, a lint, or a test can check becomes that check through /rulebook:write-rule, and the line goes.
+- A line a script, a lint, or a test can check becomes that check through /rulebook:write-rule, and the line goes. A line on how an Agent writes or answers stays a line, because no script understands speech.
 - A line the code already shows goes.
 - Two Prompts that rule on one point: keep the newer and delete the other.
 - A Domain.md word keeps its capitals. A term in neither Domain.md nor the code is coined, so write plain English instead.

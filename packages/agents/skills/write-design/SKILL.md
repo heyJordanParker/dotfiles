@@ -27,6 +27,9 @@ Write the control's section in `UX.md` first when it has none, so the design sho
 While you design, open the app `Precedent.md` names, find the control and its icon there, and name that app and screen beside each in the design. One that app does not have is your invention, so leave it out. A control the Architect asked for stays, and its icon still needs a source.
 A design that removes a control shows what takes its place, and the Architect hears of both together, with the picture.
 
+### Say what the work costs in time and load wherever someone waits on it
+Under `## Architecture`, name the wait and its measured time today, such as the test suite, a page, or a command, and what the design adds to it. When that is slow, the design removes the cause.
+
 ### Design connected Problems together, and unconnected ones apart
 /precedent says when Problems connect. Connected ones get one design, however big. Its build is split into versions of the product we can release, the system parts before the UX part. You file each part as its own thread, with the line `Part of: #<this thread>` in its first post, and it builds on this design's verdict. Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen.
 
@@ -49,8 +52,9 @@ IF a review refuses the design for the same gap as the review before:
 ### Find why your first fix left that gap, and replan from that cause
 Never: a third patch of the same fix.
 
-IF the accepted design holds a Capability change the Architect did not request, a meaningful UX change his words leave open, a major architectural decision, or major spending, and is not a bug fix:
+IF the accepted design adds, changes, or removes UX the Architect did not ask for or approve, or holds a Capability change he did not request, a major architectural decision, or major spending:
 ### Present it to the Architect with /present, and block the thread on him as /board says
+The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
 The system parts build while he decides. The UX parts wait for his answer and are pushed last.
 
 ### Move it to build once nothing blocks it and a builder is free

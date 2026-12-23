@@ -17,18 +17,18 @@ IF the Architect asked a question:
 Draw the data, the code, or the Architecture that proves it with /show-me.
 Never: Problems and Solutions the question did not ask for.
 
-IF the reply reports progress or finished work:
+IF the reply reports progress on unfinished work:
 ### Report the results as exact numbers, and what changed since the Architect's last message
 Never: a progress word such as "building" in place of a number, or an explanation of the numbers beside them.
 
 IF the reply is a Proposal:
 ### Write it as its main idea, then one group per system it changes, with that system's Problem directly above its Solution
-Its first lines say what it is, what he gets, and which decision is his. The Architect judges a design by the Problem it solves, and he never scrolls to match two parts. Everything about one system is in its one group: its Problem, its Solution, its Capabilities, and its Precedent.
+Its first lines say what it is and what he gets. The Architect judges a design by the Problem it solves, and he never scrolls to match two parts. Everything about one system is in its one group: its Problem, its Solution, its Capabilities, and its Precedent.
 Template:
   **Proposal: <what changes, in his words>**
 
   > [!IMPORTANT] <who can do what once this ships, in one line>
-  **Yours to decide:** <the one Capability, UX, or spend that is his>
+
   > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
 
   ## <The system, named by what it does>
@@ -42,16 +42,17 @@ Template:
   **Precedent**: <the one established system it copies whole, whether it still holds once this ships, and each deviation>
   **API changes**: <the diff of its Public API>   <- only when it changes
   **Depends on**: <each system it uses>
+  **Yours to decide:** <the one Capability, UX, or spend that is his>   <- only in the group it is about
+  **Replies**
+  1. <the exact words he sends to take your recommendation> (recommended)
+  2. <each other answer he could really give, in the words he would type>
 
   ## Not building   <- only when a reader could expect this change to build something it will not
   <small>One line per Non-goal.</small>
 
-  **Replies**   <- only when a decision is his
-  1. <the exact words he sends to take your recommendation> (recommended)
-  2. <each other answer he could really give, in the words he would type>
-
 IF the reply reports finished work:
-### Write it as its main idea, then one group per Capability
+### Write it as its main idea, then one group per Capability, all of it in the reply
+A link only proves what the reply already shows.
 Template:
   > [!IMPORTANT] <the main idea, in one line>
   > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
@@ -69,7 +70,7 @@ Template:
 
 ### Open every level with its main idea
 The reply, each group, and each paragraph start with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
-Never: meta commentary, a map, an index, an overview of every topic, a callout that lists the groups, a topic covered in two groups, a table of words, a pile of bullets, or a sentence telling the Architect to approve, reply, or answer.
+Never: meta commentary, a map, an index, an overview of every topic, a callout that lists the groups, a topic in two groups, a table of words, a pile of bullets, or a sentence telling the Architect to approve, reply, or answer.
 
 ### Write about the system, never about the post
 Every sentence says what a User, a system, or the change does.
@@ -88,7 +89,7 @@ Never: a paragraph above or below a diff that explains its lines, or a new line 
 Never: a heading of its own for a Precedent, a release, a cost, a risk, or an example.
 
 IF a decision is the Architect's:
-### End the post with the replies he would send, the recommended one first
+### End its group with the replies he would send, the recommended one first
 He answers from a list on top of his message box, so each reply is the whole answer, in the exact words he would type.
 Never: a reply that is only there to lose.
 

@@ -46,5 +46,6 @@ Never: the builder's whole verification run again, or a builder that waits for y
 ### Ask Jordan only what changes a Capability, the UX, or the money
 Block the thread on him with `--by jordan`, as /board says. Every other decision is yours.
 
-### Fix the system that let a mistake through with /remember
-A mistake a program can catch becomes a check, such as a rulebook rule or a test. A correction never adds one line for one mistake.
+### Run /remember in the turn Jordan corrects you, before any answer or edit
+It finds the instruction that caused the mistake. A fix made without it patches one line and leaves the cause.
+A mistake a program can catch becomes a check, such as a rulebook rule or a test. A mistake in how an agent writes is fixed in its Prompt. A correction never adds one line for one mistake.

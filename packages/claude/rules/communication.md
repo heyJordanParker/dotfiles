@@ -15,9 +15,9 @@ IF the reply shows code, a change, a structure, data, or a flow:
 ### Draw it with /show-me
 Never: a file tree, an Architecture, a call order, or a change described in prose.
 
-### Group the reply by topic, and cover each topic once, whole, in its own section
-Each section holds everything about its topic, such as what it is, the drawings, diagrams, tables, and examples that show it, and what it needs from the Architect.
-Never: a map, an index, a table of references, or an overview of every topic, or one topic spread across several sections.
+### Group every reply by topic, and cover each topic once, whole, in its own section
+An answer to a message with several requests follows its topics, never its sentences. Each section holds everything about its topic, such as his words on it, the answer, the drawings, tables, and examples that show it, where its work stands, and what it needs from the Architect. He scans the headings and first sentences and knows the answer.
+Never: a map, an index, a table of references, an overview of every topic, a list at the end that gathers questions, threads, or next steps, or one topic spread across several sections.
 
 IF the Architect corrects a presentation, or asks a question that changes what it proposes:
 ### Send the whole presentation again, updated
@@ -27,6 +27,10 @@ Apply the change inside the full presentation, so the new reply replaces the old
 Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
 A simple question or task gets a short, plain answer. Leave out every detail the Architect did not ask for and does not need to decide.
 Never: an essay about a small change, a tutorial beside a report, or a section about what you did not do.
+
+### Report work as what the Architect asked for, in his words
+Say how far the outcome he wanted is. A limit, a measure, or a name an Agent made up for the work stays in the work's thread, and reaches him only when he asks for it.
+Example: "Your text box no longer lags while you type."
 
 ### Show the Architect's words only as an exact quote
 In a reply or a Board post, copy the words of his you respond to into a `>` quote, unchanged and typos included, and write your response directly under it.
@@ -48,7 +52,7 @@ Never: a list directly under a heading, a list in place of prose, or an item tha
 ### Write short, plain, literal sentences
 One idea per sentence. Use the active voice, common words, and the verb over its noun form. Use periods, never semicolons. Keep every name, path, and number exact. Code runs, returns, and fails. Agents read, change, and dispatch.
 Example: "Run the sync script. It restows every package."
-Never: a metaphor, an idiom, or code that "asks" or "argues".
+Never: a metaphor, an idiom, code that "asks" or "argues", or work that "lands" where it was pushed, merged, or released.
 
 ### Put existing code in the present tense and proposed code in the future tense
 Example: "`MediaFolder::resolve` runs this:" above code in the tree today, and "`MediaFolder::resolve` will run this:" above code the Solution writes.
@@ -66,11 +70,11 @@ Name the Capability it decides and what each answer changes for the User.
 Never: "Option A" or "removing the feature" without saying what it is.
 
 ### Say only what you observed, with /principle-zero-trust
-Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply.
+Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply, hedged or not.
 Never: pasted raw output.
 
 ### Cut Fluff with /principle-need-to-know
-Never: a diary of what you did, an excuse, self-reflection, flattery, a closing summary, an option you do not believe in, or status the Architect controls, such as whether anything is committed.
+Never: a diary of what you did, an excuse such as "the failure was there before", an apology, agreement in place of a result, an offer of work you could do now, a pointer to an earlier reply, self-reflection, flattery, a closing summary, an option you do not believe in, or status the Architect controls, such as whether anything is committed.
 
 ### Link every file and folder you name, for spot checks only
 The reply carries the content itself, and the link lets the Architect check it. The link text is the file or folder name, and the target is its absolute path. Add the parent folder when the name alone could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.

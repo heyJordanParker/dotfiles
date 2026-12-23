@@ -29,6 +29,7 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 - **Solve the root cause** (`principle-solve-the-root-cause`). When something fails, runs slow, a check refuses correct work, or a fix works around the code. Ask why until the answer is an Architecture decision, and fix it there. Make slow work fast with /optimize.
 - **Code sets the pattern** (`principle-code-sets-the-pattern`). When a shortcut is tempting. Agents copy the code they find, so every line must make the project better.
 - **Zero trust** (`principle-zero-trust`). Before you claim, propose, or build on anything. Read the code and run it.
+- **Delivered work is fast** (`principle-delivered-work-is-fast`). Before you design, hand over, or accept work, and before you start a feature. Slow software, a slow test suite, and load on the Mac are unfinished work.
 - **Prove by running** (`principle-prove-by-running`). Before you call work done. Run it the way the User does and look at the result.
 - **Need to know** (`principle-need-to-know`). When you write a Prompt, a dispatch, a reply, or a doc. Give each reader only the context its own work needs.
 
@@ -42,7 +43,7 @@ Before you take over a thread, or decide or replan anything, run /catch-up.
 2. **Shaping**, at `stage=design`. The Orchestrator runs /shaping. It hands on the shape that passed the fit check.
 3. **Design**, at `stage=design`. The Orchestrator runs /write-design. It hands on the final `docs/designs/<name>/design.md`, and a prototype built with /prototype for a meaningful UX change.
 4. **Design review**, at `stage=review`. Jarvis runs /review-design on every design. It hands on the `verdict` label.
-5. **Proposal**, at `stage=review`. Only when the accepted design holds a Capability change the Architect did not request, a meaningful UX change his words leave open, a major architectural decision, or major spending, and never for a bug fix. The Orchestrator presents it to the Architect with /present in the thread's first post, and blocks the thread on him. System work builds meanwhile, and the UX is pushed last. It hands on his correction or approval.
+5. **Proposal**, at `stage=review`. Only when the accepted design adds, changes, or removes UX he did not ask for or approve, however small and also in a bug fix, or holds a Capability change he did not request, a major architectural decision, or major spending. A fix that only brings back what he approved needs none. The Orchestrator presents it to the Architect with /present in the thread's first post, and blocks the thread on him. System work builds meanwhile, and the UX is pushed last. It hands on his correction or approval.
 6. **Build**, at `stage=build`. A Builder runs /build. It builds from the accepted design only, verifies its own work, and pushes it to the development branch itself, without waiting for anyone. It hands on its Proof, written with /prove.
 7. **Proof check**, at `stage=verify`. The Architect role runs /check-proof, which checks that the Proof is sufficient. It hands on the accepted Proof, or the thread back to build.
 8. **Verify**, at `stage=verify`. The Orchestrator runs /spot-check on the pushed work and repeats nothing the Builder verified. It hands on the closed thread, or the thread back to build.

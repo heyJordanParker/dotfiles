@@ -52,7 +52,7 @@ Template:
   User: <the subject of that line>
   Why: <the intent, in the Architect's words>
   Constraints: <what must keep working, and each rejected option with its reason>
-  Done when: <each outcome the User gets, as a check that passes before the release>
+  Done when: <each outcome the User gets, as a check that passes before the release. A limit on what the Architect feels starts from the thing he felt, and is never his Goal, as /goal says>
 
 ## 2. Pull when a thread of yours moves to todo, is filed from Jordan's request, is closed, or goes to review
 
@@ -72,6 +72,10 @@ It cancels a thread whose source no longer holds.
 IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner of a started thread in your channel ended:
 ### Take that thread first, and run /catch-up on it
 Assign it to yourself and follow it, as /board says.
+
+IF your project's full test suite is past its limit in /optimize:
+### Take the thread that fixes its cause before any feature
+File it when none holds it. Only work the Architect marked "now" and a production outage go first.
 
 ### Take the next thread when a builder is free
 With `todo` threads of yours that can start now, take the first in that order. With none, move your first such backlog thread to `todo`, and take it. Next: run /shaping on it.

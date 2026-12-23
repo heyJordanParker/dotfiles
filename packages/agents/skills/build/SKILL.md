@@ -36,7 +36,7 @@ IF a check fails again after your fix:
 
 ## 3. Prove it with /prove
 
-Every Done when line gets its Evidence after your last edit, and the full suite passes. A changed screen gets a picture of each state a User can reach, beside its Precedent's.
+Every Done when line gets its Evidence after your last edit, and the full suite passes. The Proof holds the suite's time before your change and after it. When your change makes the suite or the product slower, remove the cause with /optimize before you hand over. A changed screen gets a picture of each state a User can reach, beside its Precedent's.
 
 ## 4. Commit with /commit, and push it to the development branch yourself
 

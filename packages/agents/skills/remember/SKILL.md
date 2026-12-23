@@ -1,6 +1,6 @@
 ---
 name: remember
-description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use when the Architect corrects you or says "remember this", and when /retro hands you a finding.
+description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use in the turn the Architect corrects you, in chat or on the Board, before any answer or edit, when he says "remember this", and when /retro hands you a finding.
 ---
 
 # Remember
@@ -15,8 +15,8 @@ A mistake seen before is a repeat, and the instruction that let it through is wh
 ### Search for the same mistake in past sessions and in git history
 Search past sessions with /cmod:search-history for the words the mistake would use, and read `git log -p` of the instruction files that should have prevented it. A mistake found before is a repeat.
 
-### Read every instruction that touches the behavior
-Read each Prompt, rule, and test on the behavior: this repository's, and the user-global CLAUDE.md, rules, and Skills the session loads. Judge whether each one covers the mistake, is wrong, or caused it.
+### Search all your instructions for what caused the mistake
+The cause often stands in a line about something else, so read them whole before you answer or edit anything: your agent file and its roles, the user-global CLAUDE.md and its rules, this repository's CLAUDE.md, and each Skill, rulebook rule, and test that ran in the turn of the mistake. For each line, ask whether an agent that follows it makes this mistake. Write down every line that caused it, allowed it, or covers it, with its file. "None caused it" is an answer only once every one of them is read.
 
 ## 2. Decide whether the correction needs a change
 
@@ -26,13 +26,14 @@ Ask each question in order, and stop at the first answer that settles it:
 
 1. Would an agent repeat the mistake without a change? A repeat step 1 found says yes. No: change nothing.
 2. Did step 1 find an instruction that is wrong or caused the mistake? Yes: fix or delete that one.
-3. Does a Prompt, a rule, or a test already cover it? Yes: enforce that one harder, by turning its prose into a check or moving it to the moment the agent acts. Never add a second copy.
+3. Does a Prompt, a rule, or a test already cover it? Yes: enforce that one harder, by moving it to the moment the agent acts, or by turning it into a check when a program can decide it. Never add a second copy.
 4. Can the code show it, through a name, a type, or one path? Yes: change the code instead of writing a sentence.
 5. Would deleting something fix it? Yes: delete it.
 
 ## 3. Make the change at the highest level that holds
 
-A deterministic check holds on every run, and a Prompt holds only when the agent reads and obeys it.
+A deterministic check holds on every run, and a Prompt holds only when the agent reads and obeys it. How an agent writes or answers is speech, and no script understands speech, so that correction goes into the Prompt that causes the writing, at level 4 or 5.
+Never: a rule or a script that searches what an agent says for words, counts them, or compares them with the Architect's words.
 
 1. A tool or script in the repository that makes the correct way the easiest way.
 2. A rulebook pattern or script rule, written with /rulebook:write-rule, with a test built from the real mistake.
@@ -86,4 +87,4 @@ Each repository's Owner commits its own changes.
 
 The Architect reads the reply with no memory of the correction.
 
-Reply with the correction, the question that settled it, the level, the change, and its proof.
+Reply with the correction, the lines that caused it, the question that settled it, the level, the change as a diff, and its proof.

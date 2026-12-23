@@ -25,3 +25,8 @@
 - An agent can have a broken check fixed, redesigned, or removed by its owner.
 - A person can see how they do a thing after a UX change before anyone tells them the old way goes.
 - An agent can tell a fix that changed nothing, and looks for a new cause instead of trying again.
+- A person can approve every addition, change, and removal of UX before it is built.
+- A person can read a Goal, and every report on it, as the outcome they asked for in their own words.
+- A person can scan a report of finished work in one post, without opening a link.
+- An agent can find which of its instructions caused a mistake, in the turn it is corrected.
+- A person can read each topic of an answer whole, in one section.
