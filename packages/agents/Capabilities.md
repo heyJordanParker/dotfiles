@@ -40,3 +40,4 @@
 - A person can order work once and see it started.
 - A person can have what they asked for done before what an agent found.
 - A person can work with an agent the way they work with a professional who does that job.
+- An agent can keep working without a call for news that needs nothing from it.

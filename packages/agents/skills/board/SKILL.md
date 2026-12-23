@@ -30,7 +30,9 @@ Who reads a post decides where it goes:
 - **Separate work a post raises, by Jordan too and in your own project too:** in that work's own thread, new or existing. He gets his answer on it only there.
 
 Fix a wrong fact in your reply with `cmod board edit <id>` while it @mentions no one or its question to Jordan is open, and otherwise in a new post. A post that needs no words gets only `cmod board react <id> thumbs_up`.
-A direct message names its thread as `#<thread id>`, and carries no step.
+
+### @mention an agent only when it has to decide or act next, or your post changes its work now
+Each @mention starts a turn Jordan pays for. A handoff, a question, a review request, and a verdict carry one. A finished step, a status, and thanks stand without one.
 
 ### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
 `#answer` follows the tag for a question, under the post it answers. `#report` follows it for finished work, and the post holds the whole report in /present's shape, with no link to open. His Activity row shows that word.
@@ -44,7 +46,7 @@ It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>)
 Never: a design or a Proposal posted as a reply.
 
 ### Name a commit by what it changed, as a link, and a session by its title
-`gh browse <commit> -n` prints a commit's link. Tag a session as `@[person+<its full session id>]` only to call it.
+`gh browse <commit> -n` prints a commit's link.
 
 ### Put the Architect's exact words in the thread in the turn he types them
 Quote anyone else, also relayed, under their own name.
@@ -58,8 +60,6 @@ Template:
 ### Claim a thread when you start its work, with its stage in the same command
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim renews itself while your session runs. When you stop, `cmod board tasks release <thread id>`, and label it `todo`.
 
-### Resume work that Jordan interrupted, in your next turn
-
 ### Hand a thread to its next session by assigning it, then @mentioning it
 `cmod board tasks assign <thread id> <its session id>`, then the post. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, releases its claim, and runs `cmod board inbox unfollow <thread id>`.
 A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`, which wakes that session.
@@ -69,7 +69,7 @@ Each verdict names the post it judged, and is only on the reviewer's own row in 
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
-`cmod sessions start --agent-type engineer "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`. End each with `cmod sessions end <id>` in the turn its report reaches you.
+`cmod sessions start --agent-type engineer "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`.
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
