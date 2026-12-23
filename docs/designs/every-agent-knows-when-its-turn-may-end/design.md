@@ -15,6 +15,8 @@ Two rules in `collaboration.md` should have stopped this. Both sessions had read
 
 The rule in /board from #th_rdq5sr6cyfni says the right thing about a claimed thread, but it does not say that a message is not the request.
 
+The rule from revision 4 is on `master`, and it left one gap (#th_gd6lbzshl236-4brupj). The PHP# engine builder held #th_ika7yk3twbiz, and its thread stood still for 38 minutes. It ended six turns on 2026-12-23 with a CronCreate wake-up, each after its own background command, never after a question from Jordan. Five wake-ups ran 1 to 2 minutes later. The sixth was set for 11:30Z and never ran: Claude Code may run a one-time task set for :00 or :30 up to 90 seconds early, and by then that time had passed. No other session set one outside a post by Jordan.
+
 ## packages/claude
 ### Capabilities
 none. The line "A person can read in a thread why its work stopped, and who moves it on" stands in `packages/agents/Capabilities.md`.
@@ -29,7 +31,11 @@ The inbox rule in `rules/collaboration.md` goes on where it stopped:
 +
 + A message that starts a turn is one item of it, never the whole request. The request is every thread you have claimed. When Jordan wrote the message, in this session or as the author of a Board post, do what he wrote first, every sentence. Once the inbox is empty, go on with the next step of each one until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
 +
-+ When Jordan types a question in this session, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
+```
+The wake-up paragraph says when it applies, and which minute is safe:
+```diff title="rules/collaboration.md"
+- When Jordan types a question in this session, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
++ Only a question Jordan types in this session ends a turn before its work is done. First set `Go on with <thread id>.` with CronCreate, once, two minutes from now, or three when that minute is :00 or :30, which can run early and get lost. Then end the turn with his answer. It starts your next turn.
 ```
 ### Depends on
 /board, for how a thread is claimed, handed over, and blocked.
@@ -62,10 +68,13 @@ none
 A running session reads the new text at its next compaction or restart.
 
 ### Rejected
+- A check on CronCreate. One session in one day set a wake-up where the rule allows none, and the rule never said so in words.
 - A check that refuses the end of the turn. The project manager dropped it in #th_gd6lbzshl236-3z5upj, because Jordan turned the same check down.
 - Moving the /board rule as it was, in revision 2. Jarvis showed that the session had two rules against stopping, so a third with the same gap might change nothing.
 
 ## Verification
+Revision 5 sets a one-time wake-up for a minute that is not :00 or :30, and it runs. The project manager's walk shows the next day of wake-ups: every one follows a question Jordan typed, and every one ran.
+
 Revision 4 runs these copies, all with the rule above:
 
 | session | woken by | outcome |
@@ -100,3 +109,4 @@ One copy released the real claim on #th_wb7g6ov46xin, because the Hook did not r
 2. The orchestrators are counted too, and the project manager's answer on the check is named.
 3. Replanned from the cause, after Jarvis's round 1. The inbox rule changes, and the stop is replayed before and after.
 4. Jordan's message comes first, wherever he writes it. Revision 3 said a message is never Jordan, and his Board posts start turns too.
+5. A turn ends on a wake-up only after a question Jordan typed, and the wake-up avoids :00 and :30.
