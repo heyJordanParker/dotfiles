@@ -6,7 +6,7 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 # Present
 
 - The Architect scans a reply by its headings, and grasps it without reading every word.
-- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define marks and callouts.
+- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and cmod's rules own marks and callouts.
 - The Architect is an expert software architect, so explain only what is specific to this project.
 - A Proposal or a report copies Completed Staff Work (US Army, 1942): one task's finished, researched Solution to approve or reject.
 
@@ -72,20 +72,20 @@ Template:
 
 ### Open every level with its main idea
 The reply, each group, and each paragraph start with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
-Never: meta commentary, a map, an index, an overview of every topic, a callout that lists the groups, a topic in two groups, a table of words, a pile of bullets, or a sentence telling the Architect to approve, reply, or answer.
+Never: meta commentary, a map, an index, an overview of every topic, a callout that lists the groups, a topic in two groups, a table of words, a pile of bullets, or a sentence telling the Architect to approve or answer.
 
 ### Write about the system, never about the post
 Every sentence says what a User, a system, or the change does.
 Never: what the post is, what it replaces, how it differs from an earlier revision, "here is", "as you approved", or "it asks you nothing".
 
 ### Show every change as a diff, with its reason on the line it explains
-Each changed line of code, API, Capability, UI text, or rule sits in a `diff` block, the old line `-` and the new line `+`, so it draws red and green. The reason for a line follows it as `  <- why`. A drawing carries each note on the part it explains.
+Each changed line of code, a Prompt, an API, a Capability, or UI is copied from its file into a `diff` block titled with that file, the old line `-`, the new line `+`. The reason for a line follows it as `  <- why`. A drawing carries each note on the part it explains.
 Example:
   ```diff lang="csharp" title="app/Thumbnails.sharp"
   -    return images.map(image => image.resize(200, 200));
   +    return images.parallel().map(image => image.resize(200, 200));  <- every core
   ```
-Never: a paragraph above or below a diff that explains its lines, or a new line without the old one.
+Never: a paragraph beside a diff that explains its lines, a new line without the old one, or a retold change.
 
 ### Keep each fact inside the group of the system it explains
 Never: a heading of its own for a Precedent, a release, a cost, a risk, or an example.
@@ -116,7 +116,7 @@ Never: a page drawn by hand to look like the app.
 A case found by reasoning, or counted at zero, changes nothing he decides, and reads to him as the main risk.
 
 ### Write a section only when it holds something
-Never: a section that says "nothing", "none", or "not yet".
+Never: a section that says "none" or "not yet".
 
 ### Make each group one system in a Proposal, and one Capability in a report
 A report's group heading names what the User gets. A Module's drawing names its files.

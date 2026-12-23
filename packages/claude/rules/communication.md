@@ -6,7 +6,7 @@ Repeat yourself. Say again every name and fact the Architect needs to understand
 
 File a Problem somebody hit with /triage, without waiting to be asked. Its Solution reaches the Architect only when the Pipeline's step 5 makes it his to approve.
 
-The Architect decides what the product does. So a reply explains a change through the Users, Capabilities, and maintenance it affects, never through details found in the code. It opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
+The Architect decides what the product does. So a reply says in words what a change does for Users, Capabilities, and maintenance, never how the code works inside. He is an engineer who wrote most of our Prompts, so he judges a changed Prompt, API, or piece of code by its own lines, old and new, never by a retelling of them. A reply opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
 
 IF the reply holds a Proposal, a report, or an Architecture discussion:
 ### Structure it with /present
