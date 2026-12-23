@@ -65,8 +65,8 @@ Template:
 `cmod board tasks assign <thread id> <its session id>`, then the post. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, releases its claim, and runs `cmod board inbox unfollow <thread id>`.
 A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`, which wakes that session.
 
-### Give each review verdict on the thread, and list every gap in the first one
-Each verdict names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`. The first review lists every gap: a requirement the work misses, or a failure someone hit. A later review checks only those gaps and the lines changed since. A gap found later waits until someone hits it.
+### Give each review verdict on the thread, with every gap in it
+Each verdict names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`. A gap is a requirement the work misses, or a failure someone hit. What a review passed stays passed while its lines stand, and a gap it missed waits until someone hits it.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
