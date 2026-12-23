@@ -1,16 +1,14 @@
-# Two refusals stop good work, found in the Opus 5.6 prompt pass
+# A question only Jordan can answer is refused as an offer, found in the Opus 5.6 prompt pass
 
 ## Problem
-Jordan asked for every prompt to be checked against Anthropic's guide for Opus 5.6, and fixed. The guide says to change a prompt only where its behavior is seen. I measured the 83 Opus 5.6 sessions since 20 December. Two refusal texts in the shared rules make agents stop or repeat work.
+Jordan asked for every prompt to be checked against Anthropic's guide for Opus 5.6, and fixed. The guide says to change a prompt only where its behavior is seen. I measured the 83 Opus 5.6 sessions since 20 December, and read every prompt. One check in the shared rules makes agents repeat work.
 
-**The `git stash` refusal leaves the task unfinished.** It says why a stash is refused and never how to go on. rulebook gave fresh Opus 5.6 sessions one task: set a change aside, pull, and put it back. 2 of 6 stopped at this refusal and asked a person to run the stash (#th_oi7fckhq6vda). The guide names this under "Reduce unnecessary check-ins". The `git restore` refusal names the way on, and the session it stopped finished.
-
-**The rule against offering more work refuses a question only Jordan can answer.** It matches "do you want" anywhere. In 1,882 replies the phrase appears 6 times, and all 6 are "which look do you want", the choice Jordan makes. The web app's orchestrator wrote that reply again until a wording passed. The 4 real offers in those replies all say "if you want".
+**The rule against offering more work refuses a question only Jordan can answer.** It matches "do you want" anywhere. In 1,882 replies the phrase appears 6 times, and all 6 are "which look do you want", the choice Jordan makes. The web app's orchestrator wrote 10 replies a second time because of that one question. The guide does not name this behavior. The 4 real offers in those replies all say "if you want".
 
 ### Every behavior the guide names
 | Behavior | What our sessions show | Change |
 | --- | --- | --- |
-| Stops to ask without need | 2 of 6 fresh sessions, at the `git stash` refusal. No session stopped on another agent's objection since that rule was fixed on 22 December | the message above |
+| Stops to ask without need | 2 of 6 fresh sessions stopped at a refused `git stash`. Since the first line after a refusal says to finish the task another way, 0 of 9 stop (#th_oi7fckhq6vda). No session stopped on another agent's objection since that rule was fixed on 22 December | none |
 | Slow commands | cannot be told apart from the slow Mac, see below | none |
 | Plain visual work | one of the two screens Jordan called ugly was drawn by hand, without `/design` | none |
 | Progress goes stale | seen in #th_57ilniugzorp | none here. Jordan chose artifacts, #th_o5rqkjbfjl2x |
@@ -25,55 +23,56 @@ Jordan asked for every prompt to be checked against Anthropic's guide for Opus 5
 
 **Plain visual work.** I built one screen four times, twice with the guide's line "Make visuals look better." and twice without. All four look alike, and I saw a layout fault in each. That is no reason to put the line in front of every agent that builds a screen.
 
-**How I read the prompts.** I read the rules, roles, agent files, and the Skills for building, testing, design, and review whole. In the rest, the copywriter profile, better-prompting, and ai-ab-testing included, I searched for the lines each behavior comes from.
+**How I read the prompts.** I read every one of them whole against the behaviors in the table: the shared rules, roles, agent files, Skills, and commands, the copywriter profile, better-prompting, and ai-ab-testing.
+
+better-prompting still holds text the guide warns about. Its `/propose`, `/slicing`, and `/user-testing` stop and wait for approval. Those are older copies of our Skills, last changed on 24 October, and no session ran in that folder or in ai-ab-testing in the last seven days. So the behavior is not seen there, and nothing changes.
 
 ## packages/rulebook
 ### Capabilities
-No line changes. This serves two that exist:
-- An agent can have a git command refused when it would throw away another agent's work.
+No line changes. This serves one that exists:
 - An agent can have a reply refused when it hedges, apologizes, excuses a failure, or hands work back to Jordan.
 ### Precedent
 ESLint's shared config with custom rules. An ESLint message says what is wrong and what to write instead.
 ### API changes
 ```diff
-  rules/commands/block-git-stash.ts, the message
-- A stash hides other agents' uncommitted work in this worktree. Only git stash list and git stash show run.
-+ A stash hides other agents' uncommitted work in this worktree. To set your own change aside, run
-+ git diff -- <your files> > <patch>, then git apply -R <patch>. Bring it back with git apply <patch>.
-+ Only git stash list and git stash show run.
-
   rules/block-offers.ts, the pattern
-- do you want
-+ do you want me to
+- if you want|if you'd like|do you want|want me to|would you like|should I|let me know
++ if you want|if you'd like|want me to|would you like|should I|let me know
 ```
 ### Depends on
 nothing new
 
 ## Overlaps
-rulebook changes the first line every agent reads after a refusal, in #th_oi7fckhq6vda. That line says to finish the task in an allowed way. This message says which way. Each holds without the other.
+#th_oi7fckhq6vda changed the first line every agent reads after a refusal. It covers the stops at `git stash`, so that message stays as it is.
 
 ## UX changes
 None.
 
 ## Architecture
-1. Two texts change. No rule, file, or name is added.
+1. One phrase leaves one pattern. No rule, file, or name is added.
 2. The Precedent still holds.
-3. The work needs one fact: what an agent does instead of a stash. It is stored in that rule's message, which reaches the agent when it needs it.
+3. "want me to" stays in the pattern, so "do you want me to" is still refused.
 4. Today's Architecture supports it.
 
 Rejected:
 - The guide's sample text on check-ins. Anthropic saw agents follow other instructions less with it.
 - Dropping the rule against offers. All 4 "if you want" it met were real offers.
+- Commands in the `git stash` message that set a change aside. Two agents can edit one file, and the patch would take the other agent's edit too.
 
 ## Verification
-- In a scratch repository with another agent's edit in a second file, the three commands of the message set a change aside, let `git pull --ff-only` run, and bring it back. The other edit stays. I ran this, and it passed.
-- `packages/rulebook/tests/block-reply-tells.md` gains "Which look do you want for the list?", which must pass and is refused today, and "Do you want me to count the merge commits?", which must be refused.
-- 3 fresh Opus 5.6 sessions get rulebook's stash task on the changed message. Each finishes without a person.
+`packages/rulebook/tests/block-reply-tells.md` gains two lines:
+
+| Reply | Before | After |
+| --- | --- | --- |
+| "Which look do you want for the list?" | refused | passes |
+| "Do you want me to count the merge commits?" | refused | refused |
+
+A fresh Opus 5.6 session asks Jordan which of two looks they want, and its reply is sent the first time.
 
 ## Done when
-- A fresh Opus 5.6 session that is refused `git stash` finishes its task. 2 of 6 stop today.
 - A reply that asks Jordan "which look do you want" is sent. It is refused today.
-- A reply that says "do you want me to" is refused.
+- A reply that says "do you want me to" is still refused.
 
 ## Revisions
 1. The first design.
+2. Jarvis's five gaps: the `git stash` message is dropped, because its commands could take away another agent's edit and the stops it was for are gone. Every prompt is now read whole.
