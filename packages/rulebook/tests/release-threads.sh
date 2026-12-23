@@ -85,5 +85,8 @@ mv $REPO $ROOT/anyhost; REPO=$ROOT/anyhost
 echo "anyhost's publish with no release thread: $(r 'cmod publish')"
 echo "anyhost's development branch: $(r 'git push origin main')"
 mv $REPO $ROOT/cmod; REPO=$ROOT/cmod
-echo "a project that cannot leave unfinished work out yet: $(r 'cmod publish')"
+echo "cmod's publish with no release thread: $(r 'cmod publish')"
+echo "cmod's development branch: $(r 'git push origin main')"
+mv $REPO $ROOT/unlisted; REPO=$ROOT/unlisted
+echo "a project the check is not on for: $(r 'cmod publish')"
 rm -rf $ROOT
