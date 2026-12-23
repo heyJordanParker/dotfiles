@@ -52,7 +52,7 @@ packages/agents
 ```diff title="packages/agents/Capabilities.md"
 + A person can ask for something once, and get that.
 + A person can refuse something, and have it taken out of every product that has it.
-+ A person can ask a question or correct an agent, and get only the answer or the corrected part.
++ A person can ask a question or correct an agent, and get only the answer or the corrected reply.
 + A person can decide how a project is built once, and have every later design build within it.
 + An agent can work from only its project's part of a request.
 ```
@@ -131,7 +131,7 @@ The case, read against the new text:
 - His next question gets its answer, with the reason he asked for, before any work on it starts.
 
 ## Revisions
-1. to 4. Two earlier drafts in one design, on another cause.
-5. The cause is new: the records had a writer and no reader. Matt Pocock's skills are the one Precedent.
+1. to 4. Earlier drafts, on another cause.
+5. The new cause: the records had a writer and no reader.
 6. A refusal is found by the words of the thing, and no line names a thread. /check-proof compares what a User gets with the accepted design. "How" gets a proposal when there is no design.
 7. A refusal searches the code too. Jordan approves each project's old decisions before they count.
