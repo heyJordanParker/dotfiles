@@ -45,12 +45,12 @@
  
  ### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
  `#answer` follows the tag for a question. `#report` follows it for finished work, and the post holds the whole report in /present's shape, with no link to open. His Activity row shows that word.
--A reply to his approval, order, or correction says what happens now, under his post, with no tag.
+-A reply to his approval, order, or correction says what happens now, under his post, with no tag. "Why isn't it done?" is a correction.
 -Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request of his is in one, and nothing is gathered at the end.
-+A reply to his approval or order says what happens now, and one to his correction holds the corrected part. Both stand under his post, with no tag.
++A reply to his approval or order says what happens now, and one to his correction holds the corrected part. Both stand under his post, with no tag. "Why isn't it done?" is a correction.
 +Post every reply to him with `--after <the newest post you read in the thread>`. When the Board refuses it, read the newer post first.
 +Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. A topic he raises twice is one section with both quotes. Every request of his about this thread's work is in one, and nothing is gathered at the end.
- Each point gets one answer, from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. Leave the parts of other agents to them. When another agent has answered yours, give it your facts under its post, with no tag for him.
+ Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent has answered yours, give it your facts under its post, with no tag for him.
  When it closes the thread, complete the thread first, because a close moves his row to Done.
  
 @@ -46,7 +47,7 @@
@@ -121,7 +121,7 @@
  # Build
  
 -- The accepted design.md and the thread's body are the contract. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
-+- The accepted design.md, and the lines of `Capabilities.md` and `UX.md` that carry your thread, are the contract. The thread holds the talk about them. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
++- The accepted design.md, and the lines of `Capabilities.md` and `UX.md` marked with your thread, are the contract. The thread holds the talk about them. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
  - You own the work until it is verified and pushed. Nobody else tests it for you.
  
  ## 1. Take the thread
@@ -172,7 +172,7 @@
  Read the Module's entry points, and its routes, commands, and screens. Write one line for each thing a User can do through them. Several ways we do one action are one line, because the User does one thing.
  
  ### Write each line as the User doing one thing
-@@ -34,6 +38,21 @@
+@@ -34,6 +38,22 @@
  
  Add `@Capabilities.md` on its own line under the WHY.
  
@@ -181,21 +181,22 @@
  
 -A change that adds, removes, or changes what a User can do updates its line in the same commit. A Proposal that removes a Capability names the line it deletes.
 +### Write his decision into the file in the turn he makes it
-+The project's orchestrator commits it to the development branch, on its own. A request writes its lines at triage, and his yes writes the diffs of the design he saw.
-+- A line the product does not do yet ends in the thread that builds it.
-+- A line he refuses is struck through, and ends in the thread that takes it out of the product. A Proposal that removes a Capability names the line.
++The project's orchestrator commits it to the development branch, on its own. A request writes its lines at triage, and his yes writes the diffs of the design he saw. Each line he decided ends in the thread where he did.
 +Template:
 +  ```markdown
-+  - A shop owner can export an invoice as a PDF. (#<thread id>)
-+  - ~~A shop owner can get each invoice by email.~~ (#<thread id>)
++  - A shop owner can export an invoice as a PDF. (#<his thread>)
++  - A shop owner can pay from the invoice. (#<his thread>, not built: #<the thread that builds it>)
++  - ~~A shop owner can get each invoice by email.~~ (#<his thread>, still runs: #<the thread that takes it out>)
 +  ```
++A line with no thread records what the product did before he spoke about it. Users keep it, as /principle-dont-break-userspace says, and it is no reason to refuse his request.
++Never: a new line with no thread of his, because the code does it.
 +
-+IF the product does something no words of his ask for:
-+### List it under `## Recorded from the product`, at the end of the file
-+Such a line tells an agent what exists, so nobody builds it twice. It is never a reason to keep a thing, to build on it, or to refuse his request. It moves up once he asks for it or approves it, with his words found by /catch-up.
++IF he refuses something:
++### Strike every line that rests on it, in every project
++Find the thread where he had decided it, with /catch-up, then each line that names it: `grep -rn '<that thread's id>' $PROJECTS_FOLDER/*/ --include=Capabilities.md --include=UX.md`. Each project that has one gets an ask to strike it and take the thing out, as /triage says. A Proposal that removes a Capability names the line the same way.
 +
 +### Take the mark away in the commit that makes the line true
-+One commit holds the code and the file, so every version of the product says itself what it still lacks. A struck line goes whole.
++One commit holds the code and the file, so every version of the product says itself what it still lacks. `not built` goes and his thread stays. A struck line goes whole.
 --- packages/agents/skills/catch-up/SKILL.md
 +++ packages/agents/skills/catch-up/SKILL.md
 @@ -11,7 +11,7 @@
@@ -207,20 +208,20 @@
  3. **Open work**: `cmod board tasks list <channel>`, for each thread that touches it.
  4. **Jordan's words**: `cmod board read --by jordan --text "<word>"` for his posts, and `cmod sessions search "<word>" --every-project` for what he typed. Read the whole conversation that settled the subject.
  
-@@ -25,7 +25,7 @@
+@@ -25,8 +25,8 @@
  
  IF it is clearly not needed, because it is done, replaced, or its Problem is gone:
  ### Drop it
 -Cancel the thread with the reason, tell each thread that waits on it, and stop what it started, each by its recorded id.
-+Cancel the thread with the reason, take its mark out of the files, tell each thread that waits on it, and stop what it started, each by its recorded id.
- Never: work Jordan asked for dropped as unneeded. It closes only when it is done or he replaced it.
+-Never: work Jordan asked for dropped as unneeded. It closes only when it is done or he replaced it.
++Cancel the thread with the reason, point each mark that names it to the thread that replaced it, tell each thread that waits on it, and stop what it started, each by its recorded id.
++Never: work Jordan asked for dropped as unneeded. It closes only when it is done or he replaced it, and a line he dropped leaves the files with its mark.
  
  IF it is needed, or you are unsure:
-File old/packages/agents/skills/cc/Architecture.md is a unknown type while file new/packages/agents/skills/cc/Architecture.md is a unknown type
-File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/packages/agents/skills/cc/Domain.md is a unknown type
+ ### Go on to step 3
 --- packages/agents/skills/check-proof/SKILL.md
 +++ packages/agents/skills/check-proof/SKILL.md
-@@ -8,17 +8,17 @@
+@@ -8,17 +8,20 @@
  - The builder verified its own work and pushed it. You judge whether what it posted shows that, and you run nothing the builder ran.
  - The Architect role runs this. An Orchestrator that holds both roles goes straight on to /spot-check.
  
@@ -228,7 +229,7 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
 +## 1. Compare each line of the design files with its Evidence
  
 -Label the thread `stage=verify`. Each line needs all of these:
-+Label the thread `stage=verify`. `git diff` of `Capabilities.md` and `UX.md` over the pushed commits shows each line whose mark the work took away, and design.md holds the Done when. Each of these lines needs all of these:
++Label the thread `stage=verify`. `git diff` of `Capabilities.md` and `UX.md` over the pushed commits shows each line the work made true, and design.md holds the Done when. Each of these lines needs all of these:
  - Evidence made after the builder's last edit.
  - Evidence that shows what the line claims. Open every screenshot, because one that shows the failure kills the claim.
  - The full suite's time, before the change and after it. A Proof with no time, or with a suite or a product that got slower, sends it back, also when a new thread holds the slowness.
@@ -237,8 +238,11 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  
 -### Compare the work with the thread's Source, sentence by sentence
 -A sentence the work does not do, and no other thread holds, sends it back, also when every Done when line passes.
-+### Compare the product with the files both ways
-+A line that still carries this thread's mark is not done, and sends the work back, also when every other line passes. So does something a User can now do or see that no line names.
++### Compare the product with the files both ways, and with his words where no line holds them
++Each of these sends the work back, also when every other line passes:
++- a line still marked with this thread
++- something a User can now do or see that no line of his names, or a line the work added with no thread of his
++- a sentence of the thread's Source that no line and no other thread holds, and the work does not do
  
  ## 2. Compare the Architecture the work added with its design
  
@@ -251,7 +255,7 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
 -- The Architect scans a reply from heading to heading, and must grasp it without reading word for word.
 -- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define the marks and callouts named here.
 +- The Architect scans a reply by its headings, and grasps it without reading every word.
-+- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define the marks and callouts.
++- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define marks and callouts.
  - The Architect is an expert software architect, so explain only what is specific to this project.
  - A Proposal or a report copies Completed Staff Work (US Army, 1942): one finished, researched Solution to approve or reject.
  
@@ -260,7 +264,7 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  ### Give the answer first and alone, then what proves it
  Draw the data, the code, or the Architecture that proves it with /show-me.
 -"How" asks what each system does today and what it will do instead. "Why" asks for the cause.
-+"How" asks what each system does today, and what its accepted design changes. "Why" asks for the cause.
++"How" asks what each system does today and what it will do instead, from its design. "Why" asks for the cause.
  Never: Problems and Solutions the question did not ask for, or the goal he already gave in place of the how.
  
  IF the reply reports progress on unfinished work:
@@ -289,40 +293,6 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  - Wait for the Architect only on a Capability, the UX, or money. The push, the deploy, and the production change are yours.
  
  Related: principle-solve-the-root-cause, principle-prove-by-running.
---- packages/agents/skills/remember/SKILL.md
-+++ packages/agents/skills/remember/SKILL.md
-@@ -1,6 +1,6 @@
- ---
- name: remember
--description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use in the turn the Architect corrects you, in chat or on the Board, before any answer or edit, when he says "remember this", and when /retro hands you a finding.
-+description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use in the turn the Architect corrects you, in chat or on the Board, right after your corrected reply, when he says "remember this", and when /retro hands you a finding.
- ---
- 
- # Remember
-@@ -16,7 +16,7 @@
- Search past sessions with /cmod:search-history for the words the mistake would use, and read `git log -p` of the instruction files that should have prevented it. A mistake found before is a repeat.
- 
- ### Search all your instructions for what caused the mistake
--The cause often stands in a line about something else, so read them whole before you answer or edit anything: your agent file and its roles, the user-global CLAUDE.md and its rules, this repository's CLAUDE.md, and each Skill, rulebook rule, and test that ran in the turn of the mistake. For each line, ask whether an agent that follows it makes this mistake. Write down every line that caused it, allowed it, or covers it, with its file. "None caused it" is an answer only once every one of them is read.
-+The cause often stands in a line about something else, so read them whole before you change any of them: your agent file and its roles, the user-global CLAUDE.md and its rules, this repository's CLAUDE.md, and each Skill, rulebook rule, and test that ran in the turn of the mistake. For each line, ask whether an agent that follows it makes this mistake. Write down every line that caused it, allowed it, or covers it, with its file. "None caused it" is an answer only once every one of them is read.
- 
- ## 2. Decide whether the correction needs a change
- 
-@@ -74,7 +74,7 @@
- 
- Never: a Prompt run in made-up situations to test it.
- 
--## 6. Commit it in the repository that owns it
-+## 6. File it with /triage, and commit it from its accepted design
- 
- Each repository's Owner commits its own changes.
- 
-@@ -87,4 +87,4 @@
- 
- The Architect reads the reply with no memory of the correction.
- 
--Reply with the correction, the lines that caused it, the question that settled it, the level, the change as a diff, and its proof.
-+Post the correction, the lines that caused it, the question that settled it, the level, the change as a diff, and its proof in the change's thread.
 --- packages/agents/skills/spot-check/SKILL.md
 +++ packages/agents/skills/spot-check/SKILL.md
 @@ -9,7 +9,7 @@
@@ -344,7 +314,7 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
 +- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, stand in the order of the ranks below. The project manager owns the ranks, and each Orchestrator orders its own project by them. Work the order out from them each time, never from a list somebody wrote:
    1. In `todo`, a production outage on a Critical Path, a fault that keeps the Architect's posts from reaching an agent, and work he marked "now", called not optional, or had to ask for again.
 -  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found.
-+  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found. What it changes for a User stands on a marked line, and `git grep -n '#th_' -- '*Capabilities.md' '*UX.md'` lists each one.
++  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found. `git grep -nE '(not built|still runs): #' -- '*Capabilities.md' '*UX.md'` lists each decision of his the product does not follow yet.
    3. Within a rank, by Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
    4. The thread that holds up the most others.
    5. The oldest.
@@ -354,7 +324,7 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  
 +IF the Architect asks for, approves, or refuses something:
 +### Write it into `Capabilities.md` and `UX.md` in this turn, with /capabilities and /ux
-+Every project whose product it changes gets its own lines, from its own Orchestrator. A refusal also covers what already runs, so the thread that takes it out is filed now.
++Every project whose product it changes gets its own lines, from its own Orchestrator. A refusal also covers what already runs. A request that changes nothing a User can do or see, such as faster tests, stands in its Source alone.
 +
 +IF the work needs more than one project:
 +### File one request for each thing the Architect will use, in the project he uses it in, and one ask for each part behind it
@@ -405,8 +375,8 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
 +## 4. Change it when the Architect decides, before the work
  
 -A change that adds, removes, or changes an interaction updates its section in the same commit. A Proposal that removes an interaction names the section it deletes, and shows the one that takes its place. A control the work touches that has no section gets one first.
-+### Mark and place each section as /capabilities step 4 says for a line
-+The mark stands on the heading: `## Right-click a session (#<thread id>)` for one the product does not have yet, and `## ~~Swipe a session away~~ (#<thread id>)` for one he refused. The commit that makes the section true takes the mark away.
++### Write, strike, and mark each section as /capabilities step 4 does a line
++His thread and the mark stand on the heading: `## Right-click a session (#<his thread>, not built: #<the thread that builds it>)`.
 +
 +### Show what takes the place of an interaction the work removes
 +A Proposal that removes one names the section it deletes, and shows the one that takes its place. A control the work touches that has no section gets one first.
@@ -416,13 +386,13 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  ### Give every sentence of the thread's Source its place in the design
  Each one is a change in the design, or names the thread that does it.
  
-+### Deliver every line of `Capabilities.md` and `UX.md` that carries this thread, whole
++### Deliver every line of `Capabilities.md` and `UX.md` marked with this thread, whole
 +These are his decisions, written before the design. Only his own words make one smaller or different, and what no line of his covers is his to approve.
 +
  ### Give each Module the work changes its own section, with its Capabilities, Precedent, API changes, and dependencies
  Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module with no Precedent.md gets one with /precedent before the design goes to review. A Capability or a fact that two Modules claim is an overlap. Give it to one Module in the design, and name it under `Overlaps`.
  
-@@ -59,6 +62,9 @@
+@@ -63,6 +66,9 @@
  ### Present it to the Architect with /present in the thread's first post, and ask him in a reply that tags him, as /board says
  The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
  The system parts build while he decides. The UX parts wait for his answer and are pushed last.
@@ -432,6 +402,79 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  
  ### Move it to build once nothing blocks it and a builder is free
  Claim it again and move it to `stage=build` under /board. The Builder commits design.md with its work, so the accepted design is pushed with the code.
+--- packages/agents/skills/write-design/SKILL.md.orig
++++ packages/agents/skills/write-design/SKILL.md.orig
+@@ -0,0 +1,70 @@
++---
++name: write-design
++description: Turn the shape that passed the fit check into the design.md the build runs from, with one section per Module it changes, holding that Module's Capabilities, Precedent, API changes, and dependencies as diffs of its files, and hand it to Jarvis's design review when it is a major decision, and to the Architect when it is his to decide. Use at a thread's design stage once /shaping has selected a shape.
++---
++
++# Write the Design
++
++- design.md is the spec. Only this step changes it: a Builder who finds a change to an accepted Capability line or UX interaction sends the thread back to design.
++- The design lives in `docs/designs/<name>/design.md`, beside its `prototype/`, in the shape `~/.claude/rules/design-quality.md` gives. Git keeps every version, so the file is edited in place. Shaping notes stay in the thread, never in the repository.
++
++## 1. Write design.md from the selected shape
++
++Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it is verified>`. Most work is done within 2 hours of its start. A later `due` is posted with the measured run that takes longer, and a wait is a block, never padding.
++
++### Give every sentence of the thread's Source its place in the design
++Each one is a change in the design, or names the thread that does it.
++
++### Give each Module the work changes its own section, with its Capabilities, Precedent, API changes, and dependencies
++Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module with no Precedent.md gets one with /precedent before the design goes to review. A Capability or a fact that two Modules claim is an overlap. Give it to one Module in the design, and name it under `Overlaps`.
++
++### Write each change as a diff of the Module file it changes
++Read the Module's `Module.md`, `Capabilities.md`, and `UX.md`, and write the lines the work adds, changes, or removes as a diff of each. A Module with no such file gets it written with /module, /capabilities, or /ux, as part of the design.
++
++IF the work adds, changes, or removes a control:
++### Write the whole interaction from its Capability, and take each control and icon from the Precedent's own screen
++Write the control's section in `UX.md` first when it has none, so the design shows what it does for the User today. Then give every state the User can be in, where they see which one they are in, and how they move to each other one.
++While you design, open the app `Precedent.md` names, find the control and its icon there, and name that app and screen beside each in the design. One that app does not have is your invention, so leave it out. A control the Architect asked for stays, and its icon still needs a source.
++A design that removes a control shows what takes its place, and the Architect hears of both together, with the picture.
++
++### Show the whole API each changed system ends up with
++List every call its Users can make once the work ships, not only the ones that change, so the Architect reviews the API he gets. Each action has one call named after it, as /module says.
++
++### Say what the work costs in time and load wherever someone waits on it
++Under `## Architecture`, name the wait and its measured time today, such as the test suite, a page, or a command, and what the design adds to it. When that is slow, the design removes the cause.
++
++### Design connected Problems together, and unconnected ones apart
++/precedent says when Problems connect. Connected ones get one design, however big. Its build is split into versions of the product we can release, the system parts before the UX part. You file each part as its own thread, with the line `Part of: #<this thread>` in its first post, and it builds on this design's verdict. Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen.
++
++IF a Capability change turns up that the source did not request:
++### File it as its own thread at triage with /triage
++The design goes on without it.
++
++## 2. Prototype a meaningful UX change with /prototype
++
++A UX change is meaningful when it adds a screen, adds or removes a step in a flow, changes an interaction, or changes a layout.
++Labels and copy, styling inside the existing design system, and fixes that bring back UX the Architect already approved are not.
++
++## 3. Hand the design on
++
++### Commit it to its own branch, and link it in the thread's first post
++`~/.claude/skills/write-design/scripts/commit-design.sh <thread id> <the design.md>` pushes each revision to the branch `designs/<thread id>` and prints the `Design:` line for the first post. Your checkout stays on its own branch.
++
++IF the design changes what a User can do or see, how a whole system is built, what another project relies on, or what the business pays:
++### Label the thread `stage=review`, then post "@<jarvis's handle> Revision <n> is up: <what changed>"
++Every other design is yours to accept, so it goes straight to build.
++Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`. A rejected verdict sends the thread back to step 1 with the gaps that hold. Answer each gap that does not hold in the thread, with the fact that shows it.
++
++IF a review refuses the design for the same gap as the review before:
++### Find why your first fix left that gap, and replan from that cause
++Never: a third patch of the same fix.
++
++IF the accepted design adds, changes, or removes UX the Architect did not ask for or approve, or holds a Capability change he did not request, a major architectural decision, or major spending, each where roles.md makes it his:
++### Present it to the Architect with /present in the thread's first post, and ask him in a reply that tags him, as /board says
++The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
++The system parts build while he decides. The UX parts wait for his answer and are pushed last.
++
++### Move it to build once nothing blocks it and a builder is free
++Claim it again and move it to `stage=build` under /board. The Builder commits design.md with its work, so the accepted design is pushed with the code.
++
++Next: the Builder runs /build.
 --- packages/claude/CLAUDE.md
 +++ packages/claude/CLAUDE.md
 @@ -50,7 +50,7 @@
@@ -439,7 +482,7 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  A release is a task of its own, never a step of another. It ships the finished work the development branch gained since the last release, through the project's own release Skill and validation, once every thread it ships is approved and complete, so no check waits for the release. Its first post lists those threads under `Ships:`. It needs no design and no verdict of its own. No version goes out without that thread.
  
 -Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, then their Users, then the UX. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working in the Module loads them.
-+Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, then their Users, then the UX. `Capabilities.md` and `UX.md` hold what the Architect wants, and the product follows them: his decision changes them before the work starts, and a line that ends in a thread is not true in the product yet. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working in the Module loads them.
++Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, then their Users, then the UX. `Capabilities.md` and `UX.md` hold what the Architect wants, and the product follows them: his decision changes them before the work starts, and a line marked `not built` or `still runs` is not true in the product yet. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working in the Module loads them.
  
  # Facts
  
@@ -488,7 +531,7 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  
  The Architect decides what the product does. So a reply explains a change through the Users, Capabilities, and maintenance it affects, never through details found in the code. It opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
  
-@@ -19,9 +19,17 @@
+@@ -19,9 +19,18 @@
  An answer to a message with several requests follows its topics, never its sentences. Each section holds everything about its topic, such as his words on it, the answer, the drawings, tables, and examples that show it, where its work stands, and what it needs from the Architect. He scans the headings and first sentences and knows the answer.
  Never: a map, an index, a table of references, an overview of every topic, a list at the end that gathers questions, threads, or next steps, or one topic spread across several sections.
  
@@ -499,20 +542,21 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
 +### Reply with what is true now, and leave the work as it stood before his post
 +First read what he already said about it in every thread, with `cmod board read --by jordan --text "<a word of its topic>"`. His newest word holds, over an accepted design too.
 +Only his own words change the work, and no further than they go. How it will work after that is designed, reviewed, and shown to him later. So every sentence of the reply is one of these:
-+- what the code does today and why, or what `Capabilities.md`, `UX.md`, and the accepted design say
++- what the code does today and why, or what `Capabilities.md` and `UX.md` ask for
++- when he asks how something will be done or fixed, the change itself, from its design, and whether that design is accepted yet
 +- the part of your earlier reply he corrected, now right, inside that whole reply
 +- what he just decided, in his words, now written into the files as /capabilities says
 +- what is open, named as open
 +Example: he writes "why the hell does an export ask for a password?". The reply is "Every export holds customer addresses, and the password protects the file. I added it in March, and you never asked for it." The password stays, because he asked why and decided nothing.
 +Example: he writes "invoices should just send themselves, and a shop owner can change when". The reply is "The design has to meet that now. Today a shop owner sends each invoice by hand, and no setting changes it. How an invoice gets sent, and where a shop owner changes when, are open. You get both in the Proposal."
-+Never: a way to build it that the design does not hold yet, or a part of the work dropped, added, or put off that he did not name.
++Never: a way to build it that no design holds yet, or a part of the work dropped, added, or put off that he did not name.
  
  ### Size the reply to what was asked
  Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
 --- packages/claude/rules/roles.md
 +++ packages/claude/rules/roles.md
 @@ -11,7 +11,7 @@
- | The flow: the Pipeline in CLAUDE.md, /board, /triage, /write-design, and /goal | the project manager | the dotfiles orchestrator writes it |
+ | The flow: the Pipeline in CLAUDE.md, /board, /triage, /write-design, and /goal | the project manager | the dotfiles orchestrator or Jarvis writes it |
  | A shared Prompt's wording | the dotfiles orchestrator | Jordan corrects it |
  
 -### Decide every decision in your own row yourself
@@ -520,6 +564,27 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  A decision in your row sent to Jarvis or Jordan as a question is a breach, and the project manager raises it in the thread.
  
  ### Give a decision outside your row to its Owner in its thread
+--- packages/claude/rules/roles.md.orig
++++ packages/claude/rules/roles.md.orig
+@@ -0,0 +1,18 @@
++Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only the Owner's post decides it. Everyone else proposes or comments, and the Owner takes or drops each comment.
++
++| Decision | Its one Owner | Everyone else |
++| --- | --- | --- |
++| A Capability added, changed, or removed, a major architectural decision, the UX, money, and how we work | Jordan | proposes or comments |
++| In Dent, a backend Capability added or extended, its whole Architecture, and the smallest UX fix that keeps an existing screen working with it | the dent orchestrator | Jarvis gives the verdict. New UX that shows the Capability is a thread of its own, and Jordan's |
++| Which project owns a Capability, and another project's Public API or stored data | Jarvis | proposes |
++| A project's Solution, Precedent, design, order, due, done when, and releases | its orchestrator | Jarvis gives the verdict on a design that step 4 of the Pipeline sends to review |
++| A project's own Prompts: its CLAUDE.md files, rules, Skills, and agent files, the one its orchestrator runs from included | its orchestrator | Jordan corrects it. A permission or a refused call still waits for a person |
++| How the code meets the brief | the builder | the orchestrator judges the result |
++| The flow: the Pipeline in CLAUDE.md, /board, /triage, /write-design, and /goal | the project manager | the dotfiles orchestrator or Jarvis writes it |
++| A shared Prompt's wording | the dotfiles orchestrator | Jordan corrects it |
++
++### Decide every decision in your own row yourself
++A decision in your row sent to Jarvis or Jordan as a question is a breach, and the project manager raises it in the thread.
++
++### Give a decision outside your row to its Owner in its thread
++Post what fails for whom, mentioning the Owner by its handle. Never: the fix written for the Owner, a condition on its design, or a stage, assignee, or due set on its thread.
 --- packages/rulebook/rules/require-capability-lines.yml
 +++ packages/rulebook/rules/require-capability-lines.yml
 @@ -1,10 +1,12 @@
@@ -531,8 +596,8 @@ File old/packages/agents/skills/cc/Domain.md is a unknown type while file new/pa
  valid:
    - '- A mod author can keep a mod''s secrets out of its files.'
    - '- An agent can have a commit refused when a file breaks a Dent rule.'
-+  - '- A shop owner can export an invoice as a PDF. (#th_u433li6gtpsc)'
-+  - '- ~~A shop owner can get each invoice by email.~~ (#th_u433li6gtpsc)'
++  - '- A shop owner can export an invoice as a PDF. (#th_u433li6gtpsc, not built: #th_pmaptl7glysl)'
++  - '- ~~A shop owner can get each invoice by email.~~ (#th_u433li6gtpsc, still runs: #th_pmaptl7glysl)'
    - '# Capabilities'
  invalid:
    - '- Wraps the Stripe SDK.'
