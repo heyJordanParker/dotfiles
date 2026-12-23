@@ -43,6 +43,7 @@ A missing tool is installed, never reported as unmeasured.
 Read the code behind it. It stands on the list only with a case that happened, and with the smallest fix, deleting first, per /principle-good-architecture-deletes. Several faults with one cause are one problem. The most costly stands first. Taste, and a case nobody has hit, stays off it.
 Take a problem off once it is gone, and say so in the thread.
 Find the change that brought it, and why the old way stayed, in `git log` and its thread. Then find what Jordan already said about it, with `cmod board read --by jordan --text "<word>"`. One he already ordered gone is his order left unfinished, never a new problem.
+When the faults are screens or commands that never did what they were meant to, the cause is that the build started before the design settled what each action does. Propose what changes in how the project plans, because a test only finds the same fault later. A tool only Jordan and his agents use gets no suite in which an agent or a browser walks the app.
 Template, as the thread's first post, in plain words:
   **What slows <project> down**
 
