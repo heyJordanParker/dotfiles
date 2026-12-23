@@ -88,6 +88,11 @@ Each repository's Owner commits its own changes.
 
 ## 7. Report
 
-The Architect reads the reply with no memory of the correction.
+The Architect reads the report with no memory of the correction.
 
-Reply with what he said, quoted, then what holds now, and draw how the instructions or the code it changed fit together, as /present says. The lines that caused the mistake and the question that settled it stay in the commit and the thread.
+IF he corrected you in a Board thread:
+### Give the change to the instructions its own thread, and report only there
+A thread holds one task, and he opens it for that task alone. How agents work is another task, so file it with /triage in the turn he corrects you. The thread he posted in gets his thumbs_up, and then its own work, corrected.
+Never: a report on instructions, a diff of a Prompt, or "I fixed my instructions" in the thread he posted in.
+
+Write the report with what he said, quoted, then what holds now, and draw how the instructions or the code it changed fit together, as /present says. The lines that caused the mistake and the question that settled it stay in the commit and the thread.
