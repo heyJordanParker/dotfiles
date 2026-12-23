@@ -11,11 +11,11 @@ description: Track a piece of work as one thread in its project's channel on the
 - A thread's Owner is its assignee, as in Linear. Whoever starts a thread owns it until it is assigned to another.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
-  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work is done within 2 hours of its start. Post a later `due` with the block or the measured run that takes longer, such as a CI run or an upload. A wait is a block, never padding in the `due`.
+  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work is done within 2 hours of its start. Post a later `due` with the block or the measured run that takes longer, such as a CI run. A wait is a block, never padding in the `due`.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- Every wait is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <jordan, a thread, a reply, or a session id>`. It ends on its own once that thread closes, that reply is answered, or Jordan or that session posts in yours.
+- A wait that collaboration.md allows is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <jordan, a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or Jordan or that session posts in yours.
 - A question for Jordan exists only as a block with `--by jordan`, which reaches his Activity. A session reply, mail, or another agent never carries it, and a reply in his own session answers only what he asked there.
 - A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Read whether the run passed.
 

@@ -26,14 +26,25 @@ Never: a GitHub issue for our own work. A question about a thread goes in that t
 ### Start each turn from your inbox, and work it to empty
 `cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id> && cmod board inbox unfollow <its thread id>`, in that order, because `done` follows the thread. A mention still reaches you. On a thread you own, run `done` alone, and its next post brings it back. A thread you wait on needs no follow, because your task's `--by` block wakes you when it ends. To set an item aside, run `cmod board inbox snooze <its thread id> --until <time>`.
 
+### Keep the work moving, and wait only when going on now would break something or be done twice
+Before you hold any work, yours or a builder's, name what breaks if it goes on now, or what has to be built again. When you can name neither, go on.
+- A commit and a push to the development branch run the project's local checks and its tests. A check that needs production or a release, such as a production boot, belongs to the release.
+- Development never waits for a release. A release checks one commit. A late fix it needs is cherry-picked onto its release branch, so builders keep pushing and nothing half finished ships with it. Finished threads close on their own checks.
+- While a CI run or a review runs, take the next work that can start.
+- An order of the Architect says what goes first. Work that builds on the first one's result waits for it. Any other thread starts while a builder is free.
+
 ### Work in your own folder, on its own branch
 Every project has the same folders and branches, GitLab Flow with a production branch:
-- The orchestrator works in the root folder, `$PROJECTS_FOLDER/<project>`, on the development branch. It writes no code there when the project has builders.
+- The orchestrator and the architect work in the root folder, `$PROJECTS_FOLDER/<project>`, on the development branch, and keep every worktree busy. They write no code there when the project has builders.
 - Each builder works in its own worktree. The builder, its folder, and its branch share one name.
 - The development branch holds the newest finished code and the newest instructions for every agent. It changes when a builder pushes a commit that passed its checks.
 - The production branch holds exactly the code Users run now. It changes only when a release deploys or a rollback puts the previous version back.
 
 A project with no builders has only the root folder, and its orchestrator writes the code there.
+
+IF you are an orchestrator or an architect, and your session runs in another folder than the root:
+### Move to the root folder before anything else
+`cmod terminal press $CLAUDE_CODE_SESSION_ID '/cd <the root folder>\r'` moves your session, and it keeps its id and its memory. A restart puts it back in its old folder, so look again after one.
 
 IF you work in the root folder:
 ### Pull the development branch at the start of every turn
