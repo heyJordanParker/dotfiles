@@ -40,6 +40,8 @@ const DURATIONS: ReadonlySet<string> = new Set(['wait', 'pause', 'delay'])
 
 const SPAWNS: ReadonlySet<string> = new Set(['$', 'spawn', 'spawnSync', 'exec', 'execSync', 'execFile', 'execFileSync', 'execa', 'shell_exec', 'system', 'passthru', 'proc_open', 'popen', 'run', 'call', 'check_call', 'check_output', 'Popen', 'create_subprocess_exec', 'create_subprocess_shell'])
 
+const WAIT_WORDS = new RegExp([...CLOCKS, ...POLLS, ...DURATIONS, 'Sleep'].join('|'))
+
 const NAME_FIELDS: readonly string[] = ['property', 'attribute', 'field', 'name']
 
 const NUMBERS: ReadonlySet<string> = new Set(['number', 'integer', 'float'])
@@ -66,7 +68,9 @@ export default defineRule({
   ],
   failurePolicy: 'fail',
   create(context) {
-    const { ast, text } = context.sourceCode
+    const { text } = context.sourceCode
+    if (context.filename !== '@command' && !WAIT_WORDS.test(text)) return {}
+    const { ast } = context.sourceCode
     if ('commands' in ast && polls(text.replace(DATA, '""$3'))) context.report({ node: ast })
     const reported = new Set<number>()
     const report = (node: SgNode): void => {

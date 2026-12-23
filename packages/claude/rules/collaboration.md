@@ -7,7 +7,7 @@ IF 20 or more files import the file you are changing, or the next action leaves 
 
 IF you change a shared rule, Skill, or CLAUDE.md that every project loads:
 ### Add no failure to any project, or file each one in the same turn
-Run `rulebook check` in the folder of each project with a Board channel before and after the change, and search each for every Skill or file name the change deletes or renames. Push it only when no project gains an error or a stale name. Push a change the Architect asked for anyway, and each project it breaks gets a task in your channel addressed to its orchestrator, filed with `--for` in that turn.
+Before and after the change, run `rulebook check` in dotfiles and `rulebook check --skip=agentic` in the folder of every other project with a Board channel, and search each for every Skill or file name the change deletes or renames. Push it only when no project gains an error or a stale name. Push a change the Architect asked for anyway, and each project it breaks gets a task in your channel addressed to its orchestrator, filed with `--for` in that turn.
 
 ### Do exactly what the Architect wrote, every sentence, in his order
 His words mean exactly what they say. Copy them whole into the thread that holds the request, then take each sentence in turn:
