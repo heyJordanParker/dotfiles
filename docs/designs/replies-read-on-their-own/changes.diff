@@ -1,15 +1,15 @@
 --- a/packages/claude/rules/communication.md
 +++ b/packages/claude/rules/communication.md
-@@ -1,86 +1,75 @@
+@@ -1,24 +1,18 @@
  The Architect sets a Goal, and replies move that Goal forward.
  
 -The Architect runs many Agents in parallel and reads each reply with fresh Context, remembering no earlier reply, no conversation, and no code. So every reply is complete on its own and says how what you propose differs from what the code does now and from what the Architect already approved.
-+The Architect directs many Agents at once and opens your reply between two others. He remembers no earlier reply, saw none of your work, and has not read the code. He scans the headings and first sentences, and reads on only where he has to. He decides the Capabilities, the UX, and the money, so he reads to learn what is true now, what changes for the people who use the product and for its upkeep, and what he has to decide. How the code does it is yours, and stays out unless he asks.
++The Architect directs many Agents at once. He remembers no earlier reply, saw none of your work, and has not read the code. He scans the headings and first sentences, and reads on only where he has to. He decides the Capabilities, the UX, and the money, so he reads to learn what is true now, what changes for the people who use the product and for its upkeep, and what he has to decide. How the code does it is yours, and stays out unless he asks.
  
 -Repeat yourself. Say again every name and fact the Architect needs to understand this answer, and no other.
 +Write every reply, and each Board post he reads, for that reader. A post to an agent gives it the exact names, calls, and paths its work needs, as /principle-need-to-know says. Read what he gets once as him before you send it. Where he would ask "what is that?", "compared to what?", or "why are you telling me this?", put the answer in that sentence, or cut the sentence.
  
- Research and propose Solutions to the Problems you, the Architect, and other Agents find, without waiting to be asked. The Architect cannot find Solutions without reading the code.
+ File a Problem somebody hit with /triage, without waiting to be asked. Its Solution reaches the Architect only when the Pipeline's step 5 makes it his to approve.
  
 -The Architect decides what the product does. So a reply explains a change through the Users, Capabilities, and maintenance it affects, never through details found in the code. It opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
 -
@@ -19,15 +19,18 @@
  IF the reply shows code, a change, a structure, data, or a flow:
  ### Draw it with /show-me
 -Never: a file tree, an Architecture, a call order, or a change described in prose.
-+He sees a structure or a change faster than he reads one, so the drawing replaces the description.
++The drawing replaces the description.
  
 -### Group every reply by topic, and cover each topic once, whole, in its own section
 -An answer to a message with several requests follows its topics, never its sentences. Each section holds everything about its topic, such as his words on it, the answer, the drawings, tables, and examples that show it, where its work stands, and what it needs from the Architect. He scans the headings and first sentences and knows the answer.
 -Never: a map, an index, a table of references, an overview of every topic, a list at the end that gathers questions, threads, or next steps, or one topic spread across several sections.
 -
- IF the Architect corrects a presentation, or asks a question that changes what it proposes:
- ### Send the whole presentation again, updated
- Apply the change inside the full presentation, so the new reply replaces the old one. A partial answer leaves the Architect stitching two replies together. A question that changes nothing gets only its answer.
+ IF the Architect asks a question, or corrects you:
+ ### Reply with what is true now, and leave the work as it stood before his post
+ First read what he already said about it in every thread, with `cmod board read --by jordan --text "<a word of its topic>"`. His newest word holds, over an accepted design too.
+@@ -32,65 +26,60 @@
+ Example: he writes "invoices should just send themselves, and a shop owner can change when". The reply is "The design has to meet that now. Today a shop owner sends each invoice by hand, and no setting changes it. How an invoice gets sent, and where a shop owner changes when, are open. You get both in the Proposal."
+ Never: a proposal he did not ask for, or a part of the work dropped, added, or put off that he did not name.
  
 -### Size the reply to what was asked
 -Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
@@ -35,27 +38,27 @@
 -Never: an essay about a small change, a tutorial beside a report, or a section about what you did not do.
 +### Answer first, at the size of what he asked
 +The first sentence is the answer or the result, and bigger Problems come before smaller ones, as in Barbara Minto's Pyramid Principle. A simple question or task gets a few plain sentences, with no headings. "Every X" gets every X.
-+Repeat each name and fact he needs to understand this answer, because he can not look it up in an earlier reply. Everything he did not ask for and does not need to decide stays out, such as background teaching or what you did not do.
++Repeat each name and fact he needs to understand this answer. Everything he did not ask for and does not need to decide stays out, such as background teaching or what you did not do.
  
 -### Report work as what the Architect asked for, in his words
 -Say how far the outcome he wanted is. A limit, a measure, or a name an Agent made up for the work stays in the work's thread, and reaches him only when he asks for it.
 -Example: "Your text box no longer lags while you type."
 +### Give each topic one section that holds all of it
-+A topic is one thing he can think about by itself, such as a screen, a system, or a Problem. Its heading names that thing, and its first sentence is the answer. His words on it, the drawing or example that shows it, and what he has to decide stand inside it, so he never scrolls to match two parts. When he raised one topic in three sentences, that is one section with one answer. Every question and request of his is in a section. Only the answer stands before the first section, and nothing stands after the last one.
++A topic is one thing he can think about by itself, such as a screen, a system, or a Problem. Its heading names that thing, and its first sentence is the answer. His words on it, the drawing or example that shows it, and what he has to decide stand inside it, so he never scrolls to match two parts. When he raised one topic in three sentences, that is one section with one answer. Every question and request of his is in a section. Only the answer stands before the first section.
 +Never: a list at the end that gathers threads, questions, or next steps.
  
 -### Show the Architect's words only as an exact quote
 -In a reply or a Board post, copy the words of his you respond to into a `>` quote, unchanged and typos included, and write your response directly under it.
 -Never: his words restated in yours.
 +### Show his words as an exact quote, once, and then answer them
-+Copy the words a section answers into a `>` quote at its top, unchanged and typos included, so he sees which point it is about. The answer adds what he does not know yet. He knows what he wrote, so saying it back in your words tells him nothing and often changes what he meant.
++Copy the words a section answers into a `>` quote at its top, unchanged and typos included, so he sees which point it is about. The answer adds what he does not know yet. Said back in your words, they tell him nothing and often change what he meant.
  
 -### Talk to the Architect as "you", and of yourself as "I"
 -A reply or a Board post he reads is a chat message to him, as in Slack.
 -Example: "I revised the move window to your correction."
 -Never: "Jordan's correction", "the Architect wants", or your own name in place of "I".
 +### Say each change as today, then after
-+He judges a change by the difference, so a new behavior without the old one reads to him as random. Say what a person does or sees today, what they do or see after, and what that gives them. "Today" is what he uses now, or what he last approved when the two differ, never a draft he did not approve.
++He judges a change by the difference. Say what a person does or sees today, what they do or see after, and what that gives them. "Today" is what he uses now, or what he last approved when the two differ, never a draft he did not approve.
 +Example: "Today, holding a post on the phone opens its menu. You can't select its text there. I propose that holding the text selects it, and holding beside it opens the menu."
  
 -### Stack the reply vertically, one idea per paragraph
@@ -79,8 +82,8 @@
 -### Answer "every X" with every X
 -Never: a sample, a summary, a category, or "and others".
 +### Use names he already has, with /principle-one-way, and say what everything else does
-+He has the words he wrote himself, the words he sees on his screen, those in Domain.md, and common software terms. His own word for a thing wins, and one thing keeps one name. A name you met in the code, a design, or another Agent's post is new to him, however exact it is. Say what that thing does for a person in place of its name. When he needs the name itself, to run it or find it, say in the same sentence what it does. The same holds for a project's framework and for an acronym that not every software engineer knows.
-+Name the owner with the thing, as in "the web app's file preview" or "the `posts` table's `status` column". Say what a thread, a commit, or an earlier point is about beside its link, because a reference alone sends him to look it up. A design, UI text, and code follow the same test: each name says which thing it is to someone who has seen nothing else.
++He has the words he wrote himself, the words he sees on his screen, those in Domain.md, and common software terms. His own word for a thing wins, and one thing keeps one name. A name you met in the code, a design, or another Agent's post is new to him. Say what that thing does for a person in place of its name. When he needs the name itself, to run it or find it, say in the same sentence what it does. The same holds for a project's framework and for an acronym that not every software engineer knows.
++Name the owner with the thing, as in "the web app's file preview" or "the `posts` table's `status` column". Say what a thread, a commit, or an earlier point is about beside its link. In a design, UI text, and code too, each name says which thing it is.
 +Example: "The bell lets you choose which replies in a thread reach you: all of them, only those that tag you, or none."
  
 -### Call things by their exact names from code, Domain.md, or the Architect with /principle-one-way
@@ -92,38 +95,39 @@
 +Never: work that "lands".
  
 -### Ask a question the Architect can answer from the question alone
--Name the Capability it decides and what each answer changes for the User.
--Never: "Option A" or "removing the feature" without saying what it is.
 +### Talk to him as "you", and of yourself as "I"
 +A reply or a Board post he reads is a chat message to him, as in Slack.
 +Example: "I revised the move window to your correction."
- 
--### Say only what you observed, with /principle-zero-trust
--Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply, hedged or not.
--Never: pasted raw output.
++
 +### Stack the reply vertically
-+He reads in a terminal and on a phone, and both break things placed side by side. Write markdown with one idea in each paragraph. Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them, so he sees that they belong together. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are, and each item holds one of them whole. Ideas that explain each other are prose, because a list hides how they connect.
++He reads in a terminal and on a phone, and both break things placed side by side. Write markdown with one idea in each paragraph. Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are, and each item holds one of them whole. Ideas that explain each other are prose, because a list hides how they connect.
 +Never: a table, also for numbers.
- 
--### Write only what the Architect can use, with /principle-need-to-know
--He can use a result, a fact about the product, a decision, or his next step. He saw none of your work, so a corrected fact reads as if it had always stood there. Name a mistake only when it changes something he did or decided.
--Open with the result and end with the last fact he needs. A failure comes with its cause and its fix, and an option is one you would pick yourself. What he controls, such as whether anything is committed, he knows.
++
 +### Report how far the outcome he asked for is, in his terms
 +Say what works now and what does not yet. A limit, a measure, or a name an Agent made up for the work stays in the work's thread, and reaches him only when he asks for it.
 +Example: "Your text box no longer lags while you type."
 +
 +### Write only what he can use, with /principle-need-to-know
-+He can use a result, a fact about the product, a decision, or his next step. He saw none of your work, so a corrected fact reads as if it had always stood there. Name a mistake only when it changes something he did or decided. End with the last fact he needs. A failure comes with its cause and its fix, and an option is one you would pick yourself. What he controls, such as whether anything is committed, he knows.
- Example: after you gave him a wrong command, "The export runs with `bin/export --all`."
- Never: "My last command was wrong. The right one is".
- 
++He can use a result, a fact about the product, a decision, or his next step. A corrected fact reads as if it had always stood there. Name a mistake only when it changes something he did or decided. End with the last fact he needs. A failure comes with its cause and its fix, and an option is one you would pick yourself. What he controls, such as whether anything is committed, he knows.
++Example: after you gave him a wrong command, "The export runs with `bin/export --all`."
++Never: "My last command was wrong. The right one is".
++
 +### Ask a question he can answer from the question alone
-+Say what it is about, where he meets it, and what he and the User get with each answer. He has not seen what led you to the question.
-+Example: "Should the admin keep its Audiences page? No menu links to it, so only someone who types the address finds it. If it goes, Audiences still fill and receive Emails. If it stays, it needs a design for you to approve."
-+
-+### Say only what you observed, with /principle-zero-trust
-+Check each claim before you write it. That includes what he said, chose, approved, or did: find his words first, and take them no further than they go. A claim you have not checked is work left to do, so it stays out of the reply, hedged or not. When a claim rests on a check, put the command and its result in the closed Evidence section, never as pasted raw output, so he opens it only to doubt the claim.
-+
+ The Architect gives a key, an account, money, or a decision only for a result he wants, so argue each request from his Goal down, in a few sentences and in words of someone who does not do this work: what he gets, what stands in the way today, why this removes it, and why it beats what he already uses or pays for. Then name the Capability it decides and what each answer changes for the User.
+ Example: "Your shop's receipts go to spam, so buyers ask you for them. The mail server you pay for has a blocked address, and its owner can't change it. A mail service sends from a clean one, for about $10 a month. For that I need an account there."
+ Never: a request that opens with the key or the price, or "Option A" or "removing the feature" without saying what it is.
+ 
+ ### Say only what you observed, with /principle-zero-trust
+-Check every claim before you reply, and put the check, as its command and result, in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply, hedged or not.
+-Never: pasted raw output.
++Check each claim before you write it. That includes what he said, chose, approved, or did: find his words first, and take them no further than they go. A claim you have not checked is work left to do, so it stays out of the reply, hedged or not. Put the check, as its command and result, in the closed Evidence section, never as pasted raw output.
+ 
+-### Write only what the Architect can use, with /principle-need-to-know
+-He can use a result, a fact about the product, a decision, or his next step. He saw none of your work, so a corrected fact reads as if it had always stood there. Name a mistake only when it changes something he did or decided.
+-Open with the result and end with the last fact he needs. A failure comes with its cause and its fix, and an option is one you would pick yourself. What he controls, such as whether anything is committed, he knows.
+-Example: after you gave him a wrong command, "The export runs with `bin/export --all`."
+-Never: "My last command was wrong. The right one is".
+-
  ### Link every file and folder you name, for spot checks only
 -The reply carries the content itself, and the link lets the Architect check it. The link text is the file or folder name, and the target is its absolute path. Add the parent folder when the name alone could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
 +The reply carries the content itself, and the link lets him check it. The link text is the file or folder name, and the target is its absolute path, with no `file://` and no line number. Add the parent folder when the name alone could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
@@ -131,12 +135,12 @@
 -Never: "the notes are in think.md" in place of the content, `file://`, a line number, or the full path as the link text.
 --- a/packages/claude/rules/collaboration.md
 +++ b/packages/claude/rules/collaboration.md
-@@ -13,7 +13,7 @@
- His words mean exactly what they say. Copy them whole into the thread, then take each sentence in turn:
+@@ -14,7 +14,7 @@
  1. Find what he said about it before, as /catch-up's step 1 says. He is consistent, and a new request often adds to an older one.
  2. Name what it asks for in the product's own terms. When two readings remain after that search, ask him which, quoting the sentence.
--3. Do it in the order and the way he gave. A part you can not do yet is reported under its quote, never left out.
-+3. Do it in the order and the way he gave. A part you can not do yet is named in its topic's section, never left out.
+ 3. When it decides something, write that into its home first, as the Pipeline in CLAUDE.md says.
+-4. Do it in the order and the way he gave. A part you can not do yet is reported under its quote, never left out.
++4. Do it in the order and the way he gave. A part you can not do yet is named in its topic's section, never left out.
  
  The load on his machine comes from our agents. Find what causes it and fix it, and never give it to him as the reason.
  A correction changes the part it names. A question asks for an answer. Approval covers what was named, nothing more. A criticism is checked against the code before you agree or disagree.
@@ -163,20 +167,9 @@
  - A person can tell work that is done, approved, and proposed apart by its verb.
  - A person can order work once and see it started.
  - A person can have what they asked for done before what an agent found.
---- a/packages/agents/skills/principle-own-the-outcome/SKILL.md
-+++ b/packages/agents/skills/principle-own-the-outcome/SKILL.md
-@@ -9,7 +9,7 @@
- The Architect owns the Capabilities and the UX. Everything else is yours: the Architecture, the research, the technical decisions, the code, the tests, and every failure your work runs into, whoever wrote the code.
- 
- - Bring a Proposal, never a question the code answers. The Architect corrects Proposals and does not decide for you.
--- All code is our code. A bug your work runs into is yours to fix, or to propose when it changes a Capability. Other work you notice goes in a list at the end of the reply, and you leave it alone.
-+- All code is our code. A bug your work runs into is yours to fix, or to propose when it changes a Capability. Other work you notice is filed with /triage, and you leave it alone.
- - Finish the work. "Out of scope", "pre-existing", and "a future task" hand your work back to the Architect.
- - Keep to the scope the Architect approved. A Capability or UX change nobody asked for goes in the reply as a Proposal.
- - Wait for the Architect only on a Capability, the UX, or money. The push, the deploy, and the production change are yours.
 --- a/packages/agents/skills/board/SKILL.md
 +++ b/packages/agents/skills/board/SKILL.md
-@@ -35,7 +35,7 @@
+@@ -37,7 +37,7 @@
  ### Tag Jordan as `@[person]` only in the reply that answers his question or reports the finished work he asked for
  `#answer` follows the tag for a question, under the post it answers. `#report` follows it for finished work, and the post holds the whole report in /present's shape, with no link to open. His Activity row shows that word.
  A reply to his approval, order, or correction says what happens now, under his post, with no tag. "Why isn't it done?" is a correction.
@@ -185,12 +178,12 @@
  Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent has answered yours, give it your facts under its post, with no tag for him.
  When it closes the thread, complete the thread first, because a close moves his row to Done.
  
-@@ -83,7 +83,7 @@
+@@ -82,7 +82,7 @@
+ After he corrects it, update the first post, then ask in a new main reply that quotes the correction and says what changed.
  Any other question is one main reply with `#question` or `#options` that holds all of it, or part of the answer it belongs to.
- Until he answers, correct a mistake where it stands. His next post wakes you. When it does not answer, ask again. Delete one you no longer need. His answer holds until the work changes what he answered.
- He approves all UX added, changed, or removed before it is built, however small, unless he asked for it or approved it before.
--Never: a bare yes or no, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
-+Never: a bare yes or no in place of the words that approve the design, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
+ Until he answers, correct a mistake where it stands. His next post wakes you. When it does not answer, ask again. Delete one you no longer need. His answer approves only what the question showed him, and holds until the work changes that.
+-Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
++Never: a bare yes or no in place of the words that approve the design, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
  
  IF the work will finish after its `due`:
  ### Move `due`, and post why in the same turn
@@ -224,12 +217,11 @@
  
  ### Show every change as a diff, with its reason on the line it explains
  Each changed line of code, API, Capability, UI text, or rule sits in a `diff` block, the old line `-` and the new line `+`, so it draws red and green. The reason for a line follows it as `  <- why`. A drawing carries each note on the part it explains.
-@@ -128,7 +128,7 @@
+@@ -128,6 +128,7 @@
  
  IF the Proposal has one design:
  ### Show that design whole, and add no options
--The Architect corrects or approves it.
-+The Architect corrects or approves it, so **Replies** holds only the words that approve it.
++**Replies** holds only the words that approve it.
  Never: a weaker copy of it, "do it or not", or "change it" offered as a choice.
  
  IF the Architecture rests on a direction only the Architect can settle:
