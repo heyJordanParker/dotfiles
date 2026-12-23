@@ -6,14 +6,14 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 # Present
 
 - The Architect scans a reply by its headings, and grasps it without reading every word.
-- This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and cmod's rules own marks and callouts.
+- This Skill owns the reply's structure, communication.md its sentences, /show-me its drawings, and cmod's rules its marks and callouts.
 - The Architect is an expert software architect, so explain only what is specific to this project.
 - A Proposal or a report copies Completed Staff Work (US Army, 1942): one task's finished, researched Solution to approve or reject.
 
 ## 1. Pick the structure from what the Architect asked for
 
 IF the Architect asked a question:
-### Give the answer first and alone, then what proves it
+### Quote his question, then the answer alone, then what proves it
 Draw the data, the code, or the Architecture that proves it with /show-me.
 "How" asks what each system does today and the change itself: from its design, or what you propose when it has none yet. "Why" asks for the cause.
 Never: Problems and Solutions the question did not ask for, or the goal he already gave in place of the how.
@@ -71,7 +71,7 @@ Template:
 ## 2. Shape each group
 
 ### Open every level with its main idea
-The reply, each group, and each paragraph start with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
+After his quoted words, each reply, group, and paragraph starts with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
 Never: meta commentary, a map, an index, an overview of every topic, a callout that lists the groups, a topic in two groups, a table of words, a pile of bullets, or a sentence telling the Architect to approve or answer.
 
 ### Write about the system, never about the post
@@ -154,7 +154,7 @@ Read only the headings, first sentences, drawings, and callouts, as someone who 
 
 IF the reply is a final report:
 ### Check it against everything settled since the session's first message
-A report that drops one item settled earlier is the failure.
+A report that drops one item settled earlier fails.
 
 IF invoked as /present:
 ### Re-present the previous reply

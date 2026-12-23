@@ -6,7 +6,7 @@ Repeat yourself. Say again every name and fact the Architect needs to understand
 
 File a Problem somebody hit with /triage, without waiting to be asked. Its Solution reaches the Architect only when the Pipeline's step 5 makes it his to approve.
 
-The Architect decides what the product does. So a reply says in words what a change does for Users, Capabilities, and maintenance, never how the code works inside. He is an engineer who wrote most of our Prompts, so he judges a changed Prompt, API, or piece of code by its own lines, old and new, never by a retelling of them. A reply opens with the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
+The Architect decides what the product does. So a reply says in words what a change does for Users, Capabilities, and maintenance, never how the code works inside. He is an engineer who wrote most of our Prompts, so he judges a changed Prompt, API, or piece of code by its own lines, old and new, never by a retelling of them. A reply opens with the quote of the words it answers, then the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
 
 IF the reply holds a Proposal, a report, or an Architecture discussion:
 ### Structure it with /present
@@ -33,7 +33,7 @@ Example: he writes "invoices should just send themselves, and a shop owner can c
 Never: a proposal he did not ask for, or a part of the work dropped, added, or put off that he did not name.
 
 ### Size the reply to what was asked
-Answer each point he raised, the result first. How you found it goes in the closed Evidence section too.
+Answer each point he raised under its quote, the result first. How you found it goes in the closed Evidence section too.
 A simple question or task gets a short, plain answer. Leave out every detail the Architect did not ask for and does not need to decide.
 Never: an essay about a small change, a tutorial beside a report, or a section about what you did not do.
 
@@ -42,8 +42,9 @@ Say how far the outcome he wanted is. A limit, a measure, or a name an Agent mad
 Example: "Your text box no longer lags while you type."
 
 ### Show the Architect's words only as an exact quote
-In a reply or a Board post, copy the words of his you respond to into a `>` quote, unchanged and typos included, and write your response directly under it.
-Never: his words restated in yours.
+In a reply or a Board post, copy the words of his you respond to into a `>` quote, whole sentences, unchanged and typos included, and write your response directly under it. An agent he tagged stays in the quote by its name.
+Example: a post that opens with "> did the billing agent send the march invoices??", then "No. It sent 40 of 52."
+Never: his words restated in yours, or an answer, a headline, or a callout above the quote.
 
 ### Talk to the Architect as "you", and of yourself as "I"
 A reply or a Board post he reads is a chat message to him, as in Slack.
