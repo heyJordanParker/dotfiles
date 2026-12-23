@@ -1,126 +1,141 @@
-# Each piece of work shows how important it is
+# Each task shows how important it is, and Jordan corrects it before the work starts
 
 ## Problem
-Jordan can't see how important a piece of work is until an agent has started it (#th_femejrha2pkj). /triage ranks the 382 open threads from their prose. Each orchestrator works that out again at each pick, and it is written nowhere. A program that read who asked from the `Source:` text took a request of his for one an agent made.
+Jordan can't see how important a task is until an agent has started it (#th_femejrha2pkj). An agent works that out from the text each time it picks its next task, and writes it nowhere. About 380 tasks are open, and about 280 of them wait to start.
 
-The ranks know neither kind nor size. A fault, a new feature, and an improvement he asked for stand in one line. A test suite over 90 seconds went before every feature, at 2 minutes as at 20:
+So he finds out from what gets done. An agent can stop other work for tests that take 2 minutes against his limit of 90 seconds:
 
+> There is work that is non-negotiable – core functionality, bugs, etc. The software should work & work reasonably fast.
+>
+> There is new features – the software should solve problems better & solve more problems over time.
+>
+> There are aspirational goals – goals that we can chase all the rest of the time. Getting the software even faster, making it even better, etc.
+>
+> The problem is that there is nuance to achiving that (AIs are terrible at nuance) & we need a good way to get that information looked at from me.
+>
 > If the tests take 2 minutes, I wouldn't pick "stop all otehr work & work on this exclusively" as an option because it's not sensible.
 >
 > But I need good proposals to do that – with the current state measured, target state, delta, historical research. And formal importance so I can see the assigned importance early in the process & be able to correct.
 > <cite>Jordan, 12-23, #th_c4hdoanvrip3-4r2cpj</cite>
 
+### Each of his words, and what gives it
+- **"non-negotiable", "new features", "aspirational goals":** the levels High, Medium, and Low.
+- **"formal importance":** one level on every task.
+- **"see the assigned importance early in the process":** the level is there when the task is filed, on its card in Triage, before anyone designs it.
+- **"be able to correct":** he presses the level and picks another, and the next pick follows it.
+- **"current state measured, target state, delta, historical research":** a task and a Proposal for something slow or weak hold all four.
+
+Nothing else is in this design.
+
 ## packages/agents
 ### Capabilities
 ```diff title="packages/agents/Capabilities.md"
-  A person can have what they asked for done before what an agent found.
-+ A person can see how important a piece of work is, and who started it, before anyone builds it.
-+ A person can have a fault they reported fixed before the new features they asked for.
-+ A person can change how important a piece of work is, and the agents follow it.
-+ A person can judge work on something that is slow or weak by how far off it is.
++ A person can see how important a task is before anyone starts it.
++ A person can change how important a task is, and the agents follow it.
++ A person can judge work on something slow or weak by how far off it is.
 ```
 ### Precedent
-Linear, which /triage copies already. Its priority was left out, because the Board had none. Now it is whole.
+Linear, which /triage and the Board copy already. Its Triage is where a team reviews, updates, and prioritizes an issue before it enters the workflow, and a team can require a priority before an issue leaves it. The Board had no priority, so /triage left it out. Now it is whole.
 ```diff title="packages/agents/skills/triage/Precedent.md"
 - - Deviation: a thread takes its priority from its Goal and from the threads it holds up <- the Board has no priority field, and no person sets one by hand
-+ - Linear's priority is the label `priority`. Its creator, which never changes, is the label `source`, because an agent files what a person asked for.
-+ - Deviation: the first post says why the thread has its priority <- the Architect corrects it from that line, without opening the work
++ - Linear's priority is the label `priority`. An agent sets it when it files the thread, and the Architect corrects it.
 ```
 ### API changes
-The Board stores and filters any label today, and keeps who set it. So cmod needs no change.
 ```diff title="The labels of a thread"
-+ cmod board label <thread id> priority=<urgent|high|medium|low>
-+ cmod board label <thread id> source=<jordan|agent>
+  stage, due, verdict, goal
++ priority=<urgent|high|medium|low>
 ```
-```diff title="skills/triage/SKILL.md, in place of today's three ranks and the two lines after them"
-+ - `priority` is how important the work is, in Linear's four levels. It says what kind of work it is and how far off, and never who asked:
-+   - `urgent`: a Critical Path is broken for Users or the Architect, the development branch's tests fail by chance or on every run, or he said "now", called it not optional, or asked again, with his new words added to its Source. An outage or his "now" stops a builder.
-+   - `high`: the software fails to do what it should for someone who hit it, or is so slow that it stops people's work.
-+   - `medium`: a new feature solves a problem, or what works looks wrong or is past its limit, such as tests of 2 minutes against 90 seconds, even when he set or repeated that limit.
-+   - `low`: what works within its limit gets even better.
-+ - A level he gave stands until he gives another. The `Priority:` line keeps the agent's reason, and quotes a level he gave in a post.
-+ - `source` is who started the work, `jordan` or `agent`. His approval never changes it.
-+ - `urgent` work goes straight to `todo`. The next thread is one `cmod board tasks list <your channel> --state ready` lists, those at `todo` before the backlog, in this order, which the project manager owns:
-+   1. `urgent` work.
-+   2. What he asked for or approved, and what he gave `high`: first `high`, then `medium`. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists each decision of his the product does not follow yet.
-+   3. What an agent found: first `high`, then `medium`. A limit of his that an agent finds crossed belongs here.
-+   4. `low` work, his first.
-+   Threads that stand equal go by Goal, per /goal: `at-risk`, then `on-track`, then none. Then the one that holds up the most others, then the oldest. A thread that holds up others, which `cmod board tasks --blocked-by <thread id>` lists, takes the best place and Goal among them.
-+   Threads from one message of his start in his order, from the first one's place. One he gave a level goes by it.
+The Board stores any label today, so cmod changes nothing.
+```diff title="skills/triage/SKILL.md, in place of today's five ranks"
++ - `priority` is how important a thread is, in Linear's four levels. Whoever files it sets the level, by what kind of work it is and how far off it is, never by who asked:
++   - `urgent`: a Critical Path is broken in production, the development branch's tests fail, the Architect's posts reach no agent, or he said "now", called it not optional, or asked again, with his new words added to its Source.
++   - `high`: the software fails to do what it should for someone who hit it, or is so slow that it stops their work.
++   - `medium`: a new feature, or something that works and is past its limit, such as tests of 2 minutes against 90 seconds.
++   - `low`: something within its limit gets even better.
++   A level the Architect gave stands until he gives another.
++ - The next thread is one that can start now, those at `todo` before the backlog, in this order, which the project manager owns:
++   1. `urgent`, which goes straight to `todo`.
++   2. What the Architect asked for or approved, `high` before `medium`.
++   3. What an agent found, `high` before `medium`.
++   4. `low`.
++   Equal threads go by Goal, then by how many others they hold up, then the oldest, as today.
 ```
 ```diff title="skills/triage/SKILL.md, the template of a first post"
 -     --label stage=triage --for $CLAUDE_CODE_SESSION_ID
-+     --label stage=triage --label priority=<level> --label source=<jordan or agent> \
-+     --for $CLAUDE_CODE_SESSION_ID
-+   Priority: <its level>, because <what it stops, for whom, and how often>
-+   Today: <the measured state and the run that shows it, the target and who set it, the distance, and what each earlier try gave>   <- only for slow or weak work
++     --label stage=triage --label priority=<level> --for $CLAUDE_CODE_SESSION_ID
++   Today: <the measured state and the run that shows it, the target and who set it, the distance, and what each earlier try gave>   <- only for something slow or weak
 ```
-- /triage, step 2: accepting a thread also sets its `priority`, `source`, and `Priority:` line right. A suite past its limit gets a thread, and its `priority` says when it goes, in place of the line that weighs it.
-- /triage, step 3, a design whose premise broke, moves whole into `skills/triage/retriage.md`. Only that case opens it, and /triage stays under its length limit.
-- /board: a thread carries six labels, the four of today, `priority`, and `source`. The ask to another project carries both.
-- /present: a Proposal's Problem holds every number of the thread's `Today:` line.
+```diff title="skills/present/SKILL.md, the Problem of a Proposal"
++ <every number of the thread's `Today:` line>   <- only for something slow or weak
+```
+- /triage, step 2: accepting a thread also corrects its `priority`. Its line on a suite past its limit goes, because the level says when that thread's turn comes.
+- /board: a thread carries five labels.
 ### Depends on
-/goal for a Goal's status, and /optimize for the limits of speed, as today
+/goal and /optimize, as today
 
 ## packages/rulebook
 ### Capabilities
 ```diff title="packages/rulebook/Capabilities.md"
-+ An agent can have a task refused when it is filed without saying how important it is and who started it.
-+ A person can trust that no agent changes a priority they gave.
++ An agent can have a task refused when it is filed without saying how important it is.
 ```
 ### Precedent
-ESLint, through rulebook, as today
+ESLint, as today
 ### API changes
-- `require-board-label-keys` accepts both labels, each with its values above.
-- `require-stage-on-board-tasks` asks for both on every new task, and `require-sections-in-triage-bodies` for the `Priority:` line.
-- `block-changes-of-jordans-priority` is new. A level is his when he set the label himself, or when the `Priority:` line quotes a post of his. An agent changes it only after that line quotes a post he wrote after the level last changed. So a later question of his opens nothing:
-
-```diff title="A level he gives in a post, in the thread's first post"
-- Priority: medium, because an export of 2 minutes still finishes
-+ Priority: high, "<his words>" #<his post>. The agent's reason was: an export of 2 minutes still finishes
-```
+`require-board-label-keys` accepts `priority` with its four values, and `require-stage-on-board-tasks` asks for it on every new task.
 ### Depends on
-rulebook, and `cmod board read`, as today
+rulebook, as today
 
-## The project manager's /kanban-meeting, in parkerlabs
+## cmod-web-ui
 ### Capabilities
-None
+```diff title="Capabilities.md"
++ A person sees how important a task is on its card and in its thread, and changes it there.
+```
 ### Precedent
-The Kanban Method, as today
+Linear, whose board view a project's Board copies already. A card and an open issue there show the priority as one icon, and pressing the icon opens the levels.
 ### API changes
-It finds his requests by `source=jordan`, no longer by the text. It asks the owner of an open thread that lacks either label to set both.
+One call sets the priority of a task. The project's Orchestrator builds this Module's part from #th_mhdkmkgb7l6u.
 ### Depends on
-/triage and /board, as today
+`cmod/Board`, as today
 
 ## Overlaps
-- The screen that shows and changes the priority is #th_mhdkmkgb7l6u. How an owner hears that he made something urgent is decided there.
-- The level is no turn: his `medium` feature starts before an agent's `high` fault. So the screen's groups never say what is next.
-- CLAUDE.md and the collaboration rules put what he asks for first, and that stays true. Only his `low` work waits, by his own words: "goals that we can chase all the rest of the time".
+The level is stored once, as the Board's label. /triage owns what each level means, and the web app only shows and sets it.
 
 ## UX changes
-None here. He gets this and the screen in one Proposal.
+```diff title="cmod-web-ui, UX.md"
+ ## Press Board beside a project's Overview
+ Sees: the project's tasks in the columns Triage, Backlog, Todo, Design, Review, Build, Verify, and Done.
++Each card holds the icon of its level.
++
++## Press the icon of a level, on a card or in a task's thread
++Sees: Urgent, High, Medium, and Low, with a check on the one that is on. Picking another changes the icon at once.
++Goes to: stays
+```
+No other screen changes. The cards keep today's order, and Activity shows no level.
 
 ## Architecture
-**What goes first, against today:**
-- **A Critical Path is broken, the development branch's tests fail, or he said "now" or asked again:** first, as today.
-- **What he asked for or approved,** such as #th_dd5qjepn2x2h and #th_o5rqkjbfjl2x: before all an agent found, as today. A fault he reported now goes before his features, and no longer waits behind older ones.
-- **Tests of 2 minutes against his 90 seconds, found by an agent:** after the faults agents found. Today they go with his features.
-- **Making a good thing better, also when he asked:** last. Today what he asked for goes with his features.
+1. **One Precedent?** Yes, Linear.
+2. **Does each Module's Precedent hold?** Yes. /triage loses the one deviation it had because the Board lacked a priority.
+3. **First principles?** One fact is missing, how important a task is. It is needed before the work starts, by him to correct it and by the agent that picks its next task. So it is written once, on the task, by whoever files it. The order of work follows from it.
+4. **Does today's Architecture support it?** Yes. The Board stores, lists, and filters labels, and keeps who set each.
+5. **One simple call?** Yes, `cmod board label <thread id> priority=<level>`.
 
-**What it costs him:** a fault an agent found, on no Critical Path, still waits for his features, as today. He complained about the other order this morning, in #th_ewb6uya6ikmx-49d1pj. The Proposal shows him both.
+**What changes in the order of work:** work that makes a good thing even better goes last, also when he asked for it, because he calls it what "we can chase all the rest of the time". What he asked for still goes before what an agent found. Within each, a fault goes before a feature. Tests past his limit no longer go first because of the limit alone.
 
-**The wait:** two labels and one line on each new task. The new rule reads one thread, in 0.14 seconds, only when a command sets a `priority`.
+**The wait:** one label on a new task. No screen or command gets slower.
 
-**The build, in order:** the rules accept the labels and the Skills change, each orchestrator sets both on its open tasks, the rules ask for them on new tasks, then the screen goes out.
+**The build, in order:** the rules accept the label and the Prompts change, each Orchestrator sets it on its open tasks, the rules ask for it on new ones, then the icon goes out.
 
-**The Decision it adds,** `0017-the-architect-sets-how-important-work-is.md`: Each piece of work has one of Linear's four priorities, and the Architect's word sets it. It says what kind of work it is and how far off, and who asked decides only the turn. Rejected: one level for all he asks for, a fixed rule for one kind of work, a score, and reading who asked from the text.
+**The Decision it adds:** Each task has one of Linear's four priorities, set by what kind of work it is and how far off it is, and Jordan's correction holds. Rejected: an order each agent works out from the text, because he can't see or correct it. Rejected by him: a list of every project's tasks.
 
 ## Verification
 - `rulebook check` gains no error in dotfiles or in any project with a Board channel.
-- On a separate Board, a task with no `priority` or `source` is refused. A level he gave, by hand or in a post, is refused to an agent, also after a question of his, and passes once the line quotes his newer post.
+- A task filed with no `priority` is refused, and one with a level is filed.
+- In a headless browser, a press on a card's icon in Triage changes the level there, in the thread, and in `cmod board read`.
 
 ## Done when
-- Every open task has a priority, its reason, and who started it, before the screen goes out.
-- The next task the cmod orchestrator takes is one he asked for or approved, unless an `urgent` one waits, and a fault he reported goes before his features.
-- He changes a priority, and the next thread its orchestrator takes follows it.
-- The next Proposal about something slow holds today's measure, the target, the distance, and what was tried.
+- Every open task has a level before the icon goes out.
+- He changes a level, and the next task its Orchestrator takes follows it.
+- The next Proposal for something slow holds the measured state, the target, the distance, and what was tried.
+
+## Revisions
+- 7: only what he asked for. The list of all tasks, its tabs, who asked, the reason in a row, and the new order of the cards are out.
