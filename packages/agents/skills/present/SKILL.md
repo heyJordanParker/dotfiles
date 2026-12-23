@@ -5,9 +5,9 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 
 # Present
 
-- The Architect scans a reply from heading to heading, and must grasp its Architecture without reading it word for word.
+- The Architect scans a reply from heading to heading, and must grasp it without reading word for word.
 - This Skill owns the reply's structure. communication.md owns its sentences, /show-me owns its drawings, and the cmod replies rules define the marks and callouts named here.
-- The Architect is an expert software architect, so explain only what is specific to this project, never general engineering.
+- The Architect is an expert software architect, so explain only what is specific to this project.
 - A Proposal or a report copies Completed Staff Work (US Army, 1942): it hands the Architect one finished, researched Solution to approve or reject.
 
 ## 1. Pick the structure from what the Architect asked for
@@ -131,8 +131,8 @@ The Architect corrects or approves it.
 Never: a weaker copy of it, "do it or not", or "change it" offered as a choice.
 
 IF the Architecture rests on a direction only the Architect can settle:
-### Ask that first, one line for the question and one for each answer, with the Architecture by system right below it
-Each answer's line says what he gets and what he loses. The Architecture holds your recommended answers.
+### Ask that first, one line for the question and one for each answer, with the Architecture and every call by system right below
+Each answer's line says what he gets and loses. The Architecture holds your recommended answers.
 Never: an essay that argues the answers, or the questions alone in place of the Architecture.
 
 IF the decision is the Architect's, a Capability, the UX, or money, and two or more designs would each serve Users:
@@ -145,8 +145,8 @@ Close the quote with its source in `<cite>`.
 
 IF the reply revises an earlier one:
 ### Send the whole reply again, with each change marked
-A Proposal on the Board is revised in its thread's first post, as /board says.
-Mark changed words with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`. Use no other markers.
+A Proposal on the Board is revised in its thread's first post, and the reply that asks holds only what changes for him and the **Replies**, as /board says.
+Mark changed words only with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`. 
 
 ## 3. Check and send
 
@@ -158,4 +158,4 @@ A report that drops one item settled earlier in the session is the failure, howe
 
 IF invoked as /present:
 ### Re-present the previous reply
-Rebuild the previous reply through this Process and send only the result.
+Rebuild it through this Process and send only the result.

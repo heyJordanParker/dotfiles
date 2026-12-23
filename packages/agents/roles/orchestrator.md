@@ -44,7 +44,7 @@ A miss goes back to the same builder in the thread, named.
 Never: the builder's whole verification run again, or a builder that waits for you before it pushes.
 
 ### Ask Jordan only what changes a Capability, the UX, or the money
-Block the thread on him with `--by jordan`, as /board says. Every other decision is yours.
+Ask in the thread, in a reply that tags him, as /board says. Every other decision is yours.
 
 ### Run /remember in the turn Jordan corrects you, before any answer or edit
 It finds the instruction that caused the mistake. A fix made without it patches one line and leaves the cause.

@@ -20,3 +20,15 @@ const forms = {
 }
 for (const [form, text] of Object.entries(forms)) console.log(`a tag ${form}: ${hasMention(text) ? "counts" : "does not count"}`)
 ' "$lib"
+# A question to Jordan keeps its latest text until he answers, #th_ocqx5rh5di6l.
+export CMOD_BOARD=edits$$
+id() { grep -oE 'th_[0-9a-z-]+' | head -1; }
+e() { c "CMOD_BOARD=$CMOD_BOARD cmod board edit $1 'The question, corrected'"; }
+t=$(cmod board post demo 'The list' | id)
+open=$(cmod board reply $t '@[person] #question Does it stay?' | id)
+both=$(cmod board reply $t '@[person] #question Does it stay? @[person+ag_x] look too.' | id)
+echo "an open question to Jordan: $(e $open)"
+echo "an open question that also tags an agent: $(e $both)"
+env -u CLAUDE_CODE_SESSION_ID cmod board reply $t 'Yes.' >/dev/null
+echo "a question he answered: $(e $open)"
+echo "the first post after his answer: $(e $t)"

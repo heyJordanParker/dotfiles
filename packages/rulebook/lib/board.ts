@@ -47,6 +47,15 @@ export function mentionsJordan(text: string): boolean {
   return JORDAN.test(unquoted(text))
 }
 
+// A question for him holds his tag and the label that says what answer it needs.
+export function asksJordan(text: string): boolean {
+  return mentionsJordan(text) && /(?<![\w&/#])#(?:proposal|question|options)\b/i.test(unquoted(text))
+}
+
+export function mentionsAgent(text: string): boolean {
+  return hasMention(text.replace(new RegExp(JORDAN.source, 'gi'), ''))
+}
+
 // A command can name another Board than the one every session shares.
 export function boardNamed(command: string): readonly string[] {
   const board = /(?:^|\s)CMOD_BOARD=(\S+)/.exec(command)?.[1]

@@ -19,7 +19,7 @@ The Owner runs the push, the deploy, the delete, or the install.
 Never: a push, a deploy, a delete, or an install handed to the Architect for his yes.
 
 IF the action spends money, such as a paid CI run, a paid API, or a new subscription:
-### Block the thread on the Architect with /board before you run it
+### Ask the Architect in the thread with /board before you run it
 
 ### Never bypass safety checks
 Never: `--no-gpg-sign` to get past a guard.
