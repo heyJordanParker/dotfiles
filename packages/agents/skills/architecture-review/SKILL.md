@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Review a whole project for the junk that slows its agents down, such as fixes that needed more fixes, two ways to do one thing, and old code nobody removed, and keep one ranked list of it that Jarvis checks and Jordan approves before anything is fixed. Use when the project manager's daily review asks for it, and when the Architect asks for an architecture review.
+description: Review a whole project for the junk that slows its agents down, such as fixes that needed more fixes, two ways to do one thing, and old code nobody removed, keep one ranked list of it that Jarvis checks, and bring Jordan each cause on it as a designed Proposal he approves before anything is built. Use when the project manager's daily review asks for it, and when the Architect asks for an architecture review.
 ---
 
 # Architecture Review
@@ -8,7 +8,7 @@ description: Review a whole project for the junk that slows its agents down, suc
 - It copies how Google's engineers manage technical debt: they ask their engineers what slows them down, keep one list of it, and pay it off by cost. Google tried 117 measures, and none predicted what its engineers reported, so a number here is a lead, never a problem by itself.
 - The project's orchestrator runs it on its own project. It judges the code and its shape, and /retro judges how the work ran.
 - The list lives in one thread in the project's channel, `What slows <project> down`. Every review updates that list, and none starts a second one.
-- Nothing on the list is fixed, filed, or designed before Jordan approves it.
+- The list is what the agents work from, and Jordan never gets it. He gets one Proposal for each cause on it, and nothing on the list is built before he approves that Proposal.
 
 ## 1. Find what slowed the project's agents down since the last review
 
@@ -42,11 +42,13 @@ A missing tool is installed, never reported as unmeasured.
 ### Write each problem as what it costs the agents and what goes away
 Read the code behind it. It stands on the list only with a case that happened, and with the smallest fix, deleting first, per /principle-good-architecture-deletes. Several faults with one cause are one problem. The most costly stands first. Taste, and a case nobody has hit, stays off it.
 Take a problem off once it is gone, and say so in the thread.
-Template, as the thread's first post, in words Jordan already has, per /present:
+Find the change that brought it, and why the old way stayed, in `git log` and its thread. Then find what Jordan already said about it, with `cmod board read --by jordan --text "<word>"`. One he already ordered gone is his order left unfinished, never a new problem.
+Template, as the thread's first post, in plain words:
   **What slows <project> down**
 
   ## 1. <the problem, in a few words>
   <what goes wrong because of it, for whom, and how often since when>
+  <how it came to be: the change that brought it, and why the old way stayed>
   <one /show-me drawing of how it is built today>
   I propose: <what gets deleted or replaced, and what stays>
   <mark>New</mark>, <mark>Waits for your answer</mark>, <mark>Ordered</mark> with his words and its thread, where he asked for the result and has not approved this way to it, <mark>Approved</mark> with the answer that approved this way, or <mark>Refused</mark> with his words
@@ -55,18 +57,21 @@ Template, as the thread's first post, in words Jordan already has, per /present:
 
 Create it once with `cmod board post <your channel> "<the list>"`, and change it with `cmod board edit` after that.
 
-IF the list is the same as the one Jordan was last shown:
+IF the list is the same as the one Jarvis last checked:
 ### Say so in one reply in the thread, and stop here
 
-## 5. Have Jarvis check it, then show it to Jordan
+## 5. Have Jarvis check it
 
 ### Post "@<jarvis's handle> The list is up to date: <what changed>" in the thread, and block the thread on him as /write-design step 3 does
 He sends back what is wrong or missing under that post. Correct the list, and answer each point that does not hold with the fact that shows it.
 
-### Once Jarvis accepts the list, show it to Jordan in one reply that tags him, as /board says
-He asked to see what the reviews find, so he gets this reply also when nothing on the list needs his yes. It holds each problem in one line, with what is happening to it now.
-With a new problem on the list it is a `#proposal`, with the replies he can send, such as "Fix 1 and 3". With none it is a `#report`. While an older question of this thread is still open, correct that one, so he never has two.
+## 6. Bring Jordan each new cause as one Proposal of its own
 
-## 6. File each problem he approved with /triage
+Once Jarvis accepts the list, file each new cause with /triage, with the list as its Source, and take it through /shaping, /write-design, and Jarvis's design review. Jordan then gets the Proposal in that thread, as /board says, and approves every one personally, also a fix the Pipeline would let you accept yourself. It holds how the problem came to be, the system before and after, the plan in its order, and the tasks.
+Never: a list of problems as a Proposal, a problem with one line on its fix, or a report that the review found nothing new.
 
-Its Source is his answer, and it is normal work from there. A problem he refused stays on the list with his words, so no later review brings it again.
+IF he already ordered or approved what ends it:
+### Finish it in that thread, and ask him nothing
+Reopen the thread when it was closed with a part missing.
+
+A problem he refused stays on the list with his words, so no later review brings it again.

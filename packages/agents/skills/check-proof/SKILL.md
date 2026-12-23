@@ -26,6 +26,7 @@ Each of these sends the work back, also when every other line passes:
 ## 2. Compare the Architecture the work added with its design
 
 `git diff --stat` over the pushed commits lists the files, and `git diff` shows the public members they added, changed, and removed. One that design.md, or the brief's architecture.md, does not name goes back, or proves that file wrong, and then you correct the file. A fix that narrows the problem goes back with its root cause named.
+What the design replaces is gone from the code and from the stored data. One that is still there goes back, also behind a translation. Only an old name a User types or opens, such as a link, is translated, once, where it comes in.
 Never: reading the diff for bugs.
 
 ## 3. Pass it on, or send it back

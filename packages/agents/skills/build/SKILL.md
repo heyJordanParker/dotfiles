@@ -16,6 +16,11 @@ IF the thread has no accepted design, or its brief leaves something open that yo
 ### Post the one question, @mention the Orchestrator, and wait on it with a block
 Work on the parts it does not touch.
 
+IF a part of the design can't be built as it says, such as the removal of what the change replaces:
+### Block the thread on the Orchestrator with what stops it, and build nothing in its place
+The Orchestrator changes the design first, and it is reviewed again. An old way left beside the new one becomes a bug at each place that knows only one of them.
+Never: a translation between the old and the new in place of the removal.
+
 ## 2. Build it test first with /tdd
 
 Write the test the design's Done when names, and watch it fail for the reason the design gives. Then write the change that makes it pass. Build the final version, and change only what the design covers. The commit that makes a line true takes its mark away, as /capabilities step 4 says.
