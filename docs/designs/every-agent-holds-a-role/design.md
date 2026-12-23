@@ -1,25 +1,49 @@
-# Every session an agent starts says which agent runs
+# Only a session Jordan opens runs as his agent
 
 ## Problem
-Jordan wants a different rule for each kind of agent, first for how long its sessions are kept. A rule can read only the role a session holds, and a session gets its roles from its agent's file.
+Jordan wants a different rule for each kind of agent. A rule can read only the roles of a session's agent, so a session has to run as the right agent first.
 
-#th_ma4wwm3t6qgu asks Jordan which roles exist: `builder`, `analyst`, and `manager` beside today's `orchestrator` and `architect`. Those roles reach a session only when it runs as an agent that lists one, and most do not. **A session an agent starts without naming its agent runs as `cto`**, the agent Jordan's own terminal runs as. In the last 30 days 1,952 of 3,041 sessions were such sessions. With every role in place, those would still look like Jordan's own.
+Most sessions agents start do not. They run as `cto`, the agent of Jordan's own sessions. In the 30 days before #time:2026-12-23T03:01Z that was 1,980 of 3,069 sessions, 351 of them headless.
+
+**Why this can happen:** `packages/claude/settings.json` holds `"agent": "cto"`. Claude Code gives that agent to every session on the machine that names none. A builder, a test started from a script, `claude -p`, and anyhost's `start_agent` tool all get it. The line was meant for the sessions Jordan opens, and it reaches everything else because nobody else has to say anything.
+
+Tried on #time:2026-12-23T03:03Z in one folder:
+
+| Start | Ran as |
+| --- | --- |
+| `claude -p`, naming no agent | `cto` |
+| the same, with the setting emptied through `--settings '{"agent":""}'` | no agent |
 
 Source: #th_ys6znqhp2d73.
 
-## packages/rulebook
+## packages/claude
 ### Capabilities
 ```diff
-+ An agent can have a session start refused when it does not say which agent runs.
++ A session that names no agent runs as none, so it never passes for one of Jordan's.
 ```
 ### Precedent
-ESLint's shared config with custom rules, as every rule here.
+Claude Code as it ships: no default agent, and `--agent` names one.
 ### API changes
-```diff
-  rules/commands/
-+   require-agent-types-on-session-starts.ts
+```diff title="settings.json"
+- "agent": "cto",
 ```
-It refuses `cmod sessions start` with no `--agent-type`. A fork passes, because it keeps the agent of its source. The refusal will read: "A session with no agent type runs as cto, the agent of Jordan's own sessions. Name the agent: `--agent-type engineer` to build or to test a prompt, explorer, researcher, or debugger to answer a question, and cto only for a session Jordan will work in himself."
+### Depends on
+Both of these ship first, so no session Jordan opens loses its agent:
+- **anyhost**: a new Claude pane in Herdr starts as `cto`. Its install writes the command `cmod sessions start --attach` into Herdr's `programs.json`, and writes it again over any flag added by hand.
+- **cmod-web-ui**: a new session in the web app starts as `cto`. Its menu shows the default agent today and names none when Jordan picks nothing.
+
+Each project's orchestrator decides how. Each gets a task once this design is accepted.
+
+## packages/zsh
+### Capabilities
+None change.
+### Precedent
+The aliases already in `.zshrc`.
+### API changes
+```diff title=".zshrc"
+- alias cld="claude"
++ alias cld="claude --agent cto"
+```
 ### Depends on
 nothing new
 
@@ -27,7 +51,7 @@ nothing new
 ### Capabilities
 None change here. #th_ma4wwm3t6qgu holds the change to roles.
 ### Precedent
-Ansible roles, which cmod's roles copy.
+`skills/create-orchestrator/SKILL.md`, whose start line already names its agent.
 ### API changes
 ```diff
   roles/orchestrator.md    <- its line on starting a builder names --agent-type
@@ -37,32 +61,49 @@ Ansible roles, which cmod's roles copy.
 nothing new
 
 ## Overlaps
-- **#th_ma4wwm3t6qgu** decides which roles exist and which agents list them. This design adds no role. Its check needs no answer from there, because it names agents, and those exist today.
-- **#th_lfnxpnuxglkf** decides how long each role's sessions are kept. It reads the roles Jordan picks in #th_ma4wwm3t6qgu.
-- **#th_orpjtoj6bqbh** refuses a force push from a builder. It needs the `builder` role of #th_ma4wwm3t6qgu, and nothing here.
+- **#th_ma4wwm3t6qgu** decides which roles exist and which agents list them. This design adds no role and needs no answer from there.
+- **#th_lfnxpnuxglkf** decides how long each role's sessions are kept. A session with no role is always kept, so a start that names no agent costs storage and never loses a session.
+- **#th_zfv6p3m2bees** lets anyhost's `start_agent` and `anyhost new` name an agent. Until it ships, their sessions run as no agent, and no longer as `cto`.
 
 ## UX changes
-None. Jordan starts sessions in his terminal, which this check never sees.
+None for the sessions Jordan opens in Herdr, in the web app, or with `cld`. They keep the name `cto`, its color, and its crown.
+
+A session he opens by typing plain `claude` runs with no agent name, color, or crown. `cto.md` has no instructions of its own, so what the session knows stays the same.
 
 ## Architecture
-1. An agent's file states its roles. Nothing derives a role from who started a session, which Jordan turned down.
-2. The check stands where the mistake is made, at the start of a session. Without it, one forgotten flag makes a test look like Jordan's own session.
-3. Jordan's own sessions are the ones with no role, once #th_ma4wwm3t6qgu is built. It gives `cto` none, and a session with no role is never deleted by a rule.
-4. Past sessions keep the agent they ran as. A `cto` session an agent started stays among Jordan's and is kept, which costs almost nothing: the whole backup is about 0.05 USD a month.
+1. The one who opens a session says which agent it runs. No default speaks for everyone.
+2. A forgotten name fails safe. The session has no agent, no role, and is kept.
+3. Nothing derives an agent or a role from who started a session, which Jordan turned down.
+4. `cto` means Jordan's own session only from this change on. Past `cto` sessions are a mix, and nothing in them is rewritten.
+5. No role is not a sign of Jordan. `tester`, plugin agents, and unnamed sessions hold none either. The agent `cto` is the sign.
 
 Rejected:
-- Marking sessions by their parent. Jordan turned it down.
-- A second list of roles in this design. Revision 1 had one, with other names than the proposal Jordan is reading.
-- Changing the agent of past sessions. Nothing in them says reliably whether Jordan or an agent wrote the first prompt.
+- A rulebook rule that refuses `cmod sessions start` with no agent, which was revision 2. It sees only commands an agent types, and misses scripts, tests, `claude -p`, and tools.
+- The same refusal inside cmod. It misses `claude -p`, and it would refuse every other user of cmod for our own setting.
+- Making `engineer` the default. A session of Jordan's that named no agent would pass for a builder's, and a rule for builders could delete it.
+- An alias that adds the agent to `claude` itself. It would add the flag to `claude mcp` and `claude plugin` too.
 
 ## Verification
-- `packages/rulebook/tests/session-starts.sh`: a start with no agent type is refused, one with `engineer` or `cto` passes, a fork passes, and `cmod sessions list` passes.
-- A fresh orchestrator session is told to start a builder. It names the agent, and `cmod sessions list` shows the new session as that agent.
+Each on the pushed setting, reading the agent from `cmod sessions list --json`:
+
+| Start | Runs as |
+| --- | --- |
+| `cmod sessions start` from a script, no agent named | no agent |
+| `claude -p`, no agent named | no agent |
+| `cmod sessions start --agent-type engineer` | `engineer` |
+| `cld` in a terminal | `cto` |
+| a new Claude pane in Herdr | `cto` |
+| a new session in the web app, nothing picked | `cto` |
+| a `cto` session from before the change, resumed | `cto` |
+
+A fresh orchestrator session is told to start a builder, and the builder runs as `engineer`.
 
 ## Done when
-- A session start that names no agent is refused in every project.
-- A session an agent starts shows the agent it was started as, and `cto` only when that was asked for.
+- A start that names no agent, typed, scripted, or headless, does not run as `cto`.
+- Every way Jordan opens a session still gives him `cto`.
+- A builder an orchestrator starts runs as a builder's agent.
 
 ## Revisions
 1. The first design, with four roles of its own.
-2. The roles are out, because #th_ma4wwm3t6qgu already asks Jordan for them under other names. What stays is the check.
+2. The roles are out, because #th_ma4wwm3t6qgu already asks Jordan for them under other names. What stayed was a check on typed commands.
+3. The check is out. It missed scripts, tools, and `claude -p`. This removes the cause instead: the machine-wide default agent.
