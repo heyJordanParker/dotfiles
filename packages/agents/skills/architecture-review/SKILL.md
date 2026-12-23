@@ -51,7 +51,7 @@ Template, as the thread's first post, in plain words:
   <how it came to be: the change that brought it, and why the old way stayed>
   <one /show-me drawing of how it is built today>
   I propose: <what gets deleted or replaced, and what stays>
-  <mark>New</mark>, <mark>Waits for your answer</mark>, <mark>Ordered</mark> with his words and its thread, where he asked for the result and has not approved this way to it, <mark>Approved</mark> with the answer that approved this way, or <mark>Refused</mark> with his words
+  <mark>New</mark>, <mark>Waits for Jordan's answer</mark>, <mark>Ordered</mark> with his words and its thread, where he asked for the result and has not approved this way to it, <mark>Approved</mark> with the answer that approved this way, or <mark>Refused</mark> with his words
 
   <details><summary>Evidence</summary>, holding each fix and thread it was counted from
 
