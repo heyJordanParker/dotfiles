@@ -91,7 +91,7 @@ the same
 - ... do what he wrote first, every sentence.
 + ... answer him first: every question he asks, with its reason, and every mistake he corrects. Then do what he wrote, every sentence.
 ```
-CLAUDE.md says what the two files mean, and roles.md has an Owner decide in the thread's design.
+CLAUDE.md says what the two files mean, and roles.md has an Owner decide in the design.
 ### Depends on
 packages/agents
 
@@ -107,7 +107,6 @@ nothing new
 
 ## Overlaps
 - Jarvis owns /review-design, and writes there that a design is judged against these lines. The project manager owns /kanban-meeting, and lists the marked lines whose thread stands still.
-- Jarvis's map in parkerlabs names which project owns a Capability. It holds no line of a file.
 
 ## UX changes
 - An answer from an agent comes before its work, and says what is true now, what he decided, and what is open. When he asks how, it says the change itself, and whether its design is accepted yet.
@@ -126,8 +125,7 @@ It adds one short commit to a decision, and no step to the Pipeline.
 **The first day:** the lines that exist stay as they are. They name no thread, so none reads as his wish, and Users keep each one. Each orchestrator adds his open decisions, marked, and his thread to each line it finds his words for.
 
 ### Rejected
-- A second review, or a check on top of a step that fails. He refused both.
-- A script that reads his words. He ruled it out.
+- A second review, a check on top of a step that fails, or a script that reads his words. He refused each.
 - A new file for decisions. Agents already load these two in every Module.
 
 ## Verification
@@ -154,4 +152,4 @@ The case, read against the new text:
 1. The first design. It takes in the drafts of #th_yz6yd3q6pbk2, #th_hnh5jc5ohr6t, and #th_47nctfoox424.
 2. Done when covers his yes, his question, and his posts on several subjects.
 3. An order of his that changes nothing a User can do keeps its rank through his words in its Source. The lines of today start as recorded. In /write-design, writing the files is a step of its own, after his answer.
-4. Each line he decided names his thread, so his refusal finds it in every project, and a line with no thread stays what Users have. /check-proof keeps the comparison with his words. A question about how gets the change itself. /remember stays as it is.
+4. Each line he decided names his thread, so his refusal finds it in every project, and a line with no thread stays what Users have. /check-proof keeps the comparison with his words. A question about how gets the change itself. /remember still fixes the instruction in the turn of the correction.
