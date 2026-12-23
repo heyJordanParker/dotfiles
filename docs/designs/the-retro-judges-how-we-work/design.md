@@ -6,11 +6,6 @@ Jordan finds the flaws in how we work himself, and writes them down (#th_uz2t4m5
 > our retro process is f\*cking retarded. you're biasing the agents stupidly and are holding ZERO f\*cking critical thinking about HOW WE ACTUALLY F\*CKING WORK
 > <cite>Jordan, 12-23, #th_uz2t4m5zmotl-4egmpj</cite>
 
-> We're not f\*cking stopping the 4-hour retro.
->
-> FIX THE CORE F\*CKING ISSUES. STOP F\*CKING OFFERING HACKS.
-> <cite>Jordan, 12-23, #th_uz2t4m5zmotl-4egmpj</cite>
-
 Cause: the retro is a second walk of the Board. /kanban-meeting looks for late, idle, and unclaimed threads every 30 minutes, and the retro gets nearly the same list. It reads our Process first, so the Process is the standard it checks others against. It holds each number against the last report, so a bad number that stays bad reads "same".
 
 What that cost, read from the 37 reports since 12-16:
@@ -27,7 +22,7 @@ This repository keeps no `Capabilities.md`, so the line stands here.
 The Kanban Method's Operations Review, as today, now copied by its purpose. [Essential Kanban Condensed](https://www.thescrummaster.co.uk/wp-content/uploads/2019/09/Essential-Kanban-Condensed-v1.0.0.pdf) gives it as "to understand the balance between and across services, deploying resources to maximize the delivery of value aligned with customers' expectations". Finding work that is stuck is its Kanban Meeting.
 - Deviation: every 4 hours, where the guide suggests a slower rhythm for a review across services. Jordan set it. So one cause can stand in many reports, and it comes back with its growing cost instead of making room for a smaller one.
 ### API changes
-The Skill is written new, from 3,200 to about 6,700 characters: [SKILL.md](SKILL.md).
+The Skill is written new, from 3,200 to about 7,300 characters: [SKILL.md](SKILL.md).
 
 - **What to find:** <del>a list of small faults</del> what all the work shares, followed from Jordan's request to what he can use.
 - **Backlogs:** <del>nothing</del> why work that never started waits, and why work he never asked for is there.
@@ -44,13 +39,13 @@ The schedule's command starts the session without our instructions:
 +   ["/Users/jordan/.claude/CLAUDE.md","/Users/jordan/.claude/rules/**",
 +    "/Users/jordan/dotfiles/packages/claude/**","/Users/jordan/Developer/parkerlabs/CLAUDE.md"]}'
 ```
-The list copies /architecture-review, which keeps one ranked list for each project, checked by Jarvis and approved by Jordan. The project manager creates its thread once, as a task, because a task's assignee may edit its first post and is woken when Jordan answers. Each review assigns it to itself. On a scratch Board, a second session took the thread, edited it, asked Jordan, and unfollowed it, and his answer still reached it as its task made ready, which resumes an ended session.
+The list copies /architecture-review, which keeps one ranked list for each project, checked by Jarvis and approved by Jordan. The project manager creates its thread once, as a task, because a task's assignee may edit its first post. Each review assigns it to itself.
 
-What each of his answers becomes:
-- **He approves a cause:** it reads Approved, with the thread the project manager files. The next review checks whether it is gone.
+Jordan's replies in the thread are the record of what he decided. Only the review that runs now edits the list, from all of those replies, so no session can lose one of his answers:
+- **He approves a cause:** the project manager files its fix and replies with that thread. He is not asked again while the fix is on the way. Once it closed, a review checks whether the cause is gone, and asks him again only when it stands.
 - **He refuses it:** it reads Refused, with his words, and no review brings it again.
-- **He corrects it:** it reads as he corrected it, and is asked again unless he also approved it.
-- **He asks about it:** the session that found it wakes and answers from the Evidence kept under it.
+- **He corrects it:** it reads as he corrected it, and is asked once more unless he also approved it.
+- **He asks about it:** the session whose post he answered wakes, and answers from the Evidence.
 
 `claudeMdExcludes` is Claude Code's own setting. Of two sessions started side by side, the one with the setting held none of the Pipeline, the table of who decides what, and this repository's roles, and the one started as today held all three.
 ### Depends on
@@ -80,7 +75,7 @@ the Kanban Method, as today
 ```
 ```diff
 - - the newest 4-hour retro report's findings with no how-we-work thread. File each for its owner.
-+ - an approved cause on "What is wrong with how we work" with no thread. File it and link it there.
++ - an approved cause on "What is wrong with how we work" with no thread. File it and link it in reply.
 ```
 ### Depends on
 /operations-review
@@ -96,19 +91,18 @@ Jordan gets the causes themselves, before anything is filed, designed, or fixed 
 Every 4 hours
 ├── 1. The retro brings its one list up to date, with at most three new causes
 ├── 2. Jarvis checks the list, and the retro corrects it
-├── 3. When a cause is new or stands again, Jordan is asked in the list's own thread
+├── 3. When a cause waits that he was not asked about yet, Jordan is asked in the list's own thread
 └── 4. Only then is an approved cause filed at triage, as normal work
 ```
 It is the order he gave the daily review of each project:
 > And I should see the results of that & approve them personally (AFTER you ahve approved) before we act on them. I don't trust any retro process from you yet.
 > <cite>Jordan, 12-23, #th_6w3gk7hc3urn-4gjypj</cite>
 
-He opens one thread, "What is wrong with how we work", and its first post holds every cause with where it stands. The newest question there names every cause that waits for him. When nothing changed, he is asked nothing. These lines open the list:
+He opens one thread, "What is wrong with how we work", and its first post holds every cause with where it stands. The newest question there names every cause that waits for him, and he is asked about each one once. These lines open the list:
 ```text
 Every 4 hours a fresh agent looks for what is wrong with how all your projects work together,
 and keeps the causes here. Jarvis checks each one first.
 Nothing is changed for a cause before you approve it, and one you refuse does not come back.
-This is new. It takes the place of the old 4-hour report once you approve or correct a cause here.
 ```
 The old retro thread keeps only its two schedules, and its first post will say so.
 
@@ -125,17 +119,21 @@ The schedule, its thread, and its fresh session stay.
 - **A second review beside this one, or this one stopped.** Jordan refused both.
 
 ## Verification
-Jordan judges causes, never the text of a Skill. Once this design is accepted, the project manager creates the list, and the next scheduled retro reads [SKILL.md](SKILL.md) from this folder, in place of today's text. It asks him once, in the list's thread, as every later one will.
+Jordan judges causes, never the text of a Skill. Once this design is accepted, the project manager creates the list, and the next scheduled retro reads [SKILL.md](SKILL.md) from this folder, in place of today's text. That one run's command adds a point of its own to its question, after the causes:
+```text
+This list comes from a new review. I propose it takes the place of the 4-hour report you get today.
+Reply "Use the new review", or say what is wrong with it.
+```
+The text goes live only on that reply, never because he answered a cause. A cause he corrects is a flaw he found himself, so it counts against the review. When he approves no cause and does not ask for the review, this design is replanned. Until he answers, the later retros read today's text.
 
-The last opening line of the list tells him that his answer decides the new review too. When he approves or corrects a cause, the text goes live and that line goes. When he refuses them all, this design is replanned. Until he answers, the retros after it read today's text.
-
-It is the scheduled run, so no run is made up for a test. The list holds when at least one of its causes shows in several projects with what it cost, no post of Jordan's names it, and he approves or corrects it.
+It is the scheduled run, so no run is made up for a test. The list holds when at least one of its causes shows in several projects with what it cost, no post of Jordan's names it, and he approves it.
 
 ## Done when
-- Jordan approved or corrected a cause that no post of his had named.
+- Jordan approved a cause that no post of his had named, and approved the new review.
 - The new text is on `master`, and the schedule starts the session without our instructions.
 
 ## Revisions
 1. The first design.
-2. After Jarvis's round 1: Jordan sees the causes before any work on them, the backlogs are read, his own words come last, a real first run, a session without our instructions, and a question of its own for /service-delivery-review.
-3. After Jarvis's round 2: one list in one thread holds each of Jordan's answers, a refusal included. The retro writes to Jarvis under his own post. Jordan is asked once, there, and his answer wakes the session that found the cause.
+2. After Jarvis's round 1: Jordan sees the causes before any work on them, the backlogs are read, his own words come last, and the session starts without our instructions.
+3. After Jarvis's round 2: one list in one thread holds each of Jordan's answers, a refusal included. The retro writes to Jarvis under his own post.
+4. After Jarvis's round 3: an approved cause rests until its fix closed. The first question asks him about the new review by itself. One session at a time edits the list, from his replies.
