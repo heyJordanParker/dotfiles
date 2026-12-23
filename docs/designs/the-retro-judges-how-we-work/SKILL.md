@@ -9,7 +9,8 @@ description: The retro of how all projects work together, a copy of the Kanban M
 - The way we work is what you judge, so none of it is given: each Role, step, Skill, limit, and schedule has to earn its place, this review included. Your session starts without our instructions, so that they are not your standard.
 - One late, idle, or unowned thread is Evidence, never a finding. /kanban-meeting finds those every 30 minutes, and /service-delivery-review checks each Goal and due.
 - Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
-- Change nothing: edit no file, file no thread, message no session. You write only the report and its answers, in the retro thread.
+- The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one.
+- Change nothing else: edit no file, file no thread, message no session. Nothing on the list is filed, designed, or fixed before Jordan approves it.
 
 The window is the last 4 hours. Go back further when a cause is older than that.
 
@@ -33,23 +34,35 @@ Then look for the facts that would prove you wrong, and drop a cause they dispro
 
 A cause that one more line in a Prompt would fix is a symptom, so ask why again.
 
-## 5. Take out what Jordan already knows
-Search what he wrote for each cause, with `cmod board read --by jordan --text "<word>"` and `cmod sessions search "<word>" --every-project`. When he named it before, quote him, and ask why it still happens after he said it. That answer is the cause you report. With no such answer, it is one line under "You already said".
+## 5. Hold your causes against the list and against his words
+Find the list with `cmod board read how-we-work --text "What is wrong with how we work"`, then read its thread whole. For each cause on it:
+- **Refused**: his words stand beside it. Drop yours when it is the same one.
+- **Approved**: see in what he got whether it is gone. One that is gone comes off the list. One that stands comes first, with everything it has cost since he approved it.
+- **Waits for his answer**: add what it cost in this window.
 
-## 6. Report in the retro thread
-Read the last report with `cmod board read th_osws74wktu3h --limit 3`, and see in what Jordan got whether each cause he approved is gone. One that stands again comes first, with everything it has cost since.
+Then search what he wrote for each new cause, with `cmod board read --by jordan --text "<word>"` and `cmod sessions search "<word>" --every-project`. When he named it before, quote him, and ask why it still happens after he said it. That answer is the cause you write down. With no such answer, leave it off.
 
-Jordan reads the report, so read `~/dotfiles/packages/claude/rules/communication.md` now. Post it with `cmod board reply th_osws74wktu3h "@[person+ag_aqvskuv4gw6s] <report>"`, as its argument, in under 60 lines:
-- At most three causes, the most costly first. Each one holds what Jordan lost, the decision behind it, the Evidence from each project it shows in, and what would have to be true instead.
-- "You already said", when step 5 left any.
-- What you could not find out, and what kept you from it.
+## 6. Bring the list up to date
+Take the thread with `cmod board tasks assign <its id> $CLAUDE_CODE_SESSION_ID`, which lets you edit its first post and wakes you when he answers.
 
-It names the Problem and never its fix. When you find no cause, say which work you followed and how you tried to prove that wrong.
+Jordan reads the list, so read `~/dotfiles/packages/claude/rules/communication.md` now. Add at most three new causes, and put the most costly of all first. Keep its opening lines, and change it with `cmod board edit <its id> "<the whole list>"`. Each cause names the Problem and never its fix:
+  ## <n>. <the cause, in a few words>
+  <what Jordan lost because of it, and in which projects>
+  <the decision about how we work that produces it>
+  <what would have to be true instead>
+  <mark>Waits for your answer</mark>, <mark>Approved</mark> with its thread, or <mark>Refused</mark> with his words
+
+  <details><summary>Evidence</summary>, holding each thread, session, and number it was read from, so that a later review can answer for it
+
+IF no cause changed the list:
+### Say so in one reply in the thread, then go to step 8
+Name the work you followed, how you tried to prove that wrong, and what you could not find out.
 
 ## 7. Have Jarvis check it, then ask Jordan
-End your turn. Jarvis answers under the report with what is wrong or missing, and that answer wakes you. Correct the report, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
+Write "@[person+ag_aqvskuv4gw6s] The list is up to date: <what changed, and what you could not find out>" under Jarvis's newest post in the thread, with `cmod board reply <that post's id>`, or in the thread itself while it holds no reply. End your turn. His answer wakes you. Correct the list, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
 
-Once Jarvis accepts it, ask Jordan in one new reply in the thread: `@[person] #proposal`, the accepted causes whole, and the replies he can send, such as "Work on 1 and 3". When he has not answered an older one there, yours holds its causes too, so the newest is all he has to answer.
+Once he accepts it, and a cause on it is new or stands again, ask Jordan in one new reply in the thread. It holds `@[person] #proposal`, each cause that waits for him in one line, those of earlier reviews too, and the replies he can send, such as "Work on 1 and 3".
 
-## 8. End your session
-Run `cmod board inbox unfollow th_osws74wktu3h`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, so later posts in the retro thread wake no retro. The project manager files each cause he approves.
+## 8. End your session, and take his answer when it wakes you
+Run `cmod board inbox unfollow <the list's id>`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`.
+His answer wakes you with all you read here, or the newest review when one took the thread after you. Answer his question from the Evidence. Write each decision into the list: approved, refused with his words, or the cause as he corrected it. A corrected cause that he did not also approve is asked again. Then end your session again. The project manager files each approved cause.
