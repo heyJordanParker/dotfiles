@@ -22,14 +22,16 @@ none changed
 `lib/session.ts`, in place of `isDispatched`:
 ```diff
 - isDispatched(call): boolean                                    <- call.agentId only
-+ isStartedByAgent(call, definition): Promise<boolean>
++ startedDefinition(call): Promise<string | undefined>           <- the agent's file, or nothing
 +   call.agentId is set, or
 +   cmod's session has `openedBy`, or                            <- the Agent tool started it
-+   cmod's session has `parent`, and definition declares readonly <- any other start by an agent
++   cmod's session has `parent`, and its file declares readonly  <- any other start by an agent
 ```
 It will read the session with `askCmod('Sessions.session', call.session)`, which two turn-end rules already use. `block-writes-by-readonly-agents`, `block-ssh-without-access`, and `block-branch-changes-by-subagents` will call it.
 
-**Each check asks cmod last, and only about a call it would refuse:** an `ssh`, a branch change, or a write by an agent whose file is read-only. Every other call asks nothing, so an ordinary command costs what it costs today. Jarvis timed the question at 8 to 64 ms at a load of 220.
+**The agent's name comes from cmod too.** The rulebook mod sends a session's own call with no agent name, so the first build, which read the name from the call, let a real explorer write.
+
+**Each check asks cmod last, and only about a call that changes something:** an `ssh`, a branch change, a file edit, or a command a read-only agent may not run. A command that only reads asks nothing. The question takes 9 ms at the median and 54 ms at most, over 40 at a load of 95.
 
 A session with a `parent` and no `openedBy` is also how an orchestrator starts a builder, which connects to machines and works on its own branch. So only a read-only definition is held by `parent` alone.
 ### Depends on
@@ -53,7 +55,7 @@ none
 - `packages/rulebook/tests/started-agents.sh`, new, on real sessions: explorer started with a parent is refused `touch`, a Write, and `ssh`, and reads a file. explorer started with none is refused neither. A `cto` started with a parent passes `ssh -V` and `git switch`.
 - `packages/rulebook/tests/agent-files.sh` passes unchanged, so an agent inside a session is held as today.
 - After cmod gives `openedBy`: `cto` started by the Agent tool is refused `ssh` and `git switch`, and `cto` started by `cmod sessions start` is refused neither.
-- `git status` by explorer and by `cto` sends cmod no question, counted on a stand-in for `cmod serve`.
+- `git status` by any agent sends cmod no question, counted on a stand-in for `cmod serve`.
 
 ## Done when
 - A session another agent started as explorer is refused a file write and an `ssh` command.
@@ -64,3 +66,4 @@ none
 ## Revisions
 1. First version.
 2. Jarvis's three gaps: the branch check is in, the two parts and what the second waits for are named, and cmod is asked only about a call that would be refused.
+3. Found while building: the call names no agent, so cmod gives the name, and every call that changes something asks once.
