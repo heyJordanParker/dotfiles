@@ -3,7 +3,7 @@ message: Fix what the hook refuses instead of skipping it.
 command: ['git commit --no-verify', 'git commit -n', 'git push --no-verify']
 valid:
   - 'git push -n'
-  - 'git commit -m "fix: x"'
+  - 'git commit -F msg.txt -- src/a.ts'
   - 'git log -n 5'
   - 'git push origin main'
 invalid:
