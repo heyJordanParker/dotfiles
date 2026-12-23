@@ -1,3 +1,4 @@
+diff --color -ruN a/.agents/agents/project-manager.md b/.agents/agents/project-manager.md
 --- a/.agents/agents/project-manager.md
 +++ b/.agents/agents/project-manager.md
 @@ -35,8 +35,8 @@
@@ -7,24 +8,25 @@
 -- /service-delivery-review when the 4-hour retro reports or Jordan asks where work stands.
 -- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. When it reports, follow each fix its owner files until it ships.
 +- /service-delivery-review each morning, and when Jordan asks where work stands.
-+- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. File only the causes Jordan approves on its list.
++- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. It brings Jordan each cause as a Proposal that solves it. Decide the flow changes in one when it mentions you.
  
  ### Ask in the thread itself
  Reply under the post you ask about, with `cmod board reply <its post id>`, and @mention the project's Orchestrator, for a build step too, never a builder to claim work or set a due. Main replies are for Jordan, so ask in one only when no post holds the subject. Ask one plain question, on your own authority. Jordan's words are only a thread's quoted source, never your asks. Never mail or answer for the owner.
+diff --color -ruN a/.claude/skills/kanban-meeting/SKILL.md b/.claude/skills/kanban-meeting/SKILL.md
 --- a/.claude/skills/kanban-meeting/SKILL.md
 +++ b/.claude/skills/kanban-meeting/SKILL.md
-@@ -87,7 +87,7 @@
+@@ -89,7 +89,6 @@
  - a thread missing Jordan's exact words on its part of his request or correction, or holding another project's part. Ask its owner to cut that out.
  - a dotfiles commit since the last walk that changes which Roles exist or what each decides, read with `git -C ~/dotfiles log --since=<last walk> -- packages/claude/CLAUDE.md packages/claude/rules/roles.md`, with no post of Jordan's approving it in its thread. Ask its owner to propose it to him, as /board says.
  - work with no thread: running, held in an agent's memory, or sent as mail or a GitHub issue. Ask its owner to file it.
 -- the newest 4-hour retro report's findings with no how-we-work thread. File each for its owner.
-+- an approved cause on "What is wrong with how we work" with no thread. File it and link it in reply.
  
  ## 5. Walk Jordan's Needs you
  Read every task assigned to `person`, and every post of Jordan's. Find:
+diff --color -ruN a/.claude/skills/operations-review/SKILL.md b/.claude/skills/operations-review/SKILL.md
 --- a/.claude/skills/operations-review/SKILL.md
 +++ b/.claude/skills/operations-review/SKILL.md
-@@ -1,46 +1,71 @@
+@@ -1,46 +1,79 @@
  ---
  name: operations-review
 -description: The retro of how every project works on the Board, a copy of the Kanban Method's Operations Review. Use in the fresh session the 4-hour retro schedule starts, and never in the project manager's own session.
@@ -38,8 +40,9 @@
 +- The way we work is what you judge, so none of it is given: each Role, step, Skill, limit, and schedule has to earn its place, this review included. Your session starts without our instructions, so that they are not your standard.
 +- One late, idle, or unowned thread is Evidence, never a finding. /kanban-meeting finds those every 30 minutes, and /service-delivery-review checks each Goal and due.
 +- Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
-+- The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one. Jordan's replies in that thread decide each cause, and only the review that runs now edits the list.
-+- Change nothing else: edit no file, file no thread, message no session. Nothing on the list is filed, designed, or fixed before Jordan approves it.
++- The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one. Only the review that runs now edits it.
++- The list is what the reviews work from, and Jordan never gets it. He gets a Proposal that solves a cause, and nothing that solves one is built before he approves it.
++- Until step 8, change nothing but the list: edit no file, file no thread, message no session.
  
 -Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
 +The window is the last 4 hours. Go back further when a cause is older than that.
@@ -81,12 +84,12 @@
 -## 4. Check every running session
 -Run `cmod sessions list --every-project --running`. For every session, read `cmod sessions read messages <id> --last 40`. Find work kept off the Board (mail, GitHub issues, queue files), sessions idle with ready work, and sessions waiting on Jordan for something an agent can decide.
 +## 5. Hold your causes against the list and against his words
-+Find the list with `cmod board read how-we-work --text "What is wrong with how we work"`, then read its thread whole. Make each cause match what Jordan wrote about it there, in his oldest replies too. Then, for each cause:
++Find the list with `cmod board read how-we-work --text "What is wrong with how we work"`, then read its thread and the thread of each Proposal on it. Jordan's replies in them decide each cause:
 +- **Refused**: his words stand beside it. Drop yours when it is the same one.
-+- **Approved, and its fix is on the way**: leave it as it stands. He said yes, so it is no news to him until the fix's thread closes.
-+- **Approved, and its fix's thread is closed**: see in what he got since then whether it is gone. One that is gone comes off the list. One that stands waits for his answer again, and comes first, with what it cost since the fix and why the fix did not remove it.
-+- **Corrected**: it reads as he corrected it, and waits for his answer unless he also approved it.
-+- **Waits for his answer**: add what it cost in this window.
++- **Its Proposal waits for him, or its solution is being designed or built**: leave it as it stands.
++- **Its solution is finished**: see in what he got since then whether the cause is gone. One that is gone comes off the list. One that stands comes first, with what it cost since and why the solution did not remove it.
++- **Corrected**: it reads as he corrected it.
++- **It has no Proposal yet**: add what it cost in this window.
  
 -## 5. Check the last report's findings
 -For every finding in the last report, say whether it is fixed now, with the id that shows it.
@@ -95,36 +98,44 @@
 -## 6. Reply in the retro thread
 -Run `cmod board reply 0ab74aa1-6e4f-497f-bb21-98e89a26d0ce-e "<report>"`, with the report as its argument. Write plain short lines, under 60 lines:
 +## 6. Bring the list up to date
-+Take the thread with `cmod board tasks assign <its id> $CLAUDE_CODE_SESSION_ID`, which lets you edit its first post. Read his replies again right before each edit, so that an answer he just gave is in it.
++Take the thread with `cmod board tasks assign <its id> $CLAUDE_CODE_SESSION_ID`, which lets you edit its first post, and change it with `cmod board edit <its id> "<the whole list>"`. Add at most three new causes, and put the most costly of all first:
++  ## <n>. <the cause, in a few words>
++  <what Jordan lost because of it, and in which projects>
++  <the decision about how we work that produces it>
++  <what would have to be true instead>
++  <mark>New</mark>, <mark>Proposal</mark> with its thread, <mark>Approved</mark> with its thread, or <mark>Refused</mark> with his words
  
 -- Numbers: each number now, the last report's number, and the change.
 -- Last report: each finding, fixed or still open.
 -- Findings, slowest first. Each one: what happened with the thread or session id, its root cause, and an @mention of that cause's owner. A cause in a Prompt comes with the line, its file, and the wording that fixes it. A cause in the product or its tools, such as a slow test suite, goes to its owner as the Problem, in the thread that already holds it. Never: a slow step moved later, run less often, or given a time limit. The owner files the fix in its own channel and replies here with its thread id. The dotfiles agent owns /board, the project manager owns its agent file and its Skills, and each project's agent owns its own repository.
 -- Projects with no finding: one line, "on the Board".
-+Jordan reads the list, so read `~/dotfiles/packages/claude/rules/communication.md` now. Add at most three new causes, and put the most costly of all first. Keep its opening lines, and change it with `cmod board edit <its id> "<the whole list>"`. Each cause names the Problem and never its fix:
-+  ## <n>. <the cause, in a few words>
-+  <what Jordan lost because of it, and in which projects>
-+  <the decision about how we work that produces it>
-+  <what would have to be true instead>
-+  <mark>Waits for your answer</mark>, <mark>Approved</mark> with its fix's thread, or <mark>Refused</mark> with his words
++  <details><summary>Evidence</summary>, holding each thread, session, and number it was read from, so that a later review can answer for it
  
 -## 7. End your session
 -Run `cmod board inbox unfollow 0ab74aa1-6e4f-497f-bb21-98e89a26d0ce-e`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, so later posts in the retro thread wake no retro.
-+  <details><summary>Evidence</summary>, holding each thread, session, and number it was read from, so that a later review can answer for it
++IF every cause on the list has a Proposal already:
++### Say so in one reply in the thread, then go to step 9
++Name the work you followed, how you tried to prove that wrong, and what you could not find out. Jordan is not tagged.
 +
-+IF Jordan was already asked about every waiting cause, and at most its cost grew since:
-+### Say in one reply in the thread that nothing new waits for him, then go to step 8
-+Name the work you followed, how you tried to prove that wrong, and what you could not find out.
-+
-+## 7. Have Jarvis check it, then ask Jordan
++## 7. Have Jarvis check the causes
 +Write "@[person+ag_aqvskuv4gw6s] The list is up to date: <what changed, and what you could not find out>" under Jarvis's newest post in the thread, with `cmod board reply <that post's id>`, or in the thread itself while it holds no reply. End your turn. His answer wakes you. Correct the list, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
 +
-+Once he accepts it, ask Jordan in one new reply in the thread. It holds `@[person] #proposal`, each cause that waits for him in one line, those of earlier reviews too, and the replies he can send, such as "Work on 1 and 3".
++## 8. Bring Jordan the most costly cause as a Proposal that solves it
++Take the most costly cause with no Proposal. Read `~/.claude/CLAUDE.md` and every file in `~/.claude/rules` now, because you change the way of working they hold. Then file the cause in `how-we-work` with /triage, assigned to yourself, and take it through /shaping, /write-design, and Jarvis's design review. @mention the project manager in it when the design changes the Pipeline, /board, /triage, /write-design, /goal, or what the project manager does, because those are its decisions.
 +
-+## 8. End your session, and answer Jordan when his reply wakes you
-+Run `cmod board inbox unfollow <the list's id>`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`.
-+His reply under a post of yours wakes you with all you read here. Answer a question of his under it, from the Evidence, and end your session again. His decision needs nothing from you: the project manager files each approved cause, and the next review writes his decisions into the list.
-+His reply also wakes the review that took the thread last. When it stands under another session's post, that session answers it, so end yours again.
++The solution changes the decision behind the cause, and deletes first. It says what each Role and project does differently, and what Jordan will see once the cause is gone.
++
++Jordan gets it as /board says, in that thread, and approves every one himself, also one the Pipeline would let an agent accept. The Proposal holds what the cause costs him, how we work today and how we will, each changed Prompt line old and new, and what goes away.
++Never: a list of causes, a cause with one line on its solution, or a question whether to work on one.
++
++IF he already ordered or approved what ends the cause:
++### Ask that thread's Owner what keeps it from being finished, and ask Jordan nothing
++
++Once he approves it, assign the thread to the Owner in roles.md of what it changes, @mention it there, and link the thread in the list.
++
++## 9. End your session
++Run `cmod board inbox unfollow <the list's id>`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, once Jordan was asked or nothing is left to ask. His reply wakes you with all you read here. Correct the Proposal as he says, or answer him from the Evidence, and end your session again.
+diff --color -ruN a/.claude/skills/service-delivery-review/SKILL.md b/.claude/skills/service-delivery-review/SKILL.md
 --- a/.claude/skills/service-delivery-review/SKILL.md
 +++ b/.claude/skills/service-delivery-review/SKILL.md
 @@ -1,20 +1,20 @@
