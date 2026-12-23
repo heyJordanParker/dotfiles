@@ -1,15 +1,15 @@
 ---
 name: domain-design
-description: Build or sharpen a project's Domain.md and Decisions. Use when the Architect wants to pin down project language, record a Decision, or when another Skill needs to change Domain.md.
+description: Build or sharpen a project's Domain.md. Use when the Architect wants to pin down project language, or when another Skill needs to change Domain.md.
 ---
 
 # Domain Design
 
-One Process keeps the project's language and Decisions precise while Shaping or Execution changes them.
+One Process keeps the project's language precise while Shaping or Execution changes them.
 
 ## 1. Use the right home
 
-Project language lives in the repo-root `Domain.md`, and a word only one Module uses lives in that Module's root `Domain.md`. The CLAUDE.md in the same folder imports each with `@Domain.md`, so a deeper folder inherits every one above it. Decisions live in `docs/architecture/decisions/`. Create either only when there is something to write.
+Project language lives in the repo-root `Domain.md`, and a word only one Module uses lives in that Module's root `Domain.md`. The CLAUDE.md in the same folder imports each with `@Domain.md`, so a deeper folder inherits every one above it. Create one only when there is something to write.
 
 Template:
   - @Domain.md contains the domain language.
@@ -46,13 +46,3 @@ Put replaced words under `_Avoid_`. Domain.md says once, under its title: "An _A
 
 ### Keep implementation details out
 `Domain.md` holds the project's language, not implementation decisions.
-
-## 6. Record a Decision once the Architect accepts its Solution
-
-Record one only when all three hold: it is hard to reverse, it is not obvious from the code, and it came from a real trade-off.
-
-Template:
-    docs/architecture/decisions/000N-<the-decision>.md
-
-    # {The Decision}
-    {One to three sentences: situation, choice, and WHY, plus measured scores when an experiment produced them.}

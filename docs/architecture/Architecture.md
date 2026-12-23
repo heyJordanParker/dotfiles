@@ -27,7 +27,7 @@ Skills depend on Rules freely. A Skill names a Rule, builds on it, and is writte
 
 ## Artifacts outside CLAUDE.md and SKILL.md
 
-1. **Decisions**: `docs/architecture/decisions/000N-<the-decision>.md`: the situation, the choice, and why, in one to three sentences, plus measured scores when an experiment produced them. The Agent writes one after the Architect accepts the Solution it records.
+1. **Decisions**: `docs/architecture/decisions/000N-<the-decision>.md`: the situation, the choice, and why, in one to three sentences, plus measured scores when an experiment produced them. Its Owner in roles.md writes it in the turn it is decided, every design reads the ones it touches first, and a newer Decision replaces an older one, which is deleted.
 2. **Shaping**: `docs/shaping/<feature>/`: frame.md, shaping.md (`shaping: true`), research-<topic>.md. Frontmatter types the artifact, and `sync_shaping.py` fires on the frontmatter. Shaping ends in the design.
 3. **Designs**: `docs/designs/<name>/design.md`, Shape Up's pitch for one piece of work, beside its `prototype/`. Git versions the file, and its Revisions section says what each version changed.
 4. **Evidence**: `docs/agents/<YYYYMMDD>-<task-slug>/`: one directory per Evidence record, report.md plus screenshots beside it. It is scoped to the Task, not to a design. An Agent producing Evidence off a Proposal or a bare Prompt writes to the same place with the same shape. When a design or Skill step demands Evidence, it names the expected directory.
@@ -51,7 +51,7 @@ A block has exactly one home. Every other Prompt that needs it names that home i
 | Public API and dependencies, Precedent | `Module.md` and `Precedent.md` in the Module's root folder, imported by its root CLAUDE.md |
 | The Pipeline: the eight steps every piece of work runs, each step's owner, Skill, output, and label | the global CLAUDE.md, because no single Agent runs the whole Pipeline as one Process |
 | Capabilities, domain language, UX | `Capabilities.md`, `Domain.md`, and `UX.md` in the repository root and each Module's root folder, imported by the CLAUDE.md beside each |
-| Decision | docs/architecture/decisions/ |
+| Decision | docs/architecture/decisions/, in the shape the global CLAUDE.md gives |
 | Shaping, designs | docs/shaping/<feature>/, docs/designs/<name>/ |
 | Evidence | docs/agents/<YYYYMMDD>-<task-slug>/ |
 | session state | sessions root <id>/state.json |

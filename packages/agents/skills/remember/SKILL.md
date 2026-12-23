@@ -1,6 +1,6 @@
 ---
 name: remember
-description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use in the turn the Architect corrects you, in chat or on the Board, before any answer or edit, when he says "remember this", and when /retro hands you a finding.
+description: Turn a correction from the Architect into a change that stops every agent from repeating it, made at the strongest level that holds. Use in the turn the Architect corrects you, in chat or on the Board, right after your corrected reply, when he says "remember this", and when /retro hands you a finding.
 ---
 
 # Remember
@@ -16,7 +16,7 @@ A mistake seen before is a repeat, and the instruction that let it through is wh
 Search past sessions with /cmod:search-history for the words the mistake would use, and read `git log -p` of the instruction files that should have prevented it. A mistake found before is a repeat.
 
 ### Search all your instructions for what caused the mistake
-The cause often stands in a line about something else, so read them whole before you answer or edit anything: your agent file and its roles, the user-global CLAUDE.md and its rules, this repository's CLAUDE.md, and each Skill, rulebook rule, and test that ran in the turn of the mistake. For each line, ask whether an agent that follows it makes this mistake. Write down every line that caused it, allowed it, or covers it, with its file. "None caused it" is an answer only once every one of them is read.
+The cause often stands in a line about something else, so read them whole before you change any of them: your agent file and its roles, the user-global CLAUDE.md and its rules, this repository's CLAUDE.md, and each Skill, rulebook rule, and test that ran in the turn of the mistake. For each line, ask whether an agent that follows it makes this mistake. Write down every line that caused it, allowed it, or covers it, with its file. "None caused it" is an answer only once every one of them is read.
 
 ## 2. Decide whether the correction needs a change
 

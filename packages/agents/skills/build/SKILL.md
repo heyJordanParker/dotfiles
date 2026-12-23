@@ -5,7 +5,7 @@ description: Build one thread from its accepted design, test first, prove it, pu
 
 # Build
 
-- The accepted design.md and the thread's body are the contract. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
+- The accepted design.md, and the lines of `Capabilities.md` and `UX.md` it changes, are the contract. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
 - You own the work until it is verified and pushed. Nobody else tests it for you.
 
 ## 1. Take the thread
@@ -18,7 +18,7 @@ Work on the parts it does not touch.
 
 ## 2. Build it test first with /tdd
 
-Write the test Done when names, and watch it fail for the reason the thread gives. Then write the change that makes it pass. Build the final version, and change only what the design covers.
+Write the test the design's Done when names, and watch it fail for the reason the design gives. Then write the change that makes it pass. Build the final version, and change only what the design covers. The commit that makes a line true takes its mark away, as /capabilities step 4 says.
 
 IF the change touches anything a User sees:
 ### Design it with /design, from its Precedent's own screen
@@ -37,7 +37,7 @@ IF a check fails again after your fix:
 
 ## 3. Prove it with /prove
 
-Every Done when line gets its Evidence after your last edit, and the full suite passes. The Proof holds the suite's time before your change and after it. When your change makes the suite or the product slower, remove the cause with /optimize before you hand over. A changed screen gets a picture of each state a User can reach, beside its Precedent's.
+Every line whose mark you took away, and every Done when line of the design, gets its Evidence after your last edit, and the full suite passes. The Proof holds the suite's time before your change and after it. When your change makes the suite or the product slower, remove the cause with /optimize before you hand over. A changed screen gets a picture of each state a User can reach, beside its Precedent's.
 
 ## 4. Commit with /commit, and push it to the development branch yourself
 

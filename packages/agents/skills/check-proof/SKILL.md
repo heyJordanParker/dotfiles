@@ -8,17 +8,20 @@ description: Check that a builder's Proof is sufficient against its accepted des
 - The builder verified its own work and pushed it. You judge whether what it posted shows that, and you run nothing the builder ran.
 - The Architect role runs this. An Orchestrator that holds both roles goes straight on to /spot-check.
 
-## 1. Compare each Done when line with its Evidence
+## 1. Compare each line of the design files with its Evidence
 
-Label the thread `stage=verify`. Each line needs all of these:
+Label the thread `stage=verify`. `git diff` of `Capabilities.md` and `UX.md` over the pushed commits shows each line the work made true, and design.md holds the Done when. Each of these lines needs all of these:
 - Evidence made after the builder's last edit.
 - Evidence that shows what the line claims. Open every screenshot, because one that shows the failure kills the claim.
 - The full suite's time, before the change and after it. A Proof with no time, or with a suite or a product that got slower, sends it back, also when a new thread holds the slowness.
 - For a reported symptom, Evidence from the reporter's own page.
 - For a changed screen, a picture of each state a User can reach, the pointer on a row included, beside its Precedent's. A defect you see in one, or a state with no picture, sends it back.
 
-### Compare the work with the thread's Source, sentence by sentence
-A sentence the work does not do, and no other thread holds, sends it back, also when every Done when line passes.
+### Compare the product with the files both ways, and with his words where no line holds them
+Each of these sends the work back, also when every other line passes:
+- a line of this work that is still marked
+- something a User can now do or see that the accepted design does not name, also when the work wrote a line for it
+- a sentence of the thread's Source that no line and no other thread holds, and the work does not do
 
 ## 2. Compare the Architecture the work added with its design
 

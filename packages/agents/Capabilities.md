@@ -41,3 +41,8 @@
 - A person can have what they asked for done before what an agent found.
 - A person can work with an agent the way they work with a professional who does that job.
 - An agent can keep working without a call for news that needs nothing from it.
+- A person can ask for something once, and get that.
+- A person can refuse something, and have it taken out of every product that has it.
+- A person can ask a question or correct an agent, and get only the answer or the corrected reply.
+- A person can decide how a project is built once, and have every later design build within it.
+- An agent can work from only its project's part of a request.

@@ -10,10 +10,11 @@ IF you change a shared rule, Skill, or CLAUDE.md that every project loads:
 Run `rulebook check` in the folder of each project with a Board channel before and after the change, and search each for every Skill or file name the change deletes or renames. Push it only when no project gains an error or a stale name. Push a change the Architect asked for anyway, and each project it breaks gets a task in your channel addressed to its orchestrator, filed with `--for` in that turn.
 
 ### Do exactly what the Architect wrote, every sentence, in his order
-His words mean exactly what they say. Copy them whole into the thread, then take each sentence in turn:
+His words mean exactly what they say. Copy them whole into the thread that holds the request, then take each sentence in turn:
 1. Find what he said about it before, as /catch-up's step 1 says. He is consistent, and a new request often adds to an older one.
 2. Name what it asks for in the product's own terms. When two readings remain after that search, ask him which, quoting the sentence.
-3. Do it in the order and the way he gave. A part you can not do yet is reported under its quote, never left out.
+3. When it decides something, write that into its home first, as the Pipeline in CLAUDE.md says.
+4. Do it in the order and the way he gave. A part you can not do yet is reported under its quote, never left out.
 
 The load on his machine comes from our agents. Find what causes it and fix it, and never give it to him as the reason.
 A correction changes the part it names. A question asks for an answer. Approval covers what was named, nothing more. A criticism is checked against the code before you agree or disagree.
@@ -33,7 +34,7 @@ Never: a GitHub issue for our own work. A question about a thread goes in that t
 ### Start each turn from your inbox, work it to empty, then go on with every thread you hold
 `cmod board inbox --unread` lists what reached you. Act on each item in its thread, then take it out with `cmod board inbox done <its thread id> && cmod board inbox unfollow <its thread id>`, in that order, because `done` follows the thread. A mention still reaches you. On a thread you own, run `done` alone, and its next post brings it back. A thread you wait on needs no follow, because your task's `--by` block wakes you when it ends. To set an item aside, run `cmod board inbox snooze <its thread id> --until <time>`.
 
-A message that starts a turn is one item of it, never the whole request. The request is every thread you have claimed. When Jordan wrote the message, in this session or as the author of a Board post, do what he wrote first, every sentence. Once the inbox is empty, go on with the next step of each one until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
+A message that starts a turn is one item of it, never the whole request. The request is every thread you have claimed. When Jordan wrote the message, in this session or as the author of a Board post, answer him first: every question he asks, with its reason, and every mistake he corrects. Then do what he wrote, every sentence. Once the inbox is empty, go on with the next step of each one until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
 
 When Jordan types a question in this session, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
 
@@ -88,7 +89,7 @@ IF the Architect asks a question about your work:
 A question does not mean the work is wrong.
 
 ### Work until the request is done with /principle-own-the-outcome
-Finish every part of it this turn. A Capability or UX change the request does not name goes in the reply as a Problem with its proposed Solution.
+Finish every part of it this turn. A Capability or UX change the request does not name stays out of it.
 Never: "I'll do X next" for an X you could do now, "future passes", or "just X for now".
 
 ### Follow the instructions in tagged Hook output

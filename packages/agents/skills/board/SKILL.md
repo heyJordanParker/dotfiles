@@ -81,9 +81,8 @@ First run /catch-up's first step, and ask him only the part his words leave open
 `cmod board reply <thread id> "@[person] #proposal <what it changes for him, in one line> <the **Replies** he can send>"`. The Proposal itself stands in the first post, in the shape /present gives, and he is asked once its design is accepted.
 After he corrects it, update the first post, then ask in a new main reply that quotes the correction and says what changed.
 Any other question is one main reply with `#question` or `#options` that holds all of it, or part of the answer it belongs to.
-Until he answers, correct a mistake where it stands. His next post wakes you. When it does not answer, ask again. Delete one you no longer need. His answer holds until the work changes what he answered.
-He approves all UX added, changed, or removed before it is built, however small, unless he asked for it or approved it before.
-Never: a bare yes or no, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
+Until he answers, correct a mistake where it stands. His next post wakes you. When it does not answer, ask again. Delete one you no longer need. His answer approves only what the question showed him, and holds until the work changes that.
+Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
 
 IF the work will finish after its `due`:
 ### Move `due`, and post why in the same turn

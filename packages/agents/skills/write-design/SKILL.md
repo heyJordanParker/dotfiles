@@ -15,6 +15,16 @@ Claim the thread and label it `stage=design` in one command with /board, and set
 ### Give every sentence of the thread's Source its place in the design
 Each one is a change in the design, or names the thread that does it.
 
+### Deliver every line of `Capabilities.md` and `UX.md` this thread's request wrote, whole
+These are the Architect's decisions, written before the design. Only his own words make one smaller or different. What they leave open is decided by its Owner in roles.md.
+
+### Read the project's Decisions, and build within them
+`ls docs/architecture/decisions/` names each by what it decided. Read every one about the systems the work touches. A design that goes against one says so in its first lines, and replaces it. One that rests on the Architect's words changes only by his words.
+
+### Write each choice that is hard to reverse, not obvious from the code, and a real trade-off as a Decision
+The design holds its whole text, so the next agent does not open the choice again. A Solution refused for a reason the code does not show is one too. A Decision that replaces an older one says why that one went, and deletes its file.
+Never: a Module's Precedent, which stands in its `Precedent.md`.
+
 ### Give each Module the work changes its own section, with its Capabilities, Precedent, API changes, and dependencies
 Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module with no Precedent.md gets one with /precedent before the design goes to review. A Capability or a fact that two Modules claim is an overlap. Give it to one Module in the design, and name it under `Overlaps`.
 
@@ -67,6 +77,9 @@ IF the accepted design adds, changes, or removes UX the Architect did not ask fo
 ### Present it to the Architect with /present in the thread's first post, and ask him in a reply that tags him, as /board says
 The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
 The system parts build while he decides. The UX parts wait for his answer and are pushed last.
+
+### Write the design's lines and Decisions into the project before the build starts
+Do it in the turn he approves the Proposal, or in the turn the design is accepted when nothing in it is his to approve. From then on the design's Done when replaces the thread's.
 
 ### Move it to build once nothing blocks it and a builder is free
 Claim it again and move it to `stage=build` under /board. The Builder commits design.md with its work, so the accepted design is pushed with the code.

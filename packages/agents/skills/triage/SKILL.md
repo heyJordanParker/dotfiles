@@ -8,9 +8,9 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
 - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
 - A builder is the Owner when it works alone, or each builder's lane. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
-- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, are ordered this way, and the project manager owns the order:
+- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, stand in the order of the ranks below. The project manager owns the ranks, and each Orchestrator orders its own project by them. Work the order out from them each time, never from a list somebody wrote:
   1. In `todo`, a production outage on a Critical Path, a fault that keeps the Architect's posts from reaching an agent, and work he marked "now", called not optional, or had to ask for again.
-  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found.
+  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists each decision of his the product does not follow yet.
   3. Within a rank, by Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
   4. The thread that holds up the most others.
   5. The oldest.
@@ -32,6 +32,15 @@ Move a thread whose owning project is clear with `cmod board move <id> <its proj
 ### Name the Module, the Capability, and the User before anything else
 Read the `Capabilities.md` of the Module the work changes. The Capability is the line the work adds or changes, and the User is that line's subject.
 Example: Dent's tools Module has "An agent can have a commit refused when a file the commit holds breaks a Dent rule." Its User is "an agent".
+
+IF the Architect asks for, approves, or refuses something:
+### Write it into its home in this turn, as the Pipeline in CLAUDE.md says
+Every project whose product it changes gets its own lines, from its own Orchestrator. A refusal also covers what already runs. A request that decides none of the three, such as faster tests, stands in its Source alone.
+
+IF the work needs more than one project:
+### File one request for each thing the Architect will use, in the project he uses it in, and one ask for each part behind it
+His words on that thing stand whole in its request. An ask says what the other project delivers and why the person needs it, and quotes him only where he asks for that thing itself.
+Example: "export my invoices from the app and from the command line" is two requests, one for each. The file format both need is one ask, and it blocks both.
 
 ### State the Problem as the business has it, before the code
 Say who needs the thing, how often it happens, until when it matters, and what the business loses without it. Look each answer up in usage, logs, orders, or Jordan's own words, and put its Evidence beside it. An answer nothing shows is written as unknown, never guessed. The answers size the work. They never decide whether to do what Jordan asked for.
@@ -85,6 +94,6 @@ With `todo` threads of yours that can start now, take the first in that order. W
 ## 3. Retriage a design whose premise broke
 
 IF the Architect's answer or a finding breaks the premise an accepted design rests on:
-### Replan the whole design in the same turn, before any other work
-`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. Replan from step 2, and run every Pipeline step after triage again.
+### Take the whole design back, and hold every build on it
+`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. The reply to him names only the premise that broke. The new design runs from step 2 through every Pipeline step after triage.
 Never: the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.

@@ -24,7 +24,7 @@ Invoked as `/talents:<name>`:
 - **debug**: systematic debugging that traces the root cause before any fix
 - **design**: UI components, styling, CSS architecture, and interaction decisions
 - **discover**: find every option that solves a problem before proposing one
-- **domain-design**: build a project's Domain.md and record its Decisions
+- **domain-design**: build a project's Domain.md
 - **handoff**: compact the conversation into a handoff document for another agent
 - **modeling**: turn a shaped change into a database schema, UX flows, and architecture
 - **module**: write a Module's Module.md, its Public API and the Modules it depends on

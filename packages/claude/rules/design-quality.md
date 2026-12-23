@@ -53,7 +53,7 @@ Template:
   <the diff of each UX.md the work changes, or none>
 
   ## Architecture
-  <how the Modules fit together: the data and files the work adds, moves, or deletes; the system, front end included, is pushed first and the UX last>
+  <how the Modules fit together: the data and files the work adds, moves, or deletes; each Decision it adds or replaces, with its whole text; the system, front end included, is pushed first and the UX last>
 
   ## Verification
   <one check at the core of each system the design changes, with its command and expected result. For a changed Prompt, where its output is seen and what that shows when it holds, as /remember step 5 says, and never a session started to test it>
