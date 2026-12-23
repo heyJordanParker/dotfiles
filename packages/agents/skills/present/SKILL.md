@@ -128,6 +128,11 @@ IF the Proposal has one design:
 The Architect corrects or approves it.
 Never: a weaker copy of it, "do it or not", or "change it" offered as a choice.
 
+IF the Architecture rests on a direction only the Architect can settle:
+### Ask that first, one line for the question and one for each answer, with the Architecture by system right below it
+Each answer's line says what he gets and what he loses. The Architecture holds your recommended answers.
+Never: an essay that argues the answers, or the questions alone in place of the Architecture.
+
 IF the decision is the Architect's, a Capability, the UX, or money, and two or more designs would each serve Users:
 ### Show each design as an option he could really pick, with your recommendation noted beside its option
 Develop every option as far as the one you recommend, and say what each changes for Users.
