@@ -15,8 +15,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
 - A wait that collaboration.md allows is a blocker on the task, Linear's "blocked by": `cmod board tasks block <thread id> --by <jordan, a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or Jordan or that session posts in yours.
-- A question for Jordan exists only as a block with `--by jordan`, which reaches his Activity.
-- A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Read whether the run passed.
+- A wait on a CI run is a check that ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Then read its result.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
 
@@ -34,7 +33,7 @@ A direct message names its thread only as its tag, `#<thread id>`, and carries n
 
 ### Tag Jordan as `@[person]` in the reply that answers him or gives the result he asked for
 Each point he raises gets one answer, from the agent it is written to: the one he tags in that part, else the one whose post he answers, else the thread's Owner. One post can speak to several agents, so answer your part and leave theirs. When another agent has answered yours, give it your facts under its post, with no tag for him.
-The tag is the only thing that puts an answer in his Activity. When that answer closes the thread, complete it first and reply after, because a close moves his row to Done.
+When that answer closes the thread, complete it first and reply after, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
 It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
@@ -53,8 +52,11 @@ Template:
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Then run /catch-up, before any other step.
 
 ### Claim a thread when you start its work
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim says who works the thread now, renews itself while your session runs, and completes the thread. Release the one you stop working with `cmod board tasks release <thread id>`, and move that thread back to `todo`.
-Work on a thread you claimed ends a turn only once it is handed over, blocked, or in your own background command, never on a push, a summary, or a new `due`. An answer to a question ends its turn.
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim renews itself while your session runs. Release the one you stop working with `cmod board tasks release <thread id>`, and move that thread back to `todo`.
+
+### End a turn on a claimed thread only when something moves it on
+It is handed over, blocked, or in your own background command, never a push, a summary, or a new `due`.
+Answer a question on the Board in its thread, and work on in the same turn. When Jordan types one, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
 
 ### Resume work that Jordan interrupted, in your next turn
 
