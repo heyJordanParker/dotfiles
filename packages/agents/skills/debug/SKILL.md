@@ -27,7 +27,8 @@ When the reporter triggers the symptom every time, synthesize the trigger, tight
 ### List the hypotheses and take the split that rules out the most
 Get runtime evidence for each split. When program state is unclear, add instrumentation or logging and read it as the code runs.
 
-### Confirm the cause that is left with runtime evidence before you plan a fix
+### Prove the cause that is left by switching it off and on before you plan a fix
+Take the cause away, and the bug is gone. Put it back, and the bug returns. Without both runs it is a guess, so keep searching. Switch it on a copy, never in production. An event that happened once is proven from its logs instead.
 
 ## 3. Fix the root cause with /principle-solve-the-root-cause
 
