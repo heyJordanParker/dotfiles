@@ -93,7 +93,6 @@ none changed
 | --- | --- | --- |
 | `block-jordan-mentions-on-board-posts` | a reply that asks, and an edit of one | a tag in a first post, new or edited |
 | `block-edits-of-board-handoffs` | an edit of a reply that tags only Jordan and asks, while he has not posted after it | a reply that tags an agent, or that he answered |
-| `require-quotes-in-answers` | a main reply that asks, in a thread where nothing has asked him yet | a reply under his post, or a question asked again, that leaves out his words |
 
 `block-jordan-mentions-on-board-posts` will also refuse `cmod board tasks block` and `tasks create` with `--by` or `--blocked-by` naming `jordan` or `person`, and its fix line gives the reply that asks.
 ### Depends on
@@ -102,7 +101,7 @@ packages/agents
 ## Overlaps
 - **The first post opens with the Proposal** (#th_pk2tpncaatqt) stays as it is.
 - **#th_iknmiemlnfgj** takes the block out of cmod after this.
-- **#th_7pkkw6clfizj** decides what his reaction or Done does to a question. Nothing here depends on it.
+- **#th_r5x3egun4icv** settles that a row leaves only when he clears it. Nothing here changes that.
 
 ## UX changes
 - Every row of his that asks opens at one reply that names him, says what kind of answer it needs, and offers the answers.
@@ -120,7 +119,6 @@ packages/agents
 ## Verification
 - `packages/rulebook/tests/jordan-mentions.sh`: a reply with the tag and each label passes, and so does an edit of it. A tag in a new or edited first post is refused, with a label too. A block on Jordan is refused in both commands, and one on a thread, a session, or a check passes.
 - `packages/rulebook/tests/board-edits.sh`: an open question to Jordan is edited. One he answered and one that tags an agent are refused.
-- `packages/rulebook/tests/checked-quotes.sh`: in a thread that holds a post of his, a first question as a main reply passes with none of his words, and the same under his post is refused. After his correction, the next ask is refused without his words.
 - One session files a thread. A second owns it, asks in it, and is stopped. A person's answer wakes the second, and the first stays asleep.
 - `git grep -nE "by jordan"` over `packages` finds only `read --by jordan`.
 - Three fresh Opus 5.6 sessions each get a Proposal to present, a question inside an answer, and a correction from Jordan. Each asks by a reply, and none blocks on him.
