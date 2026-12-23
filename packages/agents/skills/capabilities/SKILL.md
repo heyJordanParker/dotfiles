@@ -15,7 +15,7 @@ Example: `core/`, a library mods import, serves "a mod author".
 
 ## 2. List each Capability from the code
 
-Read the Module's entry points, and its routes, commands, and screens. Write one line for each thing a User can do through them.
+Read the Module's entry points, and its routes, commands, and screens. Write one line for each thing a User can do through them. Several ways we do one action are one line, because the User does one thing.
 
 ### Write each line as the User doing one thing
 Template:
@@ -25,7 +25,10 @@ Template:
   - A <User> can <do one thing>.
   ```
 Example: `- A mod author can keep a mod's secrets out of its files.`
-Never: a method, route or entry point name, a line about how the code works, such as "Wraps the Stripe SDK", or two Capabilities joined in one line.
+### Say what the User gets, and stop there
+Read the line as the User saying "I can ...". Cut every word after the action that they would not say, and join two lines that then say the same. How it works, and what happens when a part of ours fails, stays in the design.
+Example: "A person can move a session." It also covers a session whose computer is off, because they move it either way.
+Never: a state or a part of ours, such as a computer that is off, a backup, or a network, a condition, a "with no ..." or "by ..." clause, a method, route or entry point name, a line about how the code works, such as "Wraps the Stripe SDK", or two Capabilities joined in one line.
 
 ## 3. Import it in the CLAUDE.md beside it
 

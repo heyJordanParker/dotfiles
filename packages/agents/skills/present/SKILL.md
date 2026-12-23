@@ -18,8 +18,9 @@ Draw the data, the code, or the Architecture that proves it with /show-me.
 Never: Problems and Solutions the question did not ask for.
 
 IF the reply reports progress on unfinished work:
-### Report the results as exact numbers, and what changed since the Architect's last message
-Never: a progress word such as "building" in place of a number, or an explanation of the numbers beside them.
+### Say how far the outcome he asked for is, and what changed since his last message
+Name what works now and what does not yet. A number appears only when he gave or asked for it.
+Never: a progress word such as "building".
 
 IF the reply is a Proposal:
 ### Write it as its main idea, then one group per system it changes, with that system's Problem directly above its Solution
@@ -40,7 +41,7 @@ Template:
   <the same step drawn again, with every UX change of the design, in a session as full as his>   <- only when the UX changes
   **Capabilities**: <every line of its Capabilities.md, the changes marked + and ->
   **Precedent**: <the one established system it copies whole, whether it still holds once this ships, and each deviation>
-  **API changes**: <the diff of its Public API>   <- only when it changes
+  **API**: <every call its Users end up with, the changes marked + and ->   <- only when it changes
   **Depends on**: <each system it uses>
   **Yours to decide:** <the one Capability, UX, or spend that is his>   <- only in the group it is about
   **Replies**

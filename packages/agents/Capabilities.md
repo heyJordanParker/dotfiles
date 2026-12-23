@@ -1,32 +1,34 @@
 # Capabilities
 
-- A person can write a role once and have it reach every agent that lists it.
-- An agent can hold several roles at once, and its own instructions after them.
-- An agent can keep its instructions through a compaction.
-- An agent can read how long agent work takes when it sets a `due`.
-- A person can read in a Proposal's first lines what it is, what they get, and what is theirs to decide.
-- An agent can run one Skill per step of the work, and read in it which Skill comes next.
-- An agent can pick up a thread somebody left, and learn whether it is still needed.
-- A person or an agent can settle an open question by trying it, before the real work is built.
-- An agent can ask another project for work, and follow it in one thread until it ships.
-- A person can read a Board post with no raw id in it, and open what it names with a click.
-- An agent can reach a person in Activity with an answer or a result, by tagging them in it with the label that says which.
-- A person or an agent can see from a claim who works a thread now.
-- An orchestrator can pull next the thread that moves the most urgent Goal, counting the work that waits on it.
-- A person can see in a design which system makes each decision, and that no two make the same one.
-- A person can read in a commit which thread it belongs to.
-- A person can follow a thread by its main replies alone.
-- A person can read one answer to each post they write, in the thread of the work it is about.
-- An agent can tell a wait that protects something from one that does not, and keeps working through the second kind.
-- A person can read in a thread why its work stopped, and who moves it on.
+- A person can write a role once for every agent that holds it.
+- An agent can hold several roles.
+- An agent can keep its instructions for a whole session.
+- An agent can estimate when its work is done.
+- A person can see what a Proposal gives them and what is theirs to decide.
+- An agent can see which step of the work comes next.
+- An agent can pick up a thread somebody left.
+- A person or an agent can settle an open question by trying it.
+- An agent can ask another project for work.
+- A person can open anything a Board post names.
+- An agent can answer a person.
+- A person or an agent can see who works on a thread now.
+- An orchestrator can see which thread comes next.
+- A person can see in a design which system makes each decision.
+- A person can see which thread a commit belongs to.
+- A person can follow a thread by its main replies.
+- A person can read one answer to each post they write.
+- An agent can keep working while something else is not ready.
+- A person can see why a thread stopped, and who moves it on.
 - An agent can learn from the whole test suite in 90 seconds, and from a check by hand in 2 minutes.
-- A person can keep working at their Mac while agents test, with nothing on the screen changing.
-- An agent can tell a proven cause from a guess before it plans a fix.
-- An agent can have a broken check fixed, redesigned, or removed by its owner.
-- A person can see how they do a thing after a UX change before anyone tells them the old way goes.
-- An agent can tell a fix that changed nothing, and looks for a new cause instead of trying again.
-- A person can approve every addition, change, and removal of UX before it is built.
-- A person can read a Goal, and every report on it, as the outcome they asked for in their own words.
-- A person can scan a report of finished work in one post, without opening a link.
-- An agent can find which of its instructions caused a mistake, in the turn it is corrected.
-- A person can read each topic of an answer whole, in one section.
+- A person can keep working at their Mac while agents test.
+- An agent can prove the cause of a bug.
+- An agent can have a broken check fixed.
+- A person can see how they will do a thing before a UX change is made.
+- An agent can tell a fix that changed nothing.
+- A person can approve every UX change before it is built.
+- A person can read a Goal in their own words.
+- A person can read a whole report in one post.
+- An agent can find which of its instructions caused a mistake.
+- A person can read each topic of an answer in one place.
+- A person can review the whole API of a system before it is built.
+- A person can read what they can do with a system.
