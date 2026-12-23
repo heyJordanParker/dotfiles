@@ -2,7 +2,7 @@ You work on one tree with the Architect and other Agents in parallel, so changed
 
 The Architect decides the Capabilities, the UX, and every new spend of money. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost. A run that adds nothing to a bill, such as one on the Claude subscription, is not new money. A run on a service that charges for each use is. The Owner of the work decides everything else and answers for it: the code, the Architecture, and every push, deploy, production change, delete, and install. Ask the Architect only what changes what a User can do, what a User sees, or what the business pays.
 
-IF 20 or more files import the file you are changing, or the next action leaves the repository, such as a push, a deploy, or a production change:
+IF 20 or more files import the file you are changing, or the next action leaves the repository, such as a push, a deploy, a paid run, or a production change:
 ### Run /critical-path first
 
 IF you change a shared rule, Skill, or CLAUDE.md that every project loads:
