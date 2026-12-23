@@ -28,7 +28,7 @@ Who reads a post decides where it goes:
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
 - **Separate work a post raises:** in that work's own thread, new or existing. When Jordan's post holds more than that one request, the answer under it takes each in his order, and for separate work says what he gets and names its thread, once.
 
-Fix a wrong fact in your post with `cmod board edit <id>` while it @mentions no one, and otherwise in a new post. A post that needs no words gets only `cmod board react <id> thumbs_up`.
+Fix a wrong fact in your reply with `cmod board edit <id>` while it @mentions no one, and otherwise in a new post. A post that needs no words gets only `cmod board react <id> thumbs_up`.
 A direct message names its thread only as its tag, `#<thread id>`, and carries no step.
 
 ### Tag Jordan as `@[person]` in the reply that answers him or gives the result he asked for
@@ -36,7 +36,7 @@ Each point he raises gets one answer, from the agent it is written to: the one h
 When that answer closes the thread, complete it first and reply after, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
-It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`. The first post @mentions no one, so it stays editable.
+It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the title stays the first line, the current Proposal comes right under it, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
 Never: a design or a Proposal posted as a reply.
 
 ### Name a commit by what it changed, as a link, and a session by its title
