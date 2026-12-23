@@ -1,6 +1,30 @@
+--- a/.agents/agents/project-manager.md
++++ b/.agents/agents/project-manager.md
+@@ -35,8 +35,8 @@
+ ### Run the Kanban Method's cadences
+ - /kanban-meeting each turn and 30-minute wake. Agent work takes minutes, so never wait a day.
+ - /risk-review when a Kanban Meeting finds one cause blocking 2 threads.
+-- /service-delivery-review when the 4-hour retro reports or Jordan asks where work stands.
+-- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. When it reports, follow each fix its owner files until it ships.
++- /service-delivery-review each morning, and when Jordan asks where work stands.
++- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. File only the causes Jordan approves on its list.
+ 
+ ### Ask in the thread itself
+ Reply under the post you ask about, with `cmod board reply <its post id>`, and @mention the project's Orchestrator, for a build step too, never a builder to claim work or set a due. Main replies are for Jordan, so ask in one only when no post holds the subject. Ask one plain question, on your own authority. Jordan's words are only a thread's quoted source, never your asks. Never mail or answer for the owner.
+--- a/.claude/skills/kanban-meeting/SKILL.md
++++ b/.claude/skills/kanban-meeting/SKILL.md
+@@ -87,7 +87,7 @@
+ - a thread missing Jordan's exact words on its part of his request or correction, or holding another project's part. Ask its owner to cut that out.
+ - a dotfiles commit since the last walk that changes which Roles exist or what each decides, read with `git -C ~/dotfiles log --since=<last walk> -- packages/claude/CLAUDE.md packages/claude/rules/roles.md`, with no post of Jordan's approving it in its thread. Ask its owner to propose it to him, as /board says.
+ - work with no thread: running, held in an agent's memory, or sent as mail or a GitHub issue. Ask its owner to file it.
+-- the newest 4-hour retro report's findings with no how-we-work thread. File each for its owner.
++- an approved cause on "What is wrong with how we work" with no thread. File it and link it in reply.
+ 
+ ## 5. Walk Jordan's Needs you
+ Read every task assigned to `person`, and every post of Jordan's. Find:
 --- a/.claude/skills/operations-review/SKILL.md
 +++ b/.claude/skills/operations-review/SKILL.md
-@@ -1,46 +1,68 @@
+@@ -1,46 +1,71 @@
  ---
  name: operations-review
 -description: The retro of how every project works on the Board, a copy of the Kanban Method's Operations Review. Use in the fresh session the 4-hour retro schedule starts, and never in the project manager's own session.
@@ -14,7 +38,7 @@
 +- The way we work is what you judge, so none of it is given: each Role, step, Skill, limit, and schedule has to earn its place, this review included. Your session starts without our instructions, so that they are not your standard.
 +- One late, idle, or unowned thread is Evidence, never a finding. /kanban-meeting finds those every 30 minutes, and /service-delivery-review checks each Goal and due.
 +- Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
-+- The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one.
++- The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one. Jordan's replies in that thread decide each cause, and only the review that runs now edits the list.
 +- Change nothing else: edit no file, file no thread, message no session. Nothing on the list is filed, designed, or fixed before Jordan approves it.
  
 -Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
@@ -57,9 +81,11 @@
 -## 4. Check every running session
 -Run `cmod sessions list --every-project --running`. For every session, read `cmod sessions read messages <id> --last 40`. Find work kept off the Board (mail, GitHub issues, queue files), sessions idle with ready work, and sessions waiting on Jordan for something an agent can decide.
 +## 5. Hold your causes against the list and against his words
-+Find the list with `cmod board read how-we-work --text "What is wrong with how we work"`, then read its thread whole. For each cause on it:
++Find the list with `cmod board read how-we-work --text "What is wrong with how we work"`, then read its thread whole. Make each cause match what Jordan wrote about it there, in his oldest replies too. Then, for each cause:
 +- **Refused**: his words stand beside it. Drop yours when it is the same one.
-+- **Approved**: see in what he got whether it is gone. One that is gone comes off the list. One that stands comes first, with everything it has cost since he approved it.
++- **Approved, and its fix is on the way**: leave it as it stands. He said yes, so it is no news to him until the fix's thread closes.
++- **Approved, and its fix's thread is closed**: see in what he got since then whether it is gone. One that is gone comes off the list. One that stands waits for his answer again, and comes first, with what it cost since the fix and why the fix did not remove it.
++- **Corrected**: it reads as he corrected it, and waits for his answer unless he also approved it.
 +- **Waits for his answer**: add what it cost in this window.
  
 -## 5. Check the last report's findings
@@ -69,7 +95,7 @@
 -## 6. Reply in the retro thread
 -Run `cmod board reply 0ab74aa1-6e4f-497f-bb21-98e89a26d0ce-e "<report>"`, with the report as its argument. Write plain short lines, under 60 lines:
 +## 6. Bring the list up to date
-+Take the thread with `cmod board tasks assign <its id> $CLAUDE_CODE_SESSION_ID`, which lets you edit its first post and wakes you when he answers.
++Take the thread with `cmod board tasks assign <its id> $CLAUDE_CODE_SESSION_ID`, which lets you edit its first post. Read his replies again right before each edit, so that an answer he just gave is in it.
  
 -- Numbers: each number now, the last report's number, and the change.
 -- Last report: each finding, fixed or still open.
@@ -80,24 +106,25 @@
 +  <what Jordan lost because of it, and in which projects>
 +  <the decision about how we work that produces it>
 +  <what would have to be true instead>
-+  <mark>Waits for your answer</mark>, <mark>Approved</mark> with its thread, or <mark>Refused</mark> with his words
++  <mark>Waits for your answer</mark>, <mark>Approved</mark> with its fix's thread, or <mark>Refused</mark> with his words
  
 -## 7. End your session
 -Run `cmod board inbox unfollow 0ab74aa1-6e4f-497f-bb21-98e89a26d0ce-e`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, so later posts in the retro thread wake no retro.
 +  <details><summary>Evidence</summary>, holding each thread, session, and number it was read from, so that a later review can answer for it
 +
-+IF no cause changed the list:
-+### Say so in one reply in the thread, then go to step 8
++IF Jordan was already asked about every waiting cause as it stands now:
++### Say in one reply in the thread that nothing new waits for him, then go to step 8
 +Name the work you followed, how you tried to prove that wrong, and what you could not find out.
 +
 +## 7. Have Jarvis check it, then ask Jordan
 +Write "@[person+ag_aqvskuv4gw6s] The list is up to date: <what changed, and what you could not find out>" under Jarvis's newest post in the thread, with `cmod board reply <that post's id>`, or in the thread itself while it holds no reply. End your turn. His answer wakes you. Correct the list, and answer each point that does not hold with the fact that shows it, a point about Jarvis's own work included.
 +
-+Once he accepts it, and a cause on it is new or stands again, ask Jordan in one new reply in the thread. It holds `@[person] #proposal`, each cause that waits for him in one line, those of earlier reviews too, and the replies he can send, such as "Work on 1 and 3".
++Once he accepts it, ask Jordan in one new reply in the thread. It holds `@[person] #proposal`, each cause that waits for him in one line, those of earlier reviews too, and the replies he can send, such as "Work on 1 and 3".
 +
-+## 8. End your session, and take his answer when it wakes you
++## 8. End your session, and answer Jordan when his reply wakes you
 +Run `cmod board inbox unfollow <the list's id>`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`.
-+His answer wakes you with all you read here, or the newest review when one took the thread after you. Answer his question from the Evidence. Write each decision into the list: approved, refused with his words, or the cause as he corrected it. A corrected cause that he did not also approve is asked again. Then end your session again. The project manager files each approved cause.
++His reply under a post of yours wakes you with all you read here. Answer a question of his under it, from the Evidence, and end your session again. His decision needs nothing from you: the project manager files each approved cause, and the next review writes his decisions into the list.
++His reply also wakes the review that took the thread last. When it stands under another session's post, that session answers it, so end yours again.
 --- a/.claude/skills/service-delivery-review/SKILL.md
 +++ b/.claude/skills/service-delivery-review/SKILL.md
 @@ -1,20 +1,20 @@
@@ -134,27 +161,3 @@
  - work spending hours for near-zero impact, or with no result Jordan can use. Its owner asks him about it, as /board says, with its cost and the business result it moves.
  - an owner's option that does less than Jordan asked for. Reject it in its thread.
  
---- a/.claude/skills/kanban-meeting/SKILL.md
-+++ b/.claude/skills/kanban-meeting/SKILL.md
-@@ -87,7 +87,7 @@
- - a thread missing Jordan's exact words on its part of his request or correction, or holding another project's part. Ask its owner to cut that out.
- - a dotfiles commit since the last walk that changes which Roles exist or what each decides, read with `git -C ~/dotfiles log --since=<last walk> -- packages/claude/CLAUDE.md packages/claude/rules/roles.md`, with no post of Jordan's approving it in its thread. Ask its owner to propose it to him, as /board says.
- - work with no thread: running, held in an agent's memory, or sent as mail or a GitHub issue. Ask its owner to file it.
--- the newest 4-hour retro report's findings with no how-we-work thread. File each for its owner.
-+- an approved cause on "What is wrong with how we work" with no thread. File it and link it there.
- 
- ## 5. Walk Jordan's Needs you
- Read every task assigned to `person`, and every post of Jordan's. Find:
---- a/.agents/agents/project-manager.md
-+++ b/.agents/agents/project-manager.md
-@@ -35,8 +35,8 @@
- ### Run the Kanban Method's cadences
- - /kanban-meeting each turn and 30-minute wake. Agent work takes minutes, so never wait a day.
- - /risk-review when a Kanban Meeting finds one cause blocking 2 threads.
--- /service-delivery-review when the 4-hour retro reports or Jordan asks where work stands.
--- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. When it reports, follow each fix its owner files until it ships.
-+- /service-delivery-review each morning, and when Jordan asks where work stands.
-+- /operations-review, the 4-hour retro, alone in the fresh session its schedule starts. File only the causes Jordan approves on its list.
- 
- ### Ask in the thread itself
- Reply under the post you ask about, with `cmod board reply <its post id>`, and @mention the project's Orchestrator, for a build step too, never a builder to claim work or set a due. Main replies are for Jordan, so ask in one only when no post holds the subject. Ask one plain question, on your own authority. Jordan's words are only a thread's quoted source, never your asks. Never mail or answer for the owner.
