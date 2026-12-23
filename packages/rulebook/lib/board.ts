@@ -71,8 +71,11 @@ export function ownerOf(thread: Thread): string | undefined {
   return thread.task?.for ?? thread.by?.actor
 }
 
-export function isAssignee(thread: Thread, reader: string | undefined): boolean {
-  return reader !== undefined && (thread.task?.for === reader || thread.task?.claim?.actor === reader)
+// Asks the Board by session, because an empty inbox names no reader.
+export function isAssignee(thread: string, channel: string, session: string | undefined, board: readonly string[] = []): boolean {
+  if (session === undefined) return false
+  const tasks: unknown = boardJson([...board, 'tasks', channel, '--for', session, '--state', 'all', '--limit', '500', '--json'])?.tasks
+  return Array.isArray(tasks) && tasks.some((task) => task?.id === thread.replace(/^#/, ''))
 }
 
 function json(argv: string[], env: Record<string, string | undefined> = process.env): any {
