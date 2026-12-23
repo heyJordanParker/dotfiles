@@ -21,7 +21,7 @@ He decided on 12-21 how each kind is judged:
 - /remember step 1: "A mistake found before is a repeat." It names no step for the fix that failed.
 - The design template asks "where its output is seen and what that shows when it holds". It does not ask what real cases look like today, so nothing can be compared later.
 
-Where a thread did stay open, it worked. #th_ewb6uya6ikmx waited for the next real bugs. The first one showed that the new line did not hold, and the line was replaced the same afternoon.
+#th_ewb6uya6ikmx did stay open for the next real bugs. The first one showed that its new line did not hold, and the line was replaced the same afternoon.
 
 ## packages/agents
 ### Capabilities
@@ -29,7 +29,6 @@ Where a thread did stay open, it worked. #th_ewb6uya6ikmx waited for the next re
 + A person can see whether a change to how agents work helped. (not built)
 + A person can correct an agent again, and have the fix that failed replaced. (not built)
 ```
-Every other line stays.
 ### Precedent
 Plan-Do-Study-Act, the cycle W. Edwards Deming taught for improving how people work. A change starts with what it is expected to do. The result is compared with that, and the comparison decides what happens to the change. A fault that comes back means that the action was not effective.
 
@@ -115,7 +114,6 @@ A change with no case of its own, such as a general tone, can not be settled thi
 ### Order of the work
 1. The project manager decides the /board line.
 2. dotfiles writes the four Prompts with /cc, in one commit, because one without the others leaves two answers to when a thread closes. /board has 29 characters left, so it is restructured first.
-3. This change is the first one judged by itself, as Done when says.
 
 ### Decision
 `0017-a-change-is-judged-by-real-work.md`:
@@ -129,7 +127,7 @@ A saved text shows nothing about what agents then do. A change to how agents wor
 ## Verification
 The output is seen in the threads of #channel:how-we-work. It holds when a change to what Jordan does not read closes with its two counts and the cases, and when a correction he repeats stands in the thread of its first fix.
 
-The case this change acts on is a closed change to how agents work. 3 of 74 got another look in the day to #time:2026-12-23T17:00Z. After it, each one he does not read shows the cases it was judged by.
+The case this change acts on is a closed change to how agents work. 3 of 74 got another look in the day to #time:2026-12-23T17:00Z. After it, each one he does not read shows its cases.
 
 ## Done when
 - The next three changes to what Jordan does not read each close with their cases from before and after, or lose the line that did not help.
