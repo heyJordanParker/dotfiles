@@ -5,7 +5,7 @@ An agent that ends its turn on a thread it holds stops that work, and Jordan's t
 
 Source: #th_gd6lbzshl236, filed by cmod-herdr-ui after the project manager's post in #th_wb7g6ov46xin.
 
-Cause: the rule against this was pushed at 2026-12-23T02:02Z, in /board, and the session never read it. It last used /board on 2026-12-20. It is the common case: of the 9 running builders, 6 never used /board and the other 3 used it before the rule existed.
+Cause: the rule against this was pushed at 2026-12-23T02:02Z, in /board, and the session never read it. It last used /board on 2026-12-20. It is the common case: 3 of 22 running builders and orchestrators have used /board since the rule was pushed, all of them orchestrators, and 6 of the 9 builders never used it.
 
 ## packages/claude
 ### Capabilities
@@ -55,7 +55,7 @@ none
 A running session reads the new text at its next compaction or restart.
 
 ### Rejected
-- A check that refuses the end of the turn, which #th_gd6lbzshl236 asks for. The project manager owns the flow, removed the last one on 2026-12-21, and decided in #th_rdq5sr6cyfni that none comes back. The rule it would enforce had not reached this session, so nothing shows yet that the text fails.
+- A check that refuses the end of the turn, which #th_gd6lbzshl236 asked for. The project manager dropped it in #th_gd6lbzshl236-3z5upj, because Jordan turned the same check down. The rule it would enforce had never reached this session.
 - Refusing Board writes until /board is used again. #th_jlop7paewxmn tried it and was dropped: most orchestrators would have to load /board in nearly every turn.
 
 ## Verification
@@ -69,3 +69,4 @@ A running session reads the new text at its next compaction or restart.
 
 ## Revisions
 1. First version.
+2. The orchestrators are counted too, and the project manager's answer on the check is named.
