@@ -12,8 +12,8 @@ root=$(git rev-parse --show-toplevel)
 branch=designs/$thread
 pushed=$(git ls-remote origin "refs/heads/$branch")
 if [ -n "$pushed" ]; then
-  git fetch -q origin "refs/heads/$branch"
-  parent=$(git rev-parse FETCH_HEAD)
+  git fetch -q --no-write-fetch-head origin "refs/heads/$branch"
+  parent=${pushed%%[!0-9a-f]*}
   revision=$(($(git rev-list --count "$parent" -- "$folder/$name") + 1))
 else
   parent=$(git rev-parse '@{upstream}' 2>/dev/null || git rev-parse origin/HEAD)

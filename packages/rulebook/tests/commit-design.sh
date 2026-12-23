@@ -15,3 +15,7 @@ $script th_abcdefgh1234 docs/designs/fast/design.md 2>&1
 mv ../origin.git ../away.git && echo three > docs/designs/fast/design.md
 $script th_abcdefgh1234 docs/designs/fast/design.md >out 2>&1; echo "an origin that does not answer: exit $?, $(grep -c fatal out) git error, $(grep -c '^Design:' out) link"
 mv ../away.git ../origin.git; echo "once it answers: $($script th_abcdefgh1234 docs/designs/fast/design.md | grep -o 'revision 3')"
+mkdir ../bin && printf '#!/bin/sh\n%s "$@" || exit\n[ "$1" != fetch ] || %s fetch -q origin HEAD\n' $commands[git] $commands[git] > ../bin/git && chmod +x ../bin/git
+echo four > docs/designs/fast/design.md; echo "another agent fetches in the same checkout meanwhile: $(PATH=$at/bin:$PATH $script th_abcdefgh1234 docs/designs/fast/design.md 2>&1 | grep -oE 'revision [0-9]+|rejected' | head -1)"
+git fetch -q origin HEAD; mine=$(cat .git/FETCH_HEAD); echo five > docs/designs/fast/design.md; $script th_abcdefgh1234 docs/designs/fast/design.md >/dev/null
+echo "what another agent's pull fetched: $([[ $(cat .git/FETCH_HEAD) == $mine ]] && echo kept || echo replaced)"
