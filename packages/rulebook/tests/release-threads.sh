@@ -82,5 +82,8 @@ echo "constructor's kamal logs: $(r 'bin/kamal app logs')"
 mv $REPO $ROOT/oneclaude; REPO=$ROOT/oneclaude
 echo "oneclaude's release script with no release thread: $(r 'dev/release.sh')"
 mv $REPO $ROOT/anyhost; REPO=$ROOT/anyhost
+echo "anyhost's publish with no release thread: $(r 'cmod publish')"
+echo "anyhost's development branch: $(r 'git push origin main')"
+mv $REPO $ROOT/cmod; REPO=$ROOT/cmod
 echo "a project that cannot leave unfinished work out yet: $(r 'cmod publish')"
 rm -rf $ROOT
