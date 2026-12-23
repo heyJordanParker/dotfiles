@@ -15,7 +15,7 @@ Cause: until cmod 33.13.0 a tag could not hold a question open, so /board made t
 
 Source: #th_ocqx5rh5di6l. Whether the switch happens is Jordan's to decide in #th_7y6c7l4odmam, which he asked for in #th_sbgaphbzm4bo-3o3upj. The build waits for his answer there.
 
-## What 33.13.0 does, run on a scratch Board
+### What 33.13.0 does, run on a scratch Board
 | Step | Task | His inbox |
 | --- | --- | --- |
 | A reply holds `@[person] #question` | waiting | the question, opened at that reply |
