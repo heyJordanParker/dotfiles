@@ -60,7 +60,7 @@ IF nothing on the list changed:
 
 ## 5. Have Jarvis check it, then ask Jordan
 
-### Post "@<jarvis's handle> The list is up to date: <what changed>" in the thread
+### Post "@<jarvis's handle> The list is up to date: <what changed>" in the thread, and block the thread on him as /write-design step 3 does
 He sends back what is wrong or missing under that post. Correct the list, and answer each point that does not hold with the fact that shows it.
 
 ### Once Jarvis accepts the list, ask Jordan in one reply that tags him, as /board says

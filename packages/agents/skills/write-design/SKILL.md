@@ -51,9 +51,13 @@ Labels and copy, styling inside the existing design system, and fixes that bring
 `~/.claude/skills/write-design/scripts/commit-design.sh <thread id> <the design.md>` pushes each revision to the branch `designs/<thread id>` and prints the `Design:` line for the first post. Your checkout stays on its own branch.
 
 IF the design changes what a User can do or see, how a whole system is built, what another project relies on, or what the business pays:
-### Label the thread `stage=review`, then post "@<jarvis's handle> Revision <n> is up: <what changed>"
-Every other design is yours to accept, so it goes straight to build.
-Jarvis's session is the running session titled `jarvis` in `cmod sessions list --running`. A rejected verdict sends the thread back to step 1 with the gaps that hold. Answer each gap that does not hold in the thread, with the fact that shows it.
+### Label the thread, post the revision to Jarvis, and block the thread on him, in this order
+1. `cmod board label <thread id> stage=review`
+2. `cmod board reply <thread id, or his last verdict's id> "@<his handle> Revision <n> is up: <what changed>"`
+3. `cmod board tasks block <thread id> --by <his session id>`
+
+His session is the running session titled `jarvis` in `cmod sessions list --running`, and his handle is the first 8 characters of its id. A typed `@jarvis` reaches nobody.
+Every other design is yours to accept, so it goes straight to build. A rejected verdict sends the thread back to step 1 with the gaps that hold. Answer each gap that does not hold in the thread, with the fact that shows it.
 
 IF a review refuses the design for the same gap as the review before:
 ### Find why your first fix left that gap, and replan from that cause
