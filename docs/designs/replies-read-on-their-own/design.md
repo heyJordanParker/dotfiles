@@ -17,8 +17,9 @@ Our own shared lines order each failure:
 | --- | --- |
 | Names he has never seen, 57 posts: "what the fuck is "compaction staging"??" | communication.md orders exact names from the code, and forbids "a term followed by an explanation of it" |
 | Replies about the agent, 49 posts: "a f\*cking diary" | communication.md and /board put his words, a response, and the state of the work into every section |
-| Proposals with no before, 67 posts: "COMPARED TO F\*CKING WHAT?" | communication.md asks for the difference, and /present forbids "what it replaces" |
-| Proposed work written as decided | communication.md: "proposed code in the future tense" |
+| Questions that are loaded, fake, already answered, or not his, 38 posts: "why the f\*ck do I have fuckign FAKE F\*CKING CHOICES" | /present's template asks for "each other answer he could really give" on every Proposal, also when there is one design |
+| Proposals that don't show what changes, 30 posts: "COMPARED TO F\*CKING WHAT?" | communication.md asks for the difference, and /present forbids "what it replaces" |
+| Things he never said, chose, or did, 13 posts: "I didn't take any f\*cking answer" | communication.md has the agent check the code, and never his words |
 
 More bans did not stop this. communication.md holds 14 "Never" lines and /present 15. The bans on maps, essays, and diaries stood while he corrected maps, essays, and diaries. Decision 0003 measured the same: a list of 20 banned shapes made replies worse, and one ban beside a description of the right output made them better.
 
@@ -30,32 +31,30 @@ none
 ### Precedent
 Barbara Minto's Pyramid Principle, which communication.md names today: the answer first, then one group per idea. It still holds for the whole file. Deviation: the verbs for state, the exact quotes, and the links are Jordan's own orders.
 ### API changes
-communication.md is written new around its reader. The whole text is [communication.md](communication.md), 8,263 characters. The parts that turn an order around:
+communication.md is written new around its reader. The whole text is [communication.md](communication.md), 8,735 characters. The parts that turn an order around:
 ```diff title="rules/communication.md"
 - ### Call things by their exact names from code, Domain.md, or the Architect ...
 - Never: ... a term followed by an explanation of it ...
 + ### Use names he already has, ... and say what everything else does
-```
-```diff title="rules/communication.md"
-- ### Put existing code in the present tense and proposed code in the future tense
 + ### Say each change as today, then after
-+ "Is" means true now, and "was" means true before. "Will" means planned work that is approved, and only
-+ that. "Can" or "I propose" means work that is not approved yet.
-```
-```diff title="rules/communication.md"
++ Say what a person does or sees today, what they do or see after, and what that gives them.
 - Copy the words of his you respond to into a `>` quote ... and write your response directly under it.
 + Copy the words a section answers into a `>` quote at its top ... The answer adds what he does not know yet.
-```
-```diff title="rules/communication.md"
 - One idea per sentence.
 + Keep a fact and its reason in the same sentence ...
 ```
-Of its 14 "Never" lines, 3 stay, each for one thing that came back: work that "lands", the list at the end, and "My last command was wrong". The others now say what a reply holds.
+It is for what he reads: "A post to an agent gives it the exact names, calls, and paths its work needs".
 
-collaboration.md stops asking for a report under each quote:
-```diff title="rules/collaboration.md"
-- A part you can not do yet is reported under its quote, never left out.
-+ A part you can not do yet is named in its topic's section, never left out.
+[His four words for the state of work](https://github.com/heyJordanParker/dotfiles/commit/54ed5b4) stand in it as they are live. One sentence is new there: a line of `Capabilities.md` says "can" for what works today, so a proposed one carries its `+`.
+
+Of its 14 "Never" lines, 3 stay, each for one thing that came back: work that "lands", the list at the end, and "My last command was wrong".
+
+collaboration.md names a part that can not be done yet "in its topic's section", and no longer "under its quote".
+
+prompt-writing.md sent every Prompt through the rules for Jordan. Agents read Prompts, so it says what they need:
+```diff title="rules/prompt-writing.md"
+- Prompt text follows every Rule in communication.md, short direct sentences first.
++ Give it the exact names, commands, and paths its step needs, in whole, plain sentences that keep a Rule with its reason.
 ```
 ### Depends on
 /present, /show-me, and the Principles it names, as today
@@ -64,7 +63,6 @@ collaboration.md stops asking for a report under each quote:
 ### Capabilities
 ```diff title="packages/agents/Capabilities.md"
 + A person can understand a reply from the reply alone.
-+ A person can tell work that is done, approved, and proposed apart by its verb.
 ```
 ### Precedent
 Completed Staff Work, which /present names today, and Linear for /board. Both hold unchanged.
@@ -72,33 +70,37 @@ Completed Staff Work, which /present names today, and Linear for /board. Both ho
 /present shows the difference in place, and asks him only what is open:
 ```diff title="skills/present/SKILL.md"
 - Never: what the post is, what it replaces, how it differs from an earlier revision, ...
-+ What differs from what he uses, or last approved, shows as `<ins>` and `<del>` or as a diff ...
++ What differs from what he uses or last approved shows as a diff or `<ins>` and `<del>` ...
 -   2. <each other answer he could really give, in the words he would type>
-+   2. <another answer he could really give>   <- only when a second design would serve Users
-- ### Show that design whole, and add no options
-+ ### Show that design whole, with the one reply that approves it
++   2. <another design he could really pick>   <- only when a second one serves Users
+- The Architect corrects or approves it.
++ The Architect corrects or approves it, so **Replies** holds only the words that approve it.
 ```
+The ban on "do it or not" and "change it" stays. Two posts of his bear on this. In #th_bmezrsjpshqe-31rmpj he refuses a list of choices on a Proposal with one design. In #th_a2fcilq7wtid-3672pj he keeps the one press that approves, and refuses the one that corrects: "I correct by replying to hte message". So a single design carries the approving words for that press, and no choice.
 /board leaves the shape of an answer to communication.md:
 ```diff title="skills/board/SKILL.md"
 - Answer by topic, one section each: his words on it as quotes, the answer, where that work stands, and its thread. ...
 + Answer every request of his on this thread's work by topic, as communication.md says. A topic adds where its work stands, and its thread, only when he asked for that work.
 ```
-Every changed line of all four files stands in [changes.diff](changes.diff), and that text is what gets pushed.
+/principle-own-the-outcome sends other work an agent notices to /triage, and no longer to "a list at the end of the reply", which he refused in #th_7pkkw6clfizj-46qkpj.
+
+Every changed line of all seven files stands in [changes.diff](changes.diff), and that text is what gets pushed.
 ### Depends on
 packages/claude
 
 ## Overlaps
 - How an answer is shaped stood in communication.md and /board. communication.md owns it now.
-- #th_zd7qmisi7owe changes two blocks of communication.md: the line on proposing Solutions, and the one on sending a presentation again. Both stand here word for word as they are today, so its change goes on top. It also changes the bullet of /principle-own-the-outcome that asks for a list at the end, so this design leaves it.
-- The project manager's own file says "planned work the future". The project manager changes it to these verbs.
-- His order on the verbs needs no Proposal, because he wrote it. #th_elaacw7i5phg pushes it now, and this text holds it too.
+- #th_zd7qmisi7owe changes two blocks of communication.md: the line on proposing Solutions, and the one on sending a presentation again. Both stand here word for word as they are today, so its change goes on top. The line of /principle-own-the-outcome is changed here, so that design no longer has to.
+- His order on the verbs is live since #th_elaacw7i5phg, so it is no part of this Proposal.
+- Jarvis's own file puts a fact and its reason in two paragraphs. Jarvis changes it once Jordan approves this text.
 
 ## UX changes
 - A reply uses words he has. Anything else is said by what it does for a person.
 - A Proposal shows what he has today beside what he can get.
-- The verb tells him whether a thing is live, approved, or proposed.
 - An answer to a question holds the answer, and a report on the work only when he asked for that work.
-- A Proposal with one design ends in the one reply that approves it.
+- A Proposal with one design offers only the words that approve it, and a second answer appears only for a second real design.
+
+Two real replies, each beside the same one by the new text, are in [replies.md](replies.md). They stand in the thread's first post too, so he judges replies and not a description of them.
 
 ## Architecture
 1. One Precedent for a reply, Minto's, and one for a Proposal, Completed Staff Work. Both stand today.
@@ -107,7 +109,7 @@ packages/claude
 4. Today's text worked against that, because it asked for exact names first. That order turns around.
 5. Each question has one place: communication.md for what a reply says, /present for the shape of a Proposal or a report, /board for where it is posted.
 
-Every session loads communication.md. It grows from 7,400 to 8,263 characters, about 220 tokens a session.
+Every session loads communication.md. It grows from 7,500 to 8,735 characters, about 300 tokens a session.
 
 ### Rejected
 - A check that finds unknown words in a reply. He ruled out scripts that read what an agent says.
@@ -116,12 +118,13 @@ Every session loads communication.md. It grows from 7,400 to 8,263 characters, a
 ## Verification
 - `rulebook check` on the changed files reports no error, and no project with a Board channel gains one.
 - The audit's table names, for each line of today's communication.md, the line that holds its meaning. Three meanings are changed on purpose: exact names, one idea per sentence, and the response under each quote. Two lines are gone: a ban on paragraphs of one length, and the example of the sync script.
-- Its output is seen in every reply to Jordan. His posts of the first full day after the push are read against the four rows of the Problem's table. It holds when none of the four comes back from a session that loaded the new text.
+- Its output is seen in every reply to Jordan. His posts of the first full day after the push are read against the five rows of the Problem's table, with a count for each. It holds when none of the five comes back from a session that loaded the new text.
 
 ## Done when
 - Jordan approved the Proposal.
 - The new text is on `master`, and no two shared lines on replies disagree.
-- His posts of the next day are read against the four rows, and he has the result in this thread.
+- His posts of the next day are read against the five rows, and he has the result in this thread.
 
 ## Revisions
 1. The first design.
+2. Posts between agents keep exact names, and prompt-writing.md no longer sends Prompts through these rules. The Problem counts fake questions and wrong claims as kinds of their own. A single design keeps "corrects or approves". The text builds on the live words for state. The list at the end goes from /principle-own-the-outcome here. Two real replies stand beside the same ones under the new text.
