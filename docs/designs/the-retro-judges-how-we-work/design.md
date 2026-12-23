@@ -77,7 +77,7 @@ the Kanban Method, as today
 ### API changes
 ```diff
 - When it reports, follow each fix its owner files until it ships.
-+ It brings Jordan each cause as a Proposal that solves it. Decide the flow changes in one when it mentions you.
++ It solves each cause in a Proposal. Decide the flow changes in it.
 ```
 ```diff
 - - the newest 4-hour retro report's findings with no how-we-work thread. File each for its owner.
