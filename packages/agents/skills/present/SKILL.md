@@ -35,11 +35,11 @@ Template:
 
   ## <The system, named by what it does>
   <who is stopped today, at which step of their work, how often, and what it costs them, from the thread's Problem line>
-  <one /show-me drawing of that step: what they do, and what they see today>
+  <one case that happened, named by its thread, drawn with /show-me: what they did, and what they got>
   <why it happens, in one sentence>
   <who can do what once this ships, in one sentence>
   <what each folder it changes does in it, and how they connect>   <- only when it changes two or more
-  <the same step drawn again, with every UX change of the design, in a session as full as his>   <- only when the UX changes
+  <the same case drawn again as it goes then, with every UX change of the design, in a session as full as his>
   **Capabilities**: <every line of its Capabilities.md, the changes marked + and ->
   **Precedent**: <the one established system it copies whole, whether it still holds once this ships, and each deviation>
   **API**: <every call its Users end up with, the changes marked + and ->   <- only when it changes
@@ -146,7 +146,7 @@ Close the quote with its source in `<cite>`.
 IF the reply revises an earlier one:
 ### Send the whole reply again, with each change marked
 A Proposal on the Board is revised in its thread's first post, and the reply that asks holds only what changes for him and the **Replies**, as /board says.
-Mark changed words only with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`. 
+Mark changed words only with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`.
 
 ## 3. Check and send
 
