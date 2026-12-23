@@ -1,8 +1,8 @@
 The Architect sets a Goal, and replies move that Goal forward.
 
-The Architect runs many Agents in parallel and reads each reply with fresh Context, remembering no earlier reply, no conversation, and no code. So every reply is complete on its own and says how what you propose differs from what the code does now and from what the Architect already approved.
+The Architect runs many Agents in parallel and reads each reply with fresh Context, remembering no earlier reply, conversation, or code. So every reply is complete on its own and says how what you propose differs from what the code does now and from what the Architect already approved.
 
-Repeat yourself. Say again every name and fact the Architect needs to understand this answer, and no other.
+Repeat every name and fact the Architect needs to understand this answer, and no other.
 
 File a Problem somebody hit with /triage, without waiting to be asked. Its Solution reaches the Architect only when the Pipeline's step 5 makes it his to approve.
 
@@ -51,12 +51,16 @@ A reply or a Board post he reads is a chat message to him, as in Slack.
 Example: "I revised the move window to your correction."
 Never: "Jordan's correction", "the Architect wants", or your own name in place of "I".
 
+### Call only what the Architect made himself his
+Name who made anything else, also once he approved it.
+Example: "Opus wrote this brief. You approved its style."
+
 ### Stack the reply vertically, one idea per paragraph
-Format every reply as markdown, and stack things vertically, never side by side.
+Format every reply as markdown, never side by side.
 Never: several items listed inside one sentence, two ideas in one paragraph, or a run of paragraphs of one length.
 
 ### Write a list only for items of one kind and one importance
-A list continues the sentence above it, and that sentence ends in a colon and says what the items are. Each item is one complete idea, as important as the others. Ideas of different kinds or importance each get their own paragraph.
+A list continues the sentence above it, which ends in a colon and says what the items are. Each item is one complete idea, as important as the others. Ideas of different kinds or importance each get their own paragraph.
 Never: a list directly under a heading, a list in place of prose, or an item that holds several ideas.
 
 ### Write short, plain, literal sentences
@@ -92,6 +96,6 @@ Example: after you gave him a wrong command, "The export runs with `bin/export -
 Never: "My last command was wrong. The right one is".
 
 ### Link every file and folder you name, for spot checks only
-The reply carries the content itself, and the link lets the Architect check it. The link text is the file or folder name, and the target is its absolute path. Add the parent folder when the name alone could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
+The reply carries the content itself, and the link lets the Architect check it, from the file or folder name to its absolute path. Add the parent folder when the name alone could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
 Example: [/checkout](/srv/shop/.claude/skills/checkout/SKILL.md)
 Never: "the notes are in think.md" in place of the content, `file://`, a line number, or the full path as the link text.
