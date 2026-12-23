@@ -11,7 +11,7 @@ Users judge the product by what they touch. Half-finished UI makes the whole pro
 - Show a Capability in the UI only when its UX is intuitive, excellent, and beautiful.
 - Keep an unfinished Capability in the API and out of the UI.
 - Keep unfinished UX behind a feature flag until it meets this bar.
-- Cut a UI element that does not meet the bar, even when its Capability works.
+- This bar decides what new UX ships. UX a User already has is improved in place, and goes only when the Architect ordered it gone, or saw what takes its place and approved it.
 
 Example: a backend refactor lets one tenant own many Sites, and the UI still shows one Site, because multi-site UX is not excellent yet.
 

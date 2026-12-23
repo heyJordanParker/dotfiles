@@ -5,9 +5,9 @@ description: Ship the smallest complete change that keeps every Capability. Use 
 
 # Pragmatic Engineering
 
-## 1. Question the requirement
+## 1. Question what you would add
 
-Run /principle-five-step-algorithm on the request. Skip features, options, and flexibility nobody asked for, and name each in one line of your reply.
+Build what the request asks for, whole. Run /principle-five-step-algorithm on each feature, option, and setting you are about to add to it, and leave out the ones nobody asked for.
 
 ## 2. Take the first rung that fully works
 

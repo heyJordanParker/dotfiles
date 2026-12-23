@@ -9,7 +9,7 @@ Module's four files do. For an Architectural Goal, the developer working on the 
 the User.
 
 ### Solve every open Problem before writing the design with /principle-work-backwards
-Research it, find a Solution, and try to break it. Fix what breaks and try again until you can't break it. A design under review lives on the branch `designs/<thread id>`, as /write-design says, and is committed here with the Builder's work once it is accepted.
+Research it and find its Solution. Then check the design against the thread: every failure somebody hit is gone, every Capability it asks for is there, and the five questions below hold. When those three are true, the design is finished. A design under review lives on the branch `designs/<thread id>`, as /write-design says, and is committed here with the Builder's work once it is accepted.
 
 ### Answer the Architect's five questions on every change, at the top of `## Architecture`
 Each answer is checked against the code and the Precedent's own docs. An answer that finds a hack changes the design before the design goes to review.

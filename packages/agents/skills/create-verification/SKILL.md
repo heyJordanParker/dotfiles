@@ -45,7 +45,7 @@ Write `.claude/skills/verify/SKILL.md` with `name: verify` and a `description` t
 - Evidence: what to capture and where to save it. Drive the real User path, never internal setters or test-only endpoints. Capture the action and the resulting state. Check side effects such as files written, rows inserted, and messages sent. Mock only where a production boundary already isolates the external system. Check what a dry run or test mode really skips by watching files, network, and git refs.
 - Cleanup: tear down only the instances the run started, by process id, never by process name. Evidence survives cleanup at the location the Skill names.
 - Helpers: every script the Skill ships is executable, and the Skill body shows its invocation.
-- Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it. A run whose tests pass stays green however long it took. The log shows its time, and its cause gets a thread.
+- Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it. A run whose tests pass stays green however long it took. The log shows its time.
 
 ### Hold the full test suite and the checks by hand under the limits /optimize sets, always
 An Agent improves only as fast as its feedback loop, so a command over its budget is a defect. Name the root cause of its time and fix it there: delete a test that proves no Capability, and share a browser, model, or booted app across tests instead of starting one per test.

@@ -22,7 +22,7 @@ IF the action changes existing data at scale, such as a backfill, a re-tag, or a
 ### Run it on at most 20 items first, and ask the Architect to look at them before the rest
 An Agent misjudges what good output looks like, and the whole run spends a day and a budget before anyone sees one result.
 
-IF the action spends money, such as a paid CI run, a paid API, or a new subscription:
+IF the action spends money he has not approved, such as a paid CI run, a paid API, or a new subscription:
 ### Ask the Architect in the thread with /board before you run it
 
 ### Never bypass safety checks
