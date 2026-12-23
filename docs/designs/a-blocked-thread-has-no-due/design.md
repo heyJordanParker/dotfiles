@@ -28,6 +28,8 @@ One sentence at the end of /board's line that says what a `due` is:
 - "a started thread with no `due`" flags a blocked thread that did the right thing. It has to leave out blocked threads.
 - "a `due` over 2 hours from the thread's start with no post naming the block or the run that takes longer" has to name only the run.
 
+/risk-review, also the project manager's, asks the Owner of a thread that blocks 2 others for its `due`. When that thread is itself blocked, it has none, so the question goes to the thread that blocks it.
+
 `cmod board label <thread id> --unset due` takes a due off today.
 
 ## Overlaps
