@@ -19,7 +19,7 @@ He decided on 12-21 how each kind is judged:
 - /spot-check step 3: "Complete the thread with /board, in the same turn".
 - /board step 5: "Complete the thread in the turn its spot check passes".
 - /remember step 1: "A mistake found before is a repeat." It names no step for the fix that failed.
-- The design template asks "where its output is seen and what that shows when it holds". It asks for no number from before the change.
+- The design template asks "where its output is seen and what that shows when it holds". It does not ask what real cases look like today, so nothing can be compared later.
 
 Where a thread did stay open, it worked. #th_ewb6uya6ikmx waited for the next real bugs. The first one showed that the new line did not hold, and the line was replaced the same afternoon.
 
@@ -44,16 +44,18 @@ none. `cmod board tasks reopen`, `cmod board tasks block --by-check`, and `cmod 
 +
 + IF it holds, and it changed how agents work where the Architect does not read the result, such as what
 + starts a turn, how work moves, or what a review looks for:
-+ ### Keep the thread open until real work shows what the change did
-+ The design names the number it moves, as it was before and as it is expected after. Block the thread
-+ with `--by-check` until enough real work has run to show it, which takes hours, not days. Then read
-+ that number again, and what the agents it reaches cost now, and act on what you see:
-+ - **It came true:** complete the thread with both numbers.
-+ - **It came true in part:** change the work, and read the number again.
-+ - **It did not, or the agents cost more and nobody got more for it:** take the change out in that
-+   turn, and find the cause before you try another one.
-+ A second change to the same system waits until this number is read, because two at once hide what each
-+ one did. What the Architect orders goes in at once.
++ ### Keep the thread open until real cases show what the change did
++ The design names the cases the change acts on, and how many there were before it. Block the thread
++ with `--by-check` until enough new ones have happened, which takes hours, not days. Then count them
++ again, and open them to see which line made each one happen. A total alone proves nothing, because it
++ also moves with every other change and with how much the Architect writes. Act on what the cases show:
++ - **It did what was expected:** complete the thread with both counts and the cases.
++ - **A line of it did nothing, or did harm:** take out that line in this turn, and find the cause
++   before you write another one.
++ - **That line is one the Architect approved:** leave it in, and ask him with the cases and their cost.
++ - **The cases do not show which change did it:** leave the change in, and look at the next cases.
++ A second change to the same system waits until these cases are read, because two at once hide what
++ each one did. What the Architect orders goes in at once.
 + Never: a session started to test it.
 ```
 /remember, step 1, says what a repeat does to the fix that failed:
@@ -69,8 +71,8 @@ none. `cmod board tasks reopen`, `cmod board tasks block --by-check`, and `cmod 
 /board, step 5, holds the line for an agent that has only /board open. It is the project manager's to decide:
 ```diff title="skills/board/SKILL.md"
   ### Complete the thread in the turn its spot check passes
-+ A change to how agents work, where the Architect does not read the result, stays open until its number
-+ is read again, as /spot-check step 3 says.
++ A change to how agents work, where the Architect does not read the result, stays open until real cases
++ show what it did, as /spot-check step 3 says.
 ```
 ### Depends on
 cmod, for the Board and the telemetry.
@@ -84,11 +86,11 @@ none, one line of the design template changes
 ```diff title="rules/design-quality.md, ## Verification"
   For a changed Prompt, where its output is seen and what that shows when it holds, as /remember step 5
   says, and never a session started to test it
-+ Where the Architect does not read that output: the number the change moves, measured today, what it is
-+ expected to be after, and what the agents it reaches cost today
++ Where the Architect does not read that output: the real cases the change acts on, how many there are
++ today, what each one costs, and what is expected after
 ```
 ### Depends on
-/spot-check, which reads the number again.
+/spot-check, which reads the cases again.
 
 ## Overlaps
 - /remember step 5 keeps how each kind is judged. /spot-check only says when the thread closes.
@@ -101,9 +103,14 @@ none. More threads in #channel:how-we-work will stand as waiting, for hours each
 ## Architecture
 1. Everything copies Plan-Do-Study-Act. No second system is mixed in.
 2. The Board still copies Linear: a reopened issue and a blocked issue are Linear's own.
-3. The work needs three facts: what was expected, what came, and which fix a repeat belongs to. The design holds the first, the thread's result the second, and the reopened thread the third.
+3. The work needs three facts: what was expected, what came, and which fix a repeat belongs to. The design holds the first, the thread's result the second, and the reopened thread the third. What came is read in single cases, because each case shows what made it happen, and a total does not.
 4. Today's steps close the thread before the second fact exists. The change is at those steps, with no new Skill, check, report, or schedule.
 5. No call changes.
+
+### The night to 12-22 with this change
+The design would have named the case: a turn of an agent that starts from a post which does not call it. Jarvis had 37 of those in the 16 hours before. In the third hour after the change there were 122. Each one names the thread its post stands in, and an agent that opens them finds threads that Jarvis had only cleared. That points to one line, `inbox done`, which followed the thread. The line goes. That the owner of a thread hears its replies, which Jordan approved in #th_qqgdnj7eroyq-2onkpj, stays. Neither the new model nor the project manager's own 30-minute wake can produce such a case, so they do not blur it.
+
+What this can not settle is a change with no case of its own, such as a general tone. The agent leaves it in, and says that nothing shows what it did.
 
 ### Order of the work
 1. The project manager decides the /board line.
@@ -113,21 +120,24 @@ none. More threads in #channel:how-we-work will stand as waiting, for hours each
 ### Decision
 `0017-a-change-is-judged-by-real-work.md`:
 
-A change to how agents work is judged by what real work shows. Changes were closed when their text was saved, so the Architect repeated corrections, and one change raised the cost of two agents tenfold before anyone counted. What the Architect reads every day is judged by his next correction, and a repeat reopens the fix. What he does not read is judged by a number from before and after, and is taken out when it did not help. Rejected: test sessions with made-up work, and a report of its own for these numbers.
+A change to how agents work is judged by what real work shows. Changes were closed when their text was saved, so the Architect repeated corrections, and one change raised the cost of two agents tenfold before anyone counted. What the Architect reads every day is judged by his next correction, and a repeat reopens the fix. What he does not read is judged by the real cases it acts on, counted before and after and opened to see what made each one happen. A line that did not help is taken out, and one he approved goes only with his answer. Rejected: test sessions with made-up work, a verdict from a total that every other change moves too, and a report of its own.
 
 ### Rejected
 - Keeping every changed Prompt open. For what he reads he is the measure, and an open thread would wait for a correction that may never come.
+- A verdict from cost by the hour. It moves with every change of that day, and with whether Jordan is writing.
 - A script that reverts a change when a number rises. What a number means needs judgment, and one more check of our own is what he refused in #th_qqgdnj7eroyq-2oippj.
 - A daily list of all changes with their numbers. It would be one more report he has to read.
 
 ## Verification
-The output is seen in the threads of #channel:how-we-work. It holds when a change to what Jordan does not read closes with its two numbers, and when a correction he repeats stands in the thread of its first fix.
+The output is seen in the threads of #channel:how-we-work. It holds when a change to what Jordan does not read closes with its two counts and the cases, and when a correction he repeats stands in the thread of its first fix.
 
-The number it moves is how many changes got another look after they were closed or before they closed on real work: 3 of 74 in the day to #time:2026-12-23T17:00Z. After it, each change he does not read gets one. What dotfiles, which makes most of these changes, costs is read beside it.
+The case this change acts on is a closed change to how agents work. 3 of 74 got another look in the day to #time:2026-12-23T17:00Z. After it, each one he does not read shows the cases it was judged by.
 
 ## Done when
-- The next three changes to what Jordan does not read each close with their number from before and after, or are taken out.
+- The next three changes to what Jordan does not read each close with their cases from before and after, or lose the line that did not help.
+- No line Jordan approved is taken out without his answer.
 - The next correction he repeats reopens the thread of its first fix, and the line that failed is replaced.
 
 ## Revisions
 1. The first design.
+2. A change is judged by the single cases it acts on, not by a total. Only the line that did harm goes, and one Jordan approved goes only with his answer.
