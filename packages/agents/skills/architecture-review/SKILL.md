@@ -55,7 +55,7 @@ Template, as the thread's first post, in words Jordan already has, per /present:
 
 Create it once with `cmod board post <your channel> "<the list>"`, and change it with `cmod board edit` after that.
 
-IF nothing on the list changed:
+IF the list is the same as the one Jordan was last shown:
 ### Say so in one reply in the thread, and stop here
 
 ## 5. Have Jarvis check it, then show it to Jordan
@@ -64,7 +64,7 @@ IF nothing on the list changed:
 He sends back what is wrong or missing under that post. Correct the list, and answer each point that does not hold with the fact that shows it.
 
 ### Once Jarvis accepts the list, show it to Jordan in one reply that tags him, as /board says
-He asked to see what every review finds, so he gets this reply also when nothing needs his yes. It holds each problem in one line, with what is happening to it now.
+He asked to see what the reviews find, so he gets this reply also when nothing on the list needs his yes. It holds each problem in one line, with what is happening to it now.
 With a new problem on the list it is a `#proposal`, with the replies he can send, such as "Fix 1 and 3". With none it is a `#report`. While an older question of this thread is still open, correct that one, so he never has two.
 
 ## 6. File each problem he approved with /triage
