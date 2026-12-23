@@ -21,9 +21,7 @@ Our own shared lines order each failure:
 | Proposals that don't show what changes, 30 posts: "COMPARED TO F\*CKING WHAT?" | communication.md asks for the difference, and /present forbids "what it replaces" |
 | Things he never said, chose, or did, 13 posts: "I didn't take any f\*cking answer" | communication.md has the agent check the code, and never his words |
 
-More bans did not stop this. communication.md holds 14 "Never" lines and /present 15. The bans on essays and diaries stood while he corrected essays and diaries. Decision 0003 measured the same: a list of 20 banned shapes made replies worse, and one ban beside a description of the right output made them better.
-
-The part of his first message on processes is #th_zd7qmisi7owe, and the part on /cc is #th_6d2qg3adyoy7.
+More bans did not stop this. communication.md holds 14 "Never" lines and /present 15. The bans on essays and diaries stood while he corrected essays and diaries. Decision 0003 measured the same: a list of 20 banned shapes made replies worse.
 
 ## packages/claude
 ### Capabilities
@@ -31,7 +29,7 @@ none
 ### Precedent
 Barbara Minto's Pyramid Principle, which communication.md names today: the answer first, then one group per idea. It still holds for the whole file. Deviation: the verbs for state, the exact quotes, and the links are Jordan's own orders.
 ### API changes
-communication.md is written new around its reader. The whole text is [communication.md](communication.md), 8,735 characters. The parts that turn an order around:
+communication.md is written new around its reader. The whole text is [communication.md](communication.md), 8,923 characters. The parts that turn an order around:
 ```diff title="rules/communication.md"
 - ### Call things by their exact names from code, Domain.md, or the Architect ...
 - Never: ... a term followed by an explanation of it ...
@@ -40,9 +38,11 @@ communication.md is written new around its reader. The whole text is [communicat
 + Say what a person does or sees today, what they do or see after, and what that gives them.
 - Copy the words of his you respond to into a `>` quote ... and write your response directly under it.
 + Copy the words a section answers into a `>` quote at its top ... The answer adds what he does not know yet.
-- One idea per sentence.
-+ Keep a fact and its reason in the same sentence ...
++ Related ideas, such as a fact and its reason, stand on lines of their own with no empty line between them ...
++ A table holds only numbers he compares across rows, as /show-me says.
 ```
+The last two are orders of his that stood in no shared text: "One idea. ONE PARAGRAPH" and "AN EXPLANATION OF WHY that is IS A SECOND F\*CKING IDEA" (12-13), and "No f\*cking tables" (12-19).
+
 It is for what he reads: "A post to an agent gives it the exact names, calls, and paths its work needs".
 
 [His four words for the state of work](https://github.com/heyJordanParker/dotfiles/commit/54ed5b4) stand in it as they are live. One sentence is new there: a line of `Capabilities.md` says "can" for what works today, so a proposed one carries its `+`.
@@ -95,7 +95,6 @@ packages/claude
 - How an answer is shaped stood in communication.md and /board. communication.md owns it now.
 - #th_zd7qmisi7owe changes two blocks of communication.md: the line on proposing Solutions, and the one on sending a presentation again. Both stand here as they are today, so its change goes on top. /principle-own-the-outcome is changed here, so that design no longer has to.
 - His order on the verbs is live since #th_elaacw7i5phg, so it is no part of this Proposal.
-- Jarvis's own file puts a fact and its reason in two paragraphs. Jarvis changes it once Jordan approves this text.
 
 ## UX changes
 - A reply uses words he has. Anything else is said by what it does for a person.
@@ -112,7 +111,7 @@ A whole answer he got, and the three lines of a Proposal he asked about, each st
 4. Today's text worked against that, because it asked for exact names first. That order turns around.
 5. Each question has one place: communication.md for what a reply says, /present for the shape of a Proposal or a report, /board for where it is posted.
 
-Every session loads communication.md. It grows from 7,500 to 8,735 characters, about 300 tokens a session.
+Every session loads communication.md. It grows from 7,500 to 8,923 characters, about 400 tokens a session.
 
 ### Rejected
 - A check that finds unknown words in a reply. He ruled out scripts that read what an agent says.
@@ -120,7 +119,7 @@ Every session loads communication.md. It grows from 7,500 to 8,735 characters, a
 
 ## Verification
 - `rulebook check` on the changed files reports no error, and no project with a Board channel gains one.
-- The audit's table names, for each line of today's communication.md, the line that holds its meaning. Three meanings are changed on purpose: exact names, one idea per sentence, and the response under each quote. Two lines are gone: a ban on paragraphs of one length, and the example of the sync script.
+- The audit's table names, for each line of today's communication.md, the line that holds its meaning. Two meanings are changed on purpose: exact names, and the response under each quote. Two lines are gone: a ban on paragraphs of one length, and the example of the sync script.
 - Its output is seen in every reply to Jordan. His posts of the first full day after the push are read against the five rows of the Problem's table, with a count for each. It holds when none of the five comes back from a session that loaded the new text.
 
 ## Done when
@@ -130,6 +129,7 @@ Every session loads communication.md. It grows from 7,500 to 8,735 characters, a
 
 ## Revisions
 1. The first design.
-2. Posts between agents keep exact names. The Problem has five kinds. A single design keeps "corrects or approves it". Two real replies stand beside the same ones by the new text.
+2. Posts between agents keep exact names. The Problem has five kinds, and two real replies stand in it.
 3. The files revision 2 missed.
-4. The examples are whole, with his quotes and his correction. The first post is a Proposal written to him, with all four UX changes. /board says that one approving reply is no bare yes.
+4. The examples are whole, with his quotes and his correction. The first post is a Proposal written to him, with all four UX changes.
+5. A fact and its reason stand on two lines, as he ordered, and tables hold only numbers. The first post has no table, and its examples say proposed work as proposed.
