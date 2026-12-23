@@ -1,7 +1,7 @@
 # What Jordan decides holds in every project
 
 ## Problem
-Jordan decides something once, and a later agent decides it again, builds something else, or keeps what he refused. He then spends hours correcting it (#th_zd7qmisi7owe).
+Jordan decides something once, and a later agent decides it again, builds something else, or keeps what he refused. He then spends hours on it (#th_zd7qmisi7owe).
 
 > YOur processes are shit & your'e failing to keep MY f\*cking decisions applied to the various projects. ... This needs a f\*cking UNIVERSAL fix
 > <cite>Jordan, 12-23, #th_o4pu3xaet72t-4eehpj</cite>
@@ -63,7 +63,6 @@ the same
 + ### Read the project's Decisions, and build within them
 + A design that goes against one says so in its first lines, and replaces it. One that rests on the Architect's words changes only by his words.
 + ### Write each choice that is hard to reverse, not obvious from the code, and a real trade-off as a Decision
-+ ### Write the design's lines and Decisions into the project before the build starts
 ```
 ```diff title="skills/triage/SKILL.md"
 + IF the Architect asks for, approves, or refuses something:
@@ -88,27 +87,28 @@ packages/claude
 ## Overlaps
 - **A Module's Precedent** stands in its `Precedent.md`, never in a record. constructor keeps its Precedents in records today, and its orchestrator moves them.
 - **communication.md** is also rewritten in #th_zrbnptbna4dr. This design owns the section on questions and corrections, and that one takes it over as it stands here.
-- Jarvis owns /review-design, and judges a design against the records there. The project manager owns /kanban-meeting.
+- Jarvis owns /review-design, and the project manager /kanban-meeting.
 
 ## UX changes
 - An answer from an agent comes before its work, and says what is true now, what he decided, and what is open. When he asks how, it says the change itself, or what the agent proposes when no design holds it yet.
-- When he corrects a Proposal and its design has to change, he first sees one line with no tag that names the part.
+- A reply he corrects comes back whole, with that part right. When a Proposal's design has to change, he first gets one line with no tag, and the new Proposal after its review.
+- An agent no longer adds a Solution he did not ask for to a reply.
 
 ## Architecture
 1. One Precedent, Matt Pocock's skills. Linear stays the one of /board and /triage.
 2. Both hold once this ships.
 3. From first principles, a decision is one fact with one home that is written once and read by each step.
-4. The homes exist. The steps that fill and read them are missing.
+4. The homes exist, without the steps that fill and read them.
 5. No call changes.
 
 The Decision this adds to dotfiles:
 > **Decisions stand in the repository, and the Board holds the talk.** Agents read a decision out of a thread, each its own way, and Jordan's were lost between projects. Chosen: Matt Pocock's records for how a project is built, and Capabilities.md and UX.md for what it does and shows, written in the turn of the decision. Rejected: a new file for decisions, a second review, and a script that reads his words, which he refused.
 
-A decision holds by what it says. Refusing a thing searches every project's lines for its words, in 4 seconds for 807 lines, and an agent reads the matches.
+A decision holds by what it says. Refusing a thing searches every project's code and lists for its words, because what an agent built unasked often stands in no list. It takes 45 seconds, once per refusal, and an agent opens the matches.
 
 Eight of our repositories are public. A line and a record hold the decision in plain words, never Jordan's quote or a thread. The commit names the thread, as today.
 
-**The first day:** each orchestrator reads Jordan's posts in its channel once, and writes down what he already settled, also where the product follows it. cmod has no record today, and he told it on 12-21 that no UI step stands between it and the apps that draw. Lines that exist stay as they are. PHP# keeps its records in a folder of its own, and its CLAUDE.md will name it.
+**The first day:** each orchestrator reads Jordan's posts in its channel once, and lists what he already settled, also where the product follows it. He sees each project's list in one post, and a decision counts once he approved it. cmod has no record today, and he told it on 12-21 that no UI step stands between it and the apps that draw. Lines that exist stay as they are. PHP#'s CLAUDE.md will name its own folder of records.
 
 ## Verification
 The case, read against the new text:
@@ -117,20 +117,21 @@ The case, read against the new text:
 | --- | --- |
 | cmod offered a Board reply for the UI he asked for | An option that gives him less needs the fact that rules his out |
 | Printed posts were accepted on "all good then" | The answer approves only what the question showed, and it never named his terminals |
-| His "No", in another project's channel, left the posts running | On the version of that day, the search for "board post" finds "A person sees each Board post the session writes" in cmod-claude-code, which marks it `(to remove)` |
-| Artifacts stood 17th | His words in its Source rank it above everything an agent found |
+| His "No", in another project's channel, left the posts running | On the version of that day, the search for "board post" finds the line in cmod-claude-code, which marks it `(to remove)` |
+| He refused progress bars, and no list named them | The search finds them in the code of cmod and cmod-claude-code, and each writes the line and marks it |
 | He asked why a thing was added, and it was deleted | The reply says why, and the work stays as it stood |
 
 `rulebook check` finds no new error in any project. The rest shows in the designs and records of the next days.
 
 ## Done when
 - Jordan approved the one Proposal.
-- In each project, what he settled so far stands in its homes, and what is open is marked.
+- In each project, what he settled so far and approved stands in its homes, and what is open is marked.
 - The next five designs each name the Decisions they build within, or add one.
 - His next refusal is marked `(to remove)` in every project that has the thing, in the turn he writes it.
 - His next question gets its answer, with the reason he asked for, before any work on it starts.
 
 ## Revisions
-1. to 4. The drafts of #th_yz6yd3q6pbk2 and #th_hnh5jc5ohr6t in one design, on another cause.
-5. The cause is new: the records had a writer and no reader. Matt Pocock's skills are the one Precedent. #th_47nctfoox424 shipped its part alone.
-6. No line names a thread. A refusal is found by the words of the thing, in dotfiles too. /check-proof compares what a User gets with the accepted design, so a backend Capability its orchestrator owns passes. What Jordan settled before is written down once. "How" gets a proposal when there is no design.
+1. to 4. Two earlier drafts in one design, on another cause.
+5. The cause is new: the records had a writer and no reader. Matt Pocock's skills are the one Precedent.
+6. A refusal is found by the words of the thing, and no line names a thread. /check-proof compares what a User gets with the accepted design. "How" gets a proposal when there is no design.
+7. A refusal searches the code too. Jordan approves each project's old decisions before they count.
