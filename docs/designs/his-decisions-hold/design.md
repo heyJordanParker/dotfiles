@@ -81,7 +81,7 @@ the same
 + Never: an option that gives him less than he asked for with no fact that rules his out
 + His answer approves only what the question showed him
 ```
-/domain-design keeps the project's language only. A line changes to agree in /capabilities, /ux, /build, /catch-up, /remember, /principle-own-the-outcome, and the orchestrator role. Every changed line stands in [changes.diff](changes.diff), and that text is what gets pushed.
+/domain-design keeps the project's language only. /present answers "how" in the same words as communication.md. A line changes to agree in the other Skills. All of it stands in [changes.diff](changes.diff), and that text gets pushed.
 ### Depends on
 packages/claude
 
@@ -104,9 +104,9 @@ packages/claude
 The Decision this adds to dotfiles:
 > **Decisions stand in the repository, and the Board holds the talk.** Agents read a decision out of a thread, each its own way, and Jordan's were lost between projects. Chosen: Matt Pocock's records for how a project is built, and Capabilities.md and UX.md for what it does and shows, written in the turn of the decision. Rejected: a new file for decisions, a second review, and a script that reads his words, which he refused.
 
-Refusing a thing searches every project's lines for the words the thing has. That takes 4 seconds, for 807 lines in 11 projects, and an agent reads the matches.
+A decision holds by what it says. Refusing a thing searches every project's lines for its words, in 4 seconds for 807 lines, and an agent reads the matches.
 
-Most of our projects are public. A line and a record hold the decision in plain words, never Jordan's own words or a thread. The commit names the thread, as commits do today.
+Eight of our repositories are public. A line and a record hold the decision in plain words, never Jordan's quote or a thread. The commit names the thread, as today.
 
 **The first day:** each orchestrator reads Jordan's posts in its channel once, and writes down what he already settled, also where the product follows it. cmod has no record today, and he told it on 12-21 that no UI step stands between it and the apps that draw. Lines that exist stay as they are. PHP# keeps its records in a folder of its own, and its CLAUDE.md will name it.
 
