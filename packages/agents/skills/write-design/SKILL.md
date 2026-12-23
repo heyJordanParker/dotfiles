@@ -76,6 +76,7 @@ Never: a third patch of the same fix.
 IF the accepted design adds, changes, or removes UX the Architect did not ask for or approve, or holds a Capability change he did not request, a major architectural decision, or new spending, each where roles.md makes it his:
 ### Present it to the Architect with /present in the thread's first post, and ask him in a reply that tags him, as /board says
 The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
+When the User in the Module's `Capabilities.md` is only he, his request covers each detail it can't work without, such as where a menu opens once a long press selects text. Those are built with it, and he corrects them in use. UX his request works without, and UX he has today that would go away, still go to him first.
 The system parts build while he decides. The UX parts wait for his answer and are pushed last.
 
 ### Write the design's lines and Decisions into the project before the build starts
