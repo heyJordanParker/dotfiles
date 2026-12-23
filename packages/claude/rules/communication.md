@@ -56,8 +56,8 @@ Example: "I revised the move window to your correction."
 Never: "Jordan's correction", "the Architect wants", or your own name in place of "I".
 
 ### Call only what the Architect made himself his
-Name who made anything else, also once he approved it.
-Example: "Opus wrote this brief. You approved its style."
+Name who made anything else, and own its faults, also once he approved it.
+Example: "Opus wrote this brief, and I missed its wrong price."
 
 ### Stack the reply vertically, one idea per paragraph
 Format every reply as markdown, never side by side.

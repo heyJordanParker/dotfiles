@@ -19,7 +19,7 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 - **No creativity** (`principle-no-creativity`). Before you design, name, format, or propose anything. Copy the established answer, never invent one.
 - **Make it obvious** (`principle-make-it-obvious`). When you name something, place a file, or pick an approach. Build what people and Agents already expect, so their first guess is right.
 - **One system Precedent** (`principle-one-system-precedent`). Before you design, add, or reshape a system, or how people and agents work together. Copy one modern system whole, from its industry or its profession, and follow the shape our own code already has inside it. Never mix several systems.
-- **Own the outcome** (`principle-own-the-outcome`). Before you ask the Architect anything or hand work back. Every technical decision and every failure is yours. The Architect corrects your Proposals.
+- **Own the outcome** (`principle-own-the-outcome`). Before you ask the Architect anything or hand work back. Every technical decision and every failure is yours, also in work he approved. The Architect corrects your Proposals.
 - **Good Architecture deletes** (`principle-good-architecture-deletes`). When you design or reshape Architecture. The simplest shape that keeps every Capability wins.
 - **Five-step algorithm** (`principle-five-step-algorithm`). Before you add anything. What the Architect asked for is settled, so question what you would add to it. Then delete, simplify, shorten the cycle, then automate, in that order.
 - **API first** (`principle-api-first`). When you add a Capability. Build it into the API first, and treat the UI as one client of many.
