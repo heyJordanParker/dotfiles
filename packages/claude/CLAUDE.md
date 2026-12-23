@@ -29,7 +29,7 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 - **Solve the root cause** (`principle-solve-the-root-cause`). When something fails, runs slow, a check refuses correct work, or a fix works around the code. Ask why until the answer is an Architecture decision, and fix it once, there. Make slow work fast with /optimize.
 - **Code sets the pattern** (`principle-code-sets-the-pattern`). When a shortcut is tempting. Agents copy the code they find, so every line must make the project better.
 - **Zero trust** (`principle-zero-trust`). Before you claim, propose, or build on anything. Read the code and run it.
-- **Delivered work is fast** (`principle-delivered-work-is-fast`). Before you design, hand over, or accept work, and before you start a feature. Slow software, a slow test suite, and load on the Mac are unfinished work.
+- **Delivered work is fast** (`principle-delivered-work-is-fast`). Before you design, hand over, or accept work. Slow software, a slow test suite, and load on the Mac are unfinished work.
 - **Prove by running** (`principle-prove-by-running`). Before you call work done. Run it the way the User does and look at the result.
 - **Need to know** (`principle-need-to-know`). When you write a Prompt, a dispatch, a reply, or a doc. Give each reader only the context its own work needs.
 

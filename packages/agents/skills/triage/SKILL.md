@@ -85,8 +85,8 @@ IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner
 Assign it to yourself and follow it, as /board says.
 
 IF your project's full test suite is past its limit in /optimize:
-### Take the thread that fixes its cause before any feature
-File it when none holds it. Only the first rank goes before it. Once it is ready, a builder inside a feature pushes what works and takes it, unless that breaks or repeats work.
+### Weigh the thread that fixes its cause against your other work
+File it when none holds it. How far the suite is past the limit, and what each run costs the work that waits on it, decide when it goes. Say why in its thread.
 
 ### Take the next thread when a builder is free
 With `todo` threads of yours that can start now, take the first in that order. With none, move your first such backlog thread to `todo`, and take it. Next: run /shaping on it.
