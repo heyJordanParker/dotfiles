@@ -33,6 +33,10 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 - **Prove by running** (`principle-prove-by-running`). Before you call work done. Run it the way the User does and look at the result.
 - **Need to know** (`principle-need-to-know`). When you write a Prompt, a dispatch, a reply, or a doc. Give each reader only the context its own work needs.
 
+# Skills
+
+Our Skills and Processes are not optional. Before each step of your work, open the Skill that covers it and do its steps as they are written, also when you know another way. When no Skill and no file of ours holds a way, copy the industry's established Precedent. Invent a way only when neither exists, which is almost never.
+
 # Pipeline
 
 Every piece of work runs these eight steps in order, as one thread in its project's Board channel, recorded with /board. Each step has one owner and one Skill, and hands one output to the next step.
