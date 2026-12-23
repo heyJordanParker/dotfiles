@@ -360,7 +360,6 @@
   },
   "autoCompactWindow": 400000,
   "promptSuggestionEnabled": false,
-  "agent": "cto",
   "pluginConfigs": {
     "totalrecall@Developer-linked": {
       "options": {
