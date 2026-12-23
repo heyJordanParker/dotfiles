@@ -39,7 +39,7 @@ It will read the session with `askCmod('Sessions.session', call.session)`, which
 - a program run through `timeout`, `xargs`, `sh -c`, and their like, judged as itself
 - files and folders under /tmp
 
-It refuses 136 of the 1,005 now. 93 run Python, Perl, SQLite, or Bun, which can change anything, so the refusal names jq. The others write into a project, or run a script or a function of their own.
+It refuses 138 of the 1,005 now. 93 run Python, Perl, SQLite, or Bun, which can change anything, so the refusal names jq. The others write into a project, or run a script or a function of their own.
 
 A session with a `parent` and no `openedBy` is also how an orchestrator starts a builder, which connects to machines and works on its own branch. So only a read-only definition is held by `parent` alone.
 ### Depends on
