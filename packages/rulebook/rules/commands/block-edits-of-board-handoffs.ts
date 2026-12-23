@@ -1,5 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardJson, boardNamed, hasMention, mentionsAgent } from '../../lib/board.ts'
+import { boardJson, boardNamed, hasMention, mentionsAgent, mentionsJordan } from '../../lib/board.ts'
+import { unquoted } from '../../lib/prose.ts'
 
 type Post = { id: string; text: string; by?: { actor?: string } }
 
@@ -18,7 +19,8 @@ export default defineRule({
         const at = replies.findIndex((each) => each.id === post)
         const found = replies[at]
         if (found === undefined || !hasMention(found.text)) return
-        const isJordansNewest = !mentionsAgent(found.text) && !replies.slice(at + 1).some((each) => each.by?.actor === 'person')
+        // An answer to Jordan quotes the agents he tagged, and addresses none of them.
+        const isJordansNewest = mentionsJordan(found.text) && !mentionsAgent(unquoted(found.text)) && !replies.slice(at + 1).some((each) => each.by?.actor === 'person')
         if (!isJordansNewest) context.report({ node: command })
       },
     }

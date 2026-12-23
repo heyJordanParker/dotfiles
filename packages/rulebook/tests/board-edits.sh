@@ -28,10 +28,15 @@ t=$(cmod board post demo 'The list' | id)
 report=$(cmod board reply $t '@[person] #report It stays.' | id)
 open=$(cmod board reply $t '@[person] #question Does it stay?' | id)
 both=$(cmod board reply $t '@[person] #question Does it stay? @[person+ag_x] look too.' | id)
+quoting=$(cmod board reply $t $'@[person] #answer\n\n> Does it stay? @[person+ag_x]\n\nIt stays.' | id)
+relayed=$(cmod board reply $t $'> Does it stay? @[person+ag_x]\n\nPlease answer.' | id)
+echo "an answer that quotes Jordan tagging an agent, #th_k6ngomnmhbra: $(e $quoting)"
+echo "a relayed quote that calls an agent: $(e $relayed)"
 echo "an open question to Jordan: $(e $open)"
 echo "a report to Jordan: $(e $report)"
 echo "an open question that also tags an agent: $(e $both)"
 env -u CLAUDE_CODE_SESSION_ID cmod board reply $t 'Yes.' >/dev/null
 echo "a question he answered: $(e $open)"
 echo "a report he answered: $(e $report)"
+echo "an answer that quotes him, after his next post: $(e $quoting)"
 echo "the first post after his answer: $(e $t)"
