@@ -31,7 +31,15 @@ It will read the session with `askCmod('Sessions.session', call.session)`, which
 
 **The agent's name comes from cmod too.** The rulebook mod sends a session's own call with no agent name, so the first build, which read the name from the call, let a real explorer write.
 
-**Each check asks cmod last, and only about a call that changes something:** an `ssh`, a branch change, a file edit, or a command a read-only agent may not run. A command that only reads asks nothing. The question takes 9 ms at the median and 54 ms at most, over 40 at a load of 95.
+**Each check asks cmod last, and only about a call it counts as a change:** an `ssh`, a branch change, a file edit, or a command outside the list below. The question takes 9 ms at the median and 64 ms at most, over 60.
+
+**A read-only agent reads with the commands it really uses.** The list in `lib/shell.ts` was so short that it refused 860 of the 1,005 commands these three agents ran in the last 7 days, 746 of them for `cd`. It will also let pass:
+- shell words that change nothing, such as `cd`, `test`, and `read`
+- `cmod`, `gh`, and `git` commands that list or show, and `cmod board reply`, which carries the report
+- a program run through `timeout`, `xargs`, `sh -c`, and their like, judged as itself
+- files and folders under /tmp
+
+It refuses 136 of the 1,005 now. 93 run Python, Perl, SQLite, or Bun, which can change anything, so the refusal names jq. The others write into a project, or run a script or a function of their own.
 
 A session with a `parent` and no `openedBy` is also how an orchestrator starts a builder, which connects to machines and works on its own branch. So only a read-only definition is held by `parent` alone.
 ### Depends on
@@ -55,6 +63,7 @@ none
 - `packages/rulebook/tests/started-agents.sh`, new, on real sessions: explorer started with a parent is refused `touch`, a Write, and `ssh`, and reads a file. explorer started with none is refused neither. A `cto` started with a parent passes `ssh -V` and `git switch`.
 - `packages/rulebook/tests/agent-files.sh` passes unchanged, so an agent inside a session is held as today.
 - After cmod gives `openedBy`: `cto` started by the Agent tool is refused `ssh` and `git switch`, and `cto` started by `cmod sessions start` is refused neither.
+- The commands explorer, researcher, and debugger ran in the last 7 days, replayed through the check without running them: what is refused changes something or can.
 - `git status` by any agent sends cmod no question, counted on a stand-in for `cmod serve`.
 
 ## Done when
@@ -67,3 +76,4 @@ none
 1. First version.
 2. Jarvis's three gaps: the branch check is in, the two parts and what the second waits for are named, and cmod is asked only about a call that would be refused.
 3. Found while building: the call names no agent, so cmod gives the name, and every call that changes something asks once.
+4. Jarvis's gap: a read-only agent could hardly read. The list of reading commands is widened and measured on real commands.
