@@ -10,7 +10,7 @@ description: Turn the shape that passed the fit check into the design.md the bui
 
 ## 1. Write design.md from the selected shape
 
-Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it is verified>`. Most work is done within 2 hours of its start. A later `due` is posted with the block or the measured run that takes longer, and a wait is a block, never padding.
+Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it is verified>`. Most work is done within 2 hours of its start. A later `due` is posted with the measured run that takes longer, and a wait is a block, never padding.
 
 ### Give every sentence of the thread's Source its place in the design
 Each one is a change in the design, or names the thread that does it.

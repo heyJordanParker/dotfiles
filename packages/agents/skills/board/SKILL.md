@@ -10,7 +10,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - A thread's Owner is its assignee. Whoever starts a thread owns it until it is assigned to another.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
-  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work takes under 2 hours.
+  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. Most work takes under 2 hours. Take it off while Jordan or another thread blocks it.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
