@@ -15,7 +15,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
 - A wait that collaboration.md allows is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or that session posts.
-- A question for Jordan is a reply that tags him and holds `#proposal`, `#question`, or `#options`. The thread's task waits until he posts in it.
+- A question for Jordan is a reply that tags him and holds `#proposal`, `#question`, or `#options`. The thread's task waits until he posts in it, so release your claim.
 - A wait on a CI run ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Then read its result.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
