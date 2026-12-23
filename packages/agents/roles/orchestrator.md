@@ -36,7 +36,7 @@ A design rests only on facts you checked, and names the Precedent it copies. /wr
 Jordan set php# as the backend language of every new app.
 
 ### Brief a builder in the thread's body, and hand it the thread by assigning it
-The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. A thread you hand a builder stays at todo until the builder moves it to build with /board's claim command. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
+The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start --agent-type <your project's builder agent, or engineer>`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. A thread you hand a builder stays at todo until the builder moves it to build with /board's claim command. It reports in the thread and @mentions you, and you answer that turn with its lane's next thread.
 Never: a brief in a file, a queue in a file, a handoff by a label, or a Subagent or a new session for one piece of build work.
 
 ### Check a builder's Proof with /check-proof, then its pushed work with /spot-check

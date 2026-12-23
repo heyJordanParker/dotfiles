@@ -73,7 +73,13 @@ alias vim='nvim'
 alias nvim-lazy='NVIM_APPNAME=nvim-lazy nvim'
 alias nvim-astro='NVIM_APPNAME=nvim-astro nvim'
 alias nvim-chad='NVIM_APPNAME=nvim-chad nvim'
-alias cld="claude"
+# A resumed session keeps the agent it has, and naming one here would replace it. A subcommand such as mcp takes no agent.
+unalias cld 2>/dev/null
+function cld {
+  case "$1" in accept-program|attach|auth|auto-mode|doctor|gateway|import|install|logs|mcp|plugin|plugins|purge|respawn|rm|setup-token|stop|kill|ultrareview|update|upgrade) claude "$@"; return;; esac
+  if (( ${@[(I)(--resume|--resume=*|-r|--continue|-c|--agent|--agent=*)]} )); then claude "$@"
+  else claude "$@" --agent cto; fi
+}
 alias cldcopy="CLAUDE_CONFIG_DIR=$HOME/.claude/profiles/copywriter claude --mcp-config $HOME/.claude/profiles/copywriter/.mcp.json --strict-mcp-config"
 alias python='python3'
 alias pip='pip3'

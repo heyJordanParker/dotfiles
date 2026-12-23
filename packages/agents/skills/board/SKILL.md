@@ -56,7 +56,7 @@ Template:
 
 ### End a turn on a claimed thread only when something moves it on
 It is handed over, blocked, or in your own background command, never a push, a summary, or a new `due`.
-Answer a question on the Board in its thread, and work on in the same turn. When Jordan types one, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
+Answer a Board question in its thread, and work on in the same turn. When Jordan types one, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
 
 ### Resume work that Jordan interrupted, in your next turn
 
@@ -69,7 +69,7 @@ Each verdict names the post it judged. The reviewer gives a verdict only on its 
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it the thread
-`cmod sessions start "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`. End every session you start with `cmod sessions end <id>` in the turn its report reaches you.
+`cmod sessions start --agent-type engineer "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`. End each with `cmod sessions end <id>` in the turn its report reaches you.
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
