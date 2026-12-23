@@ -51,7 +51,7 @@ Linear, which /board and his Activity already copy. There a person is reached by
 - Never: a bare yes or no, another post that tags him, ...
 + Never: a bare yes or no, ...
 ```
-/board, "Keep the thread's current state in its first post": the sentence that puts the Proposal under the title and the triage lines in a closed Record goes, and "Never: a design or a Proposal posted as a reply" becomes "Never: a design posted as a reply". The first post holds the triage lines and the `Design:` line on every thread.
+/board, "Keep the thread's current state in its first post": the sentence that puts the Proposal under the title and the triage lines in a closed Record goes, and "Never: a design or a Proposal posted as a reply" becomes "Never: a design posted as a reply". The first post holds the triage lines and the `Design:` line on every thread, and `Proposal: <link to the newest reply that asks>` once one does, updated with each revision, so whoever opens the thread another way finds the current one.
 
 /present, its last line on the Board:
 ```diff
@@ -87,7 +87,7 @@ none changed
 packages/agents
 
 ## Overlaps
-- **The first post opens with the Proposal** (#th_pk2tpncaatqt) existed because a question opened at the first post. A question now opens at the post that asks, so he still sees the Proposal first, and the closed Record goes. The project manager owns that order.
+- **The first post opens with the Proposal** (#th_pk2tpncaatqt) existed because a question opened at the first post. A question now opens at the post that asks, so he still sees the Proposal first, and the closed Record goes. The project manager owns that order, and changed it in #th_ocqx5rh5di6l-3s1opj.
 - **#th_iknmiemlnfgj** takes the block out of cmod after this. Until then the rulebook refuses it.
 - **#th_7pkkw6clfizj** decides what his reaction or Done does to a question. Nothing here depends on it.
 
@@ -114,3 +114,5 @@ Every row of his that asks opens at one post that names him, says what kind of a
 
 ## Revisions
 1. First version.
+2. The scratch Board run moved under Problem.
+3. The project manager took the Proposal out of the first post, and added the line that links the newest one.
