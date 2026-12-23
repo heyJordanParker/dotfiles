@@ -61,6 +61,9 @@ IF the shape does not hold:
 ### Redesign it with /cc, carrying every meaning
 List each meaning of the whole file with `git log -p`, then build the new shape around them.
 
+### Change the line at each step that holds it
+A step can hold one line of another Skill, beside the name of the Skill that holds the whole. Search every Prompt for that Skill's command, as in `/debug`, and make your change in each step that holds the line. A place you miss keeps other Agents on the old line, and the Architect has to correct them again.
+
 ### Find every listed meaning in the new text
 Point to the line that holds each one. A meaning you cannot point to is lost, so put it back.
 

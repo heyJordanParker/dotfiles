@@ -32,7 +32,7 @@ List every call its Users can make once the work ships, not only the ones that c
 
 IF the design changes a Prompt:
 ### Write each of its lines for an Agent that saw none of this work
-The line says what holds now, in whole sentences, and git and the thread keep the story. /cc holds the rest of how a Prompt is written.
+The line says what holds now, in whole sentences, and git and the thread keep the story. A line that also stands at a step of another Skill changes there too, and a search for the Skill's command finds each place. /cc holds the rest of how a Prompt is written.
 
 ### Say what the work costs in time and load wherever someone waits on it
 Under `## Architecture`, name the wait and its measured time today, such as the test suite, a page, or a command, and what the design adds to it. When that is slow, the design removes the cause.
