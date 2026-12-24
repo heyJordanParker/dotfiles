@@ -56,5 +56,5 @@ check "and a later one is told again" "$(ls "$HOME/.local/state/dotfiles-autoupd
 
 echo 'raise SystemExit("no stow")' > "$root/main/scripts/sync.py"; push fourth
 run; run
-check "a failed link is tried again" "$(ls "$HOME/.local/state/dotfiles-autoupdate" | tr '\n' ' ')" "linked stuck "
+check "a failed link is tried again" "$(cd "$HOME/.local/state/dotfiles-autoupdate"; echo *)" "linked stuck"
 exit $failed
