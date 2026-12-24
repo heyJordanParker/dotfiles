@@ -65,7 +65,7 @@ Template:
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
-A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, releases its claim, and runs `cmod board inbox unfollow <thread id>`.
+A finished builder assigns the thread back to its Orchestrator, and @mentions it in the report. One that finished, or was taken off the thread, releases its claim and runs `cmod board inbox unfollow <thread id>`.
 A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`.
 
 ### Give each review verdict on the thread, with every gap in it
