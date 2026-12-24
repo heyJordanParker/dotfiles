@@ -100,7 +100,7 @@ export function commitsToDevelopment(folder: string, args: readonly string[]): r
   return development && sent ? commitsIn(folder, `${development}..${sent.from}`) : []
 }
 
-function commitsIn(folder: string, range: string, ...options: string[]): readonly Commit[] {
+export function commitsIn(folder: string, range: string, ...options: string[]): readonly Commit[] {
   const log = git(folder, 'log', '--no-merges', ...options, '--format=%H%x1f%s%x1f%b%x1e', range) ?? ''
   return log.split('\x1e').map((entry) => entry.trim().split('\x1f')).filter(([id]) => id).map(([id = '', subject = '', body = '']) => ({ id, subject, body }))
 }
@@ -140,4 +140,8 @@ export function commitsSinceLastVersion(folder: string, commit: string): readonl
 export function onlyRaisesTheVersion(folder: string, commit: Commit): boolean {
   const files = filesOf(folder, commit)
   return files.length > 0 && files.every((file) => VERSION_FILES.test(file))
+}
+
+export function threadsOf(body: string): readonly string[] {
+  return [...body.matchAll(/^Part of:?\s+#(th_[a-z0-9]+)/gim)].map((match) => match[1] as string)
 }

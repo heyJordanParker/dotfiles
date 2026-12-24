@@ -25,3 +25,4 @@
 - An agent can tag a person in a reply, and have a tag refused where it would lose a question.
 - An agent can edit its thread's first post whoever it tags, correct a reply that addresses only Jordan until he posts after it, and have an edit of any other tagged reply refused.
 - An orchestrator can see on the Board which threads somebody started.
+- An agent can close a thread once that thread's work is on the development branch.

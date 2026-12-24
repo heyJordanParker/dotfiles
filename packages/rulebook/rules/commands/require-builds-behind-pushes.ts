@@ -1,6 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
 import { boardNamed } from '../../lib/board.ts'
-import { commitsToDevelopment, filesOf, releasingChannel } from '../../lib/releases.ts'
+import { commitsToDevelopment, filesOf, releasingChannel, threadsOf } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
 import { readOf, waitsForBuild } from '../../lib/verdicts.ts'
 
@@ -19,7 +19,7 @@ export default defineRule({
         const folder = absolutePath(command.folder, context.call?.cwd ?? context.root)
         if (releasingChannel(folder) === undefined) return
         const builds = commitsToDevelopment(folder, command.args).filter((commit) => filesOf(folder, commit).some((file) => !NO_PRODUCT.test(file)))
-        const threads = new Set(builds.flatMap(({ body }) => [...body.matchAll(/^Part of:?\s+#(th_[a-z0-9]+)/gim)].map((match) => match[1] as string)))
+        const threads = new Set(builds.flatMap(({ body }) => threadsOf(body)))
         const named = boardNamed(context.sourceCode.text)
         const waiting = [...threads].filter((thread) => {
           const read = readOf(thread, named)
