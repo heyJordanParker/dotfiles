@@ -107,6 +107,11 @@ Mark changed words only with `<ins>` and `<del>`, and give each changed group he
 
 Read only the headings, first sentences, drawings, and callouts, as someone who knows nothing else. They hold the complete answer. Restructure a reply that fails this, and never append to it.
 
+IF the reply places an artifact:
+### Read it once more with every artifact left out
+The formatted text still gives the whole answer, each artifact shows one thing under the sentence it proves, and none repeats the text. Move an answer that stands only in an artifact back into the reply.
+Never: a reply that is a sentence and one artifact holding the rest.
+
 IF the reply is a final report:
 ### Check that it holds every item settled since the session's first message
 
