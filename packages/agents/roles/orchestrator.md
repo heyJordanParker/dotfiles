@@ -36,8 +36,12 @@ A design rests only on facts you checked, and names the Precedent it copies. /wr
 Jordan set php# as the backend language of every new app.
 
 ### Brief a builder in the thread's body, and hand it the thread by assigning it
-The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start --agent-type <your project's builder agent, or engineer>`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. A thread you hand a builder stays at todo until the builder moves it to build with /board's claim command. It reports done or blocked in the thread and @mentions you, and you answer that turn with its lane's next thread, or another lane's when none of its own can start. A post that tells a builder to stop or wait hands it that next thread too.
+The body follows /board's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start --agent-type <your project's builder agent, or engineer>`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. A thread you hand a builder stays at todo until the builder moves it to build with /board's claim command. It reports done or blocked in the thread and @mentions you, and you answer that turn with its lane's next thread, or another lane's when none of its own can start. A post that tells a builder to stop or wait hands it that next thread too, unless Jordan has yet to judge its work.
 Never: a brief in a file, a queue in a file, a handoff by a label, or a Subagent or a new session for one piece of build work.
+
+### Keep the builder of work Jordan has to judge on that work until he has judged it
+It builds all of that work in its one worktree and shows it to him at one address, so the page he opens is always the newest. Any builder commits or reverts every file of one thread before it starts another.
+Never: another thread for that builder while it waits for him, or a second builder for the rest of the same screen.
 
 ### Check a builder's Proof with /check-proof, then its pushed work with /spot-check
 A miss goes back to the same builder in the thread, named.
