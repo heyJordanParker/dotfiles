@@ -59,6 +59,15 @@ No section argues. Each connection has its section. A check refuses the id of a 
 
 `## Related requests`, `## Current state`, and `## User's perspective` are sections of their own.
 
+> this is the UX section that you slapped "user perspective on"; it's fine as a UX section
+>
+> we need a section that describes the change from the user perspective. Not a fcuking tutorial for the user
+>
+> no f*cking horizontal stacking.
+> <cite>Jordan, 12-24</cite>
+
+`## User's perspective` says what the change means for the User. The steps stand under `## UX`. Every list and drawing holds one item a line.
+
 ## packages/claude
 ### Capabilities
 Its whole list stays, and gains:
@@ -90,19 +99,21 @@ The whole template. A line with no mark stands today.
 + ## Solution
 + <what ends the problem, in a few sentences>
 + ## User's perspective
-+ <the case from the Problem again once it ships, step by step: what they do, and what they see>
++ <what the change means for them: what they can do that they could not, what they no longer have to do, what stays, and what they give up>
   ## Architecture   <- it stood after the UX changes
 + <drawn first: every part, what it does, what it keeps, and what it asks of which other part, the changes marked. Then what the section holds today>
   ## <Module>
   ### Capabilities   <- every line of its Capabilities.md, the changes marked
   ### Precedent
 - ### API changes
-+ ### API   <- every call its Users can make, the changes marked
++ ### API   <- every call its Users can make, one a line, the changes marked
   ### Depends on
 + ## Related work
 + <each design and Decision it builds on, replaces, or shares a system with, linked, with how they connect>
   ## Overlaps
-  ## UX changes
+- ## UX changes
++ ## UX
++ <the case from the Problem again, step by step: what the User does, and what they see. Then what the section holds today>
 + ## Plan
 + <each task in its order, and what the User has after it>
   ## Verification
@@ -110,7 +121,7 @@ The whole template. A line with no mark stands today.
   ## Revisions
 + <what each one changed, and what was refused in the one before>
 ```
-One rule joins the file: "Name everything by what stands in the repository. The thread links the design, so the design holds no id of a Board thread, a session, or an agent."
+One rule joins the file: "Name everything by what stands in the repository. The thread links the design, so the design holds no id of a Board thread, a session, or an agent." /write-design draws with /show-me, whose drawings run top to bottom, one item a line.
 
 /write-design asks Jarvis for `## Related requests` before the design is written, when it will go to his review. In every other design its Orchestrator fills the section with /catch-up.
 ### Depends on
@@ -143,12 +154,12 @@ none
 none
 
 ## Architecture
-```text
-Jordan's posts ──> Jarvis ──> Related requests ─┐
-the Board thread ──> Request ───────────────────┤
-Capabilities.md, Module.md of each system ──────┼──> design.md ──> review ──> Jordan
-other designs and Decisions ──> Related work ───┘        │
-                                                  the check compares it with those files
+```mermaid
+flowchart TB
+  posts["Jordan's posts"] -->|"Jarvis fills Related requests"| design["design.md"]
+  design -->|"compared with the Module's own files"| check["the check"]
+  check -->|"whole"| review["Jarvis's review"]
+  review -->|"accepted"| jordan["Jordan"]
 ```
 The Decision "A design is one file, and a prototype answers one question" names the sections, so it now names these.
 
@@ -166,6 +177,7 @@ The Decision "A design is one file, and a prototype answers one question" names 
 - Jordan can judge a design without opening another file.
 
 ## Revisions
+7. The User's perspective says what changes for the User, and the steps moved to UX. Jordan refused revision 6 for a tutorial under that name, and for calls that stood beside each other.
 6. Related requests, the current state, and the User's perspective are sections, and the Architecture draws every part. Jordan refused revision 5 for a Why about the business instead of the User, a Solution that mixed before and after, and an example that showed no architecture.
 5. The Why said what is gained, and every Capability and call was listed. Jordan refused revision 4 for a Why that said how it works, and vague words.
 4. `## Why` replaced the argument, and ids of the Board left the file. Jordan refused revision 3 for its argument section and its ids.
