@@ -1,41 +1,28 @@
 #!/usr/bin/env python3
-"""Put the agent back on a governing Skill it has run past, before every model request.
+"""Put the agent back on a Skill it used: after a compaction, or a distance the Skill sets.
 
-A Skill's steps hold at the start of a session and get looser as it runs. The text
-is still in the conversation the whole time. The harness answers a second use with
-`instructions unchanged`, so nothing has been lost. What decays is adherence, and
-what fixes it is being told to use the Process again, which is what the architect
-does by hand when he repeats the Skill.
+After a compaction Claude Code restores a used Skill only as background text, cut at
+5,000 tokens, so every Skill in use is named again and its next use loads it whole.
+settings.json runs the hook for that event alone, because it reads the whole
+conversation that just closed.
 
-The model is called after a prompt arrives or after a tool batch resolves, and the
-hook runs on both, so a session the architect walked away from is measured the same
-as one he types into: 70% of every transcript byte sits between two of his prompts,
-and the turns in between are task notifications, SendMessage deliveries and tool
-batches. A compaction gets its own order, because the harness restores a used Skill
-only as background text, cut at 5,000 tokens: every Skill in use is named again so
-its next use is a live invocation. Claude only: PostToolBatch is Claude's event and
-the transcript shape is Claude's.
+A Skill whose steps get looser as a session runs asks for its own order, in its own
+frontmatter, in any project:
 
-Nothing here reads a list of what governs, because two libraries already answer it.
-`transcript.skill_arrivals` says which Skills reached the conversation and where,
-covering the ones the architect typed, the ones the agent used itself, and the ones
-this hook ordered. An order counts, so an overdue Skill is ordered once per
-distance, not once per request. `frontmatter.declared` says what each Skill asks
-for, as `reload-every: 5 turns` in its own file. This hook owns one thing: the
-distance between those two answers.
+    hooks:
+      PostToolBatch:
+        - hooks:
+            - type: command
+              command: python3 ~/.agents/hooks/reload_stale_skills.py <name> <turns>
 
-The window is a preset 100 turns, so a turn is one percent of it and nothing here
-counts messages: a session where the architect walks away for twenty hours and one
-where he types every minute spend a turn on the same volume of conversation.
-
-A Skill with no `reload-every` is never named again by distance, so a Skill nobody
-has tuned costs nothing. Nothing is stored per Skill either: using it writes a fresh
-arrival, which is what resets the distance.
+Claude Code runs a Skill's own hooks only in a session that used it, so every other
+session waits for nothing. A turn is one percent of a 100-turn window, and the hook
+reads back no further than the distance the Skill gave. The order counts as a use, so
+a Skill is named once per distance. Claude only: the transcript shape is Claude's.
 """
 
 import json
 import os
-import re
 import subprocess
 import sys
 
@@ -43,60 +30,19 @@ from lib import feedback, frontmatter, transcript
 from lib.event import field, read_event
 
 BINDING = {
-    "events": {"UserPromptSubmit": [], "PostToolBatch": [], "SessionStart": ["compact"]},
+    "events": {"SessionStart": ["compact"]},
     "harness": "claude",
 }
 
-# One turn of the preset 100-turn window: 10k tokens of conversation, counted as
-# characters at the standard four per token, because the transcript carries text.
+# One turn of the 100-turn window: 10k tokens of conversation, counted as characters
+# at the standard four per token, because the transcript carries text.
 TURN_CHARS = 40000
 
 COMPACT_PREAMBLE = ("### Use the Skills the compaction cut\n"
                     "The compaction kept these Skills only as background text, cut short. "
                     "They still govern this session.")
 
-_LEADING_COUNT = re.compile(r"\d+")
-
 SKILLS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills")
-_COMMANDS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "commands")
-
-# A skill token counts only when its slash follows start-or-whitespace, so a name
-# embedded in a path (.../skills/architecture) never matches.
-_SKILL_TOKEN = re.compile(r"(?:^|\s)/([a-z][a-z0-9-]*)")
-
-_FENCED_SPAN = re.compile(r"```.*?```", re.DOTALL)
-# Inline delimiters pair only within one line, so a stray unpaired backtick or
-# quote can never swallow a command typed on a later line.
-_INLINE_SPAN = re.compile(r"`[^`\n]*`|\"[^\"\n]*\"")
-
-# Spans blank to a non-whitespace filler: blanking to spaces would manufacture a
-# whitespace-preceded token out of a glued path ("see`x`/commit").
-_SPAN_FILLER = "#"
-
-
-def _fill(match):
-    return "".join("\n" if ch == "\n" else _SPAN_FILLER for ch in match.group(0))
-
-
-def blank_spans(prompt):
-    """`prompt` with its code and quoted spans blanked, which discuss a Skill rather than type it."""
-    return _INLINE_SPAN.sub(_fill, _FENCED_SPAN.sub(_fill, prompt))
-
-
-def _available_skills():
-    names = set()
-    for directory, suffix in ((SKILLS_DIR, None), (_COMMANDS_DIR, ".md")):
-        try:
-            entries = os.listdir(directory)
-        except OSError:
-            continue
-        for entry in entries:
-            if suffix is None:
-                if os.path.isdir(os.path.join(directory, entry)):
-                    names.add(entry)
-            elif entry.endswith(suffix):
-                names.add(entry[:-len(suffix)])
-    return names
 
 
 def skill_file(name):
@@ -124,89 +70,6 @@ def _skill_disables_model_invocation(name):
     except OSError:
         return False
     return (declared or "").lower() == "true"
-
-
-def typed_skills(prompt):
-    available = _available_skills()
-    found = []
-    seen = set()
-    for match in _SKILL_TOKEN.finditer(prompt):
-        token = "/" + match.group(1)
-        if match.group(1) not in available or token in seen:
-            continue
-        seen.add(token)
-        if _skill_disables_model_invocation(match.group(1)):
-            continue
-        found.append(token)
-    return found
-
-
-def skills_directive(skills):
-    """The order that puts the agent back on a Skill.
-
-    The Skill is named the way every Prompt in this repository names one, `/<name>`.
-    A second use answers `instructions unchanged` rather than the text, which is the
-    harness saying the Process is still in the conversation: what the order buys is
-    the agent going back to it, not the bytes arriving twice.
-    """
-    contract = "its contract governs" if len(skills) == 1 else "their contracts govern"
-    return ("Use %s now, before anything else, so %s this turn."
-            % (", ".join(skills), contract))
-
-def reload_every(name):
-    """The Skill's distance in turns, or 0 when it is never named again.
-
-    The value carries its own unit (`5 turns`) and only the number is read, so
-    `never` and a missing key answer the same 0.
-    """
-    try:
-        with open(skill_file(name), encoding="utf-8") as fh:
-            declared = frontmatter.declared(fh.read(), "reload-every")
-    except OSError:
-        return 0
-    count = _LEADING_COUNT.match(declared or "")
-    return int(count.group(0)) if count else 0
-
-
-def chars_after(recs):
-    """chars_after[i]: characters of conversation after record i.
-
-    Whole records, not their text: a turn's tool results and thinking occupy the
-    same context the steps have to compete with, and measuring text alone read this
-    session as three turns deep when it was past forty. Serialized once, however
-    many Skills are measured, because this runs on every tool batch.
-    """
-    sizes = [len(json.dumps(r, separators=(",", ":"))) for r in recs]
-    out = [0] * len(recs)
-    total = 0
-    for i in range(len(recs) - 1, -1, -1):
-        out[i] = total
-        total += sizes[i]
-    return out
-
-
-def named_this_turn(prompt):
-    """The Skills the architect typed in this prompt.
-
-    His typed /<name> expands into the conversation after this hook runs, so
-    without this a Skill he just typed is ordered twice in one turn. A
-    machine-authored prompt names nothing.
-    """
-    if not prompt or transcript.harness_authored(prompt):
-        return set()
-    return {token.lstrip("/") for token in typed_skills(blank_spans(prompt))}
-
-
-def overdue(recs, skip):
-    after = chars_after(recs)
-    out = []
-    for name, index in transcript.skill_arrivals(recs).items():
-        if name in skip:
-            continue
-        turns = reload_every(name)
-        if turns and after[index] >= turns * TURN_CHARS:
-            out.append("/" + name)
-    return out
 
 
 def in_use(recs):
@@ -263,6 +126,22 @@ def compact_order(recs, session_id):
     return 0
 
 
+def is_overdue(path, name, turns):
+    """Whether `turns` of conversation ran since the Skill was last used or ordered.
+
+    A Skill used before the last compaction is not overdue: the compaction's own
+    order already named it.
+    """
+    distance = 0
+    for record, length in transcript.newest_first(path):
+        if name in transcript.skill_arrivals([record]):
+            return False
+        distance += length
+        if distance >= turns * TURN_CHARS:
+            return True
+    return False
+
+
 def main():
     event = read_event()
 
@@ -272,21 +151,18 @@ def main():
     if not session_id or field(event, "agent_id", ""):
         return 0
 
-    hook = field(event, "hook_event_name", "")
-    recs = transcript.records(field(event, "transcript_path", ""))
-
-    if hook == "SessionStart":
-        if field(event, "source", "") != "compact":
-            return 0
-        return compact_order(recs, session_id)
-
-    # No readable transcript is no measurement, and unmeasured is not overdue.
-    if not recs:
+    path = field(event, "transcript_path", "")
+    if len(sys.argv) == 3:
+        name, turns = sys.argv[1], int(sys.argv[2])
+        if is_overdue(path, name, turns):
+            feedback.context("reload_stale_skills", field(event, "hook_event_name", ""),
+                             "Use /%s now, before anything else, so its contract governs this turn."
+                             % name)
         return 0
-    due = overdue(recs, named_this_turn(field(event, "prompt", "")))
-    if due:
-        feedback.context("reload_stale_skills", hook, skills_directive(due))
-    return 0
+
+    if field(event, "source", "") != "compact":
+        return 0
+    return compact_order(transcript.records(path), session_id)
 
 
 if __name__ == "__main__":

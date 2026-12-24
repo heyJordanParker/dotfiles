@@ -23,9 +23,19 @@ def records(path):
     `SessionStart: compact` the new summary is not in the file yet, so this
     returns the whole window that just closed.
     """
+    out = [record for record, _ in newest_first(path)]
+    out.reverse()
+    return out
+
+
+def newest_first(path):
+    """Each record still in the conversation with its line's length, newest first.
+
+    The file is read only as far back as the caller goes on, so a caller that stops
+    early pays for the end of the file and never for the whole conversation.
+    """
     if not path or not os.path.isfile(path):
-        return []
-    out = []
+        return
     try:
         for line in _lines_from_end(path):
             line = line.strip()
@@ -36,12 +46,10 @@ def records(path):
             except ValueError:
                 continue
             if is_compact_summary(record):
-                break
-            out.append(record)
+                return
+            yield record, len(line)
     except OSError:
-        return []
-    out.reverse()
-    return out
+        return
 
 
 def _lines_from_end(path):
@@ -267,7 +275,7 @@ def skill_arrivals(recs, orders=True):
     tool, whose call stays in the transcript whatever the tool answers, and a
     second use answers `instructions unchanged`, so the call is the only record of
     it. And reload_stale_skills orders one, which counts so that an overdue Skill is
-    ordered once per distance rather than before every model request; pass
+    ordered once per distance rather than after every tool batch; pass
     `orders=False` to see only the uses, which is what "in use" means.
 
     A Skill absent here was never used, which is what makes this the whole answer
