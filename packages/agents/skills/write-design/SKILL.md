@@ -52,7 +52,7 @@ IF the design changes a Prompt:
 The line says what holds now, in whole sentences, and git and the thread keep the story. A line that also stands at a step of another Skill changes there too, and a search for the Skill's command finds each place. /cc holds the rest of how a Prompt is written.
 
 ### Say what the work costs in time and load wherever someone waits on it
-Under `## Architecture`, name the wait and its measured time today, such as the test suite, a page, or a command, and what the design adds to it. When that is slow, the design removes the cause.
+Under `## Architecture`, name the wait and its measured time today, such as the test suite, and what the design adds to it, measured as step 7 of /shaping says. When that is slow, the design removes the cause.
 
 ### Design connected Problems together, and unconnected ones apart
 /precedent says when Problems connect. Connected ones get one design, however big, and its whole build is one piece of work in this thread, which stays at build until all of it is verified. The design gives the order the systems are built in, with the UX last, and the Builder pushes each system once its checks pass. The Architect follows what he asked for in that one thread.

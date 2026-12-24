@@ -133,6 +133,11 @@ Acceptance says what you will be able to describe after research. The Decision c
 Example: we can describe how Users set their language.
 Never: whether this is a blocker.
 
+IF a part judges, counts, or picks from records that exist already, or its cost grows with the records a computer holds:
+### Run the part on those records before proposing it, also when you feel sure of it
+Read whether its answers are right, and measure its cost on a computer that holds a full day of work. The design states the result beside the part. A rule looks right until it meets ordinary records.
+Example: a rule that finds which change raised our cost runs first on hours in which nothing changed, and finds none there.
+
 ## 8. Post every checkpoint in the thread
 
 ### Show the full current state
