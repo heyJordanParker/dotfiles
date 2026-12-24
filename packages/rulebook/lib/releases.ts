@@ -1,4 +1,5 @@
 import { projectChannel } from './board.ts'
+import { git } from './git.ts'
 import { isInTmp } from './shell.ts'
 
 // The projects that can release a finished fix without the unfinished work around it. A project joins once its
@@ -30,11 +31,6 @@ const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string,
 const VERSION_FILES = /(?:^|\/)(?:plugin\.json|marketplace\.json|package\.json|package-lock\.json|bun\.lock|Cargo\.toml|Cargo\.lock|CHANGELOG\.md)$/
 
 type Commit = { readonly id: string; readonly subject: string; readonly body: string }
-
-export function git(folder: string, ...args: string[]): string | undefined {
-  const run = Bun.spawnSync(['git', '-C', folder, ...args], { stdout: 'pipe', stderr: 'ignore' })
-  return run.exitCode === 0 ? run.stdout.toString().trim() : undefined
-}
 
 export function deployedRelease(project: string, folder: string, argv: readonly string[], line: string): string | undefined {
   return DEPLOYS[project]?.(argv, folder, line)

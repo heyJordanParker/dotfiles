@@ -1,5 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { commitsIn, git, threadsOf } from '../../lib/releases.ts'
+import { git } from '../../lib/git.ts'
+import { commitsIn, threadsOf } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
 
 const words = (args: readonly string[]) => args.map((word) => word.replace(/^#/, ''))

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
+import { git } from './git.ts'
 
 const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', "User's perspective", 'UX', 'Architecture']
 const CLOSING = ['Related work', 'Overlaps', 'Plan', 'Verification', 'Done when', 'Revisions']
@@ -66,17 +67,17 @@ function isOldShape(sections: readonly Section[]): boolean {
 }
 
 function isOlderThanTheShape(file: string): boolean {
-  return git(file, 'cat-file', '-e', `HEAD:./${basename(file)}`) !== undefined || Boolean(git(file, 'log', '--all', `--before=${RESHAPED}`, '--diff-filter=A', '-1', '--format=%h', '--', basename(file)))
+  return gitAt(file, 'cat-file', '-e', `HEAD:./${basename(file)}`) !== undefined || Boolean(gitAt(file, 'log', '--all', `--before=${RESHAPED}`, '--diff-filter=A', '-1', '--format=%h', '--', basename(file)))
 }
 
 // A text git already holds was compared when it was written, and the Module's files have moved on since.
 function isRevision(text: string, file: string): boolean {
   const bytes = Buffer.from(text)
-  return git(file, 'cat-file', '-e', createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')) !== undefined
+  return gitAt(file, 'cat-file', '-e', createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')) !== undefined
 }
 
 function unlisted(modules: readonly Section[], file: string): string | undefined {
-  const root = git(file, 'rev-parse', '--show-toplevel')
+  const root = gitAt(file, 'rev-parse', '--show-toplevel')
   if (root === undefined) return undefined
   for (const { name, parts } of modules) {
     const [capabilities, , api] = MODULE.map((part) => parts.find((found) => found.name === part)?.lines ?? [])
@@ -116,7 +117,7 @@ function moduleFolders(heading: string, root: string): readonly string[] {
   const named = (paths.length > 0 ? paths : [heading]).flatMap((path) => [join(root, path), join(projects, path)].filter(isFolder).slice(0, 1))
   if (named.length > 0) return named
   if (heading === basename(root)) return [root]
-  const files = git(join(root, '.'), 'ls-files', '--cached', '--others', '--exclude-standard', '--', ':(glob)**/Module.md', ':(glob)**/Capabilities.md')?.split('\n') ?? []
+  const files = gitAt(join(root, '.'), 'ls-files', '--cached', '--others', '--exclude-standard', '--', ':(glob)**/Module.md', ':(glob)**/Capabilities.md')?.split('\n') ?? []
   const folders = [...new Set(files.filter(Boolean).map((path) => dirname(join(root, path))))]
   return folders.filter((folder) => basename(folder) === heading || title(join(folder, 'Module.md')) === heading)
 }
@@ -125,9 +126,8 @@ function title(file: string): string | undefined {
   return existsSync(file) ? /^# (.+?)\s*$/m.exec(readFileSync(file, 'utf8'))?.[1] : undefined
 }
 
-function git(file: string, ...args: readonly string[]): string | undefined {
+function gitAt(file: string, ...args: readonly string[]): string | undefined {
   let folder = existsSync(file) && statSync(file).isDirectory() ? file : dirname(file)
   while (!existsSync(folder)) folder = dirname(folder)
-  const run = Bun.spawnSync(['git', '-C', folder, ...args], { stdout: 'pipe', stderr: 'ignore' })
-  return run.exitCode === 0 ? run.stdout.toString().trim() : undefined
+  return git(folder, ...args)
 }
