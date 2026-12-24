@@ -7,7 +7,7 @@ description: Draw one topic's Architecture, Public API, flow, Capability, or UX 
 
 - The Architect reviews Capabilities, UX, and Architecture, never the lines that changed, and scans a reply instead of reading it word for word.
 - This Skill owns every drawing in a reply. communication.md owns its sentences, and /present owns its structure when it holds a Proposal or a report.
-- Every drawing in a terminal reply lives in the reply, in a code block the terminal renders.
+- Every drawing in a terminal reply lives in the reply, in a code block the terminal renders or an artifact placed between its lines.
 - Each drawing shows one topic, inside that topic's section, as communication.md groups a reply.
 
 IF the drawing goes into a Board post:
@@ -16,10 +16,10 @@ The Architect reads the Board in the browser app, on his Mac and his phone, wher
 - An Architecture, a flow, a sequence, states, or entities: a `mermaid` fence with a `title`, flowing top to bottom, every arrow labeled with its behavior.
 - A code, Prompt, or step change: a `diff` fence.
 - A tree: a nested list.
-- Numbers he compares across rows: one Markdown table with a number in every cell after its first column. Who does what, by when, and in which thread is prose, and holds only what changes something for him.
+- Data, a screen he can try, or anything Mermaid has no diagram for: an artifact, made as step 1 says.
+- Who does what, by when, and in which thread: prose, and only what changes something for him.
 - A picture, such as a screenshot: `cmod board upload <path>` prints its id, and `![<what it shows>](attachment:<id>)` on its own line draws it inside the post, right under the sentence it proves. Never `--attach` a picture, because it draws below the whole post.
-- A screen, or anything Mermaid has no diagram for: one self-contained HTML page in /tmp, sent with `cmod board reply <id> "<text>" --attach <path>`, its main idea in the post's text. The page draws below the whole post, in a frame 320 pixels tall, so attach one only to a post about that one screen, and only when it fits the frame without scrolling.
-Never: a page that explains the whole Proposal, a page whose point the sentence above it does not state, box-drawing characters, an ASCII tree, or a file path in place of the drawing.
+Never: an attached HTML page, box-drawing characters, an ASCII tree, or a file path in place of the drawing.
 Example:
   Every access check asks a Group, so a Team and each later kind of group share one check.
   ```mermaid title="One access check"
@@ -40,9 +40,13 @@ Put `+` or `-` as the first character of each added or removed row, in trees, st
 The terminal breaks things placed side by side. Flow every drawing top to bottom, one item per row, with room after each row for a `<-` note.
 Never: Mermaid in a session reply, which the terminal shows as source, two boxes on one row, or labels in a column beside their values.
 
-### Draw data that is a table as one table
-Numbers the Architect compares across rows, such as counts per repository, are one table in a code block with no language. Keep every row on one line, and draw everything else as a tree or prose.
-Never: a table for information that is not rows of numbers, or one table after another.
+### Show data as an artifact
+An artifact is a small live page inside the reply, about one thing. The Architect understands data fastest when he sees it organized, so draw numbers over time or across projects as a chart, and let him press for the detail behind it. The reply stays formatted text, and the artifact adds only what words can't show.
+1. Write one self-contained `.html` file in /tmp. `cmod artifacts --help` lists the app's colors.
+2. Look at it with `cmod artifacts preview <file>`, also at a phone's width with `--width 390`.
+3. `cmod artifacts publish <file> --title "<title>"` prints its id. Publish a newer version with `--to <id>`, and it changes in place.
+4. Put `![<title>](artifact:<id>)` on its own line, right under the sentence that states its point.
+Never: a table, in Markdown, in a code block, or inside the artifact, a whole reply or Proposal in one artifact, or an artifact that repeats the text beside it.
 
 ## 2. Draw a topic's Public API as an annotated file tree
 
