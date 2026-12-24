@@ -8,7 +8,7 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 - The Architect scans a reply by its headings.
 - This Skill owns the reply's structure, communication.md its sentences, /show-me its drawings, and cmod's rules its marks and callouts.
 - The Architect is an expert software architect, so explain only what is specific to this project.
-- A Proposal or a report copies Completed Staff Work (US Army, 1942): one task's finished, researched Solution to approve or reject.
+- A report copies Completed Staff Work (US Army, 1942): one task's finished, researched result.
 
 ## 1. Pick the structure from what the Architect asked for
 
@@ -24,37 +24,8 @@ Name what works now and what does not yet. A number appears only when he gave or
 Never: a progress word such as "building".
 
 IF the reply is a Proposal:
-### Write it as its main idea, then one group per system it changes, with that system's Problem directly above its Solution
-Its first lines say what it is and what he gets. The Architect judges a design by the Problem it solves and never scrolls to match two parts, so one group holds one system's Problem, Solution, Capabilities, and Precedent. One post holds the whole Proposal, with no part in another post.
-Template:
-  **Proposal: <what changes, in his words>**
-
-  > [!IMPORTANT] <who can do what once this ships, in one line>
-
-  > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
-
-  ## <The system, named by what it does>
-  <who is stopped today, at which step of their work, how often, and what it costs them, from the thread's Problem line>
-  <every number of the thread's `Today:` line>   <- only for something slow or weak
-  <one case that happened, named by its thread, drawn with /show-me: what they did, and what they got>
-  <why it happens, in one sentence>
-  <who can do what once this ships, in one sentence>
-  <what each folder it changes does in it, and how they connect>   <- only when it changes two or more
-  <the same case drawn again as it goes then, with every UX change of the design, in a session as full as his>
-  **Capabilities**: <every line of its Capabilities.md, the changes marked + and ->
-  **Precedent**: <the one established system it copies whole, whether it still holds once this ships, and each deviation>
-  **API**: <every call its Users end up with, the changes marked + and ->   <- only when it changes
-  **Depends on**: <each system it uses>
-  **Yours to decide:** <the one Capability, UX, or spend that is his>   <- only in the group it is about
-  **Replies**
-  1. <the exact words he sends to take your recommendation> (recommended)
-  2. <each other answer he could really give, in the words he would type>
-
-  ## The build   <- only with two tasks or more
-  <each task in its order across all projects, drawn: who builds it, what it waits for, what he can use after it, what it deletes>
-
-  ## Not building   <- only what a reader could expect this change to build
-  <small>One line per Non-goal.</small>
+### Write it and check it with [proposal.md](references/proposal.md), and give no other reply its shape
+A Proposal brings him an accepted design to approve. An answer, a report, and a question bring him none, so they hold no Problem and Solution groups, no plan, and no request to approve.
 
 IF the reply reports finished work:
 ### Write it as its main idea, then one group per Capability, all of it in the reply
@@ -69,7 +40,8 @@ Template:
   <small>Copies <Precedent>: <the part copied></small>
   <details><summary>Evidence</summary>, holding <command> → <result>
 
-  ## Not building   <- as in a Proposal
+  ## Not building   <- only what a reader could expect this work to build
+  <small>One line per Non-goal.</small>
 
 ## 2. Shape each group
 
@@ -104,58 +76,36 @@ Never: a reply that is only there to lose.
 "You" means the Architect, so it fits only what he uses himself. Name every other User by who they are and what they do, and their project and its folders as theirs.
 Example: "A developer starts a new console project and adds a database. Their `app/Module.sharp` lists it."
 
-### Name a system or a Problem in every heading of a Proposal
-The Architect reads headings first, and a path or a word such as "Modules" tells him neither what changes nor why two folders share a section.
-Example: "## PHP#'s dependency injection", then "The compiler, `sharp/mago`, reports a class whose service is missing. The runtime, `ext/sharp`, builds the class by the same rule."
-
-### Write each sentence so it is true and complete without the design
-Its subject is a person or a named thing, and its verb says what they do.
-Example: "I propose that a developer binds `Migrations` in one line, and it uses the database bound above it."
-Never: "gets what it needs", or "works as written".
-
 ### Show a UI as a screenshot of the real app, changed with /design
 Take it from the running app, with its components and real data, cropped so its text reads.
 Never: a page drawn by hand to look like the app.
 
-### Leave a case nobody has hit in the design
-A case found by reasoning, or counted at zero, changes nothing he decides, and reads to him as the main risk.
+### Give a report one group per Capability, named by what the User gets
+A Module's drawing names its files.
+Never: a group per file or per Problem.
 
 ### Write a section only when it holds something
 Never: a section that says "none" or "not yet".
 
-### Make each group one system in a Proposal, and one Capability in a report
-A report's group heading names what the User gets. A Module's drawing names its files.
-Never: a group per file or per Problem.
-
 ### Recommend one Solution for each decision you own
 Research it before the reply, so each group names its Precedent and carries its Evidence.
-Never: options for a decision you own, a question, an unverified claim, or a Problem without its Solution.
-
-IF the Proposal has one design:
-### Show that design whole, and add no options
-Never: a weaker copy of it, "do it or not", or "change it" offered as a choice.
+Never: options for a decision you own, an unverified claim, or a Problem without its Solution.
 
 IF the Architecture rests on a direction only the Architect can settle:
 ### Ask that first, one line for the question and one for each answer, with the Architecture and every call by system right below
 Each answer's line says what he gets and loses. The Architecture holds your recommended answers.
 Never: an essay, or the questions without reasons or the Architecture.
 
-IF the decision is the Architect's, a Capability, the UX, or money, and two or more designs would each serve Users:
-### Show each design as an option he could really pick, with your recommendation beside its option
-Develop every option as far as the one you recommend, and say what each changes for Users.
-Never: a bare yes or no, or an option that is only there to lose.
-
 ### Mark a peer Agent's words as a quote
 Close the quote with its source in `<cite>`.
 
 IF the reply revises an earlier one:
 ### Send the whole reply again, with each change marked
-A Proposal on the Board is revised in its thread's first post, then copied whole into the reply that asks, as /board says.
 Mark changed words only with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`.
 
 ## 3. Check and send
 
-Read only the headings, first sentences, drawings, and callouts, as someone who knows nothing else. They hold the complete answer, in a Proposal also whose work is blocked today and what they will be able to do. Restructure a reply that fails this, and never append to it.
+Read only the headings, first sentences, drawings, and callouts, as someone who knows nothing else. They hold the complete answer. Restructure a reply that fails this, and never append to it.
 
 IF the reply is a final report:
 ### Check that it holds every item settled since the session's first message

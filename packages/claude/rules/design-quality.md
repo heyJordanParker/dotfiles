@@ -3,11 +3,12 @@ paths:
   - "**/docs/designs/*/design.md"
 ---
 
-A design.md is Google's design doc for one piece of work. The Architect and Jarvis judge the
-change from this one file, and the build runs from it. It says what the User gets first, then
-how it works. Each system has its own section, because agents build from the file, and no
-section argues against solutions that lost. For an Architectural Goal, the developer working
-on the codebase is the User.
+A design.md is Google's design doc for one piece of work. Jarvis judges the change from this one
+file, and the Builder builds from it, so it is written for them, in exact technical terms. The
+Architect never reads it: /present turns the accepted design into his Proposal. It says what the
+User gets first, then how it works. Each system has its own section, because agents build from the
+file, and no section argues against solutions that lost. For an Architectural Goal, the developer
+working on the codebase is the User.
 
 ### Solve every open Problem before writing the design with /principle-work-backwards
 Research it and find its Solution. Then check the design against the thread: every failure somebody hit is gone, every Capability it asks for is there, and the five questions below hold. When those three are true, the design is finished. A design under review lives on the branch `designs/<thread id>`, as /write-design says, and is committed here with the Builder's work once it is accepted.
@@ -20,6 +21,14 @@ Each answer is checked against the code and the Precedent's own docs. An answer 
 4. Does today's Architecture support that, or does this work around it? Change the Architecture where it does not.
 5. Does each action a caller wants have one simple call, with how it is done decided inside? Join calls that differ only in how or when they work, and split one that does several actions.
 Example: a web app that folds replies while the Board keeps one read mark per thread works around the Board, so the Board's read record changes first.
+
+### Keep the design to its one Problem
+Before a part goes in that the Architect never asked for, ask whether it belongs in this work at all. A part another open thread holds, or a case no User has hit, stays out. So does a second Problem that can ship without the first, also when one message of his named both.
+Example: a button that clears a list, a mark on the row opened last, and the order of the rows are three designs.
+
+### Give each UX change a gain for its User
+A change whose only reason is what a tool can't do stays out until a run shows that the UX the User has can't be kept with that tool.
+Example: a tool sends a notice only for a new message. The page the User reads still stays in one place, updated there, and a new message tells them of it.
 
 ### Write the design in this shape
 Each part has its content or `none`. Every list and drawing runs top to bottom, one item a line.
@@ -60,10 +69,15 @@ Template:
 
   ## UX
   <the case from the Problem again, step by step: what the User is in the middle of, what they do, what they see, and what they use each thing they see for. A thing with no use to them there goes>
+  <each UX change against what the User has today, also a side effect, and whether the Architect asked for it, approved it, or neither>
+  <each control: the app it is copied from, its place, icon, and words there, and the screens it shows on, which are all of that app's unless the Architect said otherwise>
+  <each control that goes or moves: how the User does the same thing after it, with every choice, which one is on, and how to switch>
   <then the diff of each UX.md the work changes, or none>
 
   ## Architecture
-  <drawn first: every part, what it does, what it keeps, and what it asks of which other part, the changes marked>
+  <drawn first, before and after: every part, what it does, the data only it writes, and what it asks of which other part, the changes marked>
+  <the fault in today's Architecture, the rule that places each boundary, and why each system stands apart from its neighbor>
+  <each check that will refuse an Agent something: who, what, and the case someone hit. One with no such case goes>
   <then how the Modules fit together: the answers to the five questions; the data and files the work adds, moves, or deletes; each Decision it adds or replaces, with its whole text>
 
   ## <Module>, `<its folder>`   <- one section per Module the work changes. A Module of another project is named by that project's folder

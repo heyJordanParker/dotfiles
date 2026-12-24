@@ -5,7 +5,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 # Board
 
-- The thread copies a Linear issue whole: one task, with every comment on it. Only starting a thread follows it.
+- The thread copies a Linear issue whole: one task, with its comments. Only starting a thread follows it.
 - Each project has one channel, named after its folder. A change to how we work goes in `how-we-work`.
 - A thread's Owner is its assignee, else whoever started it.
 - A thread carries only five labels:
@@ -47,8 +47,8 @@ One agent answers each point: the one he tags in that part, else the one whose p
 Complete a thread it closes first, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
-It holds the triage lines, then the `Design:` line /write-design's script prints. When Jordan decides the work, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read it with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
-Never: a design posted as a reply, or a Proposal inside a report.
+It holds the triage lines, then the `Design:` line /write-design's script prints. Once Jordan is asked, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read it with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
+Never: a design as a reply, or a Proposal in a report.
 
 ### Name a commit by what it changed, as a link, and a session by its title
 `gh browse <commit> -n` prints its link.
@@ -66,11 +66,11 @@ Template:
 `cmod board label <thread id> stage=build due=<when it is verified> && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
-A finished builder assigns the thread back to its Orchestrator, and @mentions it in the report. One that finished, or was taken off the thread, releases its claim and runs `cmod board inbox unfollow <thread id>`.
+A finished builder assigns the thread back to its Orchestrator, and @mentions it in the report. One that finished or was taken off releases its claim and runs `cmod board inbox unfollow <thread id>`.
 A review or a question keeps the thread yours. Post it, then block the thread `--by <its reader's session id>`.
 
 ### Give each review verdict on the thread, with every gap in it
-Each verdict names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=<outcome>`. A gap is a requirement the work misses, or a failure someone hit. What a review passed stays passed while its lines stand, and a gap it missed waits until someone hits it.
+A verdict judges the design.md, never a Proposal. It names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=<outcome>`. A gap is a requirement the work misses, or a failure someone hit. What a review passed stays passed while its lines stand, and a gap it missed waits until someone hits it.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it over
@@ -82,8 +82,8 @@ IF the work needs another project's agent:
 
 IF the work is Jordan's to decide in roles.md:
 ### Ask him in a new main reply, written by the agent that needs the answer
-First run /catch-up's first step, and ask him only the part his words leave open. Check finished work he judges the way he will, against the Done when and his last words, and fix it.
-He decides from the post that tags him, so it holds the whole Proposal. Once its design is accepted, write it into the first post with /present, and copy it:
+First run /catch-up's first step, and ask him only the part his words leave open. Check finished work against the Done when and his last words, as he will, and fix it.
+He decides from the post that tags him, so it holds the whole Proposal. Once its design is accepted, write the Proposal from it into the first post with /present, and copy it:
 `cmod board reply <thread id> "@[person] #proposal $(cmod board read <thread id> --json | jq -r '.message.text | split("<details><summary>Record</summary>")[0]')"`
 After his correction, update the first post and copy it into a new main reply, his correction quoted right after `#proposal`.
 Any other question is one whole main reply with `#question` or `#options`, or part of the answer it belongs to.
