@@ -55,11 +55,11 @@ Template:
   > <his words, unchanged>
   > <cite>Jordan, <MM-DD>, #<his post's id></cite>   <- a post in this thread, or words he typed in this turn, need no id
 
-### Take a thread someone else started by assigning it to yourself
+### Take a thread someone else started by assigning it
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Run /catch-up next.
 
-### Claim a thread when you start its work, with its stage in the same command
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim renews itself while your session runs. When you stop, `cmod board tasks release <thread id>`, and label it `todo`.
+### Claim a thread and set its stage when you start its work
+`cmod board label <thread id> stage=build && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
 `cmod board tasks assign <thread id> <its session id>`, then the post. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, releases its claim, and runs `cmod board inbox unfollow <thread id>`.
@@ -69,7 +69,7 @@ A review or a question keeps the thread yours. Post it, then block the thread on
 Each verdict names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`. A gap is a requirement the work misses, or a failure someone hit. What a review passed stays passed while its lines stand, and a gap it missed waits until someone hits it.
 
 IF you start a session to work on the thread:
-### Name the thread in its prompt, and hand it the thread
+### Name the thread in its prompt, and hand it over
 `cmod sessions start --agent-type engineer "<the Task>. Your Board thread is <thread id>. Post your report there with /board, and @mention ${CLAUDE_CODE_SESSION_ID:0:8} in it."`, then `cmod board tasks assign <thread id> person+<its session id>`.
 
 IF the work needs another project's agent:
@@ -99,4 +99,4 @@ Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 
 IF the work came from anyone's GitHub issue:
 ### File it at triage with the issue's link, and post the result there when the thread closes
-`gh issue comment <number> --body "<the result>"`, then `gh issue close <number>`.
+`gh issue close <number> --comment "<the result>"`.

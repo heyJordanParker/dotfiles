@@ -6,7 +6,7 @@ const UNSTARTED = new Set(['triage', 'backlog', 'todo'])
 export default defineRule({
   description: 'Claim a Board thread only at a started stage: design, review, build, or verify.',
   message: 'It still says {{ stage }}, so everyone reads this thread as work nobody started.',
-  fix: 'cmod board label <thread id> stage=<design|build> && cmod board tasks claim <thread id> --lease 1h',
+  fix: 'cmod board label <thread id> stage=<design|build> && cmod board tasks claim <thread id>',
   files: ['@command'],
   create(context) {
     const isStarting = /\bstage=(?:design|review|build|verify)\b/.test(context.sourceCode.text)

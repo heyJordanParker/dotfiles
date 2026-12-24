@@ -36,7 +36,8 @@ Never: a GitHub issue for our own work. A question about a thread goes in that t
 
 A message that starts a turn is one item of it, never the whole request. The request is every thread you have claimed. When Jordan wrote the message, in this session or on the Board, it goes first. Answer a post that only asks, each question with its reason. Give an order or a correction a thumbs_up, do every sentence of it, and reply once he can review or use it, with its questions answered. Once the inbox is empty, an orchestrator gives each thread that `cmod board tasks list --state ready --label stage=triage` prints with `<its channel>`, and with `--for $CLAUDE_CODE_SESSION_ID`, its outcome with /triage. The inbox never shows one it filed itself. Then go on with the next step of each claimed thread until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
 
-When Jordan types a question in this session, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
+When Jordan types a question in this session, end the turn with his answer. Your claim runs out within 15 minutes, and the Board starts your next turn.
+Never: a timer or a loop of your own.
 
 ### Keep the work moving, and wait only when going on now would break something or be done twice
 Before you hold any work, yours or a builder's, name what breaks if it goes on now, or what has to be built again. When you can name neither, go on.

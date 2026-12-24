@@ -11,7 +11,7 @@ const labelValue = (words: readonly string[], key: string): string | undefined =
 export default defineRule({
   description: 'Set a due only on a thread you claim, never at triage or backlog.',
   message: "A due is when the whole thread ships, set when its Owner claims it, as /board says. Work waiting at triage or backlog has no ship time yet.",
-  fix: 'cmod board label <thread id> stage=build due=<YYYY-MM-DDTHH:MMZ> && cmod board tasks claim <thread id> --lease 1h, or cmod board label <thread id> --unset due',
+  fix: 'cmod board label <thread id> stage=build due=<YYYY-MM-DDTHH:MMZ> && cmod board tasks claim <thread id>, or cmod board label <thread id> --unset due',
   files: ['@command'],
   create(context) {
     return {
