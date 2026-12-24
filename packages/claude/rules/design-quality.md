@@ -77,7 +77,8 @@ Template:
   <each Module it uses once the work ships>
 
   ## Related work
-  <each design and Decision it builds on, replaces, or shares a system with, linked by its file, with how they connect>
+  Decisions: <each one in `docs/architecture/decisions/` about a system this work touches, linked by its file, with what it settles here, or none>
+  Designs: <each design it builds on, replaces, or shares a system with, linked by its file, with how they connect, or none>
 
   ## Overlaps
   <each Capability, fact, or decision two Modules claim, another project's Module included, and the one that owns it now, or none>
