@@ -21,6 +21,6 @@ text=$(said "reply $t" "@[person+$B] The undo is in.")
 [[ $text == *$disk*$trash* && $text == *$gap* && $text == *'cmod board reply <the id of the post it is about>'* ]] && echo "the refusal lists both subjects and the agent's newest post: yes" || echo "the refusal lists both subjects and the agent's newest post: no"
 echo "the same text under the agent's post: $(r "reply $gap" "@[person+$B] The undo is in." $main)"
 echo "a main reply that tags nobody: $(r "reply $t" "The disk has 61 GB more." $main)"
-echo "a main reply that tags Jordan: $(r "reply $t" "@[person] The disk has 61 GB more." $main)"
-echo "a main reply that tags Jordan and an agent: $(r "reply $t" "@[person] It is out. @[person+$B] checked it." $main)"
+echo "a main reply that tags Jordan: $(r "reply $t" "@[person] #answer The disk has 61 GB more." $main)"
+echo "a main reply that tags Jordan and an agent: $(r "reply $t" "@[person] #answer It is out. @[person+$B] checked it." $main)"
 echo "a main reply that names an agent in code: $(r "reply $t" "Run \`@22222222\` to call it." $main)"

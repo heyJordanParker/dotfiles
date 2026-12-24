@@ -2,14 +2,14 @@
 # Jordan is reached only by a reply that tags him, an answer or a question, #th_ocqx5rh5di6l.
 cd "${TMPDIR:-/tmp}"
 c() { rulebook check --command="cmod board $1 ${(q)2}" 2>&1 | grep -q block-jordan-mentions-on-board-posts && echo refused || echo passed; }
-echo "an answer that tags Jordan: $(c 'reply x' '@[person] The row is back, and it opens at its post.')"
+echo "an answer that tags Jordan: $(c 'reply x' '@[person] #answer The row is back, and it opens at its post.')"
 echo "a question tagged in a reply: $(c 'reply x' '@[person] #question Does the row stay?')"
 echo "a Proposal tagged in a reply: $(c 'reply x' '@[person] #proposal The row stays.')"
 echo "a Proposal that tags him as an agent: $(c 'reply x' '@[person+jordan] #proposal The row stays.')"
 echo "an answer that types his name: $(c 'reply x' '@jordan #answer It stays.')"
 echo "an answer that also tags an agent: $(c 'reply x' '@[person] #answer It stays. @[person+ag_b6jsagi5gben] has the rest.')"
 echo "an answer that quotes the wrong form: $(c 'reply x' '@[person] #answer `@[person+jordan]` calls nobody.')"
-echo "an answer that names a heading's anchor: $(c 'reply x' '@[person] See https://example.com/a#options for it.')"
+echo "an answer that names a heading's anchor: $(c 'reply x' '@[person] #answer See https://example.com/a#options for it.')"
 echo "a new thread that tags Jordan: $(c 'post dotfiles' '@[person] The row is back.')"
 echo "a task that tags Jordan: $(c 'tasks create dotfiles' '@[person] The row is back.')"
 echo "an edit that tags Jordan: $(c 'edit x' '@[person] The row is back.')"
@@ -22,6 +22,15 @@ echo "an edit of a reply that asks: $(c 'edit th_abc-1f2' '@[person] #question D
 echo "an edit of a reply that only answers: $(c 'edit th_abc-1f2' '@[person] #answer It stays.')"
 echo "an edit that asks from the first post: $(c 'edit th_abc' '@[person] #proposal The row stays.')"
 echo "a new thread that asks: $(c 'post dotfiles' '@[person] #question Does the row stay?')"
+echo "finished work with its word: $(c 'reply x' '@[person] #report The row is back.')"
+echo "a word after the text: $(c 'reply x' '@[person] Which row stays? #options')"
+echo "a tag with no word: $(c 'reply x' '@[person] Does the row stay?')"
+echo "an edit with no word: $(c 'edit th_abc-1f2' '@[person] Does the row stay?')"
+echo "a word only in an address: $(c 'reply x' '@[person] See https://example.com/a#options for it.')"
+echo "a word only in code: $(c 'reply x' '@[person] Does `#question` stay?')"
+f=$(mktemp); print -r -- '#question Does the row stay?' > $f
+echo "a word in the file the reply reads: $(rulebook check --command="cmod board reply x \"@[person] \$(cat $f)\"" 2>&1 | grep -q block-jordan-mentions-on-board-posts && echo refused || echo passed)"
+rm $f
 b() { rulebook check --command="cmod board tasks $1" 2>&1 | grep -q block-jordan-mentions-on-board-posts && echo refused || echo passed; }
 echo "a block on Jordan: $(b 'block th_abc --by jordan')"
 echo "a block on the person: $(b 'block th_abc --by=person')"

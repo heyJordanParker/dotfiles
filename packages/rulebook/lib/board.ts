@@ -80,6 +80,11 @@ export function mistagsJordan(text: string): boolean {
   return [...unquoted(text).matchAll(new RegExp(JORDAN.source, 'gi'))].some(([tag]) => tag !== '@[person]')
 }
 
+// The Board reads one of the first three words as a question to him, and /board gives the other two to an answer and to finished work.
+export function saysWhatJordanGets(text: string): boolean {
+  return /(?<![\w#/&[])#(?:proposal|question|options|answer|report)(?![\w:/-])/i.test(unquoted(text))
+}
+
 export function mentionsAgent(text: string): boolean {
   return hasMention(text.replace(new RegExp(JORDAN.source, 'gi'), ''))
 }
