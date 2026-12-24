@@ -39,10 +39,9 @@ Correct your reply in place with `cmod board edit <id>`, also one that tags Jord
 Each @mention starts a turn Jordan pays for. A handoff, a question, a review request, and a verdict carry one. A finished step, a status, and thanks carry none.
 
 ### Tag Jordan as `@[person]` only in the answer to a post that only asks, or a reply with finished work he asked for
-`#answer` follows the tag in that answer, under his post. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open.
+`#answer` follows the tag in that answer, under his post, then his words as a quote. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open.
 Never: a post on how far the work is, or on several tasks.
-His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
-Answer every question of his on this work in that reply, one section for each topic: his exact words right after the tag as `>` quotes, then the answer.
+His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result. That reply answers all his questions on this work. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
 One agent answers each point: the one he tags in that part, else the one whose post he answers, else the thread's Owner. Any other adds its facts under that answer, untagged.
 Complete a thread it closes first, because a close moves his row to Done.
 
@@ -61,6 +60,7 @@ Template:
 
 ### Take a thread someone else started by assigning it
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Run /catch-up next.
+A request Jordan posted is no task yet: label its stage and priority, then `cmod board tasks create <thread id> --for $CLAUDE_CODE_SESSION_ID` makes it yours.
 
 ### Claim a thread and set its stage when its work starts
 `cmod board label <thread id> stage=build due=<when it is verified> && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
@@ -100,11 +100,8 @@ IF the work will finish after its `due`:
 ### Complete a task in the turn its spot check passes
 Each Done when line holds, with the command that shows it: `cmod board label <thread id> stage=verify && cmod board tasks complete <thread id> "<what changed, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
+A GitHub issue behind it closes too: `gh issue close <number> --comment "<the result>"`.
 
 ### Complete a post, whoever wrote it, when you finish the last work it asked for
 Reply with the result, then `cmod board tasks complete <thread id>`. Whoever started a post of only talk completes it.
 When an answer says the work isn't finished, `cmod board tasks reopen <thread id>`.
-
-IF the work came from a GitHub issue:
-### File it at triage with the issue's link, and close the issue with the thread
-`gh issue close <number> --comment "<the result>"`.
