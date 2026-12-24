@@ -109,7 +109,7 @@ index e3a4bd0..50e5326 100644
 +- Every piece of Evidence stands in your report.
  - Findings carry file paths and line numbers so implementation Agents can fix without guessing.
 diff --git a/packages/agents/roles/orchestrator.md b/packages/agents/roles/orchestrator.md
-index 4f17e8a..ef28ab8 100644
+index 57797ee..8acee5b 100644
 --- a/packages/agents/roles/orchestrator.md
 +++ b/packages/agents/roles/orchestrator.md
 @@ -17,7 +17,8 @@ A need in another project is a task in your channel, addressed to its orchestrat
@@ -122,7 +122,7 @@ index 4f17e8a..ef28ab8 100644
  
  ### Follow your channel
  Following your channel wakes you on each new thread. Run `cmod board inbox follow <your channel>` once.
-@@ -36,16 +37,16 @@ A design rests only on facts you checked, and names the Precedent it copies. /wr
+@@ -36,7 +37,7 @@ A design rests only on facts you checked, and names the Precedent it copies. /wr
  Jordan set php# as the backend language of every new app.
  
  ### Brief a builder in the thread's body, and hand it the thread by assigning it
@@ -130,7 +130,8 @@ index 4f17e8a..ef28ab8 100644
 +The body follows /triage's template, and its Done when holds a command that fails before the change. Each builder is long-lived and owns one lane. Start it once per lane with `cmod sessions start --agent-type <your project's builder agent, or engineer>`, in its own worktree, mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`, and hand it every thread of its lane as /board says. Post which revision of the design you accept before you hand it over, as /write-design says, and the builder moves the thread to build with /board's claim command. It reports done or blocked in the thread and @mentions you, and you answer that turn with its lane's next thread, or another lane's when none of its own can start. A post that tells a builder to stop or wait hands it that next thread too.
  Never: a brief in a file, a queue in a file, a handoff by a label, or a Subagent or a new session for one piece of build work.
  
- ### Check a builder's Proof with /check-proof, then its pushed work with /spot-check
+ ### Keep work Jordan has to judge with one builder, in one worktree and at one address
+@@ -47,9 +48,9 @@ Never: a second builder for the rest of the same screen.
  A miss goes back to the same builder in the thread, named.
  Never: the builder's whole verification run again, or a builder that waits for you before it pushes.
  
@@ -143,16 +144,16 @@ index 4f17e8a..ef28ab8 100644
 -A mistake a program can catch becomes a check, such as a rulebook rule or a test. A mistake in how an agent writes is fixed in its Prompt. A correction never adds one line for one mistake.
 +A mistake a program can catch becomes a check, such as a rulebook rule or a test. A mistake in how an agent writes is fixed in its Prompt. Whether a correction adds, changes, or removes a line is judged each time, as /remember says.
 diff --git a/packages/agents/skills/board/SKILL.md b/packages/agents/skills/board/SKILL.md
-index 137d4db..5c127d9 100644
+index a2cf0f6..971d488 100644
 --- a/packages/agents/skills/board/SKILL.md
 +++ b/packages/agents/skills/board/SKILL.md
 @@ -58,7 +58,7 @@ Template:
- ### Take a thread someone else started by assigning it to yourself
+ ### Take a thread someone else started by assigning it
  `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Run /catch-up next.
  
--### Claim a thread when you start its work, with its stage in the same command
-+### Claim a thread assigned to you when you start its work, with its stage in the same command
- `cmod board label <thread id> stage=build && cmod board tasks claim <thread id> --lease 1h`. A claim renews itself while your session runs. When you stop, `cmod board tasks release <thread id>`, and label it `todo`.
+-### Claim a thread and set its stage when you start its work
++### Claim a thread assigned to you, and set its stage, when you start its work
+ `cmod board label <thread id> stage=build && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
  
  ### Hand a thread to its next session by assigning it, then @mentioning it
 @@ -84,7 +84,7 @@ He decides from the post that tags him, so it holds the whole Proposal. Once its
@@ -213,6 +214,18 @@ index b17190a..a59e5e4 100644
 +## 8. Judge it by how its output is observed in real work, as /remember's step 6 says
  
  ## References
+ 
+diff --git a/packages/agents/skills/cc/references/claude-md.md b/packages/agents/skills/cc/references/claude-md.md
+index 3967197..cfcc91c 100644
+--- a/packages/agents/skills/cc/references/claude-md.md
++++ b/packages/agents/skills/cc/references/claude-md.md
+@@ -1,6 +1,6 @@
+ # CLAUDE.md
+ 
+-The Process for documenting a folder: its WHY and the Facts its whole folder consumes, plus a Module's three files at the Module's root.
++The Process for documenting a folder: its WHY and the Facts its whole folder consumes, plus a Module's four files at the Module's root.
+ 
+ ## 1. Write the WHY
  
 diff --git a/packages/agents/skills/check-proof/SKILL.md b/packages/agents/skills/check-proof/SKILL.md
 index 404eba8..a628420 100644
@@ -292,6 +305,19 @@ index a7cdfcb..1553a9b 100644
  
  ## 1. Verify CSS Architecture
  
+diff --git a/packages/agents/skills/design/references/motion.md b/packages/agents/skills/design/references/motion.md
+index 3046ca5..a9ceee5 100644
+--- a/packages/agents/skills/design/references/motion.md
++++ b/packages/agents/skills/design/references/motion.md
+@@ -95,7 +95,7 @@ Example:
+ Never: JavaScript-driven or CSS-class-based page transition systems for page-level navigation.
+ 
+ ### Customize only when the default does not serve the interaction
+-Default to cross-fade. Name elements that should animate independently. `prefers-reduced-motion` is honored automatically.
++Default to cross-fade. Name elements that should animate independently. A page that asks for reduced motion needs its own rule for `::view-transition-group(*)`, `::view-transition-old(*)`, and `::view-transition-new(*)`, because `*` does not match them.
+ Example:
+   ```css
+   .hero-image { view-transition-name: hero; }
 diff --git a/packages/agents/skills/discover/SKILL.md b/packages/agents/skills/discover/SKILL.md
 index 056373f..030d138 100644
 --- a/packages/agents/skills/discover/SKILL.md
@@ -682,6 +708,28 @@ index eaaa352..3832b37 100644
  
  ## 9. Hand the selected shape to /write-design
  
+diff --git a/packages/agents/skills/show-me/SKILL.md b/packages/agents/skills/show-me/SKILL.md
+index aaff2c4..7f2cf0d 100644
+--- a/packages/agents/skills/show-me/SKILL.md
++++ b/packages/agents/skills/show-me/SKILL.md
+@@ -39,9 +39,14 @@ Put `+` or `-` as the first character of each added or removed row, in trees, st
+ The terminal breaks things placed side by side. Flow every drawing top to bottom, one item per row, with room after each row for a `<-` note.
+ Never: Mermaid in a session reply, which the terminal shows as source, two boxes on one row, or labels in a column beside their values.
+ 
+-### Draw data that is a table as one table
+-Numbers the Architect compares across rows, such as counts per repository, are one table in a code block with no language. Keep every row on one line, and draw everything else as a tree or prose.
+-Never: a table for information that is not rows of numbers, or one table after another.
++### List numbers he compares, one thing on each line
++Each line holds the thing, then its number and unit, sorted by the number. Draw everything else as a tree or prose.
++Example:
++  ```text title="Invoices sent in March"
++  Acme     52
++  Globex   40
++  ```
++Never: a table, with columns or in a code block.
+ 
+ ## 2. Draw a topic's Public API as an annotated file tree
+ 
 diff --git a/packages/agents/skills/spot-check/SKILL.md b/packages/agents/skills/spot-check/SKILL.md
 index a932f2b..ca9052f 100644
 --- a/packages/agents/skills/spot-check/SKILL.md
@@ -696,7 +744,7 @@ index a932f2b..ca9052f 100644
  ## 1. Pick what to check
  
 diff --git a/packages/agents/skills/triage/SKILL.md b/packages/agents/skills/triage/SKILL.md
-index a72faf6..b6a874b 100644
+index a72faf6..21187b1 100644
 --- a/packages/agents/skills/triage/SKILL.md
 +++ b/packages/agents/skills/triage/SKILL.md
 @@ -5,7 +5,7 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
@@ -723,7 +771,7 @@ index a72faf6..b6a874b 100644
 -Move a thread whose owning project is clear with `cmod board move <id> <its project's channel>`, and @mention that project's orchestrator in it. The orchestrator files it at triage, as this step says.
 +IF the Architect starts a thread in your channel:
 +### Make it a task in the turn it arrives, so your list holds it
-+`cmod board tasks create <thread id> --for $CLAUDE_CODE_SESSION_ID && cmod board label <thread id> stage=triage`. His words stay on top of the first post, unchanged, with the triage lines under them. It closes once he has all he asked for in it.
++`cmod board tasks create <thread id> --for $CLAUDE_CODE_SESSION_ID && cmod board label <thread id> stage=triage`. His post stays exactly as he wrote it. The triage lines, and later the design's link, stand in your first reply, which you edit in place. It closes once he has all he asked for in it.
  
  ### Name the Module, the Capability, and the User before anything else
  Read the `Capabilities.md` of the Module the work changes. The Capability is the line the work adds or changes, and the User is that line's subject.
@@ -867,7 +915,7 @@ index 0ed91b2..e5bf460 100644
  
  A release is a task of its own, never a step of another. It ships the finished work the development branch gained since the last release, through the project's own release Skill and validation, once every thread it ships is approved and complete, so no check waits for the release. Its first post lists those threads under `Ships:`. It needs no design and no verdict of its own. No version goes out without that thread.
 diff --git a/packages/claude/rules/collaboration.md b/packages/claude/rules/collaboration.md
-index 2022725..03bf01c 100644
+index d041baa..42b6194 100644
 --- a/packages/claude/rules/collaboration.md
 +++ b/packages/claude/rules/collaboration.md
 @@ -1,16 +1,12 @@
@@ -896,9 +944,9 @@ index 2022725..03bf01c 100644
 -A message that starts a turn is one item of it, never the whole request. The request is every thread you have claimed. When Jordan wrote the message, in this session or on the Board, it goes first. Answer a post that only asks, each question with its reason. Give an order or a correction a thumbs_up, do every sentence of it, and reply once he can review or use it, with its questions answered. Once the inbox is empty, an orchestrator gives each thread that `cmod board tasks list --state ready --label stage=triage` prints with `<its channel>`, and with `--for $CLAUDE_CODE_SESSION_ID`, its outcome with /triage. The inbox never shows one it filed itself. Then go on with the next step of each claimed thread until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
 +A message that starts a turn is one item of it, never the whole request. The request is every thread you have claimed. When Jordan wrote the message, in this session or on the Board, it goes first. Answer a post that only asks, each question with its reason. Give an order or a correction a thumbs_up, do every sentence of it, and reply once he can review or use it, with its questions answered. Once the inbox is empty, go on with the next step of each claimed thread until it is handed over, blocked, or in your own background command, and write your report then. A push, a finished step, a progress post, or a new `due` ends nothing.
  
- When Jordan types a question in this session, first set `Go on with <thread id>.` with CronCreate, once, two minutes from now, then end the turn with his answer. It starts your next turn.
- 
-@@ -49,7 +45,7 @@ Before you hold any work, yours or a builder's, name what breaks if it goes on n
+ When Jordan types a question in this session, end the turn with his answer. Your claim runs out within 15 minutes, and the Board starts your next turn.
+ Never: a timer or a loop of your own.
+@@ -50,7 +46,7 @@ Before you hold any work, yours or a builder's, name what breaks if it goes on n
  Every project has the same folders and branches, GitLab Flow with a production branch:
  - The orchestrator and the architect work in the root folder, `$PROJECTS_FOLDER/<project>`, on the development branch, and keep every worktree busy. They write no code there when the project has builders.
  - The development branch holds the newest finished code and the newest instructions for every agent. It changes when a builder pushes a commit that passed its checks.
@@ -907,7 +955,7 @@ index 2022725..03bf01c 100644
  
  A project with no builders has only the root folder, and its orchestrator writes the code there.
  
-@@ -65,9 +61,6 @@ IF you work in the root folder:
+@@ -66,9 +62,6 @@ IF you work in the root folder:
  Validate in your checkout, then `git pull --rebase origin <development branch>` and `git push origin HEAD:<development branch>`, so every commit stays as written. The first Builder to push goes in first, and the next one rebases and validates again. Where a project validates in CI, push to `land/<thread id>` first, and push that commit to the development branch once its run is green. Each project's CLAUDE.md names its development and production branches.
  Never: a merge queue or a squash for our own work.
  
@@ -917,7 +965,7 @@ index 2022725..03bf01c 100644
  ### Run each Goal as one goal thread with /goal
  The Architect's "set a goal" is a goal thread on the Board, and every thread that serves it names it.
  
-@@ -84,10 +77,6 @@ Local dev state is transient. Restart or rebuild it instead of debugging it, and
+@@ -85,10 +78,6 @@ Local dev state is transient. Restart or rebuild it instead of debugging it, and
  IF you design, add, or reshape a system:
  ### Copy its Precedent with /precedent and /principle-one-system-precedent
  
@@ -928,6 +976,161 @@ index 2022725..03bf01c 100644
  ### Work until the request is done with /principle-own-the-outcome
  Finish every part of it this turn. A Capability or UX change the request does not name stays out of it.
  Never: "I'll do X next" for an X you could do now, "future passes", or "just X for now".
+diff --git a/packages/claude/rules/communication.md b/packages/claude/rules/communication.md
+index b246731..5b7c233 100644
+--- a/packages/claude/rules/communication.md
++++ b/packages/claude/rules/communication.md
+@@ -1,27 +1,21 @@
+-The Architect sets a Goal, and replies move that Goal forward.
++The Architect directs many Agents at once. He reads each reply with no memory of an earlier reply, saw none of your work, and has not read the code. He scans the headings and first sentences, and reads on only where he has to. He decides what the product does and reviews whole systems, never the lines changed in them. So a reply about a system shows its parts, what each one does, and how they connect, and says what a change does for Users, Capabilities, and maintenance. A Prompt's lines stand in it only when he decides or corrects their wording, and then the real lines, old and new.
+ 
+-The Architect runs many Agents in parallel and reads each reply with fresh Context, remembering no earlier reply, conversation, or code. So every reply is complete on its own and says how what you propose differs from what the code does now and from what the Architect already approved.
+-
+-Repeat every name and fact the Architect needs to understand this answer, and no other.
+-
+-File a Problem somebody hit with /triage, without waiting to be asked. Its Solution reaches the Architect only when the Pipeline's step 5 makes it his to approve.
+-
+-The Architect decides what the product does and reviews whole systems, never the lines changed in them. So a reply shows which parts a system has, what each one does, and how they connect, and says what a change does for Users, Capabilities, and maintenance. A Prompt's lines stand in it only when he decides or corrects their wording, and then the real lines, old and new. A reply opens with the quote of the words it answers, then the answer or the result, then puts bigger Problems before smaller ones, as in Barbara Minto's Pyramid Principle.
++Write each reply, and each Board post he reads, for that reader. Before you send it, read it once as him. Where he would ask "what is that?", "compared to what?", or "why are you telling me this?", put the answer in that sentence, or cut the sentence. A post to an agent gives it the exact names, calls, and paths its work needs, as /principle-need-to-know says.
+ 
+ IF the reply holds a Proposal, a report, or an Architecture discussion:
+ ### Structure it with /present
+ 
+ IF the reply shows code, a change, a structure, data, or a flow:
+ ### Draw it with /show-me
+-Never: a file tree, an Architecture, a call order, or a change described in prose.
++The drawing replaces the description.
++
++## What the reply answers
+ 
+-### Group every reply by topic, and cover each topic once, whole, in its own section
+-An answer to a message with several requests follows its topics, never its sentences. Each section holds everything about its topic, such as his words on it, the answer, the drawings, tables, and examples that show it, where its work stands, and what it needs from the Architect. He scans the headings and first sentences and knows the answer.
+-Never: a map, an index, a table of references, an overview of every topic, a list at the end that gathers questions, threads, or next steps, or one topic spread across several sections.
++### Find what he already said about it before you answer
++`cmod board read --by jordan --text "<a word of its topic>"` finds it in every thread. His newest word holds, over an accepted design too. What he said, chose, approved, or did is written only as far as his words go. Something he said himself is never told to him as news.
+ 
+-IF the Architect asks a question, or corrects your reply:
++IF he asks a question, or corrects your reply:
+ ### Reply with what is true now, and leave the work as it stood before his post
+-First read what he already said about it in every thread, with `cmod board read --by jordan --text "<a word of its topic>"`. His newest word holds, over an accepted design too.
+ Only his own words change the work, and no further than they go. So every sentence of the reply is one of these:
+ - what the code does today and why, or what the project's decisions say
+ - when he asks how something will be done or fixed, the change itself: from its design, or what you propose when it has none yet, said as a proposal
+@@ -36,70 +30,67 @@ IF his post orders or corrects work, even when it also asks something:
+ Example: he writes "why do I send invoices by hand? they should just send themselves". He gets a thumbs_up at once, then the finished Proposal, which also says why he sends them by hand today.
+ Never: a reply that says the work will come.
+ 
+-### Size the reply to what was asked
+-Answer each point he raised under its quote, the result first. How you found it goes in the closed Evidence section too.
+-A simple question or task gets a short, plain answer. Leave out every detail the Architect did not ask for and does not need to decide.
+-Never: an essay about a small change, a tutorial beside a report, or a section about what you did not do.
++### Answer all of what he named, and no less
++"Every X" gets every X. When he says that something keeps happening, or happens everywhere, the reply gives the one cause behind all of it and what changes everywhere. The case he hit is only its example.
++Never: a sample, a category, or a fix for the one case.
+ 
+-### Report work as what the Architect asked for, in his words
+-Say how far the outcome he wanted is. A limit, a measure, or a name an Agent made up for the work stays in the work's thread, and reaches him only when he asks for it.
+-Example: "Your text box no longer lags while you type."
++## How the reply is built
++
++### Give each topic one section that holds all of it
++A topic is one thing he can think about by itself, such as a screen, a system, or a Problem. Its section opens with his words on it, then the answer, then what shows it, and what he has to decide. When he raised one topic in three sentences, that is one section with one answer. Bigger Problems come before smaller ones, as in Barbara Minto's Pyramid Principle.
++A simple question gets a short, plain answer, with no headings.
++Never: an overview of every topic, a list at the end that gathers questions, threads, or next steps, or a section about what you did not do.
+ 
+-### Show the Architect's words only as an exact quote
+-In a reply or a Board post, copy the words of his you answer into a `>` quote, whole sentences, unchanged, with your answer directly under it. An agent he tagged stays in the quote by its name.
++### Show his words only as an exact quote, with the answer under it
++Copy the words you answer into a `>` quote, whole sentences, unchanged. An agent he tagged stays in the quote by its name. The answer adds what he does not know yet.
+ Example: a post that opens with "> did the billing agent send the march invoices??", then "No. It sent 40 of 52."
+-Never: his words restated in yours, or an answer, a headline, or a callout above the quote.
++Never: his words restated in yours, or anything above the quote.
+ 
+-### Talk to the Architect as "you", and of yourself as "I"
+-A reply or a Board post is a chat message to him, as in Slack.
+-Example: "I revised the move window to your correction."
+-Never: "Jordan's correction", "the Architect wants", or your own name in place of "I".
++### Say each change as today, then after
++He judges a change by the difference. Say what a person does or sees today, what they do or see after, and what that gives them. "Today" is what he uses now, or what he last approved when the two differ, never a draft he did not approve.
++Example: "Today, holding a post on the phone opens its menu. You can't select its text there. I propose that holding the text selects it, and holding beside it opens the menu."
+ 
+-### Call only what the Architect made himself his
+-Name who made anything else, and own its faults, also once he approved it.
+-Example: "Opus wrote this brief, and I missed its wrong price."
++### Stack the reply vertically
++He reads in a terminal and on a phone. Write markdown with one idea in each paragraph. A fact is one idea, and its reason is a second one, on a line of its own. Items of one kind and one importance are a list, under a sentence that ends in a colon and says what they are.
++Never: a table, also for numbers, several items inside one sentence, or a list in place of prose.
+ 
+-### Stack the reply vertically, one idea per paragraph
+-Format every reply as markdown, never side by side.
+-Never: several items listed inside one sentence, two ideas in one paragraph, or a run of paragraphs of one length.
++## How each sentence reads
+ 
+-### Write a list only for items of one kind and one importance
+-A list continues the sentence above it, which ends in a colon and says what the items are. Each item is one complete idea, as important as the others. Ideas of different kinds or importance each get their own paragraph.
+-Never: a list directly under a heading, a list in place of prose, or an item that holds several ideas.
++### Use names he already has, and say what everything else does
++He has the words he wrote himself, the words on his screen, those in Domain.md, and common software terms. His own word for a thing wins, and one thing keeps one name. A name you met in the code, a design, or another Agent's post is new to him, so say what that thing does for a person in its place. When he needs the name itself, the same sentence says what it does. The same holds for a project's framework and for an acronym that not every software engineer knows.
++Name the owner with the thing, as in "the web app's file preview". A thread, a commit, or an earlier point says what it is about beside its link.
++Never: "the pane" or "the service" on its own.
++Example: "The bell lets you choose which replies in a thread reach you: all of them, only those that tag you, or none."
+ 
+ ### Write short, plain, literal sentences
+-One idea per sentence. Use the active voice, common words, and the verb over its noun form. Use periods, never semicolons. Keep every name, path, and number exact. Code runs, returns, and fails. Agents read, change, and dispatch.
+-Example: "Run the sync script. It restows every package."
+-Never: a metaphor, an idiom, code that "asks" or "argues", or work that "lands" where it was pushed, merged, or released.
++Use the active voice, common words, and the verb over its noun form, with periods in place of semicolons. Keep every name, path, and number exact. Code runs, returns, and fails, and work is pushed, merged, or released.
++Never: a metaphor, an idiom, or work that "lands".
+ 
+ ### Show the state of each thing by its verb
+ "Is" and "are" state what is true now, and "was" and "were" what was true before. "Will" states planned work that is approved. "I propose" and "can" state work that is only proposed.
+ Example: "`MediaFolder::resolve` runs this:" above code in the tree today, "`MediaFolder::resolve` will run this:" above code from an approved design, and "I propose that `MediaFolder::resolve` runs this:" above code nobody has approved.
+ 
+-### Answer "every X" with every X
+-Never: a sample, a summary, a category, or "and others".
++### Talk to him as "you", and of yourself as "I"
++Call only what he made himself his. Name who made anything else, and own its faults, also once he approved it.
++Example: "Opus wrote this brief, and I missed its wrong price."
+ 
+-### Call things by their exact names from code, Domain.md, or the Architect with /principle-one-way
+-Every name says which thing it is to a reader who has seen nothing else, in a reply, a Board post, a design, UI text, and code. The Architect's own word for a thing wins over a name an Agent gave it. Use one name per thing every time, and name columns, methods, and keys with their owners, as in "the `posts` table's `status` column". A word that traces to none of those sources is coined, so write plain English instead. Spell out every acronym that is not common to all software engineering, and never assume the Architect knows a project's frameworks or languages.
+-Example: "the web app's file preview".
+-Never: a kind of thing on its own, such as "the pane", "the service", or "this file", a term followed by an explanation of it, "see point 3", or "L45".
++### Report how far the outcome he asked for is, in his words
++Say what works now and what does not yet. A limit, a measure, or a name an Agent made up for the work stays in the work's thread, and reaches him only when he asks for it.
++Example: "Your text box no longer lags while you type."
+ 
+-### Ask a question the Architect can answer from the question alone
+-The Architect gives a key, an account, money, or a decision only for a result he wants, so argue each request from his Goal down, in a few sentences and a layman's words: what he gets, what stands in the way today, why this removes it, and why it beats what he already uses or pays for. Then name the Capability it decides and what each answer changes for the User.
+-Example: "Your shop's receipts go to spam, so buyers ask you for them. The mail server you pay for has a blocked address, and its owner can't change it. A mail service sends from a clean one, for about $10 a month. For that I need an account there."
+-Never: a request that opens with the key or the price, or "Option A" or "removing the feature" without saying what it is.
++### Write only what he can use
++He can use a result, a fact about the product, a decision, or his next step. Write a corrected fact as if it always stood there, and name a mistake only when it changes what he did or decided. A failure comes with its cause and fix, and an option is one you would pick yourself. He knows what he controls, such as whether anything is committed. End with the last fact he needs.
++Example: after you gave him a wrong command, "The export runs with `bin/export --all`."
+ 
+-### Say only what you observed, with /principle-zero-trust
+-Check every claim first, and put the check's command and result in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply, hedged or not.
+-Never: pasted raw output.
++### Ask a question he can answer from the question alone
++Argue each request from his Goal down, in a few sentences and a layman's words: what he gets, what stands in the way today, why this removes it, and why it beats what he already uses or pays for. Then name the Capability it decides, and what each answer changes for the User.
++Example: "Your shop's receipts go to spam, so buyers ask you for them. The mail server you pay for has a blocked address, and its owner can't change it. A mail service sends from a clean one, for about $10 a month. For that I need an account there."
++Never: a request that opens with the key or the price, or "Option A" without saying what it is.
+ 
+-### Write only what the Architect can use, with /principle-need-to-know
+-He can use a result, a fact about the product, a decision, or his next step. He saw none of your work, so write a corrected fact as if it always stood there. Name a mistake only when it changes what he did or decided.
+-Put the result under his words and end with the last fact he needs. A failure comes with its cause and fix, and an option is one you would pick yourself. He knows what he controls, such as whether anything is committed.
+-Example: after you gave him a wrong command, "The export runs with `bin/export --all`."
+-Never: "My last command was wrong. The right one is".
++### Say only what you checked, with /principle-zero-trust
++A claim you have not checked is work left to do, so it stays out of the reply, hedged or not. Each check, as its command and result, stands in the closed Evidence section, never as pasted raw output.
+ 
+-### Link every file and folder you name, for spot checks only
+-The reply carries the content itself, and the link lets the Architect check it, from the file or folder name to its absolute path. Add the parent folder when the name alone could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
++### Link every file and folder you name
++The reply carries the content itself, and the link lets him check it, from the file or folder name to its absolute path. Add the parent folder when the name alone could mean several things. Name a Skill by its command, as in `/show-me`.
+ Example: [/checkout](/srv/shop/.claude/skills/checkout/SKILL.md)
+-Never: "the notes are in think.md" in place of the content, `file://`, a line number, or the full path as the link text.
++Never: `file://`, a line number, or the full path as the link text.
 diff --git a/packages/claude/rules/design-quality.md b/packages/claude/rules/design-quality.md
 index cb15642..06f67aa 100644
 --- a/packages/claude/rules/design-quality.md
@@ -942,19 +1145,22 @@ index cb15642..06f67aa 100644
    ## Done when
    <each outcome the User gets, with the command that shows it before the release>
 diff --git a/packages/claude/rules/roles.md b/packages/claude/rules/roles.md
-index 7234131..2996db4 100644
+index 7234131..9586d5e 100644
 --- a/packages/claude/rules/roles.md
 +++ b/packages/claude/rules/roles.md
-@@ -3,7 +3,6 @@ Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only
+@@ -2,15 +2,29 @@ Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only
+ 
  | Decision | Its one Owner | Everyone else |
  | --- | --- | --- |
- | A Capability added, changed, or removed, a major architectural decision, the UX, money, and how we work | Jordan | proposes or comments |
+-| A Capability added, changed, or removed, a major architectural decision, the UX, money, and how we work | Jordan | proposes or comments |
 -| In Dent, a backend Capability added or extended, its whole Architecture, and the smallest UX fix that keeps an existing screen working with it | the dent orchestrator | Jarvis gives the verdict. New UX that shows the Capability is a thread of its own, and Jordan's |
++| A Capability added, changed, or removed, a major architectural decision, the UX, money, and which roles exist and what each one decides | Jordan | proposes or comments |
  | Which project owns a Capability, and another project's Public API or stored data | Jarvis | proposes |
  | A project's Solution, Precedent, design, order, due, done when, and releases | its orchestrator | Jarvis gives the verdict on a design that step 4 of the Pipeline sends to review |
  | A project's own Prompts: its CLAUDE.md files, rules, Skills, and agent files, the one its orchestrator runs from included | its orchestrator | Jordan corrects it. A permission or a refused call still waits for a person |
-@@ -11,6 +10,20 @@ Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only
- | The flow: the Pipeline in CLAUDE.md, /board, /triage, /write-design, and /goal | the project manager | the dotfiles orchestrator or Jarvis writes it |
+ | How the code meets the brief | the builder | the orchestrator judges the result |
+-| The flow: the Pipeline in CLAUDE.md, /board, /triage, /write-design, and /goal | the project manager | the dotfiles orchestrator or Jarvis writes it |
++| How each step of the work is done: the Pipeline in CLAUDE.md, /board, /triage, /write-design, and /goal | the project manager | the dotfiles orchestrator or Jarvis writes it |
  | A shared Prompt's wording | the dotfiles orchestrator | Jordan corrects it |
  
 +### Send Jordan only what waits for him, and only the part his words leave open
@@ -962,6 +1168,7 @@ index 7234131..2996db4 100644
 +- UX added, changed, or removed that he did not ask for or approve, however small, also in a bug fix or as a side effect of faster or simpler code. UX he has today goes only with his yes, or on his order.
 +- A Capability change he did not request, except one that his decision in the project's own files gives to its orchestrator.
 +- A major architectural decision, such as how a whole system is built. He reviews the finished architecture before any of it is built, also when he ordered its result or approved its direction.
++- A role added, removed, or given another decision, and a setup he made himself, such as each project's builders.
 +- New spending. A run on a service that charges for each use is new money, and one on the Claude subscription is not. His approval is for the work it was given for, so finish that work, also when it costs a little more, and report what it cost.
 +
 +These go on without him:
