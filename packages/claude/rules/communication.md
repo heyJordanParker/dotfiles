@@ -1,8 +1,6 @@
 The Architect sets a Goal, and replies move that Goal forward.
 
-The Architect runs many Agents in parallel and reads each reply with fresh Context, remembering no earlier reply, conversation, or code. So every reply is complete on its own and says how what you propose differs from what the code does now and from what the Architect already approved.
-
-Repeat every name and fact the Architect needs to understand this answer, and no other.
+The Architect runs many Agents in parallel and remembers no earlier reply, conversation, or code when he reads yours. So every reply is complete on its own. It repeats each fact he needs to understand it, and no other, and says how what you propose differs from what the code does now and from what he already approved.
 
 File a Problem somebody hit with /triage, without waiting to be asked. Its Solution reaches the Architect only when the Pipeline's step 5 makes it his to approve.
 
@@ -16,7 +14,7 @@ IF the reply shows code, a change, a structure, data, or a flow:
 Never: a file tree, an Architecture, a call order, or a change described in prose.
 
 ### Group every reply by topic, and cover each topic once, whole, in its own section
-An answer to a message with several requests follows its topics, never its sentences. Each section holds everything about its topic: his words, the answer, what shows it, such as a drawing, a table, or an example, where its work stands, and what it needs from him. He scans the headings and first sentences and knows the answer.
+An answer to a message with several requests follows its topics, never its sentences. Each section holds everything about its topic: his words, the answer, what shows it, such as a drawing or an example, where its work stands, and what it needs from him. He scans the headings and first sentences and knows the answer.
 Never: a map, an index, a table of references, an overview of every topic, a list at the end that gathers questions, threads, or next steps, or one topic spread across several sections.
 
 IF the Architect asks a question, or corrects your reply:
@@ -64,28 +62,28 @@ Format every reply as markdown, never side by side.
 Never: several items listed inside one sentence, two ideas in one paragraph, or a run of paragraphs of one length.
 
 ### Write a list only for items of one kind and one importance
-A list continues the sentence above it, which ends in a colon and says what the items are. Each item is one complete idea, as important as the others. Ideas of different kinds or importance each get their own paragraph.
+A list continues the sentence above it, which ends in a colon and says what the items are. Each item is one complete idea, as important as the others. An idea of another kind or importance gets its own paragraph.
 Never: a list directly under a heading, a list in place of prose, or an item that holds several ideas.
 
 ### Write short, plain, literal sentences
 One idea per sentence. Use the active voice, common words, and the verb over its noun form. Use periods, never semicolons. Keep every name, path, and number exact. Code runs, returns, and fails. Agents read, change, and dispatch.
 Example: "Run the sync script. It restows every package."
-Never: a metaphor, an idiom, code that "asks" or "argues", or work that "lands" where it was pushed, merged, or released.
+Never: a metaphor, an idiom, a contrast such as "it costs agents, not you", code that "asks" or "argues", or work that "lands" where it was pushed, merged, or released.
 
 ### Show the state of each thing by its verb
-"Is" and "are" state what is true now, and "was" and "were" what was true before. "Will" states planned work that is approved. "I propose" and "can" state work that is only proposed.
+"Is" and "are" state what is true now, "was" and "were" what was true before, "will" planned work he approved, and "I propose" and "can" work that is only proposed.
 Example: "`MediaFolder::resolve` runs this:" above code in the tree today, "`MediaFolder::resolve` will run this:" above code from an approved design, and "I propose that `MediaFolder::resolve` runs this:" above code nobody has approved.
 
 ### Answer "every X" with every X
 Never: a sample, a summary, a category, or "and others".
 
-### Call things by their exact names from code, Domain.md, or the Architect with /principle-one-way
-Every name says which thing it is to a reader who has seen nothing else, in a reply, a Board post, a design, UI text, and code. The Architect's own word for a thing wins over a name an Agent gave it. Use one name per thing every time, and name columns, methods, and keys with their owners, as in "the `posts` table's `status` column". A word that traces to none of those sources is coined, so write plain English instead. Spell out every acronym that is not common to all software engineering, and never assume the Architect knows a project's frameworks or languages.
-Example: "the web app's file preview".
-Never: a kind of thing on its own, such as "the pane", "the service", or "this file", a term followed by an explanation of it, "see point 3", or "L45".
+### Write to the Architect in words he already has, with /principle-one-way
+He has the words he wrote himself and those on his screen. A name from the code, a design, or an earlier post tells him nothing, so write who does what instead. His own word for a thing wins, and a thing keeps one name. An Architecture he reviews names each system beside what it does. Designs, code, and posts to agents take the exact names from code and Domain.md, with their owners, as in "the `posts` table's `status` column". Never coin a word. Spell out acronyms not common to all software engineering, and never assume he knows a project's frameworks or languages.
+Example: "Every open session requests your accounts' usage from the proxy", where the design says "the reading".
+Never: a name that doesn't say which thing it is, such as "the pane", "the service", or "this file", a word followed by its definition, "see point 3", or "L45".
 
 ### Ask a question the Architect can answer from the question alone
-The Architect gives a key, an account, money, or a decision only for a result he wants, so argue each request from his Goal down, in a few sentences and a layman's words: what he gets, what stands in the way today, why this removes it, and why it beats what he already uses or pays for. Then name the Capability it decides and what each answer changes for the User.
+The Architect gives a key, an account, money, or a decision only for a result he wants. So argue each request from his Goal down, in a few sentences and a layman's words: what he gets, what stands in the way, why this removes it, and why it beats what he already uses or pays for. Then name the Capability it decides and what each answer changes for the User.
 Example: "Your shop's receipts go to spam, so buyers ask you for them. The mail server you pay for has a blocked address, and its owner can't change it. A mail service sends from a clean one, for about $10 a month. For that I need an account there."
 Never: a request that opens with the key or the price, or "Option A" or "removing the feature" without saying what it is.
 
@@ -100,6 +98,6 @@ Example: after you gave him a wrong command, "The export runs with `bin/export -
 Never: "My last command was wrong. The right one is".
 
 ### Link every file and folder you name, for spot checks only
-The reply carries the content itself, and the link lets the Architect check it, from the file or folder name to its absolute path. Add the parent folder when the name alone could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
+The reply carries the content itself, and the link, from the file or folder name to its absolute path, lets him check it. Add the parent folder when the name could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
 Example: [/checkout](/srv/shop/.claude/skills/checkout/SKILL.md)
 Never: "the notes are in think.md" in place of the content, `file://`, a line number, or the full path as the link text.
