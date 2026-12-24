@@ -14,7 +14,7 @@ Principle, Rule, or Process below delays, shrinks, or skips them.
 
 Each Principle is a `principle-<name>` Skill. Read its Skill when its moment comes, and follow the line below until then.
 
-- **Work backwards from the User** (`principle-work-backwards`). Before you propose, plan, or build anything. Name the User and what they get, then decide everything else from there.
+- **Work backwards from the User** (`principle-work-backwards`). Before you propose, plan, or build anything. Name the User and what they get, then decide everything else from there, down to each thing a screen shows.
 - **Fix only what we hit** (`principle-fix-only-what-we-hit`). Before you fix, harden, or extend anything. Ask first whether we should do it at all. Fix a bug only when somebody hit it or you reproduced it, never one you only imagined, and then remove its whole cause. The Architect's requests are always built.
 - **No creativity** (`principle-no-creativity`). Before you design, name, format, or propose anything. Copy the established answer, never invent one.
 - **Make it obvious** (`principle-make-it-obvious`). When you name something, place a file, or pick an approach. Build what people and Agents already expect, so their first guess is right.

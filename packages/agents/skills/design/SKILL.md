@@ -11,7 +11,10 @@ description: Design UI components, page styling, CSS Architecture, and interacti
 
 ## 1. Plan the surface before code
 
-Name what the surface accomplishes for the User, its mode, the existing patterns it must respect, and the one memorable element. Then write a compact plan: the palette as named tokens, the type roles, and the layout as an ASCII wireframe.
+Name the User, what they are in the middle of doing when they reach the surface, and what it gets done for them. Then name its mode, the existing patterns it must respect, and the one memorable element. Then write a compact plan: the palette as named tokens, the type roles, and the layout as an ASCII wireframe.
+
+### Give each thing on the surface its use to the User there, as /principle-work-backwards says
+A label, a value, a state, or a control the User has no use for at that moment goes. Everything they came to do there can be done there.
 
 ### Check the plan against the generated defaults
 Replace each part of the plan that a generator produces for any brief:
@@ -119,6 +122,9 @@ Never: `transform: scale()` for resize, or `transition: all`.
 
 ### Walk the surface in a browser
 Screenshot it at 1440, 768, and 390 pixels wide, open each screenshot, and walk every control with the keyboard alone. The build does not catch design regressions.
+
+### Do the User's whole job on it, from start to end
+A step you can do only because you built it, such as a press on something nothing marks as a button, is a defect.
 
 ### Put the screen in every state a User can reach, and look at each one
 Point at a row, select it, open its menu, fill it with the longest real data, empty the list, and slow its data down. Two things drawn in one spot, a word cut in half, one person's words shown as another's, and a page that holds only a loading text are defects.

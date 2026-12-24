@@ -59,7 +59,7 @@ Template:
   <what the change means for them: what they can do that they could not, what they no longer have to do, what stays, and what they give up. Steps to follow stand under UX>
 
   ## UX
-  <the case from the Problem again, step by step: what the User does, and what they see>
+  <the case from the Problem again, step by step: what the User is in the middle of, what they do, what they see, and what they use each thing they see for. A thing with no use to them there goes>
   <then the diff of each UX.md the work changes, or none>
 
   ## Architecture

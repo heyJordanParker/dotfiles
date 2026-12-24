@@ -26,6 +26,7 @@ Template:
   Sees: <what the User sees before and after the action>
   Goes to: <the place it leads to, or "stays">
   ```
+Each thing under `Sees` is one the User uses at that moment, as /principle-work-backwards says.
 A setting with several states lists every state under `Sees`, with where the User sees which one is on, and gives each way to change it a section.
 Example: `## Right-click a session` / `Sees: a menu with Open, Move, and Delete` / `Goes to: stays`.
 Never: a component name, a CSS class, how the code draws it, or two interactions in one section.
