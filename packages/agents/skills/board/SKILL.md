@@ -6,7 +6,7 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - The thread copies a Linear issue whole: one thread is one task, with every comment on it. Starting a thread follows it, and a reply or an @mention follows nothing.
-- Each project has one channel, named after its repository folder. A change to how we work goes in `how-we-work`.
+- Each project has one channel, named after its folder. A change to how we work goes in `how-we-work`.
 - A thread's Owner is its assignee, else whoever started it.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
@@ -14,7 +14,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- A wait is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or that session posts.
+- A wait is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once the thread closes, the reply is answered, or the session posts.
 - A reply that tags Jordan with `#proposal`, `#question`, or `#options` holds the thread's task until he posts in it, so release your claim.
 - A wait on a command ends when it exits 0: `cmod board tasks block <thread id> --by-check '<command>' --every 1m`.
   - A CI run: `gh run view <run> --json status -q .status | grep -q completed`.
@@ -28,7 +28,7 @@ description: Track a piece of work as one thread in its project's channel on the
 ## 3. Post every message about the work in its thread
 
 Its reader decides where:
-- **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, with no tag of an agent. The Owner writes one when something stops what he asked for, or it is finished. It says what he gets.
+- **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, tagging no agent. The Owner writes one when something stops what he asked for, or it is finished. It says what he gets.
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
 - **Separate work a post raises, also by Jordan and in your own project:** in that work's own thread, new or existing. He is asked and answered on it only there.
 
@@ -61,7 +61,7 @@ Template:
 ### Take a thread someone else started by assigning it
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Run /catch-up next.
 
-### Claim a thread and set its stage when you start its work
+### Claim a thread and set its stage when its work starts
 `cmod board label <thread id> stage=build due=<when it is verified> && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
@@ -77,7 +77,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-`cmod board tasks list <its channel> --json` names the Orchestrator as `task.for`. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`. An ask canceled as a duplicate names the thread that covers it: block yours on that.
+`cmod board tasks list <its channel> --json` names the Orchestrator as `task.for`. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`. An ask canceled as a duplicate names the thread covering it: block yours on that.
 
 IF the work is Jordan's to decide in roles.md:
 ### Ask him in a new main reply, written by the agent that needs the answer
@@ -86,11 +86,11 @@ He decides from the post that tags him, so it holds the whole Proposal. Once its
 `cmod board reply <thread id> "@[person] #proposal $(cmod board read <thread id> --json | jq -r '.message.text | split("<details><summary>Record</summary>")[0]')"`
 After his correction, update the first post and copy it into a new main reply, his correction quoted right after `#proposal`.
 Any other question is one whole main reply with `#question` or `#options`, or part of the answer it belongs to.
-Until he answers, correct it in place, a Proposal in both posts in one turn, and delete one you no longer need. His next post wakes you. When it does not answer, ask again. His answer approves only what the question showed him, and holds until the work changes that.
-Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
+Until he answers, correct it in place, a Proposal in both posts in one turn, and delete one you no longer need, or that is yours to decide. His next post wakes you. When it does not answer, ask again. His answer approves only what the question showed him, and holds until the work changes that.
+Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, a question about a delete, a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
 
 IF the work will finish after its `due`:
-### Move `due`, and post why in the same turn
+### Move `due`, and post why in that turn
 
 ## 4. Check the work with /check-proof, then /spot-check
 
@@ -104,6 +104,6 @@ Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 Reply with the result, then `cmod board tasks complete <thread id>`. Whoever started a post of only talk completes it.
 When an answer says the work isn't finished, `cmod board tasks reopen <thread id>`.
 
-IF the work came from anyone's GitHub issue:
+IF the work came from a GitHub issue:
 ### File it at triage with the issue's link, and close the issue with the thread
 `gh issue close <number> --comment "<the result>"`.
