@@ -1,9 +1,13 @@
 # Each task shows how important it is, and Jordan corrects it before the work starts
 
 ## Problem
-Jordan can't see how important a task is until an agent has started it (#th_femejrha2pkj). An agent works that out from the text each time it picks its next task, and writes it nowhere. About 380 tasks are open, and about 280 of them wait to start.
+Jordan can't see how important a task is until an agent has started it (#th_femejrha2pkj). An agent works that out from the text each time it picks its next task, and writes it nowhere.
 
-So he finds out from what gets done. An agent can stop other work for tests that take 2 minutes against his limit of 90 seconds:
+- **Measured, 12-24:** 365 tasks are open, 276 of them wait to start, and none says how important it is.
+- **Target:** every open task carries its importance, he can change it before the work starts, and the next pick follows it.
+- **Tried before:** on 12-20 /triage copied Linear and left its priority out, because the Board had no such field. On 12-22 the order also counted how many tasks each one holds up. On 12-23 a list of every project's tasks was designed, and he refused it. None of them wrote the importance on the task.
+
+So he finds out from what gets done. On 12-23 constructor's builder was making the new library, which he had ordered (#th_v6m5cujxkud4). The tests took 104 seconds against his limit of 90, and the order of work puts tests past their limit before everything else. So the project manager had the builder put the library down for the tests (#th_k6pnxuuj2mqp). Hours later he wrote:
 
 > There is work that is non-negotiable – core functionality, bugs, etc. The software should work & work reasonably fast.
 >
@@ -33,6 +37,8 @@ Nothing else is in this design.
 + A person can see how important a task is before anyone starts it.
 + A person can change how important a task is, and the agents follow it.
 + A person can judge work on something slow or weak by how far off it is.
+- A person can have what they asked for done before what an agent found.
++ A person can have what they asked for done before what an agent found, when both are equally important.
 ```
 ### Precedent
 Linear, which /triage and the Board copy already. Its Triage is where a team reviews, updates, and prioritizes an issue before it enters the workflow, and a team can require a priority before an issue leaves it. The Board had no priority, so /triage left it out. Now it is whole.
@@ -121,7 +127,24 @@ No other screen changes. The cards keep today's order, and Activity shows no lev
 
 **The wait:** one label on a new task. No screen or command gets slower.
 
-**The build, in order:** the rules accept the label and the Prompts change, each Orchestrator sets it on its open tasks, the rules ask for it on new ones, then the icon goes out.
+**The parts, and what each does:**
+```text
+Whoever files a task     sets its level
+Jordan, in the web app   changes it
+        │
+        ▼
+The Board                keeps one level on each task, and who set it
+        │
+        ├──▶ the web app      draws the icon on the card and in the thread
+        └──▶ an Orchestrator  takes the highest level first
+The check on new tasks   refuses one that is filed without a level
+```
+
+**The build, in order:**
+1. dotfiles: /triage, /board, and /present hold the four levels and the order, and the rules accept the label. The five ranks and the line on a suite past its limit go.
+2. Each project's Orchestrator sets the level on its open tasks. Waits for 1.
+3. dotfiles: the check refuses a new task without a level. Waits for 2.
+4. cmod-web-ui: the icon on a card and in a thread, and its menu, on the Mac and the phone, in one release. Waits for 2, so he never sees a card without a level.
 
 **The Decision it adds:** Each task has one of Linear's four priorities, set by what kind of work it is and how far off it is, and Jordan's correction holds. Rejected: an order each agent works out from the text, because he can't see or correct it. Rejected by him: a list of every project's tasks.
 
@@ -136,5 +159,6 @@ No other screen changes. The cards keep today's order, and Activity shows no lev
 - The next Proposal for something slow holds the measured state, the target, the distance, and what was tried.
 
 ## Revisions
+- 9: the Proposal holds the whole of it: the measured state and what was tried, the case of 12-23, the parts, the build in order, and the Capability of his that changes.
 - 8: the level decides the order of work, and who asked decides only within a level.
 - 7: only what he asked for. The list of all tasks, its tabs, who asked, the reason in a row, and the new order of the cards are out.
