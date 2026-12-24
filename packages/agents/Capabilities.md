@@ -24,6 +24,8 @@
 - An agent can learn from the whole test suite in 90 seconds, and from a check by hand in 2 minutes.
 - A person can keep working at their Mac while agents test.
 - An agent can prove the cause of a bug.
+- A person can read in a task's thread what slowed its builder down.
+- A person can have a builder's complaint fixed by answering it.
 - An orchestrator can know that a design holds on real records before its review.
 - An agent can have a broken check fixed.
 - A person can see how they will do a thing before a UX change is made.

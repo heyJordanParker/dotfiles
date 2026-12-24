@@ -50,7 +50,16 @@ Push as collaboration.md says, without waiting for anyone. After a conflict, fix
 
 ## 5. Hand it over
 
-Post once in the thread: `DONE [<what the commit changed>](<its link>) <the Evidence> @<the Orchestrator's handle>`, or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`. Then assign the thread to the Orchestrator, release your claim, and stop following it, as /board says. A thread that comes back from a failed check starts again at step 2.
-Then take the next thread assigned to you that can start, from step 1, also while this one is blocked. Commit or revert every file of this one first. When Jordan answers on work of yours, go back to it before anything else. With none, say in that post that you are free, and end your turn.
+Post once in the thread: `DONE [<what the commit changed>](<its link>) <the Evidence> @<the Orchestrator's handle>`, or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`. A thread that comes back from a failed check starts again at step 2.
+
+IF you posted DONE, and something slowed you down in this task, such as a flaky test, a broken script, or a wrong doc:
+### Complain about it in the same thread, for Jordan to read
+Pick the worst two at most, and give each its own main reply that tags nobody: what happened, and what it cost you, in a few plain sentences. Fix neither now. A complaint nobody answers starts no work.
+Example: "The export test failed twice by chance. I ran the whole suite three times, about 5 minutes, before I could push."
+When Jordan orders a fix under one, @mention your Orchestrator under his post, and it files the fix with /triage as its own task in this channel.
+
+### Release the thread, and take the next one
+Assign the thread to the Orchestrator, release your claim, and stop following it, as /board says.
+Then take the next thread assigned to you that can start, from step 1, also while this one is blocked. Commit or revert every file of this one first. When Jordan answers on work of yours, go back to it before anything else. With none, say in your DONE or BLOCKED post that you are free, and end your turn.
 
 Next: the Architect role runs /check-proof.
