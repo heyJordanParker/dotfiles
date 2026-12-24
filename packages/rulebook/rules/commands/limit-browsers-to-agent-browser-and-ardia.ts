@@ -49,7 +49,7 @@ const BACKTICK = /(?<!\\)`([^`]*)`/g
 const LOOKUPS: ReadonlySet<string> = new Set(['which', 'command', 'type', 'whence', 'whereis'])
 const PLACEHOLDER = /^__substitution(\d+)__$/
 const VARIABLE = /^\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?$/
-const BROWSER_WORDS = /chrom|firefox|safari|webkit|puppeteer|playwright|selenium|webdriver|cypress|edge|browser/i
+const BROWSER_WORDS = /chrom|firefox|safari|webkit|puppeteer|playwright|selenium|webdriver|cypress|\bedge|msedge|browser/i
 
 export default defineRule({
   description: "Drive browsers only through headless agent-browser, or ardia browse for sites that need the Architect's logins.",
@@ -66,8 +66,9 @@ function launchesBrowser(command: string, depth: number): boolean {
   if (depth > 4) return false
   const { bodies, kept } = heredocs(command)
   for (const [words, body] of bodies) {
-    const [executed] = effective(words).executed
-    if (executed !== undefined && INTERPRETERS.has(baseOf(executed)) && payloadLaunches(body)) return true
+    const { executed } = effective(words)
+    if (INTERPRETERS.has(baseOf(executed[0] ?? '')) && payloadLaunches(body)) return true
+    if (executed.some((word) => SHELLS.has(baseOf(word))) && launchesBrowser(body, depth + 1)) return true
   }
   let text = kept
   const literal = text.replace(SINGLE_QUOTED, (span) => ' '.repeat(span.length))
@@ -81,7 +82,7 @@ function launchesBrowser(command: string, depth: number): boolean {
     text = `${text.slice(0, start)} __substitution${index}__ ${text.slice(end)}`
   }
   const parsed = segments(text)
-  if (parsed === undefined) return BROWSER_WORDS.test(command)
+  if (parsed === undefined) return BROWSER_WORDS.test(kept)
   const browserVariables = new Set(parsed.flatMap(({ words }) => effective(words).assignments.filter(([, value]) => unquoted(value).includes('/') && isBrowser(value)).map(([name]) => name)))
   return parsed.some(({ words }) => launches(words, depth, resolved, browserVariables))
 }
@@ -234,14 +235,17 @@ function resolvesToBrowser(body: string): boolean {
   return words.length > 1 && LOOKUPS.has(baseOf(words[0] ?? '')) && words.slice(1).some(isBrowser)
 }
 
+// The shell runs only the substitutions of a document, and only when its delimiter is unquoted.
 function heredocs(command: string): { readonly bodies: readonly (readonly [readonly string[], string])[]; readonly kept: string } {
   const bodies: [readonly string[], string][] = []
   const kept: string[] = []
   let last = 0
   for (const match of command.matchAll(HEREDOC)) {
+    const body = match[3] ?? ''
     const owner = command.slice(last, match.index).split(/[;&|\n]/).at(-1) ?? ''
-    bodies.push([(tokens(owner) ?? []).map(({ text }) => text), match[3] ?? ''])
-    kept.push(command.slice(last, match[1] === '' ? match.index + match[0].length : match.index))
+    bodies.push([(tokens(owner) ?? []).map(({ text }) => text), body])
+    const executed = match[1] === '' ? substitutions(body).map(([start, end]) => body.slice(start, end)) : []
+    kept.push(command.slice(last, match.index), ...executed)
     last = match.index + match[0].length
   }
   kept.push(command.slice(last))
