@@ -257,10 +257,7 @@
     "dent@getdent": true,
     "cmod@cmod": true,
     "cmod@Developer-linked": true,
-    "oneclaude@Developer-linked": true,
     "oneclaude@inline": false,
-    "rulebook@Developer-linked": true,
-    "totalrecall@Developer-linked": true,
     "anyhost@anyhost": true,
     "cmod@anyhost": true,
     "context7@context7-marketplace": true,
@@ -268,7 +265,17 @@
     "agent-browser@agent-browser": true,
     "mattpocock-skills@claude-plugins-official": true,
     "pstack@pstack-claude": true,
-    "emil@emilkowalski": true
+    "emil@emilkowalski": true,
+    "cmod-claude-code@cmod": false,
+    "cmod-claude-code@cmod-claude-code": true,
+    "cmod@cmod-claude-code": true,
+    "oneclaude@oneclaude": false,
+    "cmod@oneclaude": true,
+    "rulebook@rulebook": true,
+    "cmod@rulebook": true,
+    "totalrecall@totalrecall": true,
+    "cmod@totalrecall": true,
+    "oneclaude@totalrecall": true
   },
   "extraKnownMarketplaces": {
     "context7-marketplace": {
@@ -323,6 +330,34 @@
       "source": {
         "source": "github",
         "repo": "emilkowalski/skills"
+      },
+      "autoUpdate": true
+    },
+    "cmod-claude-code": {
+      "source": {
+        "source": "github",
+        "repo": "heyJordanParker/cmod-claude-code"
+      },
+      "autoUpdate": true
+    },
+    "oneclaude": {
+      "source": {
+        "source": "github",
+        "repo": "heyJordanParker/oneclaude"
+      },
+      "autoUpdate": true
+    },
+    "rulebook": {
+      "source": {
+        "source": "github",
+        "repo": "heyJordanParker/rulebook"
+      },
+      "autoUpdate": true
+    },
+    "totalrecall": {
+      "source": {
+        "source": "github",
+        "repo": "heyJordanParker/totalrecall"
       },
       "autoUpdate": true
     }
