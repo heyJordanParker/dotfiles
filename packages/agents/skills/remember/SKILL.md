@@ -72,7 +72,7 @@ Point to the line that holds each one. A meaning you cannot point to is lost, so
 A proof costs runs, so it matches how the Architect sees the change work.
 
 - A check in code: run it against the mistake as it happened and watch it fail, then fix the code and watch it pass.
-- A Prompt whose output the Architect sees often and directly, such as an Agent's replies to him: push it, and his next corrections show whether it holds.
+- A Prompt whose output the Architect sees often and directly, such as an Agent's replies, posts, and Proposals to him: split test it before you push it. Take real posts of his main complaints, which he refused or corrected, and fork each one's session from the message before it, with `cmod sessions start --fork <session> --at <message>`, once on the old text and once with the new. One artifact shows him each refused post beside its reruns, unnamed and in random order, for his blind vote. Push the new text once his votes pick it, and his next corrections keep showing whether it holds.
 - A Prompt whose output he sees rarely or indirectly, such as code he does not read: change less, redesign only deliberately, and judge each change by its commit. Find when the Prompt was committed, and compare the system's numbers, such as tokens and time per task, before and after it.
 
 Never: a Prompt run in made-up situations to test it.
