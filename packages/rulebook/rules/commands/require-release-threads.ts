@@ -17,7 +17,7 @@ export default defineRule({
         const publishes = command.program === 'cmod' && command.args[0] === 'publish' && !command.args.some((arg) => arg === '--dry-run' || arg === '--help')
         const pushes = command.program === 'git' && command.args.includes('push')
         const project = releasingChannel(cwd)
-        const deployed = project && deployedRelease(project, cwd, command.argv)
+        const deployed = project && deployedRelease(project, cwd, command.argv, context.sourceCode.text)
         if (!publishes && !pushes && !deployed) return
         const path = publishes ? command.args.slice(1).find((arg) => !arg.startsWith('-')) : undefined
         const folder = path === undefined ? cwd : absolutePath(path, cwd)

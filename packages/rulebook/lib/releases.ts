@@ -1,12 +1,13 @@
 import { projectChannel } from './board.ts'
+import { isInTmp } from './shell.ts'
 
 // The projects that can release a finished fix without the unfinished work around it. A project joins once its
 // release does that.
 const RELEASES_FINISHED_WORK_ALONE: ReadonlySet<string> = new Set(['cmod-web-ui', 'totalrecall', 'cmod-herdr-ui', 'copium', 'php-sharp', 'dent', 'constructor', 'oneclaude', 'rulebook', 'cmod-claude-code', 'anyhost', 'cmod', 'claude-inbox'])
 
 // The commit each project's own deploy command puts in front of its users, or undefined for any other command.
-const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string) => string | undefined>> = {
-  'cmod-herdr-ui': (argv) => (starts(argv, 'bun', 'setup/install.ts') ? 'HEAD' : undefined),
+const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string, line: string) => string | undefined>> = {
+  'cmod-herdr-ui': (argv, _folder, line) => (starts(argv, 'bun', 'setup/install.ts') && installsIntoJordansHerdr(line) ? 'HEAD' : undefined),
   'php-sharp': (argv, folder) => {
     if (!starts(argv, 'gh', 'workflow', 'run', 'release.yml')) return undefined
     const run = argv.map((word) => /^(?:-f)?land=(\d+)$/.exec(word)?.[1]).find((id) => id !== undefined)
@@ -35,8 +36,14 @@ export function git(folder: string, ...args: string[]): string | undefined {
   return run.exitCode === 0 ? run.stdout.toString().trim() : undefined
 }
 
-export function deployedRelease(project: string, folder: string, argv: readonly string[]): string | undefined {
-  return DEPLOYS[project]?.(argv, folder)
+export function deployedRelease(project: string, folder: string, argv: readonly string[], line: string): string | undefined {
+  return DEPLOYS[project]?.(argv, folder, line)
+}
+
+// A test Herdr keeps its home under /tmp, and HERDR_APP_HOME right before the install names it.
+function installsIntoJordansHerdr(line: string): boolean {
+  const installs = [...line.matchAll(/(?:\bHERDR_APP_HOME=(\S+)\s+)?\bbun\s+setup\/install\.ts\b/g)]
+  return installs.length === 0 || installs.some(([, home]) => home === undefined || !isInTmp(home))
 }
 
 function withoutShell(argv: readonly string[]): readonly string[] {

@@ -55,6 +55,9 @@ g push -q origin v1.0.0:refs/heads/production; g fetch -q
 echo "a push to its development branch, whose version never changes and has no tag: $(g tag -d v1.0.1 >/dev/null; r 'git push origin main'; g tag v1.0.1 release-1.0.1)"
 echo "a push to production with no release thread: $(r 'git push origin HEAD:production')"
 echo "the install with no release thread: $(r 'bun setup/install.ts')"
+echo "the install into a test Herdr, #th_bbpnernpetmg: $(r 'HERDR_APP_HOME=/tmp/herdr-test-home bun setup/install.ts')"
+echo "the install into a named Herdr outside /tmp: $(r "HERDR_APP_HOME=$HOME/.config/herdr-app bun setup/install.ts")"
+echo "a test install, then the real one: $(r 'HERDR_APP_HOME=/tmp/herdr-test-home bun setup/install.ts && bun setup/install.ts')"
 release=$(new "Release"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"); me label $release stage=build >/dev/null
 echo "main with an unfinished commit, to production: $(r 'git push origin main:production')"
 echo "the finished commits, to production: $(r 'git push origin release-1.0.1:refs/heads/production')"
