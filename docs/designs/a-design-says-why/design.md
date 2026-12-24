@@ -3,7 +3,7 @@
 This file keeps today's shape, because the check refuses the new one until step 1 of the plan.
 
 ## Problem
-Jordan opens a design to decide whether a change is right for his Users, several times a day. He finds how the change works. He does not find what the User was trying to do, what stopped them, or why solving it is useful, so he sends the Proposal back and asks. This Proposal went back five times.
+Jordan opens a design to decide whether a change is right for his Users, several times a day. He finds how the change works, and not what the User was trying to do, what stopped them, or why solving it is useful, so he sends the Proposal back.
 
 What a file does say about other work, it says in ids of the Board. 200 of the 231 designs in 12 projects hold them, and somebody who has only the repository can not follow one.
 
@@ -16,7 +16,7 @@ Jordan decides from one file, in one reading. A wrong change is refused before a
 None. This serves how all work is designed, and Jordan set no goal for that.
 
 ### Solution
-Today he reads the file, asks what it is for, and waits for an answer. Once it ships he reads the User's problem, why solving it is useful, what the User does then, and the whole list of what each system can do, and answers.
+Today he reads the file, asks what it is for, and waits. Once it ships he reads the User's problem, why solving it is useful, and all that each system can do, and answers.
 
 ### Request
 > We want structured design.md files that actually cover the problem, argumentation, request,e verything.
