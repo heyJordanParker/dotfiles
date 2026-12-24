@@ -29,10 +29,11 @@ Template:
   <the app's own screenshot command, or: peekaboo see --pid "$pid" --window-index 0 --no-elements -o <evidence dir>/<step>.png>
   kill "$pid"
 - `-n` opens a new copy beside one that already runs, and `-g` keeps it behind the window in front.
+- `open` hands the app your terminal's environment. Unset each variable that leads to a copy already running or to the Architect's own folders, `XDG_*` included, so the test never joins his app.
 - An app with a screenshot command of its own needs no permission from macOS, so use that command first.
 - The Mac Studio's screen is locked most of the time, and an app's window draws behind the lock.
 - A capture can hold the frame before your change, so take a second one and compare them.
-- `kill` by process id quits only this run's copy.
+- `kill` by process id quits only this run's copy. A program the app started in the background goes on, so stop that one too, by its own stop command or its process id.
 Never: `screencapture`, `peekaboo app launch`, or `osascript -e 'quit app'`, which quits every copy by name.
 
 IF the app has no screenshot command, and `peekaboo permissions` prints `Screen Recording (Required): Not Granted`:
