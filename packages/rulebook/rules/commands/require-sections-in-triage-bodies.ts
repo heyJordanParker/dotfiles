@@ -7,7 +7,7 @@ const LINES = ['Source:', 'Problem:', 'Module:', 'Capability:', 'User:', 'Done w
 export default defineRule({
   description: 'File a thread at triage only with its Source, Problem, Module, Capability, User, and Done when lines.',
   message: 'Triage places the work in its Module, then its Capability, then its User. A body without those lines starts work nobody can place or check.',
-  fix: 'cmod board tasks create <channel> "<Problem>\\n\\nSource: ...\\nProblem: ...\\nModule: ...\\nCapability: ...\\nUser: ...\\nDone when: ..." --label stage=triage --for $CLAUDE_CODE_SESSION_ID',
+  fix: 'cmod board tasks create <channel> "<Problem>\\n\\nSource: ...\\nProblem: ...\\nModule: ...\\nCapability: ...\\nUser: ...\\nDone when: ..." --label stage=triage --label priority=<urgent|high|medium|low> --for $CLAUDE_CODE_SESSION_ID',
   files: ['@command'],
   create(context) {
     return {

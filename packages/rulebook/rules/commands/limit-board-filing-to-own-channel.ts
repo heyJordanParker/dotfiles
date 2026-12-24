@@ -7,7 +7,7 @@ const MESSAGE_ID = /^(?:[0-9a-f]{8}-|th_)/
 export default defineRule({
   description: "File Board work only in your own project's channel or how-we-work.",
   message: "Another project's channel belongs to its Orchestrator, who triages and owns what is filed there.",
-  fix: 'cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>',
+  fix: 'cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label priority=<urgent|high|medium|low> --for <its session id>',
   files: ['@command'],
   create(context) {
     return {
