@@ -7,7 +7,7 @@ Jordan can't see how important a task is until an agent has started it (#th_feme
 - **Target:** every open task carries its importance, he can change it before the work starts, and the next pick follows it.
 - **Tried before:** on 12-20 /triage copied Linear and left its priority out, because the Board had no such field. On 12-22 the order also counted how many tasks each one holds up. On 12-23 a list of every project's tasks was designed, and he refused it. None of them wrote the importance on the task.
 
-So he finds out from what gets done. On 12-23 the project manager had constructor's builder put down the library he had ordered (#th_v6m5cujxkud4), because tests of 104 seconds against his limit of 90 go before everything else (#th_k6pnxuuj2mqp). Hours later he wrote:
+So he finds out from what gets done. On 12-23 the project manager had constructor's builder put down the library he had ordered (#th_v6m5cujxkud4), because a full test run took 456 seconds against his limit of 90 (#th_k6pnxuuj2mqp). Nothing showed him that before. In general, he wrote:
 
 > There is work that is non-negotiable – core functionality, bugs, etc. The software should work & work reasonably fast.
 >
@@ -152,6 +152,7 @@ The check on new tasks refuses one with no level
 - The next Proposal for something slow holds the measured state, the target, the distance, and what was tried.
 
 ## Revisions
-- 9: the measured state, what was tried, a real case, the parts, the build in order, and the Capability of his that changes.
+- 11: the case of 12-23 as it happened.
+- 9: the measured state, what was tried, the parts, and the build in order.
 - 8: the level decides the order of work.
 - 7: only what he asked for.
