@@ -19,7 +19,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - A reply that tags Jordan with `#proposal`, `#question`, or `#options` holds the thread's task until he posts in it, so release your claim.
 - A wait on a command ends when it exits 0: `cmod board tasks block <thread id> --by-check '<command>' --every 1m`.
   - A CI run: `gh run view <run> --json status -q .status | grep -q completed`.
-  - A time: `test $(date -u +%FT%RZ) \> 2026-12-24T07:00Z`.
+  - A time: `test $(date -u +%Y%m%d%H%M) -ge 202612240700`.
   - Another project's release: `git -C <folder> fetch -qt; git -C <folder> log --tags -F --grep="<the commit's title>" | grep -q .`.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
