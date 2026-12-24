@@ -7,7 +7,7 @@ description: Write or update a Module's Module.md, its Public API and the Module
 
 - `Module.md` sits in a Module's root folder, and the root CLAUDE.md imports it with `@Module.md`.
 - It copies Backstage's `catalog-info.yaml`: one descriptor per component, beside its code, with what it provides and what it depends on.
-- Dependencies point one way. A Module lists the Modules it uses, never the Modules that use it, so each edge has one home.
+- Dependencies point one way. A Module lists the Modules it uses, never the Modules that use it, so each edge has one home. No two Modules depend on each other, directly or through others, because neither could then be built, changed, or replaced alone.
 
 ## 1. List the Public API
 
@@ -20,6 +20,10 @@ Never: two entry points for one action, one for each way or state, one entry poi
 ## 2. List the Modules it depends on
 
 Read the folder's imports. Each Module it imports from is one line, linked to that Module's `Module.md`, with what this Module uses from it.
+
+### Follow each line to the end, and break a circle where you find one
+Open the `Module.md` of each Module you list, then of each one that names. When you reach this Module again, change the design, so one of the two stops calling the other.
+Example: `orders` tells `reports` about each sale, and `reports` reads `orders`. `orders` publishes each sale without knowing who listens, and only `reports` depends on `orders`.
 
 IF the Module it depends on has no Module.md:
 ### Write that Module's Module.md first
