@@ -4,7 +4,7 @@ const CHANGES = /\b(?:CGVirtualDisplay\w*|CGDisplaySetDisplayMode|CGBeginDisplay
 
 export default defineRule({
   description: "Don't write or run code that adds, removes, or changes a display.",
-  message: 'It turns the picture of the person at this Mac off and on. A test runs its app hidden and captures its window, as /test-app says.',
+  message: 'It turns the picture of the person at this Mac off and on. A test opens its app and captures its window as /test-app says.',
   files: ['**/*.{m,mm,c,h,cc,cpp,swift,rs,go,py,rb,js,mjs,cjs,jsx,ts,mts,cts,tsx,sh,zsh,bash}', '@command'],
   create(context) {
     const { filename } = context
