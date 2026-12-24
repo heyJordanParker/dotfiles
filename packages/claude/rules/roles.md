@@ -3,6 +3,7 @@ Each decision has one Owner, as a CODEOWNERS file names one owner per path. Only
 | Decision | Its one Owner | Everyone else |
 | --- | --- | --- |
 | A Capability added, changed, or removed, a major architectural decision, the UX, money, and how we work | Jordan | proposes or comments |
+| The deletion of code and UI that something else has replaced, once the replacement works and Users keep every Capability | Jarvis, with one yes for the whole deletion | its orchestrator asks him in the thread, deletes it, and tells Jordan once it is gone |
 | In Dent, a backend Capability added or extended, its whole Architecture, and the smallest UX fix that keeps an existing screen working with it | the dent orchestrator | Jarvis gives the verdict. New UX that shows the Capability is a thread of its own, and Jordan's |
 | Which project owns a Capability, and another project's Public API or stored data | Jarvis | proposes |
 | A project's Solution, Precedent, design, order, due, done when, and releases | its orchestrator | Jarvis gives the verdict on a design that step 4 of the Pipeline sends to review |
