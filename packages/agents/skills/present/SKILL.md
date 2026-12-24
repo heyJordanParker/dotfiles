@@ -25,7 +25,7 @@ Never: a progress word such as "building".
 
 IF the reply is a Proposal:
 ### Write it as its main idea, then one group per system it changes, with that system's Problem directly above its Solution
-Its first lines say what it is and what he gets. The Architect judges a design by the Problem it solves, and he never scrolls to match two parts. Everything about one system is in its one group: its Problem, its Solution, its Capabilities, and its Precedent.
+Its first lines say what it is and what he gets. The Architect judges a design by the Problem it solves and never scrolls to match two parts, so one group holds one system's Problem, Solution, Capabilities, and Precedent. One post holds the whole Proposal, with no part in another post.
 Template:
   **Proposal: <what changes, in his words>**
 
@@ -49,7 +49,10 @@ Template:
   1. <the exact words he sends to take your recommendation> (recommended)
   2. <each other answer he could really give, in the words he would type>
 
-  ## Not building   <- only when a reader could expect this change to build something it will not
+  ## The build   <- only with two tasks or more
+  <each task in its order across all projects, drawn: who builds it, what it waits for, what he can use after it, what it deletes>
+
+  ## Not building   <- only what a reader could expect this change to build
   <small>One line per Non-goal.</small>
 
 IF the reply reports finished work:
@@ -65,8 +68,7 @@ Template:
   <small>Copies <Precedent>: <the part copied></small>
   <details><summary>Evidence</summary>, holding <command> → <result>
 
-  ## Not building   <- only when a reader could expect this change to build something it will not
-  <small>One line per Non-goal.</small>
+  ## Not building   <- as in a Proposal
 
 ## 2. Shape each group
 
@@ -98,7 +100,7 @@ He picks from a list on top of his message box, so each is the whole answer, in 
 Never: a reply that is only there to lose.
 
 ### Name whose work, project, and folder each one is
-"You" means the Architect, so it fits only what he uses himself. Every other User is named by who they are and what they are doing, and their project and its folders are named as theirs.
+"You" means the Architect, so it fits only what he uses himself. Name every other User by who they are and what they do, and their project and its folders as theirs.
 Example: "A developer starts a new console project and adds a database. Their `app/Module.sharp` lists it."
 
 ### Name a system or a Problem in every heading of a Proposal
@@ -106,7 +108,7 @@ The Architect reads headings first, and a path or a word such as "Modules" tells
 Example: "## PHP#'s dependency injection", then "The compiler, `sharp/mago`, reports a class whose service is missing. The runtime, `ext/sharp`, builds the class by the same rule."
 
 ### Write each sentence so it is true and complete without the design
-Its subject is a person or a named thing, and its verb says what that person or thing does.
+Its subject is a person or a named thing, and its verb says what they do.
 Example: "I propose that a developer binds `Migrations` in one line, and it uses the database bound above it."
 Never: "gets what it needs", or "works as written".
 
@@ -138,7 +140,7 @@ Each answer's line says what he gets and loses. The Architecture holds your reco
 Never: an essay, or the questions without reasons or the Architecture.
 
 IF the decision is the Architect's, a Capability, the UX, or money, and two or more designs would each serve Users:
-### Show each design as an option he could really pick, with your recommendation noted beside its option
+### Show each design as an option he could really pick, with your recommendation beside its option
 Develop every option as far as the one you recommend, and say what each changes for Users.
 Never: a bare yes or no, or an option that is only there to lose.
 
@@ -152,11 +154,10 @@ Mark changed words only with `<ins>` and `<del>`, and give each changed group he
 
 ## 3. Check and send
 
-Read only the headings, first sentences, drawings, and callouts, as someone who has seen nothing else about this work. The complete answer must be in them, in a Proposal also whose work is blocked today and what they will be able to do. Restructure a reply that fails this, and never append to it.
+Read only the headings, first sentences, drawings, and callouts, as someone who knows nothing else about this work. They hold the complete answer, in a Proposal also whose work is blocked today and what they will be able to do. Restructure a reply that fails this, and never append to it.
 
 IF the reply is a final report:
-### Check it against everything settled since the session's first message
-A report that drops one item settled earlier fails.
+### Check that it holds every item settled since the session's first message
 
 IF invoked as /present:
 ### Re-present the previous reply
