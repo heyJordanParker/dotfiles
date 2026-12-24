@@ -39,4 +39,8 @@ END'
 expect refused 'a browser in a document another computer runs' "ssh devbox bash <<'END'
 google-chrome --headless https://example.com
 END"
+expect passes 'a document after a quoted <<END, with a delimiter END begins with' "printf 'cat <<END'
+cat > note.md <<'E'
+the \`edge\` cases
+E"
 exit $failed

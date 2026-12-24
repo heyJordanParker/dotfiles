@@ -43,7 +43,7 @@ const PAYLOAD_PATTERNS: readonly RegExp[] = [
   /\b(chromedriver|geckodriver)\b.{0,40}\b(Service|start|launch)\b/i,
 ]
 const CHANNEL_CHROME = /channel\s*[:=]\s*['"]?chrome/i
-const HEREDOC = /<<-?\s*(['"]?)(\w+)\1([\s\S]*?)^\s*\2\s*$/gm
+const HEREDOC = /<<-?\s*(['"]?)(\w+)\1(?!\w)([\s\S]*?)^\s*\2\s*$/gm
 const SINGLE_QUOTED = /'[^']*'/g
 const BACKTICK = /(?<!\\)`([^`]*)`/g
 const LOOKUPS: ReadonlySet<string> = new Set(['which', 'command', 'type', 'whence', 'whereis'])
