@@ -56,7 +56,7 @@ A project with no builders has only the root folder, and its orchestrator writes
 
 IF you are an orchestrator or an architect, and your session runs in another folder than the root:
 ### Move to the root folder before anything else
-`cmod terminal press $CLAUDE_CODE_SESSION_ID '/cd <the root folder>\r'` moves your session, and it keeps its id and its memory. A restart puts it back in its old folder, so look again after one.
+`cmod terminal press $CLAUDE_CODE_SESSION_ID '/cd <the root folder>\r'` moves your session, and it keeps its id and its memory.
 
 IF you work in the root folder:
 ### Pull the development branch at the start of every turn
