@@ -53,3 +53,5 @@
 - An agent can work from only its project's part of a request.
 - An agent can read which stock AI phrases its draft holds before anyone else reads it.
 - An agent can read which facts its rewrite dropped.
+- A person can see their post close once the work it asked for is finished.
+- An agent can wait for another project's release, and is woken once that release holds the change.

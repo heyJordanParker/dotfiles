@@ -28,3 +28,4 @@
 - An orchestrator can see on the Board which threads somebody started.
 - An agent can close a thread once that thread's work is on the development branch.
 - An agent can read which temporary folder its thread left on the disk when it closes the thread.
+- An agent can close a post once its work is finished, with no stage on it.

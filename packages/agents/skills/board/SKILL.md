@@ -1,6 +1,6 @@
 ---
 name: board
-description: Track a piece of work as one thread in its project's channel on the cmod Board, from triage until it is verified. Use when work starts, moves to a new stage, Owner, or session, gets a review verdict or Evidence, waits on the Architect, or closes, when you start a session to work on it, and when the Architect says "file an issue" or "create a task".
+description: Track a piece of work as one thread in its project's channel on the cmod Board. Use when work starts, moves to a new stage, Owner, or session, gets a review verdict or Evidence, waits on the Architect, or closes, when you start a session to work on it, and when the Architect says "file an issue" or "create a task".
 ---
 
 # Board
@@ -15,8 +15,10 @@ description: Track a piece of work as one thread in its project's channel on the
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
 - A wait that collaboration.md allows is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or that session posts.
-- A question for Jordan is a reply that tags him and holds `#proposal`, `#question`, or `#options`. The thread's task waits until he posts in it, so release your claim.
-- A wait on a CI run ends when its command exits 0: `cmod board tasks block <thread id> --by-check "gh run view <run> --json status -q .status | grep -q completed" --every 1m`. Then read its result.
+- A reply that tags Jordan with `#proposal`, `#question`, or `#options` holds the thread's task until he posts in it, so release your claim.
+- A wait on a command ends when it exits 0: `cmod board tasks block <thread id> --by-check '<command>' --every 1m`.
+  - A CI run: `gh run view <run> --json status -q .status | grep -q completed`. Then read its result.
+  - Another project's release: `git -C <folder> fetch -qt; git -C <folder> log --tags -F --grep="<the commit's title>" | grep -q .`, because it can hold a copy with another hash.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
 
@@ -24,7 +26,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 ## 3. Post every message about the work in its thread
 
-Who reads a post decides where it goes:
+Its reader decides where:
 - **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, with no tag of an agent. The Owner writes one when something stops what he asked for, or it is finished. It says what he gets.
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under the revision it judges, the next revision under that verdict, and a handoff or a question under the post that started its step.
 - **Separate work a post raises, also by Jordan and in your own project:** in that work's own thread, new or existing. He is asked and answered on it only there.
@@ -35,15 +37,15 @@ Correct your reply in place with `cmod board edit <id>`, also one that tags Jord
 Each @mention starts a turn Jordan pays for. A handoff, a question, a review request, and a verdict carry one. A finished step, a status, and thanks carry none.
 
 ### Tag Jordan as `@[person]` only in the answer to a post that only asks, or a reply with finished work he asked for
-`#answer` follows the tag in that answer, under his post. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open. His Activity row shows that word.
+`#answer` follows the tag in that answer, under his post. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open.
 Never: a post on how far the work is, such as "3 of 7 plans are ready", or on several tasks.
-His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result, with its questions answered. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
-Answer every question of his on this work by topic, one section each: his exact words on it as `>` quotes, right after the tag, then the answer. Nothing is gathered at the end.
-One agent answers each point: the one he tags in that part, else the one whose post he answers, else the thread's Owner. Any other puts its facts under that answer, with no tag for him.
+His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
+Answer every question of his on this work in that reply, one section for each topic: his exact words right after the tag as `>` quotes, then the answer.
+One agent answers each point: the one he tags in that part, else the one whose post he answers, else the thread's Owner. Any other adds its facts under that answer, untagged.
 Complete a thread it closes first, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
-It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read it with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
+It holds the triage lines, then the `Design:` line /write-design's script prints. When Jordan decides the work, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read it with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
 Never: a design posted as a reply, or a Proposal inside a report.
 
 ### Name a commit by what it changed, as a link, and a session by its title
@@ -62,11 +64,11 @@ Template:
 `cmod board label <thread id> stage=build && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
-`cmod board tasks assign <thread id> <its session id>`, then the post. A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, releases its claim, and runs `cmod board inbox unfollow <thread id>`.
+A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, releases its claim, and runs `cmod board inbox unfollow <thread id>`.
 A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`, which wakes that session.
 
 ### Give each review verdict on the thread, with every gap in it
-Each verdict names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=accepted` or `verdict=rejected`. A gap is a requirement the work misses, or a failure someone hit. What a review passed stays passed while its lines stand, and a gap it missed waits until someone hits it.
+Each verdict names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=<outcome>`. A gap is a requirement the work misses, or a failure someone hit. What a review passed stays passed while its lines stand, and a gap it missed waits until someone hits it.
 
 IF you start a session to work on the thread:
 ### Name the thread in its prompt, and hand it over
@@ -74,7 +76,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-`cmod board tasks list <its channel> --json` names the Orchestrator as `task.for`. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> --by <the ask's id>`. It moves the ask into its own channel and works it there. One canceled as a duplicate names the thread that covers it: block yours on that.
+`cmod board tasks list <its channel> --json` names the Orchestrator as `task.for`. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`. An ask canceled as a duplicate names the thread that covers it: block yours on that.
 
 IF the work is Jordan's to decide in roles.md:
 ### Ask him in a new main reply, written by the agent that needs the answer
@@ -91,12 +93,16 @@ IF the work will finish after its `due`:
 
 ## 4. Check the work with /check-proof, then /spot-check
 
-## 5. Close the thread when it is verified or dropped
+## 5. Close the thread when its work is done or dropped
 
-### Complete the thread in the turn its spot check passes
-Each Done when line holds, with the command that shows it. From your claim: `cmod board label <thread id> stage=verify && cmod board tasks complete <thread id> "<what changed, and its Evidence>"`.
+### Complete a task in the turn its spot check passes
+Each Done when line holds, with the command that shows it: `cmod board label <thread id> stage=verify && cmod board tasks complete <thread id> "<what changed, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 
+### Complete a post, whoever wrote it, when you finish the last work it asked for
+Reply with the result, then `cmod board tasks complete <thread id>`. Whoever started a post of only talk completes it.
+When an answer says the work isn't finished, `cmod board tasks reopen <thread id>`.
+
 IF the work came from anyone's GitHub issue:
-### File it at triage with the issue's link, and post the result there when the thread closes
+### File it at triage with the issue's link, and close the issue with the thread
 `gh issue close <number> --comment "<the result>"`.

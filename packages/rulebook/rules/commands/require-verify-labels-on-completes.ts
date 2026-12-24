@@ -4,8 +4,8 @@ import { readThread } from '../../lib/board.ts'
 const words = (args: readonly string[]) => args.map((word) => word.replace(/^#/, ''))
 
 export default defineRule({
-  description: 'Complete a thread only when it holds stage=verify, or this command labels it so.',
-  message: 'A completed thread keeps its old stage, so the Board shows it finished without its spot check. Label it stage=verify in this command.',
+  description: 'Complete a task only when it holds stage=verify, or this command labels it so. A plain post needs no stage.',
+  message: 'A completed task keeps its old stage, so the Board shows it finished without its spot check. Label it stage=verify in this command.',
   fix: 'cmod board label <thread id> stage=verify && cmod board tasks complete <thread id> "<what changed, and its Evidence>"',
   files: ['@command'],
   create(context) {
@@ -20,7 +20,9 @@ export default defineRule({
         if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || complete !== 'complete' || !id || command.args.includes('--help')) return
         if (verified.has(id)) return
         const at = command.args.indexOf('--board')
-        if (readThread(id, at < 0 ? [] : command.args.slice(at, at + 2))?.labels?.stage !== 'verify') context.report({ node: command })
+        const thread = readThread(id, at < 0 ? [] : command.args.slice(at, at + 2))
+        const isPost = thread !== undefined && !thread.task
+        if (!isPost && thread?.labels?.stage !== 'verify') context.report({ node: command })
       },
     }
   },
