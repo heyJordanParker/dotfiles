@@ -1,12 +1,13 @@
 #!/bin/bash
-# Keeps the tools agents drive current, as Homebrew's `brew autoupdate` keeps brew packages current.
-#   tools-autoupdate        updates every package in packages/bun/globals to its latest release, then agent-browser's Chrome
-#   tools-autoupdate start  schedules that update daily at 04:00, through launchd on macOS or a systemd timer on Linux, then runs it once
+# Keeps the tools agents drive and this copy of dotfiles current, as Homebrew's `brew autoupdate` keeps brew packages current.
+#   tools-autoupdate           updates every package in packages/bun/globals to its latest release, then agent-browser's Chrome
+#   tools-autoupdate dotfiles  brings this copy of dotfiles to the newest commit and keeps its uncommitted edits, as `chezmoi update` does
+#   tools-autoupdate start     schedules the tools daily at 04:00 and dotfiles every 5 minutes, through launchd on macOS or systemd on Linux, then runs both once
 set -euo pipefail
 
 dotfiles="$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)"
-export PATH="$HOME/.bun/bin:$HOME/.local/bin:$PATH"
-label="com.parkerlabs.tools-autoupdate"
+# launchd and systemd start this with a bare PATH, and agent-browser needs Homebrew's node.
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:/opt/homebrew/bin:$PATH"
 
 update() {
   # A new agent-browser restarts the browser of every open session, which loses that agent's page.
@@ -27,8 +28,60 @@ update() {
   echo "==> agent-browser $(agent-browser --version | awk '{print $2}')"
 }
 
+# Prints why this copy can't take the newest commit, and leaves the copy as it is then.
+pull_dotfiles() {
+  local index edits
+  # GitHub out of reach, as on a closed laptop, is no failure. The next run tries again.
+  git fetch -q origin || return 0
+  git merge-base --is-ancestor '@{upstream}' HEAD && return 0
+  git merge-base --is-ancestor HEAD '@{upstream}' || { echo "It holds commits that were never pushed."; return 1; }
+  # The edits go through a trial merge first, because a conflict would write its markers into settings.json.
+  # A commit made from a copy of the index holds them, and no file here changes.
+  index="$(mktemp)"
+  cp "$(git rev-parse --git-path index)" "$index"
+  GIT_INDEX_FILE="$index" git add -u
+  edits="$(git commit-tree -p HEAD -m edits "$(GIT_INDEX_FILE="$index" git write-tree)")"
+  rm "$index"
+  if ! git merge-tree --write-tree --name-only --no-messages '@{upstream}' "$edits" | tail -n +2; then
+    echo "Its uncommitted edits in the files above conflict with the newest commit."
+    return 1
+  fi
+  # Only a commit that changes an edited file needs the edits set aside for a moment.
+  git merge -q --ff-only '@{upstream}' 2>/dev/null || git merge -q --ff-only --autostash '@{upstream}' 2>&1
+}
+
+# Links the files of a commit this computer has not linked yet. A failure is tried again on the next run.
+link_dotfiles() {
+  local commit
+  commit="$(git rev-parse HEAD)"
+  [ "$(cat "$1" 2>/dev/null)" = "$commit" ] && return 0
+  python3 scripts/sync.py 2>&1 || { echo "scripts/sync.py failed."; return 1; }
+  echo "$commit" > "$1"
+  echo "==> $(date '+%Y-%m-%d %H:%M') dotfiles is at $(git log -1 --format='%h %s')" >&2
+}
+
+# Tells dotfiles' orchestrator once when this copy has been stuck for an hour.
+dotfiles() {
+  local state="$HOME/.local/state/dotfiles-autoupdate" reason orchestrator
+  mkdir -p "$state"
+  cd "$dotfiles"
+  if reason="$(pull_dotfiles && link_dotfiles "$state/linked")"; then
+    rm -f "$state/stuck" "$state/told"
+    return
+  fi
+  echo "==> $(date '+%Y-%m-%d %H:%M') dotfiles is stuck: $reason" >&2
+  [ -e "$state/stuck" ] || touch "$state/stuck"
+  if [ -e "$state/told" ] || [ -z "$(find "$state/stuck" -mmin +60)" ]; then return; fi
+  orchestrator="$(cmod sessions list --every-project --running --json |
+    python3 -c 'import json, sys; print(next(s["id"] for s in json.load(sys.stdin) if s.get("agentType") == "dotfiles-orchestrator"))')"
+  cmod sessions send "$orchestrator" "The copy of dotfiles on $(hostname) has not taken a new commit for an hour, so its sessions run old instructions. It is in $dotfiles.
+$reason"
+  touch "$state/told"
+}
+
+# start_launchd <name> <the schedule's plist keys> [argument]
 start_launchd() {
-  local plist="$HOME/Library/LaunchAgents/$label.plist"
+  local label="com.parkerlabs.$1" plist="$HOME/Library/LaunchAgents/com.parkerlabs.$1.plist"
   mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
   cat > "$plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -40,62 +93,63 @@ start_launchd() {
   <key>ProgramArguments</key>
   <array>
     <string>$HOME/.local/bin/tools-autoupdate</string>
+    ${3:+<string>$3</string>}
   </array>
-  <key>StartCalendarInterval</key>
-  <dict>
-    <key>Hour</key>
-    <integer>4</integer>
-    <key>Minute</key>
-    <integer>0</integer>
-  </dict>
+  $2
   <key>StandardOutPath</key>
-  <string>$HOME/Library/Logs/tools-autoupdate.log</string>
+  <string>$HOME/Library/Logs/$1.log</string>
   <key>StandardErrorPath</key>
-  <string>$HOME/Library/Logs/tools-autoupdate.log</string>
+  <string>$HOME/Library/Logs/$1.log</string>
 </dict>
 </plist>
 PLIST
   launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
   launchctl bootstrap "gui/$(id -u)" "$plist"
-  echo "==> launchd runs tools-autoupdate daily at 04:00 ($plist)"
+  echo "==> launchd runs $plist"
 }
 
+# start_systemd <name> <the schedule's timer lines> [argument]
 start_systemd() {
   local units="$HOME/.config/systemd/user"
   mkdir -p "$units"
-  cat > "$units/tools-autoupdate.service" <<UNIT
+  cat > "$units/$1.service" <<UNIT
 [Unit]
-Description=Update the tools agents drive
+Description=$1
 
 [Service]
 Type=oneshot
-ExecStart=$HOME/.local/bin/tools-autoupdate
+ExecStart=$HOME/.local/bin/tools-autoupdate ${3:-}
 UNIT
-  cat > "$units/tools-autoupdate.timer" <<UNIT
+  cat > "$units/$1.timer" <<UNIT
 [Unit]
-Description=Update the tools agents drive daily
+Description=$1
 
 [Timer]
-OnCalendar=*-*-* 04:00:00
-Persistent=true
+$2
 
 [Install]
 WantedBy=timers.target
 UNIT
   loginctl enable-linger "$(id -un)"
   systemctl --user daemon-reload
-  systemctl --user enable --now tools-autoupdate.timer
-  echo "==> systemd runs tools-autoupdate daily at 04:00 ($units/tools-autoupdate.timer)"
+  systemctl --user enable --now "$1.timer"
+  echo "==> systemd runs $units/$1.timer"
 }
 
 case "${1:-}" in
   "") update ;;
+  dotfiles) dotfiles ;;
   start)
-    if [ "$(uname -s)" = Darwin ]; then start_launchd
-    elif [ -d /run/systemd/system ]; then start_systemd
+    if [ "$(uname -s)" = Darwin ]; then
+      start_launchd tools-autoupdate "<key>StartCalendarInterval</key><dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>0</integer></dict>"
+      start_launchd dotfiles-autoupdate "<key>StartInterval</key><integer>300</integer>" dotfiles
+    elif [ -d /run/systemd/system ]; then
+      start_systemd tools-autoupdate $'OnCalendar=*-*-* 04:00:00\nPersistent=true'
+      start_systemd dotfiles-autoupdate "OnCalendar=*:0/5" dotfiles
     else echo "==> No launchd or systemd runs here, so nothing schedules tools-autoupdate."
     fi
+    dotfiles
     update
     ;;
-  *) echo "Usage: tools-autoupdate [start]" >&2; exit 2 ;;
+  *) echo "Usage: tools-autoupdate [dotfiles | start]" >&2; exit 2 ;;
 esac

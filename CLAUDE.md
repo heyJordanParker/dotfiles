@@ -12,6 +12,7 @@ Reproducible macOS and Linux environment setup and Claude Code plugin distributi
 - `packages/claude`'s `agents`, `commands`, and `skills` are symlinks into `packages/agents`.
 - The `rulebook` package stows to `~/.config/rulebook/`: the global rulebook config, the rules it checks every Prompt with, and their tests.
 - `scripts/sync.py` restows packages and generates Hook wiring.
+- `packages/bin/tools-autoupdate dotfiles` runs every 5 minutes on every computer, so a commit pushed to `master` reaches each copy of this repository, which keeps its uncommitted edits. A copy that is stuck for an hour messages the dotfiles orchestrator. Its log is `~/Library/Logs/dotfiles-autoupdate.log`, or `journalctl --user -u dotfiles-autoupdate` on Linux.
 - Plugin packaging dereferences `packages/claude` symlinks into real files in the plugin cache.
 - Our codex settings and Hook wiring live in `packages/codex-system/config.toml`, stowed to `/etc/codex`, codex's read-only system layer. Herdr's own session Hook lives in `packages/codex/hooks.json`, stowed to `~/.codex/hooks.json`. `~/.codex/config.toml` is codex's own local file, never committed, where it writes project trust and app state.
 - `packages/codex/AGENTS.md` is a symlink that stows to `~/.codex/AGENTS.md` and resolves to `packages/claude/CLAUDE.md`, so Codex loads the same user-global CLAUDE.md as Claude Code after stow.
