@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineRule } from '@cmodjs/rulebook'
+import { git } from '../../lib/git.ts'
 import { shellOf } from '../../lib/shell.ts'
 
 const FORCE_FLAGS: readonly string[] = ['-f', '--force', '--discard-changes']
@@ -15,23 +16,35 @@ export default defineRule({
   matchConditions: [{ name: 'names-checkout', expression: (context) => context.sourceCode.text.includes('checkout') }],
   create(context) {
     const { sourceCode } = context
+    const cwd = context.call?.cwd ?? context.root
+    const cloned = new Set<string>()
     if (shellOf(context)?.commands.length === 0 && /git\s+checkout/.test(sourceCode.text)) context.report({ node: sourceCode.ast })
     return {
       Command(command) {
-        if (command.program !== 'git' || command.args[0] !== 'checkout') return
+        if (command.program !== 'git') return
+        if (command.args[0] === 'clone') for (const arg of command.args.slice(1)) cloned.add(resolve(cwd, command.folder, arg))
+        if (command.args[0] !== 'checkout') return
         const args = command.args.slice(1)
         if (args.includes('--ours') || args.includes('--theirs') || args.some((arg) => FORCE_FLAGS.includes(arg))) return
-        const folder = resolve(context.call?.cwd ?? context.root, command.folder)
-        if (overwritesFiles(args, folder)) context.report({ node: command })
+        const folder = resolve(cwd, command.folder)
+        if (overwritesFiles(args, folder, cloned.has(folder))) context.report({ node: command })
       },
     }
   },
 })
 
-function overwritesFiles(args: readonly string[], folder: string): boolean {
+function overwritesFiles(args: readonly string[], folder: string, isCloned: boolean): boolean {
   if (args.includes('--') || args.some((arg) => arg.startsWith('--pathspec-from-file'))) return true
   if (args.some((arg) => BRANCH_FLAGS.includes(arg))) return false
   const positional = args.filter((arg) => !arg.startsWith('-'))
   const [first] = positional
-  return positional.length > 1 || (first !== undefined && (/[./*?[]/.test(first) || existsSync(resolve(folder, first))))
+  if (first === undefined) return false
+  return positional.length > 1 || existsSync(resolve(folder, first)) || namesFile(first, folder, isCloned)
+}
+
+// Git restores a file only when the name is one it tracks. A clone this command makes holds nobody's edits yet.
+function namesFile(name: string, folder: string, isCloned: boolean): boolean {
+  const tracked = name.includes('$') ? undefined : git(folder, 'ls-files', '--', name)
+  if (tracked !== undefined) return tracked !== ''
+  return !(isCloned && !existsSync(folder)) && /[./*?[]/.test(name)
 }
