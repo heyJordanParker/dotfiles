@@ -14,10 +14,11 @@ description: Track a piece of work as one thread in its project's channel on the
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- A wait that collaboration.md allows is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or that session posts.
+- A wait is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends once that thread closes, that reply is answered, or that session posts.
 - A reply that tags Jordan with `#proposal`, `#question`, or `#options` holds the thread's task until he posts in it, so release your claim.
 - A wait on a command ends when it exits 0: `cmod board tasks block <thread id> --by-check '<command>' --every 1m`.
-  - A CI run: `gh run view <run> --json status -q .status | grep -q completed`. Then read its result.
+  - A CI run: `gh run view <run> --json status -q .status | grep -q completed`.
+  - A time: `test $(date -u +%FT%RZ) \> 2026-12-24T07:00Z`.
   - Another project's release: `git -C <folder> fetch -qt; git -C <folder> log --tags -F --grep="<the commit's title>" | grep -q .`, because it can hold a copy with another hash.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
@@ -38,7 +39,7 @@ Each @mention starts a turn Jordan pays for. A handoff, a question, a review req
 
 ### Tag Jordan as `@[person]` only in the answer to a post that only asks, or a reply with finished work he asked for
 `#answer` follows the tag in that answer, under his post. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open.
-Never: a post on how far the work is, such as "3 of 7 plans are ready", or on several tasks.
+Never: a post on how far the work is, or on several tasks.
 His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
 Answer every question of his on this work in that reply, one section for each topic: his exact words right after the tag as `>` quotes, then the answer.
 One agent answers each point: the one he tags in that part, else the one whose post he answers, else the thread's Owner. Any other adds its facts under that answer, untagged.
@@ -65,7 +66,7 @@ Template:
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
 A finished builder assigns the thread back to its Orchestrator, @mentions it in the report, releases its claim, and runs `cmod board inbox unfollow <thread id>`.
-A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`, which wakes that session.
+A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`.
 
 ### Give each review verdict on the thread, with every gap in it
 Each verdict names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=<outcome>`. A gap is a requirement the work misses, or a failure someone hit. What a review passed stays passed while its lines stand, and a gap it missed waits until someone hits it.
