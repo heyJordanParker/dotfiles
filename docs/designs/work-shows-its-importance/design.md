@@ -7,7 +7,7 @@ Jordan can't see how important a task is until an agent has started it (#th_feme
 - **Target:** every open task carries its importance, he can change it before the work starts, and the next pick follows it.
 - **Tried before:** on 12-20 /triage copied Linear and left its priority out, because the Board had no such field. On 12-22 the order also counted how many tasks each one holds up. On 12-23 a list of every project's tasks was designed, and he refused it. None of them wrote the importance on the task.
 
-So he finds out from what gets done. On 12-23 constructor's builder was making the new library, which he had ordered (#th_v6m5cujxkud4). The tests took 104 seconds against his limit of 90, and the order of work puts tests past their limit before everything else. So the project manager had the builder put the library down for the tests (#th_k6pnxuuj2mqp). Hours later he wrote:
+So he finds out from what gets done. On 12-23 the project manager had constructor's builder put down the library he had ordered (#th_v6m5cujxkud4), because tests of 104 seconds against his limit of 90 go before everything else (#th_k6pnxuuj2mqp). Hours later he wrote:
 
 > There is work that is non-negotiable – core functionality, bugs, etc. The software should work & work reasonably fast.
 >
@@ -29,8 +29,6 @@ So he finds out from what gets done. On 12-23 constructor's builder was making t
 - **"be able to correct":** he presses the level and picks another, and the next pick follows it.
 - **"current state measured, target state, delta, historical research":** a task and a Proposal for something slow or weak hold all four.
 
-Nothing else is in this design.
-
 ## packages/agents
 ### Capabilities
 ```diff title="packages/agents/Capabilities.md"
@@ -41,7 +39,7 @@ Nothing else is in this design.
 + A person can have what they asked for done before what an agent found, when both are equally important.
 ```
 ### Precedent
-Linear, which /triage and the Board copy already. Its Triage is where a team reviews, updates, and prioritizes an issue before it enters the workflow, and a team can require a priority before an issue leaves it. The Board had no priority, so /triage left it out. Now it is whole.
+Linear, which /triage and the Board copy already. There, a team prioritizes an issue in Triage, and can require a priority before the issue leaves it.
 ```diff title="packages/agents/skills/triage/Precedent.md"
 - - Deviation: a thread takes its priority from its Goal and from the threads it holds up <- the Board has no priority field, and no person sets one by hand
 + - Linear's priority is the label `priority`. An agent sets it when it files the thread, and the Architect corrects it.
@@ -95,14 +93,14 @@ rulebook, as today
 + A person sees how important a task is on its card and in its thread, and changes it there.
 ```
 ### Precedent
-Linear, whose board view a project's Board copies already. A card and an open issue there show the priority as one icon, and pressing the icon opens the levels.
+Linear, as today. A card and an open issue there show the priority as one icon, and a press opens the levels.
 ### API changes
 One call sets the priority of a task. The project's Orchestrator builds this Module's part from #th_mhdkmkgb7l6u.
 ### Depends on
 `cmod/Board`, as today
 
 ## Overlaps
-The level is stored once, as the Board's label. /triage owns what each level means, and the web app only shows and sets it.
+/triage owns what each level means. The Board stores it, and the web app shows and sets it.
 
 ## UX changes
 ```diff title="cmod-web-ui, UX.md"
@@ -119,32 +117,27 @@ No other screen changes. The cards keep today's order, and Activity shows no lev
 ## Architecture
 1. **One Precedent?** Yes, Linear.
 2. **Does each Module's Precedent hold?** Yes. /triage loses the one deviation it had because the Board lacked a priority.
-3. **First principles?** One fact is missing, how important a task is. It is needed before the work starts, by him to correct it and by the agent that picks its next task. So it is written once, on the task, by whoever files it. The order of work follows from it.
-4. **Does today's Architecture support it?** Yes. The Board stores, lists, and filters labels, and keeps who set each.
+3. **First principles?** One fact is missing: how important a task is, before it starts. It is written once, on the task, by whoever files it, and the order of work follows from it.
+4. **Does today's Architecture support it?** Yes. The Board keeps labels, and who set each.
 5. **One simple call?** Yes, `cmod board label <thread id> priority=<level>`.
 
-**What changes in the order of work:** work that makes a good thing even better goes last, also when he asked for it, because he calls it what "we can chase all the rest of the time". The level he sees decides, so a fault he raises to High goes before every Medium. Within a level, what he asked for goes before what an agent found. Tests past his limit no longer go first because of the limit alone.
-
-**The wait:** one label on a new task. No screen or command gets slower.
+**What changes in the order of work:** the level decides, so a fault he raises to High goes before every Medium. Work that makes a good thing even better goes last, also when he asked for it, as one of the "goals that we can chase all the rest of the time".
 
 **The parts, and what each does:**
 ```text
-Whoever files a task     sets its level
-Jordan, in the web app   changes it
-        │
-        ▼
-The Board                keeps one level on each task, and who set it
-        │
-        ├──▶ the web app      draws the icon on the card and in the thread
-        └──▶ an Orchestrator  takes the highest level first
-The check on new tasks   refuses one that is filed without a level
+Whoever files a task   sets its level
+Jordan, in the web app changes it
+The Board              keeps one level on each task, and who set it
+├── the web app        draws the icon on the card and in the thread
+└── an Orchestrator    takes the highest level first
+The check on new tasks refuses one with no level
 ```
 
 **The build, in order:**
 1. dotfiles: /triage, /board, and /present hold the four levels and the order, and the rules accept the label. The five ranks and the line on a suite past its limit go.
 2. Each project's Orchestrator sets the level on its open tasks. Waits for 1.
 3. dotfiles: the check refuses a new task without a level. Waits for 2.
-4. cmod-web-ui: the icon on a card and in a thread, and its menu, on the Mac and the phone, in one release. Waits for 2, so he never sees a card without a level.
+4. cmod-web-ui: the icon on a card and in a thread, and its menu, on the Mac and the phone, in one release. Waits for 2, so no card lacks a level.
 
 **The Decision it adds:** Each task has one of Linear's four priorities, set by what kind of work it is and how far off it is, and Jordan's correction holds. Rejected: an order each agent works out from the text, because he can't see or correct it. Rejected by him: a list of every project's tasks.
 
@@ -159,6 +152,6 @@ The check on new tasks   refuses one that is filed without a level
 - The next Proposal for something slow holds the measured state, the target, the distance, and what was tried.
 
 ## Revisions
-- 9: the Proposal holds the whole of it: the measured state and what was tried, the case of 12-23, the parts, the build in order, and the Capability of his that changes.
-- 8: the level decides the order of work, and who asked decides only within a level.
-- 7: only what he asked for. The list of all tasks, its tabs, who asked, the reason in a row, and the new order of the cards are out.
+- 9: the measured state, what was tried, a real case, the parts, the build in order, and the Capability of his that changes.
+- 8: the level decides the order of work.
+- 7: only what he asked for.
