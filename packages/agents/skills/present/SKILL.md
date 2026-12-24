@@ -5,7 +5,7 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 
 # Present
 
-- The Architect scans a reply by its headings, and grasps it without reading every word.
+- The Architect scans a reply by its headings.
 - This Skill owns the reply's structure, communication.md its sentences, /show-me its drawings, and cmod's rules its marks and callouts.
 - The Architect is an expert software architect, so explain only what is specific to this project.
 - A Proposal or a report copies Completed Staff Work (US Army, 1942): one task's finished, researched Solution to approve or reject.
@@ -35,6 +35,7 @@ Template:
 
   ## <The system, named by what it does>
   <who is stopped today, at which step of their work, how often, and what it costs them, from the thread's Problem line>
+  <every number of the thread's `Today:` line>   <- only for something slow or weak
   <one case that happened, named by its thread, drawn with /show-me: what they did, and what they got>
   <why it happens, in one sentence>
   <who can do what once this ships, in one sentence>
@@ -154,7 +155,7 @@ Mark changed words only with `<ins>` and `<del>`, and give each changed group he
 
 ## 3. Check and send
 
-Read only the headings, first sentences, drawings, and callouts, as someone who knows nothing else about this work. They hold the complete answer, in a Proposal also whose work is blocked today and what they will be able to do. Restructure a reply that fails this, and never append to it.
+Read only the headings, first sentences, drawings, and callouts, as someone who knows nothing else. They hold the complete answer, in a Proposal also whose work is blocked today and what they will be able to do. Restructure a reply that fails this, and never append to it.
 
 IF the reply is a final report:
 ### Check that it holds every item settled since the session's first message

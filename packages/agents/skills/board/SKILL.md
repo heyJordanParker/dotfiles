@@ -5,11 +5,12 @@ description: Track a piece of work as one thread in its project's channel on the
 
 # Board
 
-- The thread copies a Linear issue whole: one thread is one task, with every comment on it. Starting a thread follows it, and a reply or an @mention follows nothing.
+- The thread copies a Linear issue whole: one task, with every comment on it. Only starting a thread follows it.
 - Each project has one channel, named after its folder. A change to how we work goes in `how-we-work`.
 - A thread's Owner is its assignee, else whoever started it.
-- A thread carries only four labels:
+- A thread carries only five labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
+  - `priority`: Linear's, `urgent`, `high`, `medium`, or `low`, per /triage
   - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when its work starts. A blocked thread holds none.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
@@ -19,7 +20,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - A wait on a command ends when it exits 0: `cmod board tasks block <thread id> --by-check '<command>' --every 1m`.
   - A CI run: `gh run view <run> --json status -q .status | grep -q completed`.
   - A time: `test $(date -u +%FT%RZ) \> 2026-12-24T07:00Z`.
-  - Another project's release: `git -C <folder> fetch -qt; git -C <folder> log --tags -F --grep="<the commit's title>" | grep -q .`, because it can hold a copy with another hash.
+  - Another project's release: `git -C <folder> fetch -qt; git -C <folder> log --tags -F --grep="<the commit's title>" | grep -q .`.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
 
@@ -66,7 +67,7 @@ Template:
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
 A finished builder assigns the thread back to its Orchestrator, and @mentions it in the report. One that finished, or was taken off the thread, releases its claim and runs `cmod board inbox unfollow <thread id>`.
-A review or a question keeps the thread yours. Post it, then block the thread on its reader with `--by <its session id>`.
+A review or a question keeps the thread yours. Post it, then block the thread `--by <its reader's session id>`.
 
 ### Give each review verdict on the thread, with every gap in it
 Each verdict names the post it judged, and is only on the reviewer's own row in roles.md, with `cmod board label <thread id> verdict=<outcome>`. A gap is a requirement the work misses, or a failure someone hit. What a review passed stays passed while its lines stand, and a gap it missed waits until someone hits it.
@@ -77,7 +78,7 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-`cmod board tasks list <its channel> --json` names the Orchestrator as `task.for`. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`. An ask canceled as a duplicate names the thread covering it: block yours on that.
+`cmod board tasks list <its channel> --json` names the Orchestrator as `task.for`. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label priority=<level> --for <its session id>`. An ask canceled as a duplicate names the thread covering it: block yours on that.
 
 IF the work is Jordan's to decide in roles.md:
 ### Ask him in a new main reply, written by the agent that needs the answer

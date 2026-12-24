@@ -1,6 +1,12 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const KEYS = new Set(['stage', 'due', 'verdict', 'goal', 'status'])
+const KEYS = new Set(['stage', 'priority', 'due', 'verdict', 'goal', 'status'])
+const LEVELS = new Set(['urgent', 'high', 'medium', 'low'])
+
+const isRead = (label: string): boolean => {
+  const [key = '', value = ''] = label.split('=')
+  return KEYS.has(key) && value !== '' && (key !== 'priority' || LEVELS.has(value))
+}
 
 const labels = (words: readonly string[], positional: boolean): string[] =>
   words.flatMap((word, index) => {
@@ -11,9 +17,9 @@ const labels = (words: readonly string[], positional: boolean): string[] =>
   })
 
 export default defineRule({
-  description: "Label a thread only with /board's four labels or /goal's status, each with a value.",
-  message: 'A thread carries stage, due, verdict, and goal, and a goal thread status, each with a value. Any other label, or an empty one, is read by no flow. A thread\'s Owner is its assignee, never a label.',
-  fix: 'cmod board label <thread id> <stage|due|verdict|goal>=<value>, --for <the Owner\'s session id> on a new task, cmod board tasks assign <thread id> <the Owner\'s session id> on another, or cmod board label <thread id> --unset <label>',
+  description: "Label a thread only with /board's five labels or /goal's status, each with a value.",
+  message: 'A thread carries stage, priority, due, verdict, and goal, and a goal thread status, each with a value. A priority is urgent, high, medium, or low, as /triage says. Any other label, or an empty one, is read by no flow. A thread\'s Owner is its assignee, never a label.',
+  fix: 'cmod board label <thread id> <stage|priority|due|verdict|goal>=<value>, --for <the Owner\'s session id> on a new task, cmod board tasks assign <thread id> <the Owner\'s session id> on another, or cmod board label <thread id> --unset <label>',
   files: ['@command'],
   create(context) {
     return {
@@ -22,7 +28,7 @@ export default defineRule({
         if (command.program !== 'cmod' || board !== 'board') return
         const set =
           verb === 'label' ? labels(command.args.slice(3), true) : verb === 'tasks' && sub === 'create' ? labels(command.args.slice(4), false) : []
-        if (set.some((label) => !KEYS.has(label.split('=')[0] ?? '') || label.endsWith('='))) context.report({ node: command })
+        if (!set.every(isRead)) context.report({ node: command })
       },
     }
   },

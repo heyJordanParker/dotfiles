@@ -8,14 +8,16 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
 - Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
 - A builder is the Owner when it works alone, or each builder's lane. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
-- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists. Those at `todo`, and then those in the backlog, stand in the order of the ranks below. The project manager owns the ranks, and each Orchestrator orders its own project by them. Work the order out each time, never from a list somebody wrote:
-  1. In `todo`, a production outage on a Critical Path, a development branch whose tests fail by chance or on every run, a fault that keeps the Architect's posts from reaching an agent, and work he marked "now", called not optional, or had to ask for again.
-  2. Work the Architect asked for or approved, with his words in its Source, before anything an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists each decision of his the product does not follow yet.
-  3. Within a rank, by Goal, per /goal: an `at-risk` Goal, then an `on-track` one, then no Goal. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists.
-  4. The thread that holds up the most others.
-  5. The oldest.
-  Threads from one message of the Architect take the rank of the highest one among them, and start in his order.
-- Work of the first rank goes straight to `todo`, from the backlog too. A request he repeats is already late, so its Owner adds his new words to its Source.
+- `priority` is how important a thread is, in Linear's four levels. Whoever files it sets the level, by what kind of work it is and how far off it is, never by who asked:
+  - `urgent`: a Critical Path is broken in production, the development branch's tests fail, also by chance, the Architect's posts reach no agent, or he said "now", called it not optional, or asked again, with his new words added to its Source.
+  - `high`: the software fails to do what it should for someone who hit it, or is so slow that it stops their work.
+  - `medium`: a new feature, or something that works and is past its limit, such as tests of 2 minutes against 90 seconds.
+  - `low`: something within its limit gets even better.
+  A level the Architect gave stands until he gives another.
+- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists, those at `todo` before the backlog. The project manager owns this order, and each Orchestrator orders its own project by it. Work it out each time, never from a list somebody wrote:
+  1. The level, highest first. An `urgent` thread goes straight to `todo`.
+  2. Within a level, what the Architect asked for or approved, in his order, before what an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists his decisions the product does not follow yet.
+  Equal threads go by Goal, per /goal: an `at-risk` one, then an `on-track` one, then none. A thread takes the best Goal among its own and those of the threads it holds up, which `cmod board tasks --blocked-by <thread id>` lists. Then the one that holds up the most others, then the oldest.
 - A time you give the Architect is a `due`, so give one only for a thread you start in that turn. For work that waits, tell him what it waits for, and block the thread `--by` that.
 
 ## 1. File new work at triage, and keep working
@@ -52,12 +54,13 @@ Inline every source the work needs.
 Never: the change to make in place of the Problem, a line number, a pasted code block, or "see the design".
 Template:
   cmod board tasks create <channel> "<body>" \
-    --label stage=triage --for $CLAUDE_CODE_SESSION_ID
+    --label stage=triage --label priority=<level> --for $CLAUDE_CODE_SESSION_ID
 
   <the Problem in the User's words>
 
   Source: <the Architect's whole message, quoted and cited as /board says, with "..." for a part another thread does and that thread's id, or the Capability Users lost, who hit it, and the run that shows it>
   Problem: <who needs it, how often, until when, and what the business loses without it, each with its Evidence, then what the system does today>
+  Today: <the measured state and the run that shows it, the target and who set it, the distance, and what each earlier try gave>   <- only for something slow or weak
   Module: <the Module that owns the change, by its folder>
   Capability: <only the Capabilities.md line the Source asks for>
   User: <the subject of that line>
@@ -71,10 +74,9 @@ Template:
 `cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` lists every thread assigned to you, asks from other projects included. Each ends in one outcome, posted in its thread:
 - No source: `cmod board tasks cancel <id> "no source"`. Work starts only from the Architect's request or a Capability Users had and lost.
 - A Capability change found inside other work: its Owner in roles.md decides it. When that is the Architect, ask him as /board says how it improves Users' lives or the Architecture. That answer gives it a source, or cancels it.
-- A duplicate, an open thread of yours for the same Module and Capability: post what it adds in the thread it duplicates, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
-- An ask from another project that you take: `cmod board move <id> <your channel>`, then triage it as your own. It is the one thread of that work.
-- An ask an open thread of yours already covers: post what it adds in that thread, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
-- Accepted: `cmod board label <id> stage=backlog`, plus `goal=<goal thread id>` when it serves an open Goal.
+- A duplicate, or an ask, that an open thread of yours for the same Module and Capability covers: post what it adds in that thread, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
+- An ask from another project that you take: `cmod board move <id> <your channel>`, then triage it as your own.
+- Accepted: `cmod board label <id> stage=backlog priority=<level>`, its level corrected, plus `goal=<goal thread id>` when it serves an open Goal.
 Never: work an Agent found worth doing, a redesign nobody asked for, or a source written as a paraphrase.
 
 ### Run /catch-up on a backlog thread before it moves to `todo`
@@ -83,10 +85,6 @@ It cancels a thread whose source no longer holds.
 IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner of a started thread in your channel ended:
 ### Take that thread first, and run /catch-up on it
 Assign it to yourself and follow it, as /board says.
-
-IF your project's full test suite is past its limit in /optimize:
-### Weigh the thread that fixes its cause against your other work
-File it when none holds it. How far the suite is past the limit, and what each run costs the work that waits on it, decide when it goes. Say why in its thread.
 
 ### Take the next thread when a builder is free
 With `todo` threads of yours that can start now, take the first in that order. With none, move your first such backlog thread to `todo`, and take it. Next: run /shaping on it.

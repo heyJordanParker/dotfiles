@@ -10,7 +10,7 @@ Tests are how Agents iterate, so a slow suite slows every change after it, and a
 
 - Speed belongs to the work that touches the code. Remove the cause before you hand over, and never file the slowness as another thread to call your own work done.
 - The full test suite runs before each push. No part of it waits for a release.
-- A project whose suite is past its limit in /optimize has a thread for its fix, and /triage weighs it against the other work.
+- A project whose suite is past its limit in /optimize has a thread for its fix, and its `priority` says when its turn comes, as /triage says.
 - A test, a tool, or an app that fills the machine is slow for everyone else on it. Find what makes the load, and delete that work.
 - Slowness is fixed, and the limit stays. Never propose a looser limit, a skipped or rarer test, or a bigger machine.
 - /optimize holds the limits and runs the Process.

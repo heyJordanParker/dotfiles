@@ -44,7 +44,10 @@
 - A person can ask how something will be done, and get the change itself.
 - A person can tell work that is done, approved, and proposed apart by its verb.
 - A person can order work once and see it started.
-- A person can have what they asked for done before what an agent found.
+- A person can have what they asked for done before what an agent found, when both are equally important.
+- A person can see how important a task is before anyone starts it. (not built)
+- A person can change how important a task is, and the agents follow it. (not built)
+- A person can judge work on something slow or weak by how far off it is.
 - A person can work with an agent the way they work with a professional who does that job.
 - An agent can keep working without a call for news that needs nothing from it.
 - A person can ask for something once, and get that.

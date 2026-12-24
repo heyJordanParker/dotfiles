@@ -3,7 +3,7 @@ import { defineRule } from '@cmodjs/rulebook'
 export default defineRule({
   description: 'File a Board task only with its stage label.',
   message: 'A task with no stage sits outside every stage, so nobody triages it.',
-  fix: 'cmod board tasks create <channel> "<body>" --label stage=triage --for $CLAUDE_CODE_SESSION_ID',
+  fix: 'cmod board tasks create <channel> "<body>" --label stage=triage --label priority=<urgent|high|medium|low> --for $CLAUDE_CODE_SESSION_ID',
   files: ['@command'],
   create(context) {
     return {
