@@ -1,8 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { projectChannel, SHARED_CHANNELS } from '../../lib/board.ts'
+import { isThreadId, projectChannel, SHARED_CHANNELS, withVariables } from '../../lib/board.ts'
 import { absolutePath } from '../../lib/shell.ts'
-
-const MESSAGE_ID = /^(?:[0-9a-f]{8}-|th_)/
 
 export default defineRule({
   description: "File Board work only in your own project's channel or how-we-work.",
@@ -15,8 +13,10 @@ export default defineRule({
         const [board, verb, sub] = command.args
         if (command.program !== 'cmod' || board !== 'board') return
         const words = verb === 'post' ? command.args.slice(2) : verb === 'tasks' && sub === 'create' ? command.args.slice(3) : undefined
-        const channel = words?.find((word) => !word.startsWith('-'))
-        if (channel === undefined || MESSAGE_ID.test(channel) || SHARED_CHANNELS.has(channel)) return
+        const target = words?.find((word) => !word.startsWith('-'))
+        if (target === undefined) return
+        const channel = withVariables(target, context.sourceCode.text)
+        if (isThreadId(channel) || SHARED_CHANNELS.has(channel)) return
         const own = projectChannel(absolutePath(command.folder, context.call?.cwd ?? context.root))
         if (own !== undefined && own !== channel) context.report({ node: command })
       },

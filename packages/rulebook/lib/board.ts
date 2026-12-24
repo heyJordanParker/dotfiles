@@ -48,12 +48,21 @@ function heredocInto(file: string, line: string): string | undefined {
 }
 
 function fileText(file: string, line: string): string {
-  const path = file.replace(/\$\{?(\w+)\}?/g, (name, variable: string) => new RegExp(`(?:^|[\\s;])${variable}="?([^\\s;"]+)`).exec(line)?.[1] ?? name).replace(/^~/, homedir())
+  const path = withVariables(file, line).replace(/^~/, homedir())
   try {
     return readFileSync(path, 'utf8')
   } catch {
     return ''
   }
+}
+
+// A word with each variable the same command line sets replaced by its value.
+export function withVariables(word: string, line: string): string {
+  return word.replace(/\$\{?(\w+)\}?/g, (name, variable: string) => new RegExp(`(?:^|[\\s;])${variable}="?([^\\s;"]+)`).exec(line)?.[1] ?? name)
+}
+
+export function isThreadId(word: string): boolean {
+  return /^#?(?:[0-9a-f]{8}-|th_)/.test(word)
 }
 
 export function hasMention(text: string): boolean {
