@@ -108,6 +108,7 @@ function isWait(call: SgNode): boolean {
   if (callee === null) return false
   const name = nameOf(callee)
   const args = call.field('arguments')
+  if (name === 'poll' && callee.kind() === 'identifier') return false
   if (CLOCKS.has(name) || POLLS.has(name)) return true
   if (DURATIONS.has(name)) return NUMBERS.has(String(firstArgument(args)?.kind()))
   const scope = call.field('scope')
