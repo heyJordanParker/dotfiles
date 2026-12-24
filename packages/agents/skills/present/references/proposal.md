@@ -89,8 +89,10 @@ Read it as he does: from his Inbox, remembering nothing, with only this post ope
 - The headings, pictures, and first sentences alone say who is stopped, doing what, what they can do once it ships, which system each heading names, and what is his to decide. A fact that every section repeats is one picture. Ideas set beside each other in columns or in one line go below each other.
   Example: where ten systems run is one picture of the places, never a line "Runs on" in ten sections.
 - Each system shows its Architecture before and after, and every call it offers once it ships. A sentence tells what changes for the User apart from the steps through the screen.
-- Every noun is one he has written himself or seen on his screen, or the post says there what the thing does. You know the word from the design, so read each one as he does. A mechanism has its technical name, never a figure of speech.
-  Example: "Every open session requests your accounts' usage", never "the reading is written twice".
+- Every noun is a system's exact name, a word he has written himself, or something on his screen. A Module, a dependency, a table and its columns, and a top-level API are systems, each beside what it does. A variable, a private method, or the design's own word tells him nothing, so say who does what. You know the word from the design, so read each one as he does. A mechanism has its technical name, never a figure of speech.
+  Example: "Every open session requests your accounts' usage from the proxy", never "the reading is written twice".
+- Each change stands beside its reason and what ends the Problem, because he can't see your research.
+- Data stands in an artifact, made as /show-me says, never in a table.
 - Each key, gesture, or behavior it says he already has is one he asked for or approved, and his screen shows it. Any other is a UX change with a thread of its own.
 - One Problem is solved. A second one that can ship without the first goes back to the design, which leaves it to its own thread, also when one message of his named both.
 - A check that will refuse an Agent something has its own group: who is refused, what, and the case someone hit.
