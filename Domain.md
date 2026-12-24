@@ -96,7 +96,7 @@ _Avoid_: host, frontend, UI wrapper
 
 **Proposal**: The Agent's Solutions to the Problems that block a Goal, each shown with the Capabilities and UX it changes, for the Architect to approve before Execution.
 
-**Design**: The contract for one piece of work, kept in one design.md that git versions: Shape Up's pitch, holding the Capabilities, the UX, and the Architecture the build runs from.
+**Design**: The contract for one piece of work, kept in one design.md that git versions: Google's design doc, holding the User's Problem, why solving it is useful, the UX, the Capabilities, the API, and the Architecture the build runs from.
 _Avoid_: plan, roadmap, spec
 
 **Decision**: An Architectural choice recorded because it is hard to reverse, not obvious from the code, and a real trade-off, so it is never relitigated.

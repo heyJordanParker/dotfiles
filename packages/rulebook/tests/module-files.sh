@@ -1,6 +1,6 @@
 #!/bin/zsh
 # The Pipeline's Module files and design keep their sections: Module.md, Capabilities.md, UX.md, the CLAUDE.md imports, and docs/designs.
-d=$(mktemp -d) && mkdir -p $d/{good,bad}/docs/designs/{p,no-module,finished} && cd $d
+d=$(mktemp -d) && mkdir -p $d/{good,bad} && cd $d
 r() { rulebook check $2 2>&1 | grep -q "global/$1" && echo refused || echo passed; }
 printf '# sessions\n\nsessions runs agent sessions.\n\n## Public API\n\n- `start`: a running session\n\n## Depends on\n\n- none\n' > good/Module.md
 printf 'sessions runs agent sessions.\n\n## Depends on\n\n- none\n' > bad/Module.md
@@ -11,19 +11,48 @@ printf '# Sidebar\n\n## Right-click a session\nA menu opens.\n' > bad/UX.md
 printf '# Precedent\n\nsessions copies tmux.\n' | tee good/Precedent.md > bad/Precedent.md
 printf '# WHY\n\nRuns sessions.\n\n@Module.md\n@Capabilities.md\n@UX.md\n@Precedent.md\n' > good/CLAUDE.md
 printf '# WHY\n\nRuns sessions.\n\n@Module.md\n' > bad/CLAUDE.md
-M='### Capabilities\n- A mod author can start a session.\n### Precedent\ntmux\n### API changes\nnone\n### Depends on\nnone\n'
-E='## Overlaps\nnone\n## UX changes\nnone\n## Architecture\nx\n## Verification\nx\n## Done when\nx\n'
-printf "# P\n\n## Problem\nx\n## sessions\n$M## board\n$M$E## Revisions\n1. x\n" > good/docs/designs/p/design.md
-printf "# P\n\n## Problem\nx\n## sessions\n$M## board\n### Capabilities\nnone\n### API changes\nnone\n### Depends on\nnone\n$E" > bad/docs/designs/p/design.md
-printf "# P\n\n## Problem\nx\n$E" > bad/docs/designs/no-module/design.md
-printf '# P\n\n## Problem\nx\n## Modules\nnone\n## Capability changes\nnone\n## UX changes\nnone\n## Precedent\nx\n## Architecture\nx\n## Verification\nx\n## Done when\nx\n' > good/docs/designs/finished/design.md
-for k in good bad; do
-  echo "$k Module.md: $(r require-module-sections $k/Module.md)"
-  echo "$k Capabilities.md: $(r require-capability-lines $k/Capabilities.md)"
-  echo "$k UX.md: $(r require-ux-sections $k/UX.md)"
-  echo "$k CLAUDE.md imports: $(r require-module-file-imports $k/CLAUDE.md)"
-  echo "$k design: $(r require-design-sections $k/docs/designs/p/design.md)"
-done
-echo "a design with no Module section: $(r require-design-sections bad/docs/designs/no-module/design.md)"
-echo "a design accepted in the old shape: $(r require-design-sections good/docs/designs/finished/design.md)"
-rm -r $d
+cat > write-designs.py <<'P'
+import re
+from pathlib import Path
+top = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', "User's perspective", 'UX', 'Architecture']
+end = ['Related work', 'Overlaps', 'Plan', 'Verification', 'Done when', 'Revisions']
+module = '## sessions\n### Capabilities\n- A mod author can keep a secret out of its files.\n+ - A mod author can start a session.\n### Precedent\ntmux\n### API\n- `start`: a running session\n### Depends on\nnone\n'
+section = lambda name: f'## {name}\nx\n'
+whole = '# P\n\n' + ''.join(map(section, top)) + module + ''.join(map(section, end))
+old = '# P\n\n## Problem\nx\n' + module.replace('### API\n', '### API changes\n') + ''.join(map(section, ['Overlaps', 'UX changes', 'Architecture', 'Verification', 'Done when']))
+older = '# P\n\n' + ''.join(map(section, ['Problem', 'Modules', 'Capability changes', 'UX changes', 'Precedent', 'Architecture', 'Verification', 'Done when']))
+def write(name, text):
+    Path(f'docs/designs/{name}').mkdir(parents=True, exist_ok=True)
+    Path(f'docs/designs/{name}/design.md').write_text(text)
+write('whole', whole)
+write('no-module', whole.replace(module, ''))
+write('no-why', whole.replace(section('Why'), ''))
+write('no-precedent', whole.replace('### Precedent\ntmux\n', ''))
+write('other-order', whole.replace(section('Why'), '').replace(section('Goal'), section('Goal') + section('Why')))
+write('thread-id', whole.replace('## Goal\nx', '## Goal\nx, as th_abcdefgh1234 says'))
+write('agent-id', whole.replace('## Goal\nx', '## Goal\n> ask @[person+ag_abcdefgh1234]'))
+write('reply-id', whole.replace('## Goal\nx', '## Goal\nx, as 6649fe37-53mr says'))
+write('no-capability', whole.replace('- A mod author can keep a secret out of its files.\n', ''))
+write('no-call', whole.replace('- `start`: a running session', 'none'))
+write('long-lists', whole.replace('+ - A mod author can start a session.\n', '+ - A mod author can start one more session.\n' * 300))
+write('long-text', whole.replace('## Problem\nx', '## Problem\n' + 'A session waits for its turn.\n' * 400))
+write('unnamed-module', whole.replace('## sessions', '## Herdr'))
+write('new-module', whole.replace('## sessions', '## Sleep').replace('- A mod author can keep a secret out of its files.\n', ''))
+write('fenced-heading', whole.replace('## Goal\nx', '## Goal\n```markdown\n## Not a section\n```'))
+write('new-in-the-old-shape', old)
+write('accepted-before', old)
+write('accepted-in-the-first-shape', older)
+P
+git init -q . && mkdir sessions && cp good/{Module,Capabilities}.md sessions && python3 write-designs.py
+git add docs/designs/accepted* && GIT_AUTHOR_DATE=2026-12-20T00:00:00Z GIT_COMMITTER_DATE=2026-12-20T00:00:00Z git commit -q --no-verify -m "docs: designs of last week" && git rm -q --cached -r docs && GIT_COMMITTER_DATE=2026-12-21T00:00:00Z git commit -q --no-verify --allow-empty -m "docs: only an older commit holds them"
+cat > checks <<'C'
+Module.md require-module-sections
+Capabilities.md require-capability-lines
+UX.md require-ux-sections
+CLAUDE.md require-module-file-imports
+C
+for k in good bad; do while read file rule; do echo "$k $file: $(r $rule $k/$file)" > $k/$file.result & done < checks; done; wait; cat {good,bad}/*.result
+for design in docs/designs/*; do echo "design $(basename $design): $(r require-design-sections $design/design.md)" > $design/result & done; wait; cat docs/designs/*/result
+for k in long-lists long-text; do echo "the length of $k: $(r block-long-prompts docs/designs/$k/design.md)"; done
+git add -f docs/designs/no-capability && echo "a revision git already holds, once the Module has gained a line: $(r require-design-sections docs/designs/no-capability/design.md)"
+rm -rf $d

@@ -26,7 +26,7 @@ Never: one fixed version, or a control for a choice the design already settled.
 A `localhost` address opens only on the machine that serves it.
 
 ### Add a button that copies the current settings as JSON
-He pastes them in the thread. They become the UX changes section of the design.
+He pastes them in the thread. They become the UX section of the design.
 
 ## 3. Check only whether it answers the question
 A fault goes back to its builder only when it hides or changes the answer. Every other fault stays, and the prototype goes to whoever answers.

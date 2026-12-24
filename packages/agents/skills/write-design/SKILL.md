@@ -1,6 +1,6 @@
 ---
 name: write-design
-description: Turn the shape that passed the fit check into the design.md the build runs from, with one section per Module it changes, holding that Module's Capabilities, Precedent, API changes, and dependencies as diffs of its files, and hand it to Jarvis's design review when it is a major decision, and to the Architect when it is his to decide. Use at a thread's design stage once /shaping has selected a shape.
+description: Turn the shape that passed the fit check into the design.md the build runs from, which says what the User gets, why, and how it works, with the whole Capabilities and API of each Module it changes, and hand it to Jarvis's design review when it is a major decision, and to the Architect when it is his to decide. Use at a thread's design stage once /shaping has selected a shape.
 ---
 
 # Write the Design
@@ -12,9 +12,12 @@ description: Turn the shape that passed the fit check into the design.md the bui
 
 Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it is verified>`. Most work is done within 2 hours of its start. A later `due` is posted with the measured run that takes longer, and a wait is a block, never padding.
 
-### Give every sentence of the thread's Source its place in the design
-Each one is a change in the design, or names the thread that does it. A design whose result falls short of a sentence is the wrong design, also when it names the shortfall as a loss, a difference, or a side effect. Find how the User gets that result today, or how the Precedent gives it, and deliver it that way.
+### Give every sentence of the thread's Source its place under `## Request`
+Quote it there with the part of the design that does it. A design whose result falls short of a sentence is the wrong design, also when it names the shortfall as a loss, a difference, or a side effect. Find how the User gets that result today, or how the Precedent gives it, and deliver it that way.
 Only when no design can deliver it, the Proposal opens with that: the fact that rules it out, how many Users or events it hits, counted on today's data, and each way you tried to keep it.
+
+### Have `## Related requests` filled before you design anything
+It quotes what the Architect asked elsewhere about the same systems. For a design that goes to Jarvis's review, tag him in the thread with the systems it touches, and block the thread on him until he has filled it. For any other, fill it yourself with /catch-up.
 
 ### Take out every part no sentence of the Source asks for
 Name the sentence behind each Capability, screen, control, and label. A part with none goes, also when the Precedent has it, the thread's Capability or Done when names it, or he could pick it as a choice. A detail his request can't work without stays.
@@ -29,11 +32,11 @@ These are the Architect's decisions, written before the design. Only his own wor
 The design holds its whole text, so the next agent does not open the choice again. A Solution refused for a reason the code does not show is one too. A Decision that replaces an older one says why that one went, and deletes its file.
 Never: a Module's Precedent, which stands in its `Precedent.md`.
 
-### Give each Module the work changes its own section, with its Capabilities, Precedent, API changes, and dependencies
+### Give each Module the work changes its own section
 Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module with no Precedent.md gets one with /precedent before the design goes to review. A Capability or a fact that two Modules claim is an overlap. Give it to one Module in the design, and name it under `Overlaps`.
 
-### Write each change as a diff of the Module file it changes
-Read the Module's `Module.md`, `Capabilities.md`, and `UX.md`, and write the lines the work adds, changes, or removes as a diff of each. A Module with no such file gets it written with /module, /capabilities, or /ux, as part of the design.
+### Write each Module file whole, with the changes as a diff
+A Module with no such file gets it written with /module, /capabilities, or /ux, as part of the design.
 
 IF the work adds, changes, or removes a control:
 ### Write the whole interaction from its Capability, and take each control and icon from the Precedent's own screen
@@ -41,8 +44,8 @@ Write the control's section in `UX.md` first when it has none, so the design sho
 While you design, open the app `Precedent.md` names, find the control and its icon there, and name that app and screen beside each in the design. One that app does not have is your invention, so leave it out. A control the Architect asked for stays, and its icon still needs a source.
 A design that removes a control shows what takes its place, and the Architect hears of both together, with the picture.
 
-### Show the whole API each changed system ends up with
-List every call its Users can make once the work ships, not only the ones that change, so the Architect reviews the API he gets. Each action has one call named after it, as /module says.
+### Draw the architecture first, and show the whole API each system ends up with
+Draw with /show-me. The Architect reviews the API he gets, so list every call its Users can make, also the ones that stay. Each action has one call named after it, as /module says.
 
 IF the design changes a Prompt:
 ### Write each of its lines for an Agent that saw none of this work

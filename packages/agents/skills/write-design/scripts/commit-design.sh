@@ -8,6 +8,7 @@ name=$(basename "$2")
 folder=$(cd "$(dirname "$2")" && pwd)
 cd "$folder"
 design=$(basename "$folder")
+[ "$name" != design.md ] || rulebook check --skip=agentic "$folder/$name" >&2
 root=$(git rev-parse --show-toplevel)
 branch=designs/$thread
 pushed=$(git ls-remote origin "refs/heads/$branch")

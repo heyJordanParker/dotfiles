@@ -3,15 +3,16 @@ paths:
   - "**/docs/designs/*/design.md"
 ---
 
-A design.md is Shape Up's pitch for one piece of work: the shaped Solution the build runs from.
-It places the system first, then its Capabilities, then their Users, then the UX, as the
-Module's four files do. For an Architectural Goal, the developer working on the codebase is
-the User.
+A design.md is Google's design doc for one piece of work. The Architect and Jarvis judge the
+change from this one file, and the build runs from it. It says what the User gets first, then
+how it works. Each system has its own section, because agents build from the file, and no
+section argues against solutions that lost. For an Architectural Goal, the developer working
+on the codebase is the User.
 
 ### Solve every open Problem before writing the design with /principle-work-backwards
 Research it and find its Solution. Then check the design against the thread: every failure somebody hit is gone, every Capability it asks for is there, and the five questions below hold. When those three are true, the design is finished. A design under review lives on the branch `designs/<thread id>`, as /write-design says, and is committed here with the Builder's work once it is accepted.
 
-### Answer the Architect's five questions on every change, at the top of `## Architecture`
+### Answer the Architect's five questions on every change, under the drawing in `## Architecture`
 Each answer is checked against the code and the Precedent's own docs. An answer that finds a hack changes the design before the design goes to review.
 1. Does the Architecture copy one system Precedent, or is a part of it bespoke or taken from a second system?
 2. Does each changed Module's Precedent still hold for the whole system once this ships?
@@ -21,12 +22,18 @@ Each answer is checked against the code and the Precedent's own docs. An answer 
 Example: a web app that folds replies while the Board keeps one read mark per thread works around the Board, so the Board's read record changes first.
 
 ### Write the design in this shape
-Each Module the work changes gets one section, so its Capabilities, its Precedent, and its API changes are read together, and an overlap shows before the build. Each part is a diff of the Module file it changes, or `none`.
+Each part has its content or `none`. Every list and drawing runs top to bottom, one item a line.
 Template:
-  # <Design name>
+  # <what the User can do once it ships, in the words of the request>
+
+  ## Request
+  <every post of the Architect it comes from, as whole quotes with the day. Under each sentence: the part of this design that does it>
+
+  ## Related requests
+  <what he asked elsewhere about the same systems, quoted>
 
   ## Problem
-  <the thread's Problem line: who needs it, how often, until when, and what the business loses without it, then what the system does today, and the Source.>
+  <what the User wants to do, what stops them, how often, one case that happened, and what it costs>
 
   ### Cause   <- only in a design that fixes a bug, and before anything is planned on it
   <what makes the bug happen>
@@ -36,24 +43,47 @@ Template:
   <- an event that happened once: its logs, in place of the two runs
   <- a mistake a Prompt caused: the lines that caused it, as /remember step 1 finds them, in place of the two runs
 
-  ## <Module>   <- one section per Module the work changes
+  ## Why
+  <why solving it is useful: what its User can do better. How it works stands under Architecture only>
+
+  ## Goal
+  <the Architect's goal it serves, in his words, or none>
+
+  ## Current state
+  <what the User does and gets before this ships>
+
+  ## Solution
+  <what ends the Problem, in a few sentences, in the words of the request>
+
+  ## User's perspective
+  <what the change means for them: what they can do that they could not, what they no longer have to do, what stays, and what they give up. Steps to follow stand under UX>
+
+  ## UX
+  <the case from the Problem again, step by step: what the User does, and what they see>
+  <then the diff of each UX.md the work changes, or none>
+
+  ## Architecture
+  <drawn first: every part, what it does, what it keeps, and what it asks of which other part, the changes marked>
+  <then how the Modules fit together: the answers to the five questions; the data and files the work adds, moves, or deletes; each Decision it adds or replaces, with its whole text>
+
+  ## <Module>, `<its folder>`   <- one section per Module the work changes. A Module of another project is named by that project's folder
   ### Capabilities
   <every line of its Capabilities.md, with the changes as a diff>
   ### Precedent
   <the one established system it copies whole, from its Precedent.md, and each deviation>
-  ### API changes
-  <every call its Users end up with, as the whole Public API list of Module.md with the changes as a diff, or none when no call changes>
+  ### API
+  <every call its Users can make once the work ships, one a line, as the whole Public API list of its Module.md with the changes as a diff>
   ### Depends on
   <each Module it uses once the work ships>
+
+  ## Related work
+  <each design and Decision it builds on, replaces, or shares a system with, linked by its file, with how they connect>
 
   ## Overlaps
   <each Capability, fact, or decision two Modules claim, another project's Module included, and the one that owns it now, or none>
 
-  ## UX changes
-  <the diff of each UX.md the work changes, or none>
-
-  ## Architecture
-  <how the Modules fit together: the data and files the work adds, moves, or deletes; each Decision it adds or replaces, with its whole text; the system, front end included, is pushed first and the UX last>
+  ## Plan
+  <each task in its order, and what the User has after it. The system, front end included, is pushed first and the UX last>
 
   ## Verification
   <one check at the core of each system the design changes, with its command and expected result. For a changed Prompt, where its output is seen and what that shows when it holds, as /remember step 5 says, and never a session started to test it>
@@ -62,7 +92,10 @@ Template:
   <each outcome the User gets, with the command that shows it before the release>
 
   ## Revisions
-  <one line per revision: what it changed>
+  <one line per revision, the newest first: what it changed, and what was refused in the one before>
+
+### Name everything by what stands in the repository
+The thread links the design, so the design holds no id of a Board thread, a session, or an agent. Name other work by its file, and a person or an agent by name.
 
 ### Keep code to snippets
 A code block holds ten lines or fewer.
