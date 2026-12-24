@@ -16,7 +16,7 @@ IF the Architect asked a question:
 ### Quote his question, then the answer alone, then what proves it
 Draw the data, the code, or the Architecture that proves it with /show-me.
 "How" asks what each system does today and the change itself: from its design, or what you propose when it has none yet. "Why" asks for the cause.
-Never: Problems and Solutions the question did not ask for, or the goal he already gave in place of the how.
+Never: Problems, Solutions, or a recommendation the question did not ask for, or the goal he already gave in place of the how.
 
 IF the reply reports progress on unfinished work:
 ### Say how far the outcome he asked for is, and what changed since his last message
