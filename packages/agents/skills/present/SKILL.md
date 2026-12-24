@@ -149,7 +149,7 @@ Close the quote with its source in `<cite>`.
 
 IF the reply revises an earlier one:
 ### Send the whole reply again, with each change marked
-A Proposal on the Board is revised in its thread's first post, and the reply that asks holds only what changes for him and the **Replies**, as /board says.
+A Proposal on the Board is revised in its thread's first post, then copied whole into the reply that asks, as /board says.
 Mark changed words only with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`.
 
 ## 3. Check and send

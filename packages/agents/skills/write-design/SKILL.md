@@ -85,7 +85,7 @@ IF a review refuses the design for the same gap as the review before:
 Never: a third patch of the same fix.
 
 IF the accepted design adds, changes, or removes UX the Architect did not ask for or approve, or holds a Capability change he did not request, a major architectural decision, or new spending, each where roles.md makes it his:
-### Present it to the Architect with /present in the thread's first post, and ask him in a reply that tags him, as /board says
+### Present it to the Architect with /present in the thread's first post, and ask him in a reply that tags him and holds that whole Proposal, as /board says
 The size of a UX change and its part in a bug fix excuse nothing. Only UX he asked for, approved before, or gets back from a fix goes to build unasked.
 When the User in the Module's `Capabilities.md` is only he, his request covers each detail it can't work without, such as where a menu opens once a long press selects text. Those are built with it, and he corrects them in use. UX his request works without, and UX he has today that would go away, still go to him first.
 When how a whole system is built is his to decide, nothing of the design is built before he approves it. His order, or his yes to a direction, came before the design and approves nothing in it, so ask him also then, with the whole architecture in the post.

@@ -7,7 +7,7 @@ description: Track a piece of work as one thread in its project's channel on the
 
 - The thread copies a Linear issue whole: one thread is one task, with every comment on it. Starting a thread follows it, and a reply or an @mention follows nothing.
 - Each project has one channel, named after its repository folder. A change to how we work goes in `how-we-work`.
-- A thread's Owner is its assignee, or whoever started it.
+- A thread's Owner is its assignee, else whoever started it.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
   - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. A blocked thread holds none.
@@ -38,13 +38,13 @@ Each @mention starts a turn Jordan pays for. A handoff, a question, a review req
 `#answer` follows the tag in that answer, under his post. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape and no link to open. His Activity row shows that word.
 Never: a post on how far the work is, such as "3 of 7 plans are ready", or on several tasks.
 His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result, with its questions answered. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
-Answer by topic, one section each: his exact words as a `>` quote, right after the tag, then the answer. A topic raised twice is one section with both quotes. Every question of his on this work is in one, and nothing is gathered at the end.
-Each point gets one answer, only from the agent he tags in that part, else the one whose post he answers, else the thread's Owner. When another agent answered yours, put your facts under its post, with no tag for him.
+Answer every question of his on this work by topic, one section each: his exact words on it as `>` quotes, right after the tag, then the answer. Nothing is gathered at the end.
+One agent answers each point: the one he tags in that part, else the one whose post he answers, else the thread's Owner. Any other puts its facts under that answer, with no tag for him.
 Complete a thread it closes first, because a close moves his row to Done.
 
 ### Keep the thread's current state in its first post, and edit it in place
-It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read its text with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
-Never: a design or a Proposal posted as a reply or inside a report.
+It holds the triage lines, then `Design: [<name>/design.md](<its absolute path>), [revision <n>](<its link on GitHub>)`, the line /write-design's script prints. When Jordan decides the work, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read it with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
+Never: a design posted as a reply, or a Proposal inside a report.
 
 ### Name a commit by what it changed, as a link, and a session by its title
 `gh browse <commit> -n` prints its link.
@@ -74,16 +74,17 @@ IF you start a session to work on the thread:
 
 IF the work needs another project's agent:
 ### Ask its Orchestrator with a task addressed to it in your channel, and block your thread on it
-It is the assignee, `task.for`, of the open threads `cmod board tasks list <its channel> --json` lists. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> --by <the ask's id>`. It moves the ask into its own channel and works it there. One canceled as a duplicate names the thread that covers it: block yours on that.
+`cmod board tasks list <its channel> --json` names the Orchestrator as `task.for`. `cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --for <its session id>`, then `cmod board tasks block <your thread id> --by <the ask's id>`. It moves the ask into its own channel and works it there. One canceled as a duplicate names the thread that covers it: block yours on that.
 
 IF the work is Jordan's to decide in roles.md:
 ### Ask him in a new main reply, written by the agent that needs the answer
-First run /catch-up's first step, and ask him only the part his words leave open. Open finished work he judges as he will, check it against the Done when and his last words, and fix it.
-`cmod board reply <thread id> "@[person] #proposal <what it changes for him, in one line> <the **Replies** he can send>"`. The Proposal stands in the first post, in /present's shape, and he is asked once its design is accepted.
-After he corrects it, update the first post, then ask in a new main reply that quotes the correction and says what changed.
-Any other question is one main reply with `#question` or `#options` that holds all of it, or part of the answer it belongs to.
-Until he answers, correct it in place. His next post wakes you. When it does not answer, ask again. Delete one you no longer need. His answer approves only what the question showed him, and holds until the work changes that.
-Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, a link in place of the Proposal, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
+First run /catch-up's first step, and ask him only the part his words leave open. Check finished work he judges the way he will, against the Done when and his last words, and fix it.
+He decides from the post that tags him, so it holds the whole Proposal. Once its design is accepted, write it into the first post with /present, and copy it:
+`cmod board reply <thread id> "@[person] #proposal $(cmod board read <thread id> --json | jq -r '.message.text | split("<details><summary>Record</summary>")[0]')"`
+After his correction, update the first post and copy it into a new main reply, his correction quoted right after `#proposal`.
+Any other question is one whole main reply with `#question` or `#options`, or part of the answer it belongs to.
+Until he answers, correct it in place, a Proposal in both posts in one turn, and delete one you no longer need. His next post wakes you. When it does not answer, ask again. His answer approves only what the question showed him, and holds until the work changes that.
+Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, a question about a step every release repeats, or one about a fix that changes no UX and spends no money, even when it adds a line to Capabilities.md.
 
 IF the work will finish after its `due`:
 ### Move `due`, and post why in the same turn

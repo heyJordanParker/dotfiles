@@ -33,3 +33,7 @@ echo "an id in a code block, a quote, and a file name: $(c "The log of report-3d
 f9d522b feat: a change
 \`\`\`
 > the shit is \"627e508\"")"
+s() { rulebook check --command="cmod board reply th_abcdefgh1234 \"$1\"" 2>&1 | grep -q require-board-reference-forms && echo refused || echo passed; }
+COPY="\$(cmod board read th_tuyqn7r6n5z7 --json | jq -r '.message.text | split(\"<details><summary>Record</summary>\")[0]')"
+echo "a Proposal copied from its first post: $(s "@[person] #proposal $COPY")"
+echo "a bare thread id beside the copied Proposal: $(s "@[person] #proposal See th_krtherungsk6. $COPY")"

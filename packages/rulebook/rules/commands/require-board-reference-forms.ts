@@ -15,6 +15,9 @@ const RAW_TIME = /\b\d{4}-\d{2}-\d{2}\b|\b\d{2}:\d{2}(?::\d{2})?Z\b/
 // A commit or a session's short id, a session's full id, and an agent's id. A CI run is digits alone, and a word such as "defaced" is letters alone.
 const RAW_ID = /(?<![\w#@/.-])(?:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}|(?:person\+)?ag_[0-9a-z]{12})(?![\w-]|\.\w)/
 
+// A cmod command the shell runs inside the text, such as the one that copies a Proposal from its first post. What it prints passed this rule when it was posted.
+const CMOD_OUTPUT = /\$\(cmod (?:[^()]|\([^()]*\))*\)/g
+
 const ID_ALONE = new RegExp('`(' + RAW_ID.source + ')`', 'g')
 
 const known = new Map<string, boolean>()
@@ -69,6 +72,7 @@ function isBoardId(id: string): boolean {
 function prose(text: string): string {
   return text
     .replace(/```[\s\S]*?```/g, '')
+    .replace(CMOD_OUTPUT, '')
     .replace(ID_ALONE, '$1')
     .replace(/`[^`\n]*`/g, '')
     .replace(/<cite>[\s\S]*?<\/cite>/g, '')

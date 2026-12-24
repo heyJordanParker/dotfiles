@@ -6,7 +6,7 @@ const PERSON = /^@?(?:jordan|person(?:\+person)?)$/i
 export default defineRule({
   description: 'Reach Jordan only by a reply that tags him as @[person], never by a tag in a first post or a block on him.',
   message: 'Only a reply comes from the agent that needs his answer, so only a reply wakes it. A block on him, @[person+jordan], and @jordan reach nobody.',
-  fix: 'an answer: cmod board reply <id> "@[person] #answer <the answer>". A question: cmod board reply <thread id> "@[person] #question <the question>", or #options, or #proposal for the Proposal in the first post',
+  fix: 'an answer: cmod board reply <id> "@[person] #answer <the answer>". A question: cmod board reply <thread id> "@[person] #question <the question>", or #options, or #proposal and the whole Proposal, copied from the first post',
   files: ['@command'],
   create(context) {
     return {
