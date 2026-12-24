@@ -138,6 +138,11 @@ IF a part judges, counts, or picks from records that exist already, or its cost 
 Read whether its answers are right, and measure its cost on a computer that holds a full day of work. The design states the result beside the part. A rule looks right until it meets ordinary records.
 Example: a rule that finds which change raised our cost runs first on hours in which nothing changed, and finds none there.
 
+IF a part rests on what another program does, such as Claude Code, cmod, or a browser:
+### Run that program before proposing the part, also when you feel sure of what it does
+Use it the way the part will, on a computer its Users work on, with their other programs running. Make happen to it what will happen there, such as a restart or a compaction, instead of waiting for it, so the run takes minutes. Its types, its docs, its code, and a test that stands in for it show only what somebody meant it to do. The design states beside the part what you ran and what it showed.
+Example: a line that a Hook adds to a prompt is looked for in the prompt of a real session, and again after that session was compacted.
+
 ## 8. Post every checkpoint in the thread
 
 ### Show the full current state
