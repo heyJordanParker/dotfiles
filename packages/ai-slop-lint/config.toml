@@ -1,0 +1,6 @@
+schema = 1
+profile = "agent"
+
+# Its advice is a table, and the Architect reads lists with bold names.
+[rules]
+"core/bold-bullet-wall" = "off"

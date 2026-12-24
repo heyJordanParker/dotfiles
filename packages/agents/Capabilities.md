@@ -51,3 +51,5 @@
 - A person can ask a question or correct an agent, and get only the answer or the corrected reply.
 - A person can decide how a project is built once, and have every later design build within it.
 - An agent can work from only its project's part of a request.
+- An agent can read which stock AI phrases its draft holds before anyone else reads it.
+- An agent can read which facts its rewrite dropped.

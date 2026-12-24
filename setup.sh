@@ -122,6 +122,9 @@ install_tools() {
   rustup target add x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu >/dev/null
   cargo install cargo-zigbuild --locked >/dev/null
 
+  echo "==> Installing ai-slop-lint, which checks the drafts agents write..."
+  cargo install --git https://github.com/0xBreadguy/ai-slop-lint --rev 5c5bec8bc8e09fdbd986ee1574060a2277d9e5b9 --locked ai-slop-lint >/dev/null
+
   echo "==> Linking the rulebook (Prompt lint) mod..."
   for mod in rulebook; do
     if [ ! -d "$PROJECTS_FOLDER/$mod" ]; then

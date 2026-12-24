@@ -34,7 +34,7 @@ TARGETS = {
 
 # packages that each land in their own ~/.config/<pkg> directory
 CONFIG = [
-    "atuin", "bat", "borders", "btop", "bun", "delta", "ghostty", "herdr",
+    "ai-slop-lint", "atuin", "bat", "borders", "btop", "bun", "delta", "ghostty", "herdr",
     "hunk", "karabiner", "lazygit", "nvim", "opencode", "rulebook", "superfile", "zed",
 ]
 
