@@ -10,6 +10,9 @@ He judges a change by the Problem it solves and never scrolls to match two parts
 Template:
   **Proposal: <what changes, in his words>**
 
+  > <his words that set this Goal or asked for this, whole and exact>
+  > <cite>you, <date></cite>
+
   > [!IMPORTANT] <who can do what once this ships, in one line>
 
   > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
@@ -69,12 +72,15 @@ Never: "gets what it needs", "works as written", or a pointer to a file in place
 ### Leave out a case nobody has hit
 A case found by reasoning, or counted at zero, changes nothing he decides, and reads to him as the main risk.
 
+### Show the change on what he asked for
+He set the Goal, so each item of its Done when gets the part that delivers it. Anything beyond his words stands as an addition, with the reason the design needs it. A Capability nobody has yet is shown on his own words' case, never on a User or an app made up for it.
+
 ### Ask only what he could answer either way
 What his words or first principles already answer is yours. An answer he can really pick is a whole design, developed as far as the one you recommend, with what it changes for Users.
 Never: "do it or not", "change it", a weaker copy of the design, or an option that is only there to lose.
 
 ### Argue each key, account, or spend from his goal down
-Say what he gets, what stands in the way, why this removes it, and why it beats what he already uses or pays for, in words of someone outside that work. The reply that asks him says it first.
+Say what he gets, what stands in the way, why this removes it, and why it beats what he already uses or pays for, in an architect's exact terms and never the design's own words. The reply that asks him says it first.
 
 ### Revise it in its thread's first post, then copy it whole into the reply that asks, as /board says
 

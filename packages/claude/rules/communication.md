@@ -83,7 +83,7 @@ Example: "Every open session requests your accounts' usage from the proxy", wher
 Never: a name that doesn't say which thing it is, such as "the pane", "the service", or "this file", a word followed by its definition, "see point 3", or "L45".
 
 ### Ask a question the Architect can answer from the question alone
-The Architect gives a key, an account, money, or a decision only for a result he wants. So argue it from his Goal down, in a few sentences and a layman's words: what he gets, what stands in the way, why this removes it, and why it beats what he already uses or pays for. Then name the Capability it decides and what each answer changes for the User.
+The Architect gives a key, an account, money, or a decision only for a result he wants. So argue it from his Goal down, in a few sentences to an expert architect: what he gets, what stands in the way, why this removes it, and why it beats what he already uses or pays for. Then name the Capability it decides and what each answer changes for the User.
 Example: "Your shop's receipts go to spam, so buyers ask you for them. The mail server you pay for has a blocked address, and its owner can't change it. A mail service sends from a clean one, for about $10 a month. For that I need an account there."
 Never: a request that opens with the key or the price, or "Option A" or "removing the feature" without saying what it is.
 
