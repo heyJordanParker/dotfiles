@@ -18,6 +18,7 @@ badge=$(new 'A red number'); me label $badge stage=triage >/dev/null
 change .claude/CLAUDE.md "Part of #$badge"; echo "an agent's own instructions, thread at triage: $(r 'git push origin HEAD:main')"; sent
 change badge.ts "Part of #$badge"
 echo "a build whose thread is at triage: $(r 'git push origin HEAD:main')"
+g commit -q --amend -m "fix: badge.ts" -m "Part of @$badge"; echo "the same, named with an at sign: $(r 'git push origin HEAD:main')"
 echo "the same, as a plain push: $(r 'git push')"
 echo "the same, to land/x: $(r 'git push origin HEAD:land/x')"
 echo "the same, to designs/x: $(r 'git push origin HEAD:designs/x')"

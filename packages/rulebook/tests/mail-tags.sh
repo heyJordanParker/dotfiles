@@ -7,3 +7,5 @@ echo "cmod sessions send naming #th_7j5ex4cajth7: $(s 'Both changes are in revie
 echo "SendMessage naming #th_7j5ex4cajth7: $(m 'Both changes are in review, see #th_7j5ex4cajth7.')"
 echo "cmod sessions send naming th_7j5ex4cajth7 bare: $(s 'Both changes are in review, see th_7j5ex4cajth7.')"
 echo "SendMessage naming 6649fe37-h4y bare: $(m 'The tick lives in 6649fe37-h4y.')"
+echo "cmod sessions send naming @th_7j5ex4cajth7: $(s 'Both changes are in review, see @th_7j5ex4cajth7.')"
+echo "SendMessage naming @6649fe37-h4y: $(m 'The tick lives in @6649fe37-h4y.')"

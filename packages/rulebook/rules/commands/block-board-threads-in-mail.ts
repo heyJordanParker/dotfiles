@@ -1,6 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
 
-const THREAD_ID = /(?<![#\w])th_[0-9a-z]{8,}\b|(?<![#\w-])[0-9a-f]{8}-[0-9a-z]{1,4}(?![-0-9a-z])|(?<![#\w-])[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}-[0-9a-z]+\b/
+const THREAD_ID = /(?<![#@\w])th_[0-9a-z]{8,}\b|(?<![#@\w-])[0-9a-f]{8}-[0-9a-z]{1,4}(?![-0-9a-z])|(?<![#@\w-])[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}-[0-9a-z]+\b/
 
 export default defineRule({
   description: 'Move Board work in its thread, and name a thread in mail only by its tag.',

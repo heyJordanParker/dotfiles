@@ -139,5 +139,5 @@ export function onlyRaisesTheVersion(folder: string, commit: Commit): boolean {
 }
 
 export function threadsOf(body: string): readonly string[] {
-  return [...body.matchAll(/^Part of:?\s+#(th_[a-z0-9]+)/gim)].map((match) => match[1] as string)
+  return [...body.matchAll(/^Part of:?\s+[#@](th_[a-z0-9]+)/gim)].map((match) => match[1] as string)
 }

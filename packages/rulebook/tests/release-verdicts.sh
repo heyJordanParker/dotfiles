@@ -43,3 +43,5 @@ echo "a release with no Ships line, which the check on publishing refuses: $(b $
 [[ $(named $none) == *'Ships:'* ]] && echo "the refusal asks for the list: yes" || echo "the refusal asks for the list: no"
 own=$(release "Ships: #$fixed"); me label $own stage=review >/dev/null; other label $own verdict=rejected >/dev/null
 echo "a release that was itself rejected: $(b $own)"
+echo "a release that lists an unapproved thread with an at sign: $(b $(release "Ships: @$designing"))"
+echo "a release that lists a completed thread with an at sign: $(b $(release "Ships: @$fixed"))"

@@ -39,6 +39,8 @@ sound=$(judged accepted)
 echo "a part of an accepted design: $(b $(split $sound me))"
 echo "a task its builder filed as a part of the accepted design: $(b $(split $sound other))"
 echo "a part of a rejected design: $(b $(split $(judged rejected) me))"
+at_sign=$(me tasks create $name "A part"$'\n\n'"Part of: @$(judged rejected)" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id)
+echo "a part that names its rejected design with an at sign: $(b $at_sign)"
 overruled=$(judged rejected); person reply $overruled 'Build it.' >/dev/null
 echo "a part of a rejected design Jordan then answered: $(b $(split $overruled me))"
 echo "a part of a design its owner accepted: $(b $(split $(judged accepted me) me))"

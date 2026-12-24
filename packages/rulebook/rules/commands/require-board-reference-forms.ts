@@ -2,13 +2,13 @@ import { defineRule } from '@cmodjs/rulebook'
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
-const TIME_TOKEN = /#time:(\S*?)(?=[.,;:!?)\]]?(?:\s|$))/g
+const TIME_TOKEN = /[#@]time:(\S*?)(?=[.,;:!?)\]]?(?:\s|$))/g
 
 const DRAWN_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/
 
-const THREAD = /(?<![#\w+\-/])th_[0-9a-z]{12}(?:-[0-9a-z]+)?\b/
+const THREAD = /(?<![#@\w+\-/])th_[0-9a-z]{12}(?:-[0-9a-z]+)?\b/
 
-const DEVICE_ID = /(?<![#\w+\-/])([0-9a-f]{8}-(?:[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-)?[0-9a-z]{1,4})\b(?!-)/g
+const DEVICE_ID = /(?<![#@\w+\-/])([0-9a-f]{8}-(?:[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-)?[0-9a-z]{1,4})\b(?!-)/g
 
 const RAW_TIME = /\b\d{4}-\d{2}-\d{2}\b|\b\d{2}:\d{2}(?::\d{2})?Z\b/
 
