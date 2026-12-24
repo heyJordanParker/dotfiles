@@ -31,3 +31,4 @@
 - An agent can read which temporary folder its thread left on the disk when it closes the thread.
 - An agent can close a post once its work is finished, with no stage on it.
 - An agent can have a task refused when it is filed without saying how important it is.
+- An agent can have a Board post refused when it draws with box characters, and read which drawing the browser app shows.

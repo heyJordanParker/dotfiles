@@ -1,4 +1,5 @@
 import { basename, dirname, join, resolve } from 'node:path'
+import { homedir } from 'node:os'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { unquoted, withoutCode } from './prose.ts'
 
@@ -35,6 +36,24 @@ function worktreeRepository(dir: string): string | undefined {
 
 export function isBoardWrite(command: { readonly program: string; readonly args: readonly string[] }): boolean {
   return command.program === 'cmod' && command.args[0] === 'board' && BOARD_WRITES.some((words) => words.every((word, index) => command.args[index + 1] === word))
+}
+
+// A post's text as the shell hands it over: `"$(cat <file>)"` becomes the file's text, from the heredoc that writes the file in the same command, or from the disk.
+export function postedText(arg: string, line: string): string {
+  return arg.replace(/\$\(\s*(?:cat\s|<)\s*"?([^\s")]+)"?\s*\)/g, (_, file: string) => heredocInto(file, line) ?? fileText(file, line))
+}
+
+function heredocInto(file: string, line: string): string | undefined {
+  return [...line.matchAll(/^(.*)<<-?\s*(['"]?)(\w+)\2(.*)\n([\s\S]*?)\n\s*\3\s*$/gm)].find(([, before = '', , , after = '']) => (before + after).includes(file))?.[5]
+}
+
+function fileText(file: string, line: string): string {
+  const path = file.replace(/\$\{?(\w+)\}?/g, (name, variable: string) => new RegExp(`(?:^|[\\s;])${variable}="?([^\\s;"]+)`).exec(line)?.[1] ?? name).replace(/^~/, homedir())
+  try {
+    return readFileSync(path, 'utf8')
+  } catch {
+    return ''
+  }
 }
 
 export function hasMention(text: string): boolean {
