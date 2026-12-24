@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { isBoardWrite } from '../../lib/board.ts'
+import { isBoardWrite, postedArgs } from '../../lib/board.ts'
 
 const PATH_IN_HEADING = /^#{1,6} .*`[^`\n]*\/[^`\n]*`/m
 
@@ -11,7 +11,7 @@ export default defineRule({
   create(context) {
     return {
       Command(command) {
-        if (isBoardWrite(command) && command.args.some((arg) => PATH_IN_HEADING.test(arg.replace(/```[\s\S]*?```/g, '')))) context.report({ node: command })
+        if (isBoardWrite(command) && postedArgs(command, context.sourceCode.text).some((text) => PATH_IN_HEADING.test(text.replace(/```[\s\S]*?```/g, '')))) context.report({ node: command })
       },
     }
   },

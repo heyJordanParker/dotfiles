@@ -1,4 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
+import { postedArgs } from '../../lib/board.ts'
 
 const SELF = new Set(['$CLAUDE_CODE_SESSION_ID', '${CLAUDE_CODE_SESSION_ID}'])
 
@@ -12,7 +13,7 @@ export default defineRule({
   create(context) {
     return {
       Command(command) {
-        const [board, tasks, create, , body] = command.args
+        const [board, tasks, create, , body] = postedArgs(command, context.sourceCode.text)
         if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || create !== 'create') return
         const assignee = command.args.flatMap((word, index, all) => (word === '--for' ? [all[index + 1] ?? ''] : word.startsWith('--for=') ? [word.slice('--for='.length)] : [])).at(0)
         if (assignee !== undefined && !SELF.has(assignee) && assignee !== context.call?.session) return

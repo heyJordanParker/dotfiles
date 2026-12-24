@@ -1,4 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
+import { postedArgs } from '../../lib/board.ts'
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
@@ -36,7 +37,7 @@ export default defineRule({
       Command(command) {
         if (command.program !== 'cmod' || command.args[0] !== 'board') return
         if (!BOARD_WRITES.some((words) => words.every((word, index) => command.args[index + 1] === word))) return
-        const texts = command.args.slice(2).filter((arg, index, all) => !arg.startsWith('-') && !(all[index - 1] ?? '').startsWith('--'))
+        const texts = postedArgs(command, context.sourceCode.text).slice(2).filter((arg, index, all) => !arg.startsWith('-') && !(all[index - 1] ?? '').startsWith('--'))
         if (texts.some((text) => text.includes(' ') && breaksForm(text))) context.report({ node: command })
       },
     }

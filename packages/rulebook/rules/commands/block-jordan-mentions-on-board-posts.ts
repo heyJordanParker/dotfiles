@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { isBoardWrite, mentionsJordan, mistagsJordan, postedText, saysWhatJordanGets } from '../../lib/board.ts'
+import { isBoardWrite, mentionsJordan, mistagsJordan, postedArgs, saysWhatJordanGets } from '../../lib/board.ts'
 
 const PERSON = /^@?(?:jordan|person(?:\+person)?)$/i
 
@@ -14,9 +14,9 @@ export default defineRule({
         if (!isBoardWrite(command)) return
         const [, verb, target = ''] = command.args
         if (verb === 'tasks' && blockersOf(command.args).some((by) => PERSON.test(by))) return context.report({ node: command })
-        const texts = command.args.filter((arg) => !arg.startsWith('--')).filter(mentionsJordan)
+        const texts = postedArgs(command, context.sourceCode.text).filter((arg) => !arg.startsWith('--')).filter(mentionsJordan)
         const isReply = verb === 'reply' || (verb === 'edit' && /^#?th_[0-9a-z]+-/.test(target))
-        const hasNoWord = texts.some((text) => !saysWhatJordanGets(postedText(text, context.sourceCode.text)))
+        const hasNoWord = texts.some((text) => !saysWhatJordanGets(text))
         if (texts.some(mistagsJordan) || (texts.length > 0 && !isReply) || hasNoWord) context.report({ node: command })
       },
     }

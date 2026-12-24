@@ -43,6 +43,11 @@ export function postedText(arg: string, line: string): string {
   return arg.replace(/\$\(\s*(?:cat\s|<)\s*"?([^\s")]+)"?\s*\)/g, (_, file: string) => heredocInto(file, line) ?? fileText(file, line))
 }
 
+// A command's arguments with every file it posts opened. A check on what a post says reads these, never the command's own arguments.
+export function postedArgs(command: { readonly args: readonly string[] }, line: string): readonly string[] {
+  return command.args.map((arg) => postedText(arg, line))
+}
+
 function heredocInto(file: string, line: string): string | undefined {
   return [...line.matchAll(/^(.*)<<-?\s*(['"]?)(\w+)\2(.*)\n([\s\S]*?)\n\s*\3\s*$/gm)].find(([, before = '', , , after = '']) => (before + after).includes(file))?.[5]
 }

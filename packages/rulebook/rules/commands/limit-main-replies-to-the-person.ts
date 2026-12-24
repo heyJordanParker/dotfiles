@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardJson, boardNamed, mentionsJordan } from '../../lib/board.ts'
+import { boardJson, boardNamed, mentionsJordan, postedArgs } from '../../lib/board.ts'
 import { withoutCode } from '../../lib/prose.ts'
 
 type Post = { readonly id?: string; readonly text?: string; readonly replyTo?: string | null; readonly by?: { readonly actor?: string }; readonly author?: { readonly handle?: string; readonly name?: string } }
@@ -14,7 +14,7 @@ export default defineRule({
   create(context) {
     return {
       Command(command) {
-        const [board, reply, target = '', ...rest] = command.args
+        const [board, reply, target = '', ...rest] = postedArgs(command, context.sourceCode.text)
         if (command.program !== 'cmod' || board !== 'board' || reply !== 'reply' || !/^#?th_[0-9a-z]+$/.test(target)) return
         const text = rest.filter((arg) => !arg.startsWith('--')).join('\n')
         const agents = [...withoutCode(text).matchAll(AGENTS)].map((match) => match[1] ?? match[2] ?? '')

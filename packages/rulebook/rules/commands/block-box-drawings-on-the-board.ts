@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { isBoardWrite, postedText } from '../../lib/board.ts'
+import { isBoardWrite, postedArgs } from '../../lib/board.ts'
 
 const BOX_CHARACTER = /[\u2500-\u257f]/
 
@@ -11,7 +11,7 @@ export default defineRule({
   create(context) {
     return {
       Command(command) {
-        if (isBoardWrite(command) && command.args.some((arg) => BOX_CHARACTER.test(own(postedText(arg, context.sourceCode.text))))) context.report({ node: command })
+        if (isBoardWrite(command) && postedArgs(command, context.sourceCode.text).some((text) => BOX_CHARACTER.test(own(text)))) context.report({ node: command })
       },
     }
   },
