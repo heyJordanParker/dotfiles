@@ -10,7 +10,7 @@ description: Track a piece of work as one thread in its project's channel on the
 - A thread's Owner is its assignee, else whoever started it.
 - A thread carries only four labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
-  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when the Owner starts the work. A blocked thread holds none.
+  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when its work starts. A blocked thread holds none.
   - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
@@ -62,7 +62,7 @@ Template:
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`. Every later reply then wakes you. Run /catch-up next.
 
 ### Claim a thread and set its stage when you start its work
-`cmod board label <thread id> stage=build && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
+`cmod board label <thread id> stage=build due=<when it is verified> && cmod board tasks claim <thread id>`. A claim renews itself while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. When you stop for good, `cmod board tasks release <thread id>`, and label it `todo`.
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
 A finished builder assigns the thread back to its Orchestrator, and @mentions it in the report. One that finished, or was taken off the thread, releases its claim and runs `cmod board inbox unfollow <thread id>`.
