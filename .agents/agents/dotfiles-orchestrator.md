@@ -5,6 +5,7 @@ description: |
   and Hooks every project loads.
 roles: [orchestrator, architect]
 color: yellow
+icon: folder
 model: opus
 effort: medium
 recall: project
