@@ -8,14 +8,14 @@
 > many of those looks particularly useful without the rest & might work better as modules in a bigger system
 > (Jordan, 12-25)
 
-crew is the one app. Plugins connect each place. cmod stays outside and only manages Claude Code mods. Each former project becomes a module that a person can turn off, and `rules` also builds alone as `rulebook`.
+crew is the one app, and cmod stays outside. Each former project becomes a module that a person can turn off, and `rules` also builds alone as `rulebook`.
 
 > the cmod-claude-code mod draws widgest, status bar, replies, and a bunch more. This drops all that.
 > (also why are you not getting our various projects to self-report their capabilities instead of cnetralizing this)
 > and f*cking rethink your fuckin architecture aroudn ONE f*cking app owning it. Run through the f*cking design process & shaping process again.
 > (Jordan, 12-25)
 
-The owners wrote their own files, and every line has one home. Three shapes were written alone and compared. crew owns every record, rule, and screen, and each module owns its own screens.
+The owners wrote their own files, and every line has one home. crew owns every record, rule, and screen.
 
 > it should be encapsulated in the claude code system & not reach me
 > the only "permissions" we'll build are rules to control agents (& those won't be called "permissions")
@@ -24,7 +24,12 @@ The owners wrote their own files, and every line has one home. Three shapes were
 > propose /namingtoo for everything new
 > (Jordan, 12-25)
 
-Permissions and the safety flag stay in crew-claude-code. This design is the main shape only. Names are under Architecture.
+Permissions and the safety flag stay in crew-claude-code. This design is the main shape only.
+
+> we will start with sessions + session lifecycle management + the architecture around networking for sessions - both the centralized backend part and the per-machine workers; we will work on this design in parallel to & aligne to the big picture design, then start planning the next as we build it that part, and repeat until the full big picture design is done
+> (Jordan, 12-25)
+
+The Plan is split into parts, each with its own design and build, and sessions come first.
 
 ## Related requests
 
@@ -34,11 +39,11 @@ Permissions and the safety flag stay in crew-claude-code. This design is the mai
 
 ## Problem
 
-Eight projects run Jordan's agents: cmod, cmod-web-ui, cmod-herdr-ui, cmod-claude-code, anyhost, oneclaude, totalrecall, rulebook. A session's state stands in cmod and anyhost, its cost in cmod and oneclaude, and its row is drawn by three projects from three lists. All of it knows Claude Code, so one Capability is a change in several projects.
+One fact stands in several projects, as Overlaps lists, and all of them know Claude Code. So one Capability is a change in several projects.
 
 ## Why
 
-One record per fact, in one module, makes each Capability one change, on any harness.
+One record per fact makes each Capability one change, on any harness.
 
 ## Goal
 
@@ -46,19 +51,19 @@ One record per fact, in one module, makes each Capability one change, on any har
 
 ## Current state
 
-Eight projects, eight releases, three session lists, every Capability tied to Claude Code.
+Eight projects with a release each: cmod, cmod-web-ui, cmod-herdr-ui, cmod-claude-code, anyhost, oneclaude, totalrecall, rulebook.
 
 ## Solution
 
-crew copies GitLab: one application with modules, a part on each computer, its model gateway as its own process, and plugins that only connect a place.
+crew copies GitLab: one application with modules, and plugins that only connect a place.
 
 ## User's perspective
 
-Jordan keeps every Capability and screen he has. He installs crew, the plugins of his places, cmod, and his mods.
+He installs crew, the plugins of his places, cmod, and his mods.
 
 ## UX
 
-none. Every screen stays. Each module's design with Jordan decides its screens.
+none. Every screen stays, and each part's design decides its own.
 
 ## Architecture
 
@@ -101,33 +106,32 @@ Each module draws its views in `client/`, and adds to another's view unknown to 
 
 **Ticketing**: `board` copies GitLab's issues, issue boards, and To-Do List. Each gap is a general change in board's own design.
 
-**Names**: crew (runner-up fleet); crew server and crew node; crew-claude-code, crew-opencode, crew-herdr, crew-t3code. Modules keep the names above.
+**Name**: crew, and fleet is the runner-up. Jordan picks.
 
-Five questions: (1) GitLab whole, deviations below. (2) Each module keeps its Precedent; GitLab decides between them. (3) Each fact stored once, by its writer. (4) Today one fact stands in several projects; crew gives it one module. (5) Each module's API is designed with Jordan.
+Five questions: (1) GitLab whole, deviations below. (2) Each module keeps its Precedent, and GitLab decides between them. (3) Each fact is stored once, by its writer. (4) Today's projects store it several times. (5) Each part's design gives its modules' API.
 
 Deviations from GitLab: a session stays open and a person types into it; crew node runs on while the server is down; a session moves between computers; model-gateway spreads requests over subscriptions; recall has no part in GitLab; screens also draw in a terminal.
 
-Decision, written into crew's repository on approval: "Our agent suite is one app, crew, copied from GitLab. Plugins connect places and own no Capability. cmod stays outside and manages Claude Code mods. It rejects one project per system, because each fact stood in several projects."
+Decision, written into crew's repository on approval: "Our agent suite is one app, crew, copied from GitLab. Plugins connect places and own no Capability. cmod stays outside and manages Claude Code mods. It rejects one project per system, because each fact stood in several."
 
-**Homes**: each owner's line goes to one module, checked by a script. The line-by-line list is attached to this work's thread.
+**Homes**: each owner's line goes to one module, checked by a script, and the list is attached to this work's thread. totalrecall, oneclaude, and rulebook move whole, as the modules above say.
 - cmod `cli/`: Mods to cmod and crew-claude-code; Sessions to sessions and agents; Board to board; Workspace to workspace.
 - cmod `src/` and `core/`: cmod; History to screens.
 - cmod-web-ui: the module whose record each line shows.
 - cmod-herdr-ui: its module; panes, tabs, keys to crew-herdr.
 - cmod-claude-code: replies to screens; the line below the prompt to sessions, agents, model-gateway, recall; Accounts to model-gateway; Plugins to cmod.
 - anyhost: Sessions and Agents to sessions; Order to sessions and workspace; Backup, Machines, Mods to computers.
-- totalrecall: recall. oneclaude: model-gateway. rulebook: rules.
 
 ## crew, `crew/`
 
 ### Capabilities
-Every line of the eleven owners' Capabilities.md files moves unchanged into the module named under Homes, each module keeping its own file. No line is added or removed.
+Every line of the owners' Capabilities.md files moves unchanged to the module Homes names, and each module keeps its own file.
 
 ### Precedent
-GitLab, one application with modules: https://docs.gitlab.com/development/architecture/. Deviations stand under Architecture.
+GitLab: https://docs.gitlab.com/development/architecture/.
 
 ### API
-none. Each module's API moves unchanged, and its redesign is its own design with Jordan.
+none here. Each part's design gives its own.
 
 ### Depends on
 PHP#, CLIProxyAPI, Bun for `rules`, Cloudflare's relay for `computers`.
@@ -145,13 +149,16 @@ Designs: the project files format, its own design.
 
 ## Plan
 
-1. PHP# holds many live connections and streams a model's reply.
-2. crew node with computers, agents, sessions, and crew-claude-code.
-3. board and the web app on crew server.
-4. model-gateway with recall.
-5. rules, agent-inspector, workspace, crew-herdr.
-6. cmod keeps only the mods.
-Each step deletes the old part once the new one does its work, and each module is designed with Jordan first.
+Each part is one design made with Jordan, then one build. The next part's design starts while the part before it is built. This design stays open beside them, and changes when a part shows it wrong.
+
+1. Sessions: `sessions` and `computers`, on crew server and crew node, and the part of crew-claude-code that runs a session.
+2. The Board and the web app: `agents`, `board`, and `screens`.
+3. The model gateway: `model-gateway` and `recall`.
+4. The rest: `rules`, `agent-inspector`, `workspace`, crew-herdr, crew-opencode, and crew-t3code.
+5. cmod keeps only the mods.
+
+Part 1 needs PHP# to hold many live connections, and part 3 needs it to pass on a model's reply while it arrives.
+Each part deletes the old project's part once crew does all of its work. Until its part comes, every other system runs as today.
 
 ## Verification
 
@@ -164,4 +171,5 @@ Jordan approved the architecture.
 
 ## Revisions
 
+- 6: the build is split into parts that are designed and built one after the other, sessions first.
 - 5: one app owns every record, rule, and screen; plugins own nothing; rulebook inside as rules; GitLab replaces Coder. Revision 4 kept replies, the status line, and widgets outside, and Jordan refused it.
