@@ -27,6 +27,7 @@ brew "glow"
 # Dev
 brew "hcloud"
 brew "anomalyco/tap/opencode"
+cask "codex"
 brew "go"
 brew "rust"
 brew "rustup"                   # the toolchain rulebook builds with, and its linux targets

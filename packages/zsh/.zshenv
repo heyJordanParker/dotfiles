@@ -32,7 +32,7 @@ export HOMEBREW_NO_ENV_HINTS=1
 # npm auth lives untracked so `npm login` never writes into the dotfiles tree
 export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NPM_CONFIG_FUND=false
-export PATH="$HOME/.local/bin:$HOME/.claude/local:$HOME/bin:$BUN_INSTALL/bin:$GOPATH/bin:$HOME/.antigravity/antigravity/bin:$HOME/.lando/bin:$HOMEBREW_PREFIX/opt/ruby/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/local/bin:${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
+export PATH="$HOME/.local/bin:$HOME/.claude/local:$HOME/bin:$BUN_INSTALL/bin:$GOPATH/bin:$HOME/.cargo/bin:$HOME/.antigravity/antigravity/bin:$HOME/.lando/bin:$HOMEBREW_PREFIX/opt/ruby/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/local/bin:${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
 
 # A build tool marks the folder it fills with a CACHEDIR.TAG, https://bford.info/cachedir
 is_build_output() {
@@ -76,9 +76,6 @@ fi
 
 # Claude Code refuses bypassPermissions as root unless the machine declares itself a sandbox
 (( EUID == 0 )) && export IS_SANDBOX=1
-
-# Rust tools that rustup installs
-[[ -r "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # Machine-local secrets (untracked), among them the 1Password service-account token setup.sh asks for
 [[ -r "$HOME/.config/zsh/secrets.env" ]] && source "$HOME/.config/zsh/secrets.env"
