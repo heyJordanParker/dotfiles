@@ -17,6 +17,10 @@ PLATFORM_ONLY = {
     "karabiner": "darwin",
 }
 
+# Packages whose programs Omarchy, the Arch Linux desktop, sets up for its own look
+OMARCHY = "/usr/share/omarchy"
+OMARCHY_SETS = {"btop", "ghostty", "herdr", "lazygit", "nvim", "opencode", "starship", "tmux"}
+
 # package -> target directory
 TARGETS = {
     "git": HOME,
@@ -64,6 +68,11 @@ def restow(packages_dir):
     for pkg in CONFIG:
         plan[pkg] = f"{HOME}/.config/{pkg}"
     plan = {pkg: target for pkg, target in plan.items() if PLATFORM_ONLY.get(pkg, sys.platform) == sys.platform}
+    if os.path.isdir(OMARCHY):
+        plan = {pkg: target for pkg, target in plan.items() if pkg not in OMARCHY_SETS}
+    # setup.sh creates this one as root, so a user without root links everything else.
+    if not os.path.isdir(plan["codex-system"]):
+        print("==> Skipping codex-system: setup.sh creates %s as root." % plan.pop("codex-system"))
     # Each shared roster target must be a real dir so stow links its contents
     # per-child, letting foreign tools' installs coexist there instead of folding
     # the whole dir into one symlink.

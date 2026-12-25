@@ -48,10 +48,16 @@ macos_bootstrap() {
 }
 
 linux_bootstrap() {
-  command -v apt-get &>/dev/null || { echo "setup.sh supports Debian and Ubuntu on Linux." >&2; exit 1; }
   echo "==> Installing Homebrew's requirements and zsh..."
-  as_root apt-get update -qq
-  as_root env DEBIAN_FRONTEND=noninteractive apt-get install -yqq build-essential procps curl file git unzip zsh python3 >/dev/null
+  if command -v apt-get &>/dev/null; then
+    as_root apt-get update -qq
+    as_root env DEBIAN_FRONTEND=noninteractive apt-get install -yqq build-essential procps curl file git unzip zsh python3 >/dev/null
+  elif command -v pacman &>/dev/null; then
+    as_root pacman -S --needed --noconfirm base-devel procps-ng curl file git unzip zsh python >/dev/null
+  else
+    echo "setup.sh supports Debian, Ubuntu, and Arch Linux." >&2
+    exit 1
+  fi
   if [ ! -x "$HOMEBREW_PREFIX/bin/brew" ]; then
     echo "==> Installing Homebrew..."
     local installer
@@ -63,9 +69,9 @@ linux_bootstrap() {
       NONINTERACTIVE=1 bash -c "$installer"
     fi
   fi
-  if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]; then
+  if [ "$(getent passwd "$USER" | cut -d: -f7)" != /usr/bin/zsh ]; then
     echo "==> Making zsh the login shell..."
-    as_root chsh -s "$(command -v zsh)" "$USER"
+    as_root chsh -s /usr/bin/zsh "$USER"
   fi
 }
 
@@ -184,7 +190,8 @@ linux_system() {
     echo "==> Installing Tailscale..."
     curl -fsSL https://tailscale.com/install.sh | as_root sh
   fi
-  if [ "$(uname -m)" = x86_64 ]; then
+  # agent-browser installs them only with apt, dnf, and yum. Omarchy has them from its own Chrome package.
+  if [ "$(uname -m)" = x86_64 ] && command -v apt-get &>/dev/null; then
     echo "==> Installing Chrome's system libraries for agent-browser..."
     agent-browser install --with-deps
   fi

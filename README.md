@@ -110,7 +110,7 @@ What Claude deletes from a project goes to the Trash, so you can undo it. What i
 
 ## Dotfiles
 
-macOS and Linux (Debian or Ubuntu) dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
+macOS and Linux (Debian, Ubuntu, or Arch) dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ### New Machine Setup
 
