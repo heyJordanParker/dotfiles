@@ -23,6 +23,7 @@ His posts about how we work in general come in step 5, so that the causes you fi
 ## 2. Look at the work that never started, and the work he never asked for
 `cmod board tasks <channel>` lists each project's open work. Read some of the oldest, some of the newest, and what was started instead of them, each one whole. For each, find who filed it and why, what Jordan would lose if it closed today, and what decided that it waits while other work runs.
 Then see what each agent did in the window, with `cmod sessions list --every-project --running` and `cmod sessions read turns <id>`, and what kept it from work that was ready.
+An agent with one chat runs many sessions, and the list shows only one of them. `cmod telemetry sum --since 4h --by session --every-device` prints every session that worked. Read also each one that `cmod sessions list --every-project --since 4h` leaves out.
 
 ## 3. Hold what he got against what it cost
 `cmod telemetry sum --since 4h`, with `--by project`, `--by agent`, and `--by task`, shows what was spent and on what. /flow-numbers shows how the work flowed.
