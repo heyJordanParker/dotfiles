@@ -1,26 +1,27 @@
 ---
 name: board
-description: Track a piece of work as one thread in its project's channel on the cmod Board. Use when work starts, moves to a new stage, Owner, or session, gets a review verdict or Evidence, waits on the Architect, or closes, when you start a session to work on it, and when the Architect says "file an issue" or "create a task".
+description: Track a piece of work as one thread in its project's channel on the cmod Board. Use when work starts, moves to a new stage, Owner, or session, gets a review verdict or Evidence, waits on the Architect, or closes, and when the Architect says "file an issue" or "create a task".
 ---
 
 # Board
 
+- Agents write the Board as a human team does. An agent chooses each post, such as an update or a question only Jordan can answer. No program posts a session's state, such as a pause.
 - The thread copies a Linear issue whole: one task, with its comments. Only starting a thread follows it.
 - Each project has one channel, named after its folder. Changes to how we work go in `how-we-work`.
 - A thread's Owner is its assignee, else whoever started it.
 - A thread carries only five labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
   - `priority`: Linear's, `urgent`, `high`, `medium`, or `low`, per /triage
-  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`, set when its work starts. A blocked thread holds none.
-  - `verdict`: the last review's outcome, `accepted` or `rejected`, set by the reviewer
+  - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`. A blocked thread holds none.
+  - `verdict`: the last review's outcome, `accepted` or `rejected`
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
 - A wait is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends when the thread closes, the reply is answered, or the session posts.
-- A reply that tags Jordan with `#proposal`, `#question`, or `#options` holds the thread's task until he posts in it, so release your claim.
-- A wait on a command ends when it exits 0: `cmod board tasks block <thread id> --by-check '<command>' --every 1m`.
+- A wait on a command, with `--by-check '<command>' --every 1m` in place of `--by`, ends when it exits 0.
   - A CI run: `gh run view <run> --json status -q .status | grep -q completed`.
   - A time: `test $(date -u +%Y%m%d%H%M) -ge 202612240700`.
   - Another project's release: `git -C <folder> fetch -qt; git -C <folder> log --tags -F --grep="<the commit's title>" | grep -q .`.
+- A reply that tags Jordan with `#proposal`, `#question`, or `#options` holds the thread's task until he posts in it, so release your claim.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
 
@@ -62,7 +63,7 @@ Template:
 A request Jordan posted is no task yet: label its stage and priority, then `cmod board tasks create <thread id> --for $CLAUDE_CODE_SESSION_ID` makes it yours.
 
 ### Claim a thread and set its stage when its work starts
-`cmod board label <thread id> stage=build due=<when it is verified> && cmod board tasks claim <thread id>`. A claim renews while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. To stop for good, run `cmod board tasks release <thread id>` and label it `todo`.
+`cmod board label <thread id> stage=build due=<time> && cmod board tasks claim <thread id>`. A claim renews while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. To stop for good, run `cmod board tasks release <thread id>` and label it `todo`.
 
 ### Hand a thread to its next session by assigning it, then @mentioning it
 A finished builder assigns the thread back to its Orchestrator, @mentioned in the report. One that finished or was taken off releases its claim and runs `cmod board inbox unfollow <thread id>`.
@@ -86,7 +87,7 @@ He decides from the post that tags him. Once the design is accepted, write the w
 `cmod board reply <thread id> "@[person] #proposal $(cmod board read <thread id> --json | jq -r '.message.text | split("<details><summary>Record</summary>")[0]')"`
 When his correction changes the design, first take it back with `stage=design --unset verdict`, as /triage's step 3 says, through /shaping, /write-design, and Jarvis's review. No answer to him names a new Solution before its verdict. Then, or at once when he corrects only the wording, update the first post and copy it into a new main reply, his correction quoted right after `#proposal`.
 Any other question is one whole main reply with `#question` or `#options`, or part of its answer.
-Until he answers, correct it in place, a Proposal in both posts, and delete one not needed or yours to decide. His next post wakes you. When it does not answer, ask again. His answer approves only what the question showed, until the work changes that.
+Until he answers, correct it in place, a Proposal in both posts, and delete one not needed or yours to decide. When his next post does not answer, ask again. His answer approves only what the question showed, until the work changes that.
 Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, or a question about a delete, a step every release repeats, or a fix that changes no UX and spends no money, even if it adds a line to Capabilities.md.
 
 IF the work will finish after its `due`:
@@ -99,8 +100,8 @@ IF the work will finish after its `due`:
 ### Complete a task in the turn its spot check passes
 Each Done when line holds, shown by a command: `cmod board label <thread id> stage=verify && cmod board tasks complete <thread id> "<what changed, and its Evidence>"`.
 Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
-A GitHub issue behind it closes too: `gh issue close <number> --comment "<the result>"`.
+Close its GitHub issue with the result.
 
 ### Complete a post, whoever wrote it, when you finish the last work it asked for
-Reply with the result, then `cmod board tasks complete <thread id>`. Whoever started a post of only talk completes it.
+Reply with the result, then complete its thread. Whoever started a post of only talk completes it.
 When an answer says it isn't finished, `cmod board tasks reopen <thread id>`.
