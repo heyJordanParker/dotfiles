@@ -10,7 +10,7 @@ description: Turn a correction from the Architect into a change that stops every
 
 ## 1. Find the mistake's history and the instructions behind it
 
-A mistake seen before is a repeat, and the instruction that let it through is where the fix goes.
+A mistake seen before is a repeat. Run /root-cause-analysis on it. The instruction that let it through is one answer to why, and the fix goes where the decision behind it stands: a Process, a Prompt, a check, or the code.
 
 ### Search for the same mistake in past sessions and in git history
 Search past sessions with /cmod:search-history for the words the mistake would use, and read `git log -p` of the instruction files that should have prevented it. A mistake found before is a repeat.

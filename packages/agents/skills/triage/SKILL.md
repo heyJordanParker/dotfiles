@@ -45,7 +45,7 @@ His words on that thing stand whole in its request. An ask says what the other p
 Example: "export my invoices from the app and from the command line" is two requests. The file format both need is one ask that blocks both.
 
 ### State the Problem as the business has it, before the code
-Say who needs the thing, how often it happens, until when it matters, and what the business loses without it. Look each answer up in usage, logs, orders, or Jordan's own words, and put its Evidence beside it, or write that it is unknown, never a guess. The answers size the work, and never decide whether to do what Jordan asked for.
+Say who needs the thing, how often, until when, and what the business loses without it. Look each answer up in usage, logs, orders, or Jordan's own words, with its Evidence beside it, or write that it is unknown, never guess. The answers size the work, and never decide whether to do what Jordan asked for.
 Example: "A shop owner opens an invoice older than a year about twice a year, by the access log, and until the tax office can no longer ask for it. Without it they pay an accountant to rebuild it."
 
 ### Write a body that stays true while the tree changes
@@ -89,15 +89,15 @@ IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner
 Assign it to yourself and follow it, as /board says.
 
 ### Take the next thread when a builder is free
-Take your first `todo` thread, or with none, move your first backlog thread there. Then run /shaping on it.
+Take your first `todo` thread, or with none, move your first backlog thread there. Run /root-cause-analysis on it, then /shaping.
 
 IF that thread is small, such as a bug:
-### Give the builder a batch of small threads
+### Give the builder a batch
 Add the other small ones that can start now, those in the same Module first, because the builder knows that code. You judge how many. Each keeps its own design, and an `urgent` one never waits for the rest. Assign the builder all of them, then name them in one @mention, in the first thread.
 
 ## 3. Retriage a design whose premise broke
 
 IF the Architect corrects an accepted design, or his answer or a finding breaks its premise:
 ### Take the whole design back, and hold every build on it
-`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. The reply to him names only that premise, and no new Solution. Restart at /shaping, and run every step after it.
+`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each blocks `--by <thread id>` until the new design ships. The reply to him names only that premise, and no new Solution. Restart at /root-cause-analysis on what broke the premise, and run every step after it.
 Never: the old design edited, the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.

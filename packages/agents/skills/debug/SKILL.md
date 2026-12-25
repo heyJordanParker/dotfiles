@@ -30,7 +30,9 @@ Get runtime evidence for each split. When program state is unclear, add instrume
 ### Prove the cause that is left by switching it off and on before you plan a fix
 Take the cause away, and the bug is gone. Put it back, and the bug returns. Without both runs it is a guess, so keep searching. Switch it on a copy, never in production. An event that happened once is proven from its logs instead.
 
-## 3. Fix the root cause with /principle-solve-the-root-cause
+## 3. Go on with /root-cause-analysis, then fix with /principle-solve-the-root-cause
+
+The code you found is one answer to why, and never the last one.
 
 ### Fix the first place the system did something wrong
 Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, find what produced it.

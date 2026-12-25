@@ -14,7 +14,7 @@ Label the thread `stage=verify`. `git diff` of `Capabilities.md` and `UX.md` ove
 - Evidence made after the builder's last edit.
 - Evidence that shows what the line claims. Open every screenshot, because one that shows the failure kills the claim.
 - The full suite's time, before the change and after it. A Proof with no time, or with a suite or a product that got slower, sends it back, also when a new thread holds the slowness.
-- For a reported symptom, Evidence from the reporter's own page.
+- For a reported symptom, Evidence from the reporter's own page, made by doing what the reporter was doing. One that leaves out a part of it sends the work back.
 - For a changed screen, a picture of each state a User can reach, the pointer on a row included, beside its Precedent's. A defect you see in one, or a state with no picture, sends it back.
 
 ### Compare the product with the files both ways, and with his words where no line holds them

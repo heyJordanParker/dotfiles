@@ -8,7 +8,7 @@ user-invocable: false
 
 A hack fixes the place where a failure shows and leaves its cause to fail again. Agents copy the hack, so it multiplies.
 
-- Ask why until the answer is a decision in the Architecture. "The code worked that way" is never the last answer. /debug runs the Process.
+- Ask why until the answer is a decision in the Architecture or in how we work. "The code worked that way" is never the last answer. /root-cause-analysis runs the Process.
 - Fix the cause once, at the layer that owns it, so every failure it produces is gone. Take out each part of the fix that answers no failure someone hit or reproduced.
 - When the Architecture itself causes the failure or the slow work, change it so the Problem cannot happen, wherever that is possible and sensible. Measuring belongs to optimizing an Architecture that is sound.
   Example: a draft synced to the server on every keystroke moves to local state, so no measurement of the sync is needed.

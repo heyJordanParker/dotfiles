@@ -15,6 +15,7 @@ description: Review a whole project for the junk that slows its agents down, suc
 Read the list's thread for when that was, then what the agents left behind since:
 - **Fixes that needed more fixes**: `git log --since=<then> --oneline`, grouped by the system each one touched.
 - **Faults that share a system**: `cmod board tasks <your channel>`, and with `--state completed` the finished ones. Each came as its own thread, so nobody has seen them together.
+- **The root cause that several threads name**: `cmod board read <your channel> --text "Root cause"`.
 - **Designs refused for a cause in the system, and work that took far longer than its `due`**: those threads, whole.
 - **What the builders say**: their posts in these threads. Ask a running builder under its post only when the thread does not say what held it up.
 
