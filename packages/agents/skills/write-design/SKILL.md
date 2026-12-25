@@ -75,7 +75,7 @@ Labels and copy, styling inside the existing design system, and fixes that bring
 ## 3. Hand the design on
 
 ### Commit it to its own branch, and link it in the thread's first post
-`~/.claude/skills/write-design/scripts/commit-design.sh <thread id> <the design.md>` pushes each revision to the branch `designs/<thread id>` and prints the `Design:` line for the first post. Your checkout stays on its own branch.
+`~/.claude/skills/write-design/scripts/commit-design.sh <thread id> <the design.md>` pushes every Markdown file of its folder to the branch `designs/<thread id>` and prints the `Design:` line for the first post. Your checkout stays on its own branch.
 
 IF the design changes what a User can do or see, how a whole system is built, what another project relies on, or what the business pays:
 ### Label the thread, post the revision to Jarvis, and block the thread on him, in this order
