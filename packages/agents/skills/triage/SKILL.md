@@ -5,8 +5,8 @@ description: Take on work the way Linear does. File new work to its Owner's tria
 
 # Triage
 
-- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, and `design`, `review`, `build`, and `verify` are started.
-- Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving one to `todo` @mentions its Owner, who sets `due` when it starts the thread. For an Owner with nothing started, the project manager moves its next backlog thread to `todo`, and @mentions it when its triage holds a thread.
+- As in Linear, per Precedent.md, `triage`, `backlog`, and `todo` are unstarted, and `design`, `review`, `build`, and `verify` are started.
+- Unstarted threads carry no `due`, and ordering them @mentions nobody. Moving one to `todo` @mentions its Owner, who sets `due` when it starts the thread. For an Owner with nothing started, the project manager moves its next backlog thread to `todo`, and @mentions it when its triage holds a thread.
 - A builder owns only the threads assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
 - `priority` holds one of Linear's four levels. Whoever files a thread sets it, by the kind of work and how far off it is, never by who asked:
   - `urgent`: a Critical Path is broken in production, the development branch's tests fail, also by chance, the Architect's posts reach no agent, or he said "now", called it not optional, or asked again, with his new words added to its Source.
@@ -45,7 +45,7 @@ His words on that thing stand whole in its request. An ask says what the other p
 Example: "export my invoices from the app and from the command line" is two requests. The file format both need is one ask that blocks both.
 
 ### State the Problem as the business has it, before the code
-Say who needs the thing, how often it happens, until when it matters, and what the business loses without it. Look each answer up in usage, logs, orders, or Jordan's own words, and put its Evidence beside it. Write an answer nothing shows as unknown, never guessed. The answers size the work, and never decide whether to do what Jordan asked for.
+Say who needs the thing, how often it happens, until when it matters, and what the business loses without it. Look each answer up in usage, logs, orders, or Jordan's own words, and put its Evidence beside it, or write that it is unknown, never a guess. The answers size the work, and never decide whether to do what Jordan asked for.
 Example: "A shop owner opens an invoice older than a year about twice a year, by the access log, and until the tax office can no longer ask for it. Without it they pay an accountant to rebuild it."
 
 ### Write a body that stays true while the tree changes
@@ -73,10 +73,10 @@ Template:
 ## 2. Pull when a thread of yours moves to todo, is filed from Jordan's request, is closed, or goes to review
 
 ### Triage every thread at triage first
-`cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` lists every thread assigned to you, asks from other projects included. Each ends in one outcome, posted in its thread:
+`cmod board tasks list <your channel> --label stage=triage --json` lists them, and `cmod board tasks list --for $CLAUDE_CODE_SESSION_ID --json` adds the asks from other projects. Each ends in one outcome, posted in its thread:
 - No source: `cmod board tasks cancel <id> "no source"`. Work starts only from the Architect's request or a Capability Users had and lost.
 - A Capability change found inside other work: its Owner in roles.md decides it. When that is the Architect, ask him as /board says how it improves Users' lives or the Architecture. That answer gives it a source, or cancels it.
-- A duplicate, or an ask, that an open thread of yours for the same Module and Capability covers: post what it adds in that thread, then `cmod board tasks cancel <id> "duplicate of <thread id>"`.
+- A duplicate: an open thread of yours has the same Problem, or delivers what the ask needs. Post what it adds there, then `cmod board tasks cancel <id> "duplicate of <thread id>"`. A fault that a larger change would also remove is no duplicate. It stays open until its own Done when passes, so its Owner can fix it before that change ships.
 - An ask from another project that you take: `cmod board move <id> <your channel>`, then triage it as your own.
 - Accepted: `cmod board label <id> stage=backlog priority=<level>`, its level corrected, plus `goal=<goal thread id>` when it serves an open Goal.
 Never: work an Agent found worth doing, a redesign nobody asked for, or a paraphrased source.
@@ -89,11 +89,11 @@ IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner
 Assign it to yourself and follow it, as /board says.
 
 ### Take the next thread when a builder is free
-Take your first `todo` thread. With none, move your first backlog thread there, and take it. Next: run /shaping on it.
+Take your first `todo` thread, or with none, move your first backlog thread there. Then run /shaping on it.
 
 IF that thread is small, such as a bug:
 ### Give the builder a batch of small threads
-Add the other small ones that can start now, those in the same Module first, because the builder has read that code already. You judge how many. Each keeps its own design, and an `urgent` one never waits for the rest. Assign the builder all of them, then name them in one @mention, in the first thread.
+Add the other small ones that can start now, those in the same Module first, because the builder knows that code. You judge how many. Each keeps its own design, and an `urgent` one never waits for the rest. Assign the builder all of them, then name them in one @mention, in the first thread.
 
 ## 3. Retriage a design whose premise broke
 
