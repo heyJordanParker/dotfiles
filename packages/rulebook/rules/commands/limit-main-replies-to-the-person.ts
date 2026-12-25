@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardNamed, mentionsJordan, postedArgs, readOf } from '../../lib/board.ts'
+import { mentionsJordan, postedArgs, readOf } from '../../lib/board.ts'
 import type { Post } from '../../lib/board.ts'
 import { withoutCode } from '../../lib/prose.ts'
 
@@ -18,7 +18,7 @@ export default defineRule({
         const text = rest.filter((arg) => !arg.startsWith('--')).join('\n')
         const agents = [...withoutCode(text).matchAll(AGENTS)].map((match) => match[1] ?? match[2] ?? '')
         if (agents.length === 0 || mentionsJordan(text)) return
-        const replies = (await readOf(target, boardNamed(context.sourceCode.text)))?.replies ?? []
+        const replies = (await readOf(target))?.replies ?? []
         if (replies.length === 0) return
         const newest = agents.map((agent) => replies.findLast((post) => isBy(post, agent)))
         const about = replies.filter((post) => post.replyTo == null || newest.includes(post))

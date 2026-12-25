@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardNamed, isThreadId, readThread, withVariables } from '../../lib/board.ts'
+import { isThreadId, readThread, withVariables } from '../../lib/board.ts'
 import { shellOf } from '../../lib/shell.ts'
 
 const KEYS = ['stage', 'priority']
@@ -23,7 +23,7 @@ export default defineRule({
             .filter(({ program, args }) => program === 'cmod' && args[0] === 'board' && args[1] === 'label' && bare(withVariables(args[2] ?? '', line)) === bare(target))
             .flatMap(({ args }) => args.slice(3))
           if (hasKeys(set)) return
-          const thread = await readThread(target, boardNamed(line))
+          const thread = await readThread(target)
           if (thread === undefined || hasKeys([...set, ...Object.entries(thread.labels ?? {}).map(([key, value]) => `${key}=${value}`)])) return
           context.report({ node: command, data: { fix: `cmod board label ${bare(target)} stage=triage ${LEVELS} && cmod board tasks create ${bare(target)} --for $CLAUDE_CODE_SESSION_ID` } })
           return

@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Every check on a post's text reads the file the post comes from, #th_ayxmmv655hhs.
 set -u
+tests=${0:A:h}
 cd "${TMPDIR:-/tmp}"
 f=$(mktemp)
 r() { rulebook check --command="$1" 2>&1 | grep -q "$2" && echo refused || echo passed; }
@@ -29,9 +30,9 @@ echo "a triage body with no User line: $(from 'tasks create dotfiles' $triage ${
 echo "a raw commit id: $(from 'reply th_abc' require-board-reference-forms 'It is pushed as 4afabce8f60 now.')"
 echo "a thread in its form: $(from 'reply th_abc' require-board-reference-forms 'See #th_ayxmmv655hhs for it.')"
 echo "a path in a heading: $(from 'reply th_abc' block-paths-in-board-headings '## Modules in `sharp/mago`')"
-export CMOD_BOARD=files$$
+source $tests/own-board.zsh
 t=$(cmod board post dotfiles 'Deleted files fill the disk' | grep -oE 'th_[0-9a-z-]+' | head -1)
 cmod board reply $t 'The disk design is ready.' > /dev/null
 print -r -- '@[person+22222222-2222-4222-8222-222222222222] The undo is in.' > $f
-echo "a main reply to an agent: $(r "CMOD_BOARD=$CMOD_BOARD cmod board reply $t \"\$(cat $f)\"" limit-main-replies-to-the-person)"
+echo "a main reply to an agent: $(r "cmod board reply $t \"\$(cat $f)\"" limit-main-replies-to-the-person)"
 rm $f

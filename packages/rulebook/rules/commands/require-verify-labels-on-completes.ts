@@ -19,8 +19,7 @@ export default defineRule({
         const [board, tasks, complete, id] = words(command.args)
         if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || complete !== 'complete' || !id || command.args.includes('--help')) return
         if (verified.has(id)) return
-        const at = command.args.indexOf('--board')
-        const thread = await readThread(id, at < 0 ? [] : command.args.slice(at, at + 2))
+        const thread = await readThread(id)
         const isPost = thread !== undefined && !thread.task
         if (!isPost && thread?.labels?.stage !== 'verify') context.report({ node: command })
       },

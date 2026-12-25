@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardNamed, isAssignee, postedArgs, readThread, reportsToJordan, withVariables } from '../../lib/board.ts'
+import { isAssignee, postedArgs, readThread, reportsToJordan, withVariables } from '../../lib/board.ts'
 
 export default defineRule({
   description: "Report finished work to Jordan only in that work's own thread, never in another agent's task where he raised it.",
@@ -15,9 +15,8 @@ export default defineRule({
         if (command.program !== 'cmod' || board !== 'board' || reply !== 'reply' || session === undefined || !rest.some(reportsToJordan)) return
         const id = /^#?(th_[0-9a-z]+)/.exec(withVariables(target, line))?.[1]
         if (id === undefined) return
-        const named = boardNamed(line)
-        const thread = await readThread(id, named)
-        if (thread?.channel === undefined || !thread.task?.for || (await isAssignee(id, thread.channel, session, named))) return
+        const thread = await readThread(id)
+        if (thread?.channel === undefined || !thread.task?.for || (await isAssignee(id, thread.channel, session))) return
         context.report({ node: command, data: { title: (thread.text ?? '').split('\n')[0]?.replace(/\*/g, '') ?? id } })
       },
     }

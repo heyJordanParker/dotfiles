@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardNamed, readOf, threadsAt } from '../../lib/board.ts'
+import { readOf, threadsAt } from '../../lib/board.ts'
 import type { Read } from '../../lib/board.ts'
 import { commitsSinceLastVersion, deployedRelease, onlyRaisesTheVersion, pushedRelease, releasingChannel } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
@@ -23,19 +23,18 @@ export default defineRule({
         const folder = path === undefined ? cwd : absolutePath(path, cwd)
         const commit = publishes ? 'HEAD' : deployed ? deployed : project && pushedRelease(folder, command.args)
         if (project === undefined || !commit) return
-        const named = boardNamed(context.sourceCode.text)
-        const lack = await releaseLack(project, folder, commit, named)
+        const lack = await releaseLack(project, folder, commit)
         if (lack !== undefined) context.report({ node: command, data: { project, lack } })
       },
     }
   },
 })
 
-async function releaseLack(project: string, folder: string, commit: string, named: readonly string[]): Promise<string | undefined> {
-  const release = await releaseThread(project, named)
+async function releaseLack(project: string, folder: string, commit: string): Promise<string | undefined> {
+  const release = await releaseThread(project)
   if (release === undefined) return 'No open thread at build lists what it ships under `Ships:`.'
   const ships = shipped(release)
-  const unfinished = await unfinishedOf(ships, named)
+  const unfinished = await unfinishedOf(ships)
   if (unfinished.length > 0) return `Its thread lists ${unfinished.map(([id, lack]) => `@${id}, which ${lack}`).join(', and ')}.`
   const text = release.message?.text ?? ''
   const left = commitsSinceLastVersion(folder, commit).filter(({ id, subject, body }) => {
@@ -45,8 +44,8 @@ async function releaseLack(project: string, folder: string, commit: string, name
   return left.length === 0 ? undefined : `It holds commits that its thread @${release.message?.id} leaves out: ${left.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
 }
 
-async function releaseThread(project: string, named: readonly string[]): Promise<Read | undefined> {
-  const releases = (await threadsAt(project, 'build', named)).filter(({ text }) => /^Ships:/m.test(text ?? ''))
-  const reads = await Promise.all(releases.map(({ id = '' }) => readOf(id, named)))
+async function releaseThread(project: string): Promise<Read | undefined> {
+  const releases = (await threadsAt(project, 'build')).filter(({ text }) => /^Ships:/m.test(text ?? ''))
+  const reads = await Promise.all(releases.map(({ id = '' }) => readOf(id)))
   return reads.find((read) => read?.message?.task?.state !== undefined && !['completed', 'canceled'].includes(read.message.task.state) && shipped(read).length > 0)
 }

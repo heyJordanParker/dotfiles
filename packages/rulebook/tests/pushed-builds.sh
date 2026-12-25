@@ -1,14 +1,14 @@
 #!/bin/zsh
 # A build reaches the development branch only once its thread is at build, #th_5uphm6lyudcf.
 set -u
-export CMOD_BOARD=pushcheck$$
+source "${0:A:h}/own-board.zsh"
 ROOT=$(mktemp -d); REPO=$ROOT/cmod-web-ui
 me() { CLAUDE_CODE_SESSION_ID=11111111-1111-4111-8111-111111111111 cmod board "$@"; }
 other() { CLAUDE_CODE_SESSION_ID=22222222-2222-4222-8222-222222222222 cmod board "$@"; }
 new() { me tasks create cmod-web-ui "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 g() { git -C $REPO -c user.name=t -c user.email=t@t "$@"; }
 change() { mkdir -p $REPO/${1:h}; echo x >> $REPO/$1; g add -A; g commit -qm "fix: $1" ${2:+-m} ${2:+"$2"}; }
-r() { (cd $REPO && rulebook check --command="CMOD_BOARD=$CMOD_BOARD $1" 2>&1) | grep -q require-builds-behind-pushes && echo refused || echo passed; }
+r() { (cd $REPO && rulebook check --command="$1" 2>&1) | grep -q require-builds-behind-pushes && echo refused || echo passed; }
 git init -q -b main $REPO; git init -q --bare $ROOT/origin.git; g remote add origin $ROOT/origin.git
 change start.ts; g push -q origin main; g remote set-head origin main
 sent() { g push -q origin main; }

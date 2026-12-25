@@ -103,29 +103,24 @@ export function mentionsAgent(text: string): boolean {
   return hasMention(text.replace(new RegExp(JORDAN.source, 'gi'), ''))
 }
 
-// A command can name another Board than the one every session shares.
-export function boardNamed(command: string): readonly string[] {
-  const board = /(?:^|\s)CMOD_BOARD=(\S+)/.exec(command)?.[1]
-  return board === undefined ? [] : ['--board', board]
+// Who rulebook's own reads are from. The program would mark what it reads as read, and take about 100 ms to start.
+const RULEBOOK = { account: 'app+rulebook' }
+
+export async function readOf(thread: string): Promise<Read | undefined> {
+  return askCmod('Board.thread', RULEBOOK, thread.replace(/^#/, ''))
 }
 
-export async function readOf(thread: string, board: readonly string[] = []): Promise<Read | undefined> {
-  const id = thread.replace(/^#/, '')
-  return ask(board, ['read', id], 'thread', null, id)
+export async function readThread(thread: string): Promise<Thread | undefined> {
+  return (await readOf(thread))?.message
 }
 
-export async function readThread(thread: string, board: readonly string[] = []): Promise<Thread | undefined> {
-  return (await readOf(thread, board))?.message
-}
-
-export async function threadsAt(channel: string, stage: string, board: readonly string[]): Promise<readonly Thread[]> {
-  const label = `stage=${stage}`
-  const page = await ask<{ readonly threads?: readonly { readonly message: Thread }[] }>(board, ['read', channel, '--label', label, '--limit', '50'], 'threads', null, { channel, label: [label], limit: 50 })
+export async function threadsAt(channel: string, stage: string): Promise<readonly Thread[]> {
+  const page = await askCmod<{ readonly threads?: readonly { readonly message: Thread }[] }>('Board.threads', RULEBOOK, { channel, label: [`stage=${stage}`], limit: 50 })
   return (page?.threads ?? []).map(({ message }) => message)
 }
 
 export async function boardReader(session: string): Promise<string | undefined> {
-  const inbox = await askCmod<{ readonly items?: readonly { readonly reader?: unknown }[] }>('Board.inboxItems', session, { limit: 1 })
+  const inbox = await askCmod<{ readonly items?: readonly { readonly reader?: unknown }[] }>('Board.inboxItems', { account: `person+${session}` }, { limit: 1 })
   const reader = inbox?.items?.[0]?.reader
   return typeof reader === 'string' && reader.includes('+') ? reader : undefined
 }
@@ -135,18 +130,8 @@ export function ownerOf(thread: Thread): string | undefined {
 }
 
 // Asks the Board by session, because an empty inbox names no reader.
-export async function isAssignee(thread: string, channel: string, session: string | undefined, board: readonly string[] = []): Promise<boolean> {
+export async function isAssignee(thread: string, channel: string, session: string | undefined): Promise<boolean> {
   if (session === undefined) return false
-  const page = await ask<{ readonly tasks?: readonly Thread[] }>(board, ['tasks', channel, '--for', session, '--state', 'all', '--limit', '500'], 'tasksList', null, { channel, for: session, state: 'all', limit: 500 })
+  const page = await askCmod<{ readonly tasks?: readonly Thread[] }>('Board.tasksList', RULEBOOK, { channel, for: session, state: 'all', limit: 500 })
   return (page?.tasks ?? []).some((task) => task.id === thread.replace(/^#/, ''))
-}
-
-// The running cmod answers in a few milliseconds, where starting its program takes about 100, and the program marks
-// what it reads as read for Jordan when no session starts it. Only the program opens a Board of its own.
-async function ask<Answer>(board: readonly string[], command: readonly string[], method: string, ...params: unknown[]): Promise<Answer | undefined> {
-  const name = board[1] ?? process.env.CMOD_BOARD
-  if (!name) return askCmod<Answer>(`Board.${method}`, ...params)
-  const run = Bun.spawn(['cmod', 'board', '--board', name, ...command, '--json'], { stdout: 'pipe', stderr: 'ignore' })
-  const answer = await new Response(run.stdout).text()
-  return (await run.exited) === 0 ? JSON.parse(answer) : undefined
 }

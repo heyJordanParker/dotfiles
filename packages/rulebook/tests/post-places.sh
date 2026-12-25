@@ -1,13 +1,13 @@
 #!/bin/zsh
 # A main reply is for Jordan, and a post to an agent goes under the post it is about, #th_2gzoirh77k4i.
 set -u
-export CMOD_BOARD=places$$
+source "${0:A:h}/own-board.zsh"
 cd "${TMPDIR:-/tmp}"
 A=11111111-1111-4111-8111-111111111111; B=22222222-2222-4222-8222-222222222222
 me() { CLAUDE_CODE_SESSION_ID=$A cmod board "$@"; }
 other() { CLAUDE_CODE_SESSION_ID=$B cmod board "$@"; }
 id() { grep -oE 'th_[0-9a-z-]+' | head -1; }
-said() { rulebook check --command="CMOD_BOARD=$CMOD_BOARD cmod board $1 ${(q)2}" 2>&1 | tr -s '[:space:]' ' '; }
+said() { rulebook check --command="cmod board $1 ${(q)2}" 2>&1 | tr -s '[:space:]' ' '; }
 r() { [[ $(said "$1" "$2") == *$3* ]] && echo refused || echo passed; }
 main=limit-main-replies-to-the-person
 

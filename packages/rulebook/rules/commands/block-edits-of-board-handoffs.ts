@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardNamed, hasMention, mentionsAgent, mentionsJordan, readOf } from '../../lib/board.ts'
+import { hasMention, mentionsAgent, mentionsJordan, readOf } from '../../lib/board.ts'
 import { unquoted } from '../../lib/prose.ts'
 
 export default defineRule({
@@ -13,7 +13,7 @@ export default defineRule({
         const [board, edit, id] = command.args
         if (command.program !== 'cmod' || board !== 'board' || edit !== 'edit' || !id || id.startsWith('--')) return
         const post = id.replace(/^#/, '')
-        const replies = (await readOf(post, boardNamed(context.sourceCode.text)))?.replies ?? []
+        const replies = (await readOf(post))?.replies ?? []
         const at = replies.findIndex((each) => each.id === post)
         const text = replies[at]?.text
         if (text === undefined || !hasMention(text)) return

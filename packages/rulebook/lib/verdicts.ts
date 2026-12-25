@@ -15,10 +15,10 @@ export function buildable(read: Read): boolean {
 
 // Its orchestrator accepts a design it never handed to review. A part names its design's thread on a "Part of:" line of its first post,
 // and waits while that design waits for its own verdict or went back to design.
-export async function acceptedByOwner(read: Read, named: readonly string[]): Promise<boolean> {
+export async function acceptedByOwner(read: Read): Promise<boolean> {
   if (handoverOf(read) !== undefined) return false
   const id = /^Part of:\s*[#@](th_[a-z0-9]+)/m.exec(read.message?.text ?? '')?.[1]
-  const parent = id === undefined ? undefined : await readOf(id, named)
+  const parent = id === undefined ? undefined : await readOf(id)
   if (parent === undefined || handoverOf(parent) === undefined) return true
   return parent.message?.labels?.stage !== 'design' && buildable(parent)
 }
@@ -38,18 +38,18 @@ export function shipped(read: Read): string[] {
 }
 
 // What keeps a thread out of a release, or undefined when it can ship.
-async function lackOf(id: string, named: readonly string[]): Promise<string | undefined> {
-  const read = await readOf(id, named)
-  if (!(await approvedToShip(read, named))) return 'was never approved'
+async function lackOf(id: string): Promise<string | undefined> {
+  const read = await readOf(id)
+  if (!(await approvedToShip(read))) return 'was never approved'
   return read?.message?.task?.state === 'completed' ? undefined : 'is not complete'
 }
 
 // Its own move to build still shows the approval once its design's thread has moved on.
-async function approvedToShip(read: Read | undefined, named: readonly string[]): Promise<boolean> {
+async function approvedToShip(read: Read | undefined): Promise<boolean> {
   if (read === undefined || rejected(read)) return false
   const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
   const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('design'), steps.lastIndexOf('review'))
-  return built || buildable(read) || acceptedByOwner(read, named)
+  return built || buildable(read) || acceptedByOwner(read)
 }
 
 // Jordan has the last word, so his answer after a rejection lifts it.
@@ -75,7 +75,7 @@ function answeredSince(read: Read, at: string): boolean {
 }
 
 // Each thread a release ships that can't ship yet, with what it lacks.
-export async function unfinishedOf(ships: readonly string[], named: readonly string[]): Promise<readonly (readonly [id: string, lack: string])[]> {
-  const lacks = await Promise.all(ships.map(async (id) => [id, await lackOf(id, named)] as const))
+export async function unfinishedOf(ships: readonly string[]): Promise<readonly (readonly [id: string, lack: string])[]> {
+  const lacks = await Promise.all(ships.map(async (id) => [id, await lackOf(id)] as const))
   return lacks.flatMap(([id, lack]) => (lack === undefined ? [] : [[id, lack] as const]))
 }

@@ -10,19 +10,17 @@ export default defineRule({
   create(context) {
     return {
       async Command(command) {
-        const at = command.args.indexOf('--board')
-        const named = at < 0 ? [] : command.args.slice(at, at + 2)
-        const words = at < 0 ? command.args : command.args.filter((_, index) => index !== at && index !== at + 1)
+        const words = command.args
         const [board, label, thread] = words
         if (command.program !== 'cmod' || board !== 'board' || label !== 'label' || !thread || context.call?.agentType === 'project-manager') return
         const set = words.slice(3).filter((word) => !word.startsWith('--') && word.includes('='))
         if (set.length > 0 && set.every((word) => word.startsWith('verdict='))) return
         const own = projectChannel(absolutePath(command.folder, context.call?.cwd ?? context.root))
         if (own === undefined) return
-        const read = await readThread(thread, named)
+        const read = await readThread(thread)
         const channel = read?.channel
         if (read === undefined || channel === undefined || channel === own || SHARED_CHANNELS.has(channel)) return
-        if (!(await isAssignee(thread, channel, context.call?.session, named))) context.report({ node: command })
+        if (!(await isAssignee(thread, channel, context.call?.session))) context.report({ node: command })
       },
     }
   },

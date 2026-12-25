@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardNamed, readThread } from '../../lib/board.ts'
+import { readThread } from '../../lib/board.ts'
 
 const UNSTARTED = new Set(['triage', 'backlog', 'todo'])
 
@@ -16,7 +16,7 @@ export default defineRule({
       async Command(command) {
         const [board, tasks, claim, id = ''] = command.args
         if ((setsStage && setsDue) || command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || claim !== 'claim' || !/^#?th_/.test(id)) return
-        const thread = await readThread(id, boardNamed(line))
+        const thread = await readThread(id)
         if (thread === undefined) return
         const stage = thread.labels?.['stage'] ?? ''
         const lacks = [

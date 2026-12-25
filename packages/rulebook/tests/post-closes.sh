@@ -1,8 +1,9 @@
 #!/bin/zsh
 # A plain post closes with no stage, and a task closes only at stage=verify.
 set -u
-b() { cmod board --board postcloses "$@" --json; }
-r() { rulebook check --command="$1 --board postcloses" 2>&1 | grep -q require-verify-labels-on-completes && echo refused || echo passed; }
+source "${0:A:h}/own-board.zsh"
+b() { cmod board "$@" --json; }
+r() { rulebook check --command="$1" 2>&1 | grep -q require-verify-labels-on-completes && echo refused || echo passed; }
 C="cmod board tasks"
 post=$(b post closes 'the bell is broken' | jq -r '.id // .message.id')
 task=$(b tasks create closes 'fix the bell' --label stage=build | jq -r .task.id)

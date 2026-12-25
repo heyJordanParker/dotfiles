@@ -1,6 +1,6 @@
 #!/bin/zsh
 # A reply that woke its reader keeps its text, #th_fghq4gwl3fom, and a thread's first post stays editable whoever it tags, #th_dlztek32hipf. Both source posts open with an @mention, and th_exfqymg2bhht-2glbpj names no one.
-lib="${0:A:h}/../lib/board.ts"
+lib="${0:A:h:h}/lib/board.ts"
 cd "${TMPDIR:-/tmp}"
 c() { rulebook check --command="$1" 2>&1 | grep -q block-edits-of-board-handoffs && echo refused || echo passed; }
 echo "editing Dent's Round 2 design: $(c 'cmod board edit th_kxtryz7vg65s-2ge5pj "Round 2 design, fixed"')"
@@ -23,9 +23,9 @@ const forms = {
 for (const [form, text] of Object.entries(forms)) console.log(`a tag ${form}: ${hasMention(text) ? "counts" : "does not count"}`)
 ' "$lib"
 # A reply that tags only Jordan keeps its latest text until he posts after it, #th_g4ixyiq6z55r.
-export CMOD_BOARD=edits$$
+source "${lib:h:h}/tests/own-board.zsh"
 id() { grep -oE 'th_[0-9a-z-]+' | head -1; }
-e() { c "CMOD_BOARD=$CMOD_BOARD cmod board edit $1 '@[person] #report The text, corrected'"; }
+e() { c "cmod board edit $1 '@[person] #report The text, corrected'"; }
 t=$(cmod board post demo 'The list' | id)
 report=$(cmod board reply $t '@[person] #report It stays.' | id)
 open=$(cmod board reply $t '@[person] #question Does it stay?' | id)
@@ -37,7 +37,7 @@ echo "a relayed quote that calls an agent: $(e $relayed)"
 echo "an open question to Jordan: $(e $open)"
 echo "a report to Jordan: $(e $report)"
 echo "an open question that also tags an agent: $(e $both)"
-env -u CLAUDE_CODE_SESSION_ID cmod board reply $t 'Yes.' >/dev/null
+jordan_replies $t "Yes."
 echo "a question he answered: $(e $open)"
 echo "a report he answered: $(e $report)"
 echo "an answer that quotes him, after his next post: $(e $quoting)"

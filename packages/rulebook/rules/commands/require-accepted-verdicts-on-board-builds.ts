@@ -16,9 +16,7 @@ export default defineRule({
     )
     return {
       async Command(command) {
-        const at = command.args.indexOf('--board')
-        const named = at < 0 ? [] : command.args.slice(at, at + 2)
-        const words = at < 0 ? command.args : command.args.filter((_, index) => index !== at && index !== at + 1)
+        const words = command.args
         if (command.program !== 'cmod' || words[0] !== 'board') return
         const sets = words.some((word) => word === 'stage=build' || word === '--label=stage=build')
         if (!sets) return
@@ -28,7 +26,7 @@ export default defineRule({
         }
         const thread = words[2]
         if (words[1] !== 'label' || !thread) return
-        const read = await readOf(thread, named)
+        const read = await readOf(thread)
         if (read?.message === undefined) return
         const blocked = read.message.task?.state === 'blocked' && !unblocked.has(thread.replace(/^#/, ''))
         if (blocked) {
@@ -37,8 +35,8 @@ export default defineRule({
         }
         const ships = shipped(read)
         const releases = /^Ships:/m.test(read.message.text ?? '')
-        if (buildable(read) || (!releases && (await acceptedByOwner(read, named)))) return
-        const lacks = await unfinishedOf(ships, named)
+        if (buildable(read) || (!releases && (await acceptedByOwner(read)))) return
+        const lacks = await unfinishedOf(ships)
         if (ships.length > 0 && lacks.length === 0 && !rejected(read)) return
         const names = lacks.map(([id, lack]) => `@${id} ${lack}`).join(', ')
         context.report({ node: command, data: { unapproved: names && ` It ships threads that are not finished: ${names}.` } })

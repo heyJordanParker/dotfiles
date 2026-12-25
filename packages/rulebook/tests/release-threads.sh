@@ -1,7 +1,7 @@
 #!/bin/zsh
 # A version goes out only from a release thread at build that lists every finished thread it ships, #th_7wrxokhn4x22.
 set -u
-export CMOD_BOARD=releasecheck$$
+source "${0:A:h}/own-board.zsh"
 ROOT=$(mktemp -d); REPO=$ROOT/cmod-web-ui
 me() { CLAUDE_CODE_SESSION_ID=11111111-1111-4111-8111-111111111111 cmod board "$@"; }
 other() { CLAUDE_CODE_SESSION_ID=22222222-2222-4222-8222-222222222222 cmod board "$@"; }
@@ -10,7 +10,7 @@ finished() { local id=$(new "$1"); me label $id stage=review >/dev/null; other l
 g() { git -C $REPO -c user.name=t -c user.email=t@t "$@"; }
 version() { mkdir -p $REPO/.claude-plugin; echo "{\"name\":\"x\",\"version\":\"$1\"}" > $REPO/.claude-plugin/plugin.json; g add -A; g commit -qm "chore: raise the version to $1"; }
 change() { echo $1 >> $REPO/$1.txt; g add -A; g commit -qm "fix: $1" ${2:+-m "$2"}; }
-said() { (cd $REPO && rulebook check --command="CMOD_BOARD=$CMOD_BOARD $1" 2>&1) | tr -s '[:space:]' ' '; }
+said() { (cd $REPO && rulebook check --command="$1" 2>&1) | tr -s '[:space:]' ' '; }
 r() { [[ $(said "$1") == *require-release-threads* ]] && echo refused || echo passed; }
 
 git init -q -b main $REPO; git init -q --bare $ROOT/origin.git
@@ -56,7 +56,7 @@ echo "a push to its development branch, whose version never changes and has no t
 echo "a push to production with no release thread: $(r 'git push origin HEAD:production')"
 echo "the install with no release thread: $(r 'bun setup/install.ts')"
 echo "the install into a test Herdr, #th_bbpnernpetmg: $(r 'HERDR_APP_HOME=/tmp/herdr-test-home bun setup/install.ts')"
-echo "the install into a named Herdr outside /tmp: $(r "HERDR_APP_HOME=$HOME/.config/herdr-app bun setup/install.ts")"
+echo "the install into a named Herdr outside /tmp: $(r "HERDR_APP_HOME=/Users/someone/.config/herdr-app bun setup/install.ts")"
 echo "a test install, then the real one: $(r 'HERDR_APP_HOME=/tmp/herdr-test-home bun setup/install.ts && bun setup/install.ts')"
 release=$(new "Release"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"); me label $release stage=build >/dev/null
 echo "main with an unfinished commit, to production: $(r 'git push origin main:production')"

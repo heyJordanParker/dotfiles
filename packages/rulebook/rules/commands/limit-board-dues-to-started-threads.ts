@@ -18,9 +18,7 @@ export default defineRule({
     return {
       async Command(command) {
         if (command.program !== 'cmod') return
-        const at = command.args.indexOf('--board')
-        const named = at < 0 ? [] : command.args.slice(at, at + 2)
-        const words = at < 0 ? command.args : command.args.filter((_, index) => index !== at && index !== at + 1)
+        const words = command.args
         const [board, verb, sub] = words
         if (board !== 'board') return
         if (verb === 'tasks' && sub === 'create') {
@@ -28,7 +26,7 @@ export default defineRule({
           return
         }
         if (verb !== 'label' || !sub || !labelValue(words.slice(3), 'due')) return
-        const stage = labelValue(words.slice(3), 'stage') ?? (await readThread(sub, named))?.labels?.stage
+        const stage = labelValue(words.slice(3), 'stage') ?? (await readThread(sub))?.labels?.stage
         if (stage !== undefined && UNSTARTED.has(stage)) context.report({ node: command })
       },
     }

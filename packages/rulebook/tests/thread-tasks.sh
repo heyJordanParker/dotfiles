@@ -1,7 +1,7 @@
 #!/bin/zsh
 # A post becomes a task once its thread carries a stage and a priority, #th_dq7whkdkcgvv. The Board refuses labels on that command.
-export CMOD_BOARD=threads$$
-cd ~/dotfiles
+cd "${0:A:h}"
+source ./own-board.zsh
 bare=$(cmod board post dotfiles 'A request' | grep -oE 'th_[a-z0-9]+' | head -1)
 half=$(cmod board post dotfiles 'A request' --label stage=triage | grep -oE 'th_[a-z0-9]+' | head -1)
 full=$(cmod board post dotfiles 'A request' --label stage=triage --label priority=medium | grep -oE 'th_[a-z0-9]+' | head -1)
@@ -11,7 +11,7 @@ c() { # <wanted> <name> <command> [<rule>]
   rulebook check --command="$3" 2>&1 | grep -q "${4:-require-stage-on-board-tasks}" && got=refused
   [[ $got == $1 ]] && echo "ok      $2" || { echo "FAILED  $2, got $got"; failed=1; }
 }
-B="CMOD_BOARD=$CMOD_BOARD cmod board"
+B="cmod board"
 own=limit-board-filing-to-own-channel
 c passed "a labeled thread made a task" "$B tasks create $full --for abc"
 c passed "a labeled thread named with its #" "$B tasks create '#$full' --for abc"

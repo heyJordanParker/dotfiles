@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardNamed, readOf } from '../../lib/board.ts'
+import { readOf } from '../../lib/board.ts'
 import { commitsToDevelopment, filesOf, releasingChannel, threadsOf } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
 import { waitsForBuild } from '../../lib/verdicts.ts'
@@ -20,8 +20,7 @@ export default defineRule({
         if (releasingChannel(folder) === undefined) return
         const builds = commitsToDevelopment(folder, command.args).filter((commit) => filesOf(folder, commit).some((file) => !NO_PRODUCT.test(file)))
         const threads = new Set(builds.flatMap(({ body }) => threadsOf(body)))
-        const named = boardNamed(context.sourceCode.text)
-        const reads = await Promise.all([...threads].map(async (thread) => [thread, await readOf(thread, named)] as const))
+        const reads = await Promise.all([...threads].map(async (thread) => [thread, await readOf(thread)] as const))
         const waiting = reads.filter(([, read]) => read !== undefined && waitsForBuild(read)).map(([thread]) => thread)
         if (waiting.length > 0) context.report({ node: command, data: { waiting: waiting.map((thread) => `@${thread}`).join(', ') } })
       },
