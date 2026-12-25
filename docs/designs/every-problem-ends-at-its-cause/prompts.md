@@ -46,6 +46,12 @@ Every line this file does not show stays as it is.
 + who changes the design first.
 ```
 
+```diff title="skills/check-proof/SKILL.md, step 1"
+- - For a reported symptom, Evidence from the reporter's own page.
++ - For a reported symptom, Evidence from the reporter's own page, made by doing what the reporter was doing. One
++   that leaves out a part of it sends the work back.
+```
+
 ```diff title="skills/architecture-review/SKILL.md, step 1, one more thing to read"
 + - **The root cause that several threads name:** `cmod board read <channel> --text "Root cause"`.
 ```
