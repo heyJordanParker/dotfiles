@@ -71,7 +71,7 @@ export function isThreadId(word: string): boolean {
 }
 
 export function hasMention(text: string): boolean {
-  return /@\[person|@[0-9a-f]{8}\b/.test(withoutCode(text))
+  return /@\[person|@[0-9a-f]{8}\b(?!-)/.test(withoutCode(text))
 }
 
 const JORDAN = /@(?:\[person(?:\+(?:person|jordan))?\]|person(?:\+(?:person|jordan))?|jordan)(?![\w+\-\]])/i

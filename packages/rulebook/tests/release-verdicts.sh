@@ -24,7 +24,7 @@ done_part=$(split $approved me); me label $done_part stage=build >/dev/null
 finish $done_part
 unchecked=$(release "Ships: #$checking")
 echo "a release of one accepted thread that is not complete: $(b $unchecked)"
-[[ $(named $unchecked) == *"#$checking is not complete"* ]] && echo "its refusal says the thread is not complete: yes" || echo "its refusal says the thread is not complete: no"
+[[ $(named $unchecked) == *"@$checking is not complete"* ]] && echo "its refusal says the thread is not complete: yes" || echo "its refusal says the thread is not complete: no"
 echo "a release of one accepted and completed thread: $(b $(release "Ships: #$fixed"))"
 echo "a release of an accepted thread and a completed part of an approved one: $(b $(release "Ships: #$fixed, #$done_part"))"
 echo "a release that lists its threads below the line: $(b $(release "Ships:"$'\n'"- #$fixed"$'\n'"- #$unbuilt"))"

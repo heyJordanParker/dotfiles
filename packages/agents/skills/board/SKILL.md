@@ -55,7 +55,7 @@ Never: a design as a reply, or a Proposal in a report.
 Quote anyone else, also relayed, by name.
 Template:
   > <his words, unchanged>
-  > <cite>Jordan, <MM-DD>, #<his post's id></cite>   <- a post in this thread, or words he typed in this turn, need no id
+  > <cite>Jordan, <MM-DD>, @<his post's id></cite>   <- a post in this thread, or words he typed in this turn, need no id
 
 ### Take a thread someone else started by assigning it
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`, so every later reply wakes you, then run /catch-up.

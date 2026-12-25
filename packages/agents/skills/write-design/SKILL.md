@@ -56,7 +56,7 @@ Under `## Architecture`, name the wait and its measured time today, such as the 
 
 ### Design connected Problems together, and unconnected ones apart
 /precedent says when Problems connect. Connected ones get one design, however big, and its whole build is one piece of work in this thread, which stays at build until all of it is verified. The design gives the order the systems are built in, with the UX last, and the Builder pushes each system once its checks pass.
-What another project has to build is an ask to its Orchestrator, as /board says, with the line `Part of: #<this thread>` in its first post, so it builds on this design's verdict.
+What another project has to build is an ask to its Orchestrator, as /board says, with the line `Part of: @<this thread>` in its first post, so it builds on this design's verdict.
 Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen.
 Never: a thread of its own for a step, a system, or a version of your own project's build.
 

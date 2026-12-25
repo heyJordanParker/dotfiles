@@ -25,8 +25,8 @@ const known = new Map<string, boolean>()
 
 export default defineRule({
   description: "Write a Board reference, a time, a commit, or a session only in the form a person reads.",
-  message: 'A bare id or a raw date reaches Jordan as text that tells him nothing. Name a commit by what it changed, as a link, and a session by its title. Write #<thread or message id>, and #time:<YYYY-MM-DDTHH:MMZ> for a time. The form has no day-only date, so write the moment you mean to the minute.',
-  fix: 'f9d522b -> [<what the commit changed>](<the link gh browse <commit> -n prints>), a session id -> its title, or @[person+<session id>] to call it, th_x -> #th_x, 6649fe37-h4y -> #6649fe37-h4y, 2026-12-20 03:30 UTC -> #time:2026-12-20T03:30Z',
+  message: 'A bare id or a raw date reaches Jordan as text that tells him nothing. Name a commit by what it changed, as a link, and a session by its title. Write @<thread or message id>, and @time:<YYYY-MM-DDTHH:MMZ> for a time. The form has no day-only date, so write the moment you mean to the minute.',
+  fix: 'f9d522b -> [<what the commit changed>](<the link gh browse <commit> -n prints>), a session id -> its title, or @[person+<session id>] to call it, th_x -> @th_x, 6649fe37-h4y -> @6649fe37-h4y, 2026-12-20 03:30 UTC -> @time:2026-12-20T03:30Z',
   files: ['@command', '@reply'],
   create(context) {
     if (context.filename === '@reply') {

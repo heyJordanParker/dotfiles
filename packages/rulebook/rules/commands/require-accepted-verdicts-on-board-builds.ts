@@ -39,7 +39,7 @@ export default defineRule({
         if (buildable(read) || (!releases && acceptedByOwner(read, named))) return
         const lacks = ships.map((id) => [id, lackOf(id, named)] as const).filter(([, lack]) => lack !== undefined)
         if (ships.length > 0 && lacks.length === 0 && !rejected(read)) return
-        const names = lacks.map(([id, lack]) => `#${id} ${lack}`).join(', ')
+        const names = lacks.map(([id, lack]) => `@${id} ${lack}`).join(', ')
         context.report({ node: command, data: { unapproved: names && ` It ships threads that are not finished: ${names}.` } })
       },
     }

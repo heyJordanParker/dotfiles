@@ -25,7 +25,7 @@ export default defineRule({
           const read = readOf(thread, named)
           return read !== undefined && waitsForBuild(read)
         })
-        if (waiting.length > 0) context.report({ node: command, data: { waiting: waiting.map((thread) => `#${thread}`).join(', ') } })
+        if (waiting.length > 0) context.report({ node: command, data: { waiting: waiting.map((thread) => `@${thread}`).join(', ') } })
       },
     }
   },

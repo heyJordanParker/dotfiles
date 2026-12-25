@@ -27,7 +27,7 @@ IF new work reaches you while you work, from the Architect in chat, another agen
 `--for <its Owner's session id>` reaches the Owner, who triages a thread whose source is Jordan in that turn. The body @mentions no one.
 Never: switch to the new work mid-thread or keep a request only in your Context.
 
-IF you are Jarvis or the project manager, and a thread starts in #channel:ideas:
+IF you are Jarvis or the project manager, and a thread starts in @channel:ideas:
 ### Answer it in its thread: plan it with Jordan there, or move it to its owner
 Move a thread whose owning project is clear with `cmod board move <id> <its project's channel>`, and @mention that project's orchestrator in it. The orchestrator files it at triage, as this step says.
 

@@ -17,6 +17,8 @@ const forms = {
   "in an indented block": "Text\n\n    @[person+ag_x]",
   "in a fenced code block": "Text\n```\n@[person+ag_x]\n```\nmore",
   "in a code span": "Text `@[person+ag_x]` more",
+  "by a session'"'"'s short id": "Hi @aaf8899f, look",
+  "that is a post'"'"'s older id": "See @6649fe37-h4y for it",
 }
 for (const [form, text] of Object.entries(forms)) console.log(`a tag ${form}: ${hasMention(text) ? "counts" : "does not count"}`)
 ' "$lib"

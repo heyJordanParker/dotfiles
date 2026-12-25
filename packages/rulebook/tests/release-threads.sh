@@ -16,7 +16,7 @@ r() { [[ $(said "$1") == *require-release-threads* ]] && echo refused || echo pa
 git init -q -b main $REPO; git init -q --bare $ROOT/origin.git
 version 1.0.0; g tag v1.0.0; g remote add origin $ROOT/origin.git; g push -q origin main --tags; g remote set-head origin main
 one=$(finished 'A fix'); two=$(finished 'Another fix'); open=$(new 'A fix still being checked')
-change one "Part of #$one"; change two "Part of #$two"; version 1.0.1
+change one "Part of #$one"; change two "Part of @$two"; version 1.0.1
 
 echo "cmod publish with no release thread: $(r 'cmod publish')"
 echo "a push to main that raises the version, which releases nothing: $(r 'git push origin main')"
@@ -44,7 +44,7 @@ echo "the finished commits, cherry-picked onto the last version: $(r 'cmod publi
 echo "the same, as a push of its release branch: $(r 'git push origin release-1.0.1')"
 [[ -e $REPO/unfinished.txt ]] && echo "the version holds the unfinished commit: yes" || echo "the version holds the unfinished commit: no"
 me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n'"- #$open" >/dev/null
-[[ $(said 'cmod publish') == *"#$open, which is not complete"* ]] && echo "a list with an unfinished thread is refused by its name: yes" || echo "a list with an unfinished thread is refused by its name: no"
+[[ $(said 'cmod publish') == *"@$open, which is not complete"* ]] && echo "a list with an unfinished thread is refused by its name: yes" || echo "a list with an unfinished thread is refused by its name: no"
 g switch -q main; g tag v1.0.1 release-1.0.1
 echo "a release branch whose version is already tagged: $(r 'git push origin release-1.0.1')"
 

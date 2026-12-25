@@ -8,7 +8,7 @@ import type { Read } from '../../lib/verdicts.ts'
 export default defineRule({
   description: 'Publish a version only from a release thread at build that lists every finished thread it ships.',
   message: 'This releases a version of {{ project }}. {{ lack }}',
-  fix: 'cmod board tasks create {{ project }} "<Release <version>, the triage lines, then Ships: with each finished thread>" --label stage=triage --label priority=<urgent|high|medium|low>, then label it stage=build and publish. Leave unfinished work out: git switch -c release-<version> <the last version\'s tag>, then git cherry-pick <the commits of each finished thread>. A project that never cuts a branch runs git revert <the unfinished commit> instead. A commit names its thread as `Part of #<thread id>`, or is linked in the first post.',
+  fix: 'cmod board tasks create {{ project }} "<Release <version>, the triage lines, then Ships: with each finished thread>" --label stage=triage --label priority=<urgent|high|medium|low>, then label it stage=build and publish. Leave unfinished work out: git switch -c release-<version> <the last version\'s tag>, then git cherry-pick <the commits of each finished thread>. A project that never cuts a branch runs git revert <the unfinished commit> instead. A commit names its thread as `Part of @<thread id>`, or is linked in the first post.',
   files: ['@command'],
   create(context) {
     return {
@@ -36,13 +36,13 @@ function releaseLack(project: string, folder: string, commit: string, named: rea
   if (release === undefined) return 'No open thread at build lists what it ships under `Ships:`.'
   const ships = shipped(release)
   const unfinished = ships.map((id) => [id, lackOf(id, named)] as const).filter(([, lack]) => lack !== undefined)
-  if (unfinished.length > 0) return `Its thread lists ${unfinished.map(([id, lack]) => `#${id}, which ${lack}`).join(', and ')}.`
+  if (unfinished.length > 0) return `Its thread lists ${unfinished.map(([id, lack]) => `@${id}, which ${lack}`).join(', and ')}.`
   const text = release.message?.text ?? ''
   const left = commitsSinceLastVersion(folder, commit).filter(({ id, subject, body }) => {
-    const listed = ships.some((thread) => `${subject}\n${body}`.includes(`#${thread}`))
+    const listed = ships.some((thread) => new RegExp(`[#@]${thread}`).test(`${subject}\n${body}`))
     return !listed && !text.includes(id.slice(0, 7)) && !onlyRaisesTheVersion(folder, { id, subject, body })
   })
-  return left.length === 0 ? undefined : `It holds commits that its thread #${release.message?.id} leaves out: ${left.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
+  return left.length === 0 ? undefined : `It holds commits that its thread @${release.message?.id} leaves out: ${left.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
 }
 
 function releaseThread(project: string, named: readonly string[]): Read | undefined {
