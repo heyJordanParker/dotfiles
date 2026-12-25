@@ -391,5 +391,6 @@
   "skipDangerousModePermissionPrompt": true,
   "fileCheckpointingEnabled": false,
   "remoteControlAtStartup": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "switchModelsOnFlag": true
 }
