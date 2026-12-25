@@ -114,6 +114,10 @@ IF the work spans several Modules or projects:
 ### Mark each top-level R twice per shape
 Addressed is ✅, ⚠️, or ❌ for whether a part speaks to the R. Answered is ✅ or ❌ for whether its HOW is traced. A Gaps table under it names each missing part and its sub-Rs.
 
+### Take what each Module does from its own `Capabilities.md` and `UX.md`
+Each Module's Orchestrator owns them, so every shape gives each of their lines a home. Ask the Orchestrator whose files miss what its Users have today to write it there first, per /board.
+Never: a list of Capabilities you gathered yourself.
+
 ### Size the shape by R0's answers
 A case that happens rarely, or matters for a week, earns the smallest shape that covers it. A shape bigger than R0's answers carry fails the fit check, and goes back to step 4 before anyone reviews it.
 Example: a picture that is needed twice a year is kept small and deleted on a schedule, and gets no new storage system.
