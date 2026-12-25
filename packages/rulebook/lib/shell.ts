@@ -178,7 +178,7 @@ export function absolutePath(path: string, folder: string): string {
   return normalize(isAbsolute(expanded) ? expanded : join(folder, expanded))
 }
 
-function realPath(path: string): string {
+export function realPath(path: string): string {
   for (let existing = path; ; existing = dirname(existing)) {
     try {
       return join(realpathSync(existing), relative(existing, path))

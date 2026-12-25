@@ -2,7 +2,7 @@ import { lstatSync, realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, normalize, resolve } from 'node:path'
 import type { Command, Context } from '@cmodjs/rulebook'
-import { isInTmp, REMOTE, shellOf } from './shell.ts'
+import { realPath, REMOTE, shellOf } from './shell.ts'
 
 const HOME = homedir()
 
@@ -32,8 +32,11 @@ const UNPROVABLE = /[$`]|^~/
 
 const GLOB = /[*?[]/
 
+// The temporary folders of Linux and macOS. macOS gives each user one of their own, T, beside that user's caches, C.
+const TEMPORARY = /^(?:\/private)?\/(?:tmp|var\/tmp|var\/folders\/\w+\/\w+\/T)(?:\/|$)/
+
 // This Mac can't look at another computer's files, so a path there is judged by its text alone.
-const REMOTE_SCRATCH = /^\/tmp\/\w(?!.*\.\.)[\w./*?@+:,=%-]*$/
+const REMOTE_NAME = /^\w(?!.*\.\.)[\w./*?@+:,=%-]*$/
 
 export function skipsTheTrash(context: Context): boolean {
   const commands = shellOf(context)?.commands ?? []
@@ -46,7 +49,7 @@ export function deletesOutsideAllowedFolders(context: Context): boolean {
   return commands.some((command) => {
     if (command.program !== 'rm') return false
     const isRemote = runsRemotely(command, commands)
-    return operandsOf(command.args).some((operand) => (isRemote ? !REMOTE_SCRATCH.test(operand) : !isAllowed(judgedPath(operand, command.folder, cwd))))
+    return operandsOf(command.args).some((operand) => (isRemote ? !isRemoteScratch(operand) : !isAllowed(judgedPath(operand, command.folder, cwd))))
   })
 }
 
@@ -95,6 +98,10 @@ function expanded(path: string): string {
   return path.replace(FOLDER_PREFIX, (prefix, name, braced) => FOLDERS[name ?? braced ?? 'HOME'] ?? prefix)
 }
 
+function isRemoteScratch(path: string): boolean {
+  return TEMPORARY.test(path) && REMOTE_NAME.test(path.replace(TEMPORARY, ''))
+}
+
 function isAllowed(path: string | undefined): boolean {
-  return path !== undefined && (isInTmp(path) || ALLOWED_PREFIXES.some((prefix) => `${path}/`.startsWith(`${prefix}/`)))
+  return path !== undefined && (TEMPORARY.test(realPath(path)) || ALLOWED_PREFIXES.some((prefix) => `${path}/`.startsWith(`${prefix}/`)))
 }

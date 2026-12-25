@@ -40,7 +40,7 @@ rm() {
   for arg in "$@"; do
     if [[ $arg == -- ]]; then continue
     elif [[ $arg =~ ^-[rRfidv]+$ ]]; then options+=("$arg")
-    elif [[ ! -o interactive && ${arg:A} == (/private|)/(tmp|var/folders)/* ]]; then temporary+=("$arg")
+    elif [[ ! -o interactive && ${arg:A} == (/private|)/(tmp|var/tmp|var/folders)/* ]]; then temporary+=("$arg")
     else kept+=("$arg")
     fi
   done

@@ -18,6 +18,7 @@ check 'an agent deletes its temporary folder' "rm -rf $folder/file" 'frees: -rf 
 check 'a path from the folder it runs in' 'rm file' 'frees: -- file' +i
 check 'a name with a space' 'rm -r "two words"' 'frees: -r -- two words' +i
 check 'the Mac'"'"'s folder for each user' 'rm -f /var/folders/x/y' 'frees: -f -- /var/folders/x/y' +i
+check 'a file in /var/tmp' 'rm /var/tmp/build.log' 'frees: -- /var/tmp/build.log' +i
 check 'a file in a project' 'rm -rf ~/Developer/shop/file' 'Trash: ~/Developer/shop/file' +i
 check 'a temporary file and a project file' 'rm -rf file ~/Developer/shop/file' $'frees: -rf -- file\nTrash: ~/Developer/shop/file' +i
 check 'a temporary link to a folder outside it' 'rm link' 'Trash: link' +i
