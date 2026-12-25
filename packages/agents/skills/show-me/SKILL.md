@@ -42,8 +42,8 @@ Never: Mermaid in a session reply, which the terminal shows as source, two boxes
 
 ### Show data as an artifact
 An artifact is a small live page inside the reply, about one thing. The Architect understands data fastest when he sees it organized, so draw numbers over time or across projects as a chart, and let him press for the detail behind it. The reply stays formatted text, and the artifact adds only what words can't show.
-1. Write one self-contained `.html` file in /tmp. `cmod artifacts --help` lists the app's colors.
-2. Look at it with `cmod artifacts preview <file>`, also at a phone's width with `--width 390`.
+1. Write one self-contained `.html` file in /tmp. `cmod artifacts --help` lists the app's colors. Each number says in his words what it counts, and what opens when he points or presses is drawn and formatted as the reply is, never a line of small text.
+2. Look at it with `cmod artifacts preview <file>`, also at a phone's width with `--width 390`. A page that changes when he points or presses gets opened with /test-website, and each of its states pointed at and pressed, before he sees it.
 3. `cmod artifacts publish <file> --title "<title>"` prints its id. Publish a newer version with `--to <id>`, and it changes in place.
 4. Put `![<title>](artifact:<id>)` on its own line, right under the sentence that states its point.
 Never: a table, in Markdown, in a code block, or inside the artifact, a whole reply or Proposal in one artifact, or an artifact that repeats the text beside it.
