@@ -134,7 +134,7 @@ GitLab: https://docs.gitlab.com/development/architecture/.
 none here. Each part's design gives its own.
 
 ### Depends on
-PHP#, CLIProxyAPI, Bun for `rules`, Cloudflare's relay for `computers`.
+PHP#, CLIProxyAPI, Bun for `rules`. The design of part 1 says how computers reach each other, with no relay.
 
 ## Related work
 
