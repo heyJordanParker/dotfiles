@@ -34,6 +34,11 @@ Every line this file does not show stays as it is.
 + A shape that leaves that decision as it is, and makes up for it elsewhere, fails the fit check.
 ```
 
+```diff title="skills/triage/SKILL.md, the thread taken next"
+- Next: run /shaping on it.
++ Next: run /root-cause-analysis on it, then /shaping.
+```
+
 ```diff title="skills/triage/SKILL.md, step 3"
 - Restart at /shaping, and run every step after it.
 + Restart at /root-cause-analysis, with what broke the premise as the Problem, and run every step after it.

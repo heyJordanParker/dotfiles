@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
+import { WITHOUT_ITS_SKILL, showsCause } from './causes.ts'
 import { git } from './git.ts'
 
 const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', "User's perspective", 'UX', 'Architecture']
@@ -28,6 +29,7 @@ export function designProblem(text: string, file: string): string | undefined {
   const names = sections.map(({ name }) => name).filter((name) => name !== 'Plan')
   const missing = [...OPENING, ...CLOSING].filter((name) => !names.includes(name))
   if (missing.length > 0) return `It has no ${missing.map((name) => `## ${name}`).join(', ')}.`
+  if (!showsCause(text) && !isHeld(file)) return WITHOUT_ITS_SKILL.problem
   const modules = sections.slice(names.indexOf('Architecture') + 1, names.indexOf('Related work'))
   if (names.join('\n') !== [...OPENING, ...modules.map(({ name }) => name), ...CLOSING].join('\n')) return 'Its sections stand in another order.'
   if (modules.length === 0) return 'It has no section for a Module it changes, between ## Architecture and ## Related work.'
@@ -73,6 +75,11 @@ function isOldShape(sections: readonly Section[]): boolean {
 
 function isHeldBefore(date: string, file: string): boolean {
   return gitAt(file, 'cat-file', '-e', `HEAD:./${basename(file)}`) !== undefined || Boolean(gitAt(file, 'log', '--all', `--before=${date}`, '--diff-filter=A', '-1', '--format=%h', '--', basename(file)))
+}
+
+// On any branch, because a design is committed to a branch of its own before it is built.
+function isHeld(file: string): boolean {
+  return Boolean(gitAt(file, 'log', '--all', '-1', '--format=%h', '--', basename(file)))
 }
 
 // A text git already holds was compared when it was written, and the Module's files have moved on since.
