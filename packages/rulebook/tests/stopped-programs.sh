@@ -23,7 +23,7 @@ const sessions: Record<string, unknown> = {
 }
 const server = Bun.serve({ port: 0, fetch: async (request) => Response.json({ result: sessions[((await request.json()) as { params: string[] }).params[0]!] ?? null }) })
 await Bun.write('.local/share/cmod/serve.json', JSON.stringify({ url: `ws://127.0.0.1:${server.port}/ui`, token: 'stub' }))
-console.log('ready')
+console.log(process.pid)
 TS
 cat > end.ts <<'TS'
 const { default: rule } = await import(process.env.RULE!)
@@ -37,7 +37,7 @@ agent() { env HOME=$folder CLAUDE_CODE_SESSION_ID=$1 python3 -c 'import subproce
 turn() { HOME=$folder RULE=$rule bun end.ts $1; }
 stop() { for id in $(pgrep -f "^(/bin/)?sleep 60[0-9]\$|^tail -f $folder"); do kill $id; done; command rm -rf $folder/.local/state; }
 say() { echo "$1: $2"; }
-exec 3< <(bun stub.ts); stub=$!; read -u3
+exec 3< <(bun stub.ts); read -u3 stub
 trap "stop; kill $stub; cd /; command rm -rf $folder" EXIT TERM
 
 agent mine 'nohup sleep 601 >/dev/null 2>&1 &'
