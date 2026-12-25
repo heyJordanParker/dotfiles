@@ -94,7 +94,7 @@ IF the accepted design adds, changes, or removes UX the Architect did not ask fo
 ### Write its Proposal with /present in the thread's first post, and ask him in a reply that tags him and holds that whole Proposal, as /board says
 No Proposal is written before the verdict is `accepted`, also after his correction, because it comes from that design. You answer for it, and Jarvis judges only the design.
 A fix that only brings back UX he approved needs no Proposal.
-When the User in the Module's `Capabilities.md` is only he, his request covers each detail it can't work without, such as where a menu opens once a long press selects text. Those are built with it, and he corrects them in use. UX his request works without, and UX he has today that would go away, still go to him first.
+When the User in the Module's `Capabilities.md` is only he, his request covers each detail it can't work without, such as where a menu opens once a long press selects text. Those are built with it, and he corrects them in use. UX his request works without, such as a new channel to look in, and UX he has today that would go away, go to him first.
 When how a whole system is built is his to decide, ask him with the whole architecture in the post, and build nothing of the design before he approves it. An order or a yes to a direction came before the design, so it approves nothing in it.
 In every other design, the system parts build while he decides. The UX parts wait for his answer and are pushed last.
 
