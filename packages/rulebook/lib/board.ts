@@ -39,6 +39,11 @@ function worktreeRepository(dir: string): string | undefined {
   return match?.[1]
 }
 
+// The agent of a direct message, which is the channel `dm/<agent id>`. The person is its other member.
+export function directAgent(channel: string): string | undefined {
+  return /^dm\/(ag_[0-9a-z]+)$/.exec(channel)?.[1]
+}
+
 export function isBoardWrite(command: { readonly program: string; readonly args: readonly string[] }): boolean {
   return command.program === 'cmod' && command.args[0] === 'board' && BOARD_WRITES.some((words) => words.every((word, index) => command.args[index + 1] === word))
 }
@@ -97,6 +102,11 @@ export function saysWhatJordanGets(text: string): boolean {
 
 export function reportsToJordan(text: string): boolean {
   return mentionsJordan(text) && /(?<![\w#/&[])#report(?![\w:/-])/i.test(unquoted(text))
+}
+
+// The three a direct message brings him. A Proposal stays in the thread of its work, where the design checks read his answer.
+export function tagsJordanInDirect(text: string): boolean {
+  return /(?<![\w#/&[])#(?:question|answer|report)(?![\w:/-])/i.test(unquoted(text)) && !/(?<![\w#/&[])#(?:proposal|options)(?![\w:/-])/i.test(unquoted(text))
 }
 
 // The Board holds the task of a thread on him from such a reply on, as a block does.

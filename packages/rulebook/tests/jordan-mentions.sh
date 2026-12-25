@@ -38,3 +38,11 @@ echo "a task blocked by Jordan: $(b 'create dotfiles "x" --label stage=triage --
 echo "a block on a thread: $(b 'block th_abc --by th_def')"
 echo "a block on a session: $(b 'block th_abc --by d784a290-3900-4af1-9c53-adf42b208f67')"
 echo "a block on a check: $(b 'block th_abc --by-check "gh run view 1"')"
+D=dm/ag_etqwu3whgniu
+echo "an answer in a direct message: $(c "post $D" '@[person] #answer It stays.')"
+echo "a question in a direct message: $(c "post $D" '@[person] #question Does the row stay?')"
+echo "a report in a direct message: $(c "post $D" '@[person] #report The row is back.')"
+echo "a direct message with no tag: $(c "post $D" 'I filed it.')"
+echo "a tag with no word in a direct message: $(c "post $D" '@[person] The row is back.')"
+echo "a Proposal in a direct message: $(c "post $D" '@[person] #proposal The row stays.')"
+echo "a wrong tag in a direct message: $(c "post $D" '@jordan #answer It stays.')"

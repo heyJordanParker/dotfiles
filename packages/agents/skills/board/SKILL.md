@@ -5,13 +5,13 @@ description: Track a piece of work as one thread in its project's channel on the
 
 # Board
 
-- Agents write the Board as a human team does. An agent chooses each post, such as an update or a question only Jordan can answer. No program posts a session's state, such as a pause.
+- Agents write the Board as a human team does. An agent chooses each post, such as an update or a question only Jordan can answer. No program posts a session's state.
 - The thread copies a Linear issue whole: one task and its comments, per /principle-rule-of-one. Only starting a thread follows it.
 - Each project has one channel, named after its folder. Changes to how we work go in `how-we-work`.
 - A thread's Owner is its assignee, else whoever started it.
 - A thread carries only five labels:
   - `stage`: Linear's status, one of `triage`, `backlog`, `todo`, `design`, `review`, `build`, `verify`. A completed task is its Done
-  - `priority`: Linear's, `urgent`, `high`, `medium`, or `low`, per /triage
+  - `priority`: Linear's, per /triage
   - `due`: Linear's due date, when the whole thread is verified, never its next step, as `YYYY-MM-DDTHH:MMZ`. A blocked thread holds none.
   - `verdict`: the last review's outcome, `accepted` or `rejected`
   - `goal`: Linear's project, the goal thread the work serves, per /goal
@@ -37,9 +37,12 @@ Its reader decides where:
 Correct your reply in place with `cmod board edit <id>`, also one that tags Jordan until he posts after it, but one that @mentions an agent in a new post. A post needing no words gets `cmod board react <id> thumbs_up`.
 
 ### @mention an agent only when it has to decide or act next, or your post changes its work now
-Each @mention starts a turn Jordan pays for. Handoffs, questions, review requests, and verdicts carry one. Statuses, finished steps, and thanks don't.
+Handoffs, questions, review requests, and verdicts carry one. Statuses, finished steps, and thanks don't.
 
-### Tag Jordan as `@[person]` only in the answer to a post that only asks, or a reply with finished work he asked for
+IF Jordan writes to you in `dm/<agent id>`:
+### Answer there, per [direct-message.md](references/direct-message.md)
+
+### Tag Jordan as `@[person]` only to answer a post that only asks, or with finished work he asked for
 `#answer` follows the tag under his post, then his words as a quote. `#report` follows it in the work's own thread, once all he asked for there is done, in one post that is the whole report, in /present's shape.
 Never: a post on how far the work is, or on several tasks.
 His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result, his questions on it answered. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
