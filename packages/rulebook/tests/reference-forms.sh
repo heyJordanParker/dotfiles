@@ -44,3 +44,8 @@ echo "a time with seconds and an at sign: $(c 'The tick posted at @time:2026-12-
 echo "a word as a time, with an at sign: $(c 'Ships at @time:tomorrow for the morning.')"
 echo "a time, a channel, and a project with an at sign: $(c 'See @channel:cmod and @project:heyJordanParker/cmod, at @time:2026-12-20T02:03Z.')"
 echo "a reply with a thread and a time at an at sign: $(r 'See @th_2txc26xivftu, posted at @time:2026-12-20T02:03:10Z.')"
+echo "th_ybudq6qrugqf, a time that ends bold text: $(c 'It is **due at @time:2026-12-25T13:34Z.**')"
+echo "a time in bold text and in brackets, before a full stop: $(c 'It is **due at @time:2026-12-25T13:34Z**. It was late (@time:2026-12-25T13:34Z).')"
+echo "a raw date that ends bold text: $(c 'It is **due at 2026-12-25.**')"
+echo "a day-only time token that ends bold text: $(c 'It is **due at @time:2026-12-25.**')"
+echo "a time no clock shows: $(c 'It is due at @time:2026-12-25T25:34Z.')"

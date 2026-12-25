@@ -3,9 +3,10 @@ import { postedArgs, readOf } from '../../lib/board.ts'
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
-const TIME_TOKEN = /[#@]time:(\S*?)(?=[.,;:!?)\]]?(?:\s|$))/g
+// The Board draws a time by this pattern, in cmod's references.ts, whatever stands after it.
+const DRAWN_TIME = /(?<![\w@])[#@]time:(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z)(?!\w)/g
 
-const DRAWN_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/
+const TIME_TOKEN = /[#@]time:/
 
 const THREAD = /(?<![#@\w+\-/])th_[0-9a-z]{12}(?:-[0-9a-z]+)?\b/
 
@@ -45,20 +46,15 @@ export default defineRule({
 })
 
 async function breaksForm(raw: string): Promise<boolean> {
-  const text = prose(raw)
-  let drawnRemoved = text
-  for (const [token, value = ''] of text.matchAll(TIME_TOKEN)) {
-    if (!isDrawnTime(value)) return true
-    drawnRemoved = drawnRemoved.replace(token, '')
-  }
+  const drawnRemoved = prose(raw).replace(DRAWN_TIME, (token, value) => (isRealTime(value) ? '' : token))
+  if (TIME_TOKEN.test(drawnRemoved)) return true
   const withoutForms = drawnRemoved.replace(/@?\[person[^\]]*\]|\]\([^)]*\)/g, ' ')
   if (RAW_ID.test(withoutForms.replace(DEVICE_ID, ' ')) || RAW_TIME.test(drawnRemoved) || THREAD.test(drawnRemoved)) return true
   for (const [, id = ''] of drawnRemoved.matchAll(DEVICE_ID)) if (await isBoardId(id)) return true
   return false
 }
 
-function isDrawnTime(value: string): boolean {
-  if (!DRAWN_TIME.test(value)) return false
+function isRealTime(value: string): boolean {
   const parsed = new Date(value.length === 17 ? value.replace('Z', ':00Z') : value)
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 16) === value.slice(0, 16)
 }
