@@ -90,6 +90,10 @@ export function saysWhatJordanGets(text: string): boolean {
   return /(?<![\w#/&[])#(?:proposal|question|options|answer|report)(?![\w:/-])/i.test(unquoted(text))
 }
 
+export function reportsToJordan(text: string): boolean {
+  return mentionsJordan(text) && /(?<![\w#/&[])#report(?![\w:/-])/i.test(unquoted(text))
+}
+
 export function mentionsAgent(text: string): boolean {
   return hasMention(text.replace(new RegExp(JORDAN.source, 'gi'), ''))
 }

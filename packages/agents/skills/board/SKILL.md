@@ -31,7 +31,7 @@ description: Track a piece of work as one thread in its project's channel on the
 Its reader decides where:
 - **Jordan, to follow the work:** a main reply, `cmod board reply <thread id> "<text>"`, tagging no agent. The Owner writes one when something stops what he asked for or it is finished, and says what he gets.
 - **Whoever wrote the post it is about:** under that post, `cmod board reply <its post id> "<text>"`. An answer goes under its question, a verdict under its revision, the next revision under that verdict, and a handoff or a question under the post that started its step.
-- **Separate work a post raises, also by Jordan and in your own project:** in its own thread, new or existing, and he is asked and answered on it only there.
+- **Separate work a post raises, also by Jordan and in your own project:** in its own thread, new or existing, and he is asked and answered on it only there. His post gets only a thumbs_up.
 
 Correct your reply in place with `cmod board edit <id>`, also one that tags Jordan until he posts after it, but one that @mentions an agent in a new post. A post needing no words gets `cmod board react <id> thumbs_up`.
 
@@ -39,9 +39,9 @@ Correct your reply in place with `cmod board edit <id>`, also one that tags Jord
 Each @mention starts a turn Jordan pays for. Handoffs, questions, review requests, and verdicts carry one. Statuses, finished steps, and thanks don't.
 
 ### Tag Jordan as `@[person]` only in the answer to a post that only asks, or a reply with finished work he asked for
-`#answer` follows the tag under his post, then his words as a quote. `#report` follows it in the work's own thread, once all he asked for there is done, in one post with the whole report in /present's shape, no link to open.
+`#answer` follows the tag under his post, then his words as a quote. `#report` follows it in the work's own thread, once all he asked for there is done, in one post that is the whole report, in /present's shape.
 Never: a post on how far the work is, or on several tasks.
-His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result, his questions on this work answered in it. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
+His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result, his questions on it answered. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
 One agent answers each point: the one he tags there, else the one whose post he answers, else the thread's Owner. Others add facts under that answer, untagged.
 Complete a thread it closes first, because a close moves his row to Done.
 
