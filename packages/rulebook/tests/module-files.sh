@@ -18,13 +18,18 @@ top = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state',
 end = ['Related work', 'Overlaps', 'Verification', 'Done when', 'Revisions']
 module = '## sessions\n### Capabilities\n- A mod author can keep a secret out of its files.\n+ - A mod author can start a session.\n### Precedent\ntmux\n### API\n- `start`: a running session\n### Depends on\nnone\n'
 section = lambda name: f'## {name}\nx\n'
-whole = '# P\n\n' + ''.join(map(section, top)) + module + ''.join(map(section, end))
+cause = '### Cause\n1. A session waits.\n\n**Root cause:** cmod decided to start one session at a time.\n'
+whole = '# P\n\n' + ''.join(map(section, top)).replace('## Problem\nx\n', '## Problem\nx\n' + cause) + module + ''.join(map(section, end))
 old = '# P\n\n## Problem\nx\n' + module.replace('### API\n', '### API changes\n') + ''.join(map(section, ['Overlaps', 'UX changes', 'Architecture', 'Verification', 'Done when']))
 older = '# P\n\n' + ''.join(map(section, ['Problem', 'Modules', 'Capability changes', 'UX changes', 'Precedent', 'Architecture', 'Verification', 'Done when']))
 def write(name, text):
     Path(f'docs/designs/{name}').mkdir(parents=True, exist_ok=True)
     Path(f'docs/designs/{name}/design.md').write_text(text)
 write('whole', whole)
+write('no-cause', whole.replace(cause, ''))
+write('cause-that-ends-at-the-code', whole.replace(cause, '### Cause\n`start` waits for a lock.\nWith it taken away: it starts.\nWith it back: it waits.\n'))
+write('cause-in-a-sentence', whole.replace(cause, '### Why it happens\nThe root cause is that cmod starts one session at a time.\n'))
+write('held-with-no-cause', whole.replace(cause, ''))
 write('no-module', whole.replace(module, ''))
 write('no-why', whole.replace(section('Why'), ''))
 write('no-precedent', whole.replace('### Precedent\ntmux\n', ''))
@@ -47,7 +52,7 @@ write('accepted-with-build-steps', planned)
 write('accepted-in-the-first-shape', older)
 P
 git init -q . && mkdir sessions && cp good/{Module,Capabilities}.md sessions && python3 write-designs.py
-git add docs/designs/accepted* && GIT_AUTHOR_DATE=2026-12-20T00:00:00Z GIT_COMMITTER_DATE=2026-12-20T00:00:00Z git commit -q --no-verify -m "docs: designs of last week" && git rm -q --cached -r docs && GIT_COMMITTER_DATE=2026-12-21T00:00:00Z git commit -q --no-verify --allow-empty -m "docs: only an older commit holds them"
+git add docs/designs/{accepted*,held*} && GIT_AUTHOR_DATE=2026-12-20T00:00:00Z GIT_COMMITTER_DATE=2026-12-20T00:00:00Z git commit -q --no-verify -m "docs: designs of last week" && git rm -q --cached -r docs && GIT_COMMITTER_DATE=2026-12-21T00:00:00Z git commit -q --no-verify --allow-empty -m "docs: only an older commit holds them"
 cat > checks <<'C'
 Module.md require-module-sections
 Capabilities.md require-capability-lines

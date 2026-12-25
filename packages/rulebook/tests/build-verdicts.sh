@@ -13,12 +13,26 @@ echo "stage=build on th_rgrf4ulygkhi, which Jarvis filed and accepted: $(r 'cmod
 source "${0:A:h}/own-board.zsh"; name=splitcheck
 me() { CLAUDE_CODE_SESSION_ID=11111111-1111-4111-8111-111111111111 cmod board "$@"; }
 other() { CLAUDE_CODE_SESSION_ID=22222222-2222-4222-8222-222222222222 cmod board "$@"; }
-new() { me tasks create $name "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
+cause=$'\n\n## Cause\n1. It fails.\n\n**Root cause:** we decided to share one port.'
+new() { me tasks create $name "$1$cause" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 parent() { local id=$(new 'A Proposal'); [[ $1 == answered ]] && jordan_replies $id 'yes'; me label $id stage=${2:-build} >/dev/null; echo $id; }
 split() { $2 tasks create $name "A part"$'\n\n'"Part of: #$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 b() { r "cmod board label $1 stage=build"; }
 approved=$(parent answered)
 part=$(split $approved me)
+bare() { me tasks create $name "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
+none=$(bare 'A test fails')
+echo "a thread with no cause: $(b $none)"
+echo "a cause that ends at the code: $(b $(bare $'A test fails\n\n## Cause\nThe port is taken.\nWith it back: it fails.'))"
+echo "a cause Jordan's quote asks for: $(b $(bare $'A test fails\n\n> Root cause: find it'))"
+echo "a cause in a sentence of its own: $(b $(bare $'A test fails\n\nThe root cause is that we share one port.'))"
+echo "a cause under another heading: $(b $(bare $'A test fails\n\n### What causes it\nWe found the root cause in how we share a port.'))"
+echo "the cause written in the same command: $(r "cmod board edit $none 'A test fails$cause' && cmod board label $none stage=build")"
+echo "an edit with no cause in the same command: $(r "cmod board edit $none 'A test fails twice' && cmod board label $none stage=build")"
+before=$(bare 'A test fails'); me label $before stage=build >/dev/null; me label $before stage=verify >/dev/null
+echo "a release with no Ships line yet: $(b $(bare "Release 1.2.0: faster tests"))"
+echo "a thread with no cause that was at build before: $(b $before)"
+echo "a part of a thread with no cause: $(b $(split $none me))"
 fix=$(new 'A test fails on a busy Mac'); me label $fix stage=design >/dev/null
 echo "a fix its orchestrator owns, never handed to review: $(b $fix)"
 ux=$(new 'A button moves'); me label $ux stage=review >/dev/null
