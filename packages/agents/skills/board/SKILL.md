@@ -21,7 +21,7 @@ description: Track a piece of work as one thread in its project's channel on the
   - A CI run: `gh run view <run> --json status -q .status | grep -q completed`.
   - A time: `test $(date -u +%Y%m%d%H%M) -ge 202612240700`.
   - Another project's release: `git -C <folder> fetch -qt; git -C <folder> log --tags -F --grep="<the commit's title>" | grep -q .`.
-- A reply that tags Jordan with `#proposal`, `#question`, or `#options` holds the thread's task until he posts in it, so release your claim.
+- A reply that asks Jordan holds the thread's task until he posts in it, so release your claim.
 
 ## 1. Find the work's thread with `cmod board read <channel> --text "<words>"`
 
@@ -85,10 +85,11 @@ IF the work is Jordan's to decide in roles.md:
 First run /catch-up's first step, and ask only what his words leave open. Check finished work against the Done when and his last words, as he will, and fix it.
 He decides from the post that tags him. Once the design is accepted, write the whole Proposal from it into the first post with /present, and copy it:
 `cmod board reply <thread id> "@[person] #proposal $(cmod board read <thread id> --json | jq -r '.message.text | split("<details><summary>Record</summary>")[0]')"`
-When his correction changes the design, first take it back with `stage=design --unset verdict`, as /triage's step 3 says, through /shaping, /write-design, and Jarvis's review. No answer to him names a new Solution before its verdict. Then, or at once when he corrects only the wording, update the first post and copy it into a new main reply, his correction quoted right after `#proposal`.
+When his correction changes the design, first take it back with `stage=design --unset verdict`, through /shaping, /write-design, and Jarvis's review. No answer to him names a new Solution before its verdict. Then, or at once when he corrects only the wording, update the first post and copy it into a new main reply, his correction quoted right after `#proposal`.
 Any other question is one whole main reply with `#question` or `#options`, or part of its answer.
+As you ask, set the time to remind him with [remind-jordan.md](references/remind-jordan.md).
 Until he answers, correct it in place, a Proposal in both posts, and delete one not needed or yours to decide. When his next post does not answer, ask again. His answer approves only what the question showed, until the work changes that.
-Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, or a question about a delete, a step every release repeats, or a fix that changes no UX and spends no money, even if it adds a line to Capabilities.md.
+Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, or a question about a delete, a step every release repeats, or a fix that changes no UX and spends no money, even if it adds a line to Capabilities.md.
 
 IF the work will finish after its `due`:
 ### Move `due`, and post why in that turn
