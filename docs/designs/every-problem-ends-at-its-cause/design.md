@@ -18,7 +18,7 @@
 - **"every f*cking problem ALWAYS":** nothing is built before its cause is written.
 - **"a process & skill":** `/root-cause-analysis`, at one place in the Pipeline.
 - **"the two managers":** our own reviews use it too.
-- **"CTO agent", "context":** Jarvis's role, which he works on apart from this design.
+- **"CTO agent", "context":** Jarvis's role, apart from this design.
 
 > FIX THE CORE F*CKING ISSUES. STOP F*CKING OFFERING HACKS.
 > <cite>Jordan, 12-23</cite>
@@ -43,32 +43,38 @@ So the change is a step before the plan, with one general check.
 > there are also a lot of ways we can trip up agents by making our processes ONLY work for someone who actively read them – by adding formal steps & formal outputs that agents can easily miss if they haven't acutally read the skill
 > <cite>Jordan, 12-25, a part of the post</cite>
 
-He also asks for errors that send the agent back to the Skill without the fix, and for a roleplay. So the form stands only in the Skill, and the trial tries it.
+So the form stands only in the Skill, the refusal sends the agent back there without the fix, and the trial tries both.
+
+> BASIC FUCKING RELIABILITY SHOULDN'T BE A GODDAMN RECURRING TOPIC IN MY FUCKING REVIEWS.
+> And that correction should find the ROOT fcuking cause not patch things up as you fcuking did.
+> <cite>Jordan, 12-25, a part of the post</cite>
+
+So a cause counts only once it explains what he met himself.
 
 ## Problem
 
-Jordan sends work back and asks for the cause himself, in every project. A fix removes one event, and the next event with the same cause comes back as new work.
+Jordan sends work back and asks for the cause himself, in every project. A fix removes one event, and the same cause makes the next.
 
-- **Six slow reads in cmod, in one day.** Six designs each made one part faster, such as the search or a list. Each says that cmod reads far more than the answer needs. None asks why cmod is built that way.
-- **A test that died twice.** The project manager had the trial of our new instructions started again before it knew why it had stopped. It had stopped it itself, both times.
-- **A refused Proposal.** Jordan refused three shapes built around an outside tool. Jarvis answered with one more line about PHP# in his instructions.
-
-12 projects gained 515 fixes in the two days before.
+- **Six slow reads in cmod, in one day.** Six designs each made one part faster. Each says that cmod reads far more than the answer needs, and none asks why.
+- **A test that died twice.** The project manager had the trial of our new instructions started again without asking why it stopped. It had stopped it itself, twice.
+- **A refused Proposal.** Jordan refused three shapes built around an outside tool, and Jarvis added a line about PHP# to his instructions.
+- **A freeze that came back in hours.** An agent removed a real cause, proven by both runs, and told Jordan the web app's freeze was gone in its test. That test typed nothing, and the app froze while he typed.
 
 ### Cause
 
-1. **Fixes stop at the code.** 44 of the 49 causes in cmod's designs name a function, a file, or a program, and what it does. The one that Jordan ordered says how cmod came to be built that way.
-2. **Our Prompts ask for that.** The design template asks "what makes the bug happen". `/retro` calls a root cause "the Prompt line the agent did not follow". `/remember` says the instruction that let a mistake through "is where the fix goes".
+1. **Fixes stop at the code.** 44 of the 49 causes in cmod's designs name a function, a file, or a program, and what it does.
+2. **Our Prompts ask for that.** The design template asks "what makes the bug happen". `/retro` calls a root cause "the Prompt line the agent did not follow", and `/remember` puts the fix in the instruction that let a mistake through.
 3. **Most work is never asked.** The template asks only for a bug, and 91 of the 121 cmod threads filed since 12-23 and finished link no design.
+4. **Nobody asks what the User was doing.** `/debug` and `/check-proof` ask only for the reporter's page and data. The freeze's thread said that typing was not measured, and closed.
 
-**Root cause:** our flow treats a Problem as one event. A thread opens for it and closes when it is gone. We copied that from Linear, which moves work, and we never gave the search for causes a Precedent.
-**Also causes:** two fixes of 12-23 that did not hold. The proof of a cause went into `/debug`, which 8 sessions have opened since, and the template got its Cause section.
+**Root cause:** our flow treats a Problem as one event. We copied that from Linear, which moves work, and never gave the search for causes a Precedent.
+**Also causes:** two fixes of 12-23 that did not hold, the proof of a cause in `/debug`, which 8 sessions have opened since, and the template's Cause section.
 **Proof:** the quoted lines.
 **Decided by:** the project manager.
 
 ## Why
 
-One change ends a whole group of Problems, so Jordan reads fewer fixes and builders build fewer.
+One change ends a group of Problems, so Jordan reads fewer fixes and builders build fewer.
 
 ## Goal
 
@@ -84,7 +90,7 @@ One Skill finds the decision of ours that causes a Problem, and what else it cau
 
 ## User's perspective
 
-Jordan reads in a thread why its Problem happened and what else has the same cause. An agent does one more step before it plans, a few lines for a small Problem. Nobody loses anything.
+Jordan reads in a thread why its Problem happened and what else has the same cause. An agent does one more step, a few lines for a small Problem. Nobody loses anything.
 
 ## UX
 
@@ -112,13 +118,11 @@ He asked for the search. The section is this design's, and he has not approved i
 +             refused while the first post shows no cause
 ```
 
-**The fault today:** six places, named under Overlaps, each say what a cause is and stop before the decision. `/debug` keeps finding the code that fails, and `/remember` the change that stops a mistake.
+**The fault today:** each of the six places under Overlaps stops before the decision. They keep their work and lose their own meaning of a cause. `/check-proof` also asks what the reporter was doing.
 
-**The two refusals:** a `design.md` with no cause in the Skill's form, for the six slow reads, and `stage=build` on such a thread, for the 91 with no design. A release passes. Both check the form, and whoever accepts the design judges the answer.
+**The two refusals:** a `design.md` with no cause in the Skill's form, for the six slow reads, and `stage=build` on such a thread, for the 91 with no design. A release passes. Both check the form, and say only to read the step's Skill again. Whoever accepts the design judges the answer.
 
-**What they say:** read the step's Skill again, and do it as written. On 12-23, only 1 of 89 sessions went from `/triage` to the `/debug` it names. With the form only in the Skill, agents have to open it to pass.
-
-**Time:** a search of the causes in 8 projects takes 0.8 s, and one of the Board 2.5 s.
+**Time:** the search for other Problems takes 0.8 s over the designs and 2.5 s over the Board.
 
 **The five questions:**
 
@@ -211,7 +215,7 @@ He asked for the search. The section is this design's, and he has not approved i
 
 ### Precedent
 
-Toyota Business Practices, by [Art of Lean](https://artoflean.com/learning/8-step-problem-solving/). We found no page of Toyota's own. One deviation: its step 8, the search for the same Problem elsewhere, comes before the fix, so one change reaches all of them.
+Toyota Business Practices, by [Art of Lean](https://artoflean.com/learning/8-step-problem-solving/). One deviation: its step 8, the search for the same Problem elsewhere, comes before the fix, so one change reaches all of them.
 
 ### API
 
@@ -221,6 +225,8 @@ The new Skill stands whole in [root-cause-analysis.md](root-cause-analysis.md), 
 + /root-cause-analysis
   /debug /remember /retro /shaping /triage /build /architecture-review
 +   use it, and lose their own meaning of a cause
+  /check-proof
++   the run does what the reporter was doing
 ```
 
 ### Depends on
@@ -335,21 +341,22 @@ Designs: [a-design-shows-the-cause-off-and-on](../a-design-shows-the-cause-off-a
 
 ## Plan
 
-1. The trial runs the Skill and both refusals, and the text changes until agents open the Skill and reach the decision.
+1. The trial runs, and the text changes until agents open the Skill and reach the decision.
 2. The Skill and all changed lines go live together.
 3. The two refusals go live.
 
 ## Verification
 
 - `bun test` in `packages/rulebook` holds a design and a first post with a cause, without one, and in today's form, and a release.
-- The trial gives the Skill five Problems as they stood before their fix: the test that died twice, one of the six slow reads, the refused Proposal, cmod's two rows for one compaction, and a wrong line in `cmod board --help`. The first four reach a decision that their records show, and the last takes a few lines.
+- The trial gives the Skill six Problems as they stood before their fix. [trial.md](trial.md) holds each one with the answer that passes.
 
 ## Done when
 
-- The trial's five answers are in the thread, each at its decision.
+- The trial's six answers are in the thread, each at its decision.
 - Labeling a thread that has no cause `stage=build` is refused.
 - Jordan approved the process and its Skill.
 
 ## Revisions
 
+2. A cause counts only when a run of what the User was doing shows it. Nothing was refused.
 1. The first design.
