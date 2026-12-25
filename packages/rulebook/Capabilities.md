@@ -34,3 +34,4 @@
 - An agent can close a post once its work is finished, with no stage on it.
 - An agent can have a task refused when it is filed without saying how important it is.
 - An agent can have a Board post refused when it draws with box characters, and read which drawing the browser app shows.
+- An agent can have a design or a build refused when nobody found the cause of its Problem. (not built)
