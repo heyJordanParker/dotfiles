@@ -34,17 +34,29 @@ export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NPM_CONFIG_FUND=false
 export PATH="$HOME/.local/bin:$HOME/.claude/local:$HOME/bin:$BUN_INSTALL/bin:$GOPATH/bin:$HOME/.antigravity/antigravity/bin:$HOME/.lando/bin:$HOMEBREW_PREFIX/opt/ruby/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/local/bin:${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
 
-# Safe delete - moves to Trash, except what an agent or a script deletes in a temporary folder
+# A build tool marks the folder it fills with a CACHEDIR.TAG, https://bford.info/cachedir
+is_build_output() {
+  local folder=${1:A}
+  [[ -L $1 ]] && return 1
+  while [[ $folder != / ]]; do
+    [[ -f $folder/CACHEDIR.TAG && "$(<$folder/CACHEDIR.TAG)" == 'Signature: 8a477f597d28d172789f06886806bc55'* ]] && return 0
+    folder=${folder:h}
+  done
+  return 1
+}
+
+# Safe delete - moves to Trash, except what an agent or a script deletes in a temporary folder or from a build's output
 rm() {
-  local arg failed=0 options=() temporary=() kept=()
+  local arg failed=0 options=() freed=() kept=()
   for arg in "$@"; do
     if [[ $arg == -- ]]; then continue
     elif [[ $arg =~ ^-[rRfidv]+$ ]]; then options+=("$arg")
-    elif [[ ! -o interactive && ${arg:A} == (/private|)/(tmp|var/tmp|var/folders)/* ]]; then temporary+=("$arg")
+    elif [[ ! -o interactive && ${arg:A} == (/private|)/(tmp|var/tmp|var/folders)/* ]]; then freed+=("$arg")
+    elif [[ ! -o interactive ]] && is_build_output "$arg"; then freed+=("$arg")
     else kept+=("$arg")
     fi
   done
-  (( $#temporary )) && { command rm $options -- $temporary || failed=1 }
+  (( $#freed )) && { command rm $options -- $freed || failed=1 }
   (( $#kept )) && { trash $kept || failed=1 }
   return $failed
 }
