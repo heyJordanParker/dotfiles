@@ -10,7 +10,8 @@ export type Program = { pid: number; command: string; session: string; family: n
 
 type Running = { parent: number; started: string; command: string; environment: string }
 
-const STAYS_UP = /^\/(Applications|System|usr\/(libexec|sbin))\/|\/\.local\/share\/cmod\/|^\S*\/hc |^(\S*\/)?(op daemon|keyboxd|gpg-agent)\b/
+// A browser starts its crash handler without a parent, and the handler exits with the browser.
+const STAYS_UP = /^\/(Applications|System|usr\/(libexec|sbin))\/|\/\.local\/share\/cmod\/|^\S*\/hc |^(\S*\/)?(op daemon|keyboxd|gpg-agent)\b|^((?! -).)*\/chrome_crashpad_handler\b/
 
 export async function programsLeftRunning(): Promise<Program[]> {
   const running = await runningPrograms()

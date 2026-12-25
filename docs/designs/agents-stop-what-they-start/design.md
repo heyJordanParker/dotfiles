@@ -67,7 +67,7 @@ none
 A program is a leftover when all three hold:
 - its parent has exited, so its parent is process 1
 - its environment names the session, or the session's record holds its pid and its start time
-- it is not an app in `/Applications`, cmod or one of its programs, or a login helper that starts itself: 1Password's `op daemon`, and GnuPG's `keyboxd` and `gpg-agent`
+- it is not an app in `/Applications`, cmod or one of its programs, or a helper that starts itself: 1Password's `op daemon`, GnuPG's `keyboxd` and `gpg-agent`, and Chromium's `chrome_crashpad_handler`, which exits with its browser
 
 Whose turn end names a leftover depends on why its session has no process, which cmod's session list gives as `end.reason`:
 
@@ -122,3 +122,4 @@ The check reads the process list once, which took 0.4 s at a load of 230.
 2. A builder's environment always stays up, by Jordan's words to Dent. A test run's leftover child joins the check.
 3. The leftovers are measured, and the Problem says what this does not fix. An ended session's leftovers go to its project. The record is the pid with its start time, written when the shell exits, in place of the process group.
 4. Only a session somebody ended hands its leftovers over, with a table of each way a session stops and what I measured. The deviation from GitHub's runner is written with its reason.
+5. Chromium's crash handler joins the helpers that stay up. Its browser starts it without a parent, so a running browser was named as left behind.

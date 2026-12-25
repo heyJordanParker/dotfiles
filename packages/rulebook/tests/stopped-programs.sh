@@ -29,13 +29,13 @@ cat > end.ts <<'TS'
 const { default: rule } = await import(process.env.RULE!)
 const found: string[] = []
 await rule.create({ call: { session: process.argv[2] }, sourceCode: { ast: {} }, report: ({ data }: any) => found.push(`refused: ${data.programs} | ${data.stops}`) })
-console.log((found[0] ?? 'passed').replace(/\b\d{3,}\b(?= sleep| http| \/)/g, 'PID').replace(/kill [\d ]+/, 'kill PIDS'))
+console.log((found[0] ?? 'passed').replace(/\b\d{3,}\b(?= sleep| Google| http| \/)/g, 'PID').replace(/kill [\d ]+/, 'kill PIDS'))
 process.exitCode = 0
 TS
 bun=$(whence -p bun)
 agent() { env HOME=$folder CLAUDE_CODE_SESSION_ID=$1 python3 -c 'import subprocess,sys; sys.exit(subprocess.run(["/bin/zsh","-c",sys.argv[1]],start_new_session=True).returncode)' "eval ${(qq)2} && pwd -P >| pwd.txt"; }
 turn() { HOME=$folder RULE=$rule bun end.ts $1; }
-stop() { for id in $(pgrep -f "^(/bin/)?sleep 60[0-9]\$|^tail -f $folder"); do kill $id; done; command rm -rf $folder/.local/state; }
+stop() { for id in $(pgrep -f "^(/bin/)?sleep 60[0-9]\$|^tail -f $folder|^$folder/Google Chrome"); do kill $id; done; command rm -rf $folder/.local/state; }
 say() { echo "$1: $2"; }
 exec 3< <(bun stub.ts); read -u3 stub
 trap "stop; kill $stub; cd /; command rm -rf $folder" EXIT TERM
@@ -51,6 +51,11 @@ sed -i.old 's/ 20[0-9][0-9]$/ 1999/' $record; say "its pid with another start ti
 agent mine "$bun child.ts"
 say "a test run's child that outlives it" "$(turn mine)"
 say "the same child while a subagent works" "$(agent busy 'nohup sleep 604 >/dev/null 2>&1 &'; turn busy)"; stop
+browser="$folder/Google Chrome for Testing.app/Helpers"; mkdir -p $browser; ln -s /bin/sleep $browser/chrome_crashpad_handler; ln -s /bin/sleep "$browser/Google Chrome for Testing"
+agent mine "nohup ${(q)browser}/chrome_crashpad_handler 607 >/dev/null 2>&1 &"
+say "a browser's crash handler" "$(turn mine)"
+agent mine "nohup ${(qqq)browser}/Google\\ Chrome\\ for\\ Testing 608 >/dev/null 2>&1 &"
+say "a browser left running with its crash handler" "$(turn mine)"; stop
 exec 4< <(agent mine "echo started; tail -f $folder/child.ts"); read -u4; say "a program whose shell still runs" "$(turn mine)"; stop
 sessions=(ended released idle quit lost elsewhere running)
 for how in $sessions; do agent $how "nohup sleep 606 >/dev/null 2>&1 &"; done
