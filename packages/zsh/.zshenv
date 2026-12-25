@@ -34,6 +34,9 @@ export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NPM_CONFIG_FUND=false
 export PATH="$HOME/.local/bin:$HOME/.claude/local:$HOME/bin:$BUN_INSTALL/bin:$GOPATH/bin:$HOME/.cargo/bin:$HOME/.antigravity/antigravity/bin:$HOME/.lando/bin:$HOMEBREW_PREFIX/opt/ruby/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/local/bin:${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
 
+# Claude Code leaves the input of some agent commands open, and no agent can type into it, so a command that reads it would never end.
+[[ $ZSH_EXECUTION_STRING == 'source '*/shell-snapshots/snapshot-zsh-* ]] && exec </dev/null
+
 # A build tool marks the folder it fills with a CACHEDIR.TAG, https://bford.info/cachedir
 is_build_output() {
   local folder=${1:A}

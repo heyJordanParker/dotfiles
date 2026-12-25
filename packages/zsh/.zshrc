@@ -60,12 +60,11 @@ _zsh_autosuggest_strategy_atuin() {
 ZSH_AUTOSUGGEST_STRATEGY=(atuin history completion)
 
 # --- ALIASES ---
-# Given no path, eza reads paths from any stdin that is not a terminal, and an agent's open stdin never ends.
+# A person sees eza's list. An agent's shell copies this function, and gets the ls its commands are written for.
 unalias ls 2>/dev/null
 function ls {
-  local arg
-  for arg; do [[ $arg != -* ]] && { eza -1l --icons=always --hyperlink --group-directories-first "$@"; return }; done
-  eza -1l --icons=always --hyperlink --group-directories-first "$@" .
+  if [[ -o interactive ]]; then eza -1l --icons=always --hyperlink --group-directories-first "$@"
+  else command ls "$@"; fi
 }
 alias copy='pbcopy'
 alias reload='source ~/.zshrc'
