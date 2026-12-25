@@ -83,7 +83,12 @@ function judgedPath(operand: string, folder: string, cwd: string): string | unde
 }
 
 function deletesOnlyALink(target: string, path: string): boolean {
-  return !/\/\.?$/.test(target) && lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink() === true
+  if (/\/\.?$/.test(target)) return false
+  try {
+    return lstatSync(path).isSymbolicLink()
+  } catch {
+    return false
+  }
 }
 
 function expanded(path: string): string {

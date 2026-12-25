@@ -5,6 +5,7 @@ c() { rulebook check --command="$1" 2>&1 | grep -q limit-deletes-to-allowed-fold
 failures=0
 check() { local found=$(c "$3"); [[ $found == $2 ]] && echo "ok: $1, $2" || { echo "FAILED: $1, $found"; (( failures++ )) } }
 check "a link in /tmp to a folder outside it" passed "rm $dir/link"
+touch $dir/file; check "a path below a file, as .git/x in a worktree" passed "rm $dir/file/x"
 check "links in /tmp, by a pattern" passed "rm $dir/li*"
 check "a scratch file" passed "rm $dir/kept/file"
 check "a link in Downloads to /tmp" passed "rm ~/Downloads/delete-folders$$"
