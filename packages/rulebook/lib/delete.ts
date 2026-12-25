@@ -20,6 +20,7 @@ const ALLOWED_PREFIXES: readonly string[] = [
   `${HOME}/Desktop`,
   `${HOME}/conductor`,
   `${HOME}/.claude`,
+  `${HOME}/.local/state/rulebook/sessions`,
 ]
 
 const ZSH_RUNNERS: ReadonlySet<string> = new Set(['exec', 'time', 'zsh'])
