@@ -82,7 +82,7 @@ dotfiles() {
   if [ -e "$state/told" ] || [ -z "$(find "$state/stuck" -mmin +60)" ]; then return; fi
   orchestrator="$(cmod sessions list --every-project --running --json |
     python3 -c 'import json, sys; print(next(s["id"] for s in json.load(sys.stdin) if s.get("agentType") == "dotfiles-orchestrator"))')"
-  cmod sessions send "$orchestrator" "The copy of dotfiles on $(hostname) has not taken a new commit for an hour, so its sessions run old instructions. It is in $dotfiles.
+  CMOD_AS=app+dotfiles cmod sessions send "$orchestrator" "The copy of dotfiles on $(hostname) has not taken a new commit for an hour, so its sessions run old instructions. It is in $dotfiles.
 $reason"
   touch "$state/told"
 }
