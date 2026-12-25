@@ -6,7 +6,7 @@
 > <cite>Jordan, 12-23</cite>
 
 - **"fixed, redesigned":** the five checks below stop searching the raw command. One reader takes it apart.
-- **"or fuckign removed":** seven checks lose the part that refuses a line only because the reader could not read it.
+- **"or fuckign removed":** the patterns inside the checks, and in seven checks the part that refuses a line only because it could not be read.
 - **"FIX YOUR GODDAMN F*CKING PRINCIPLES":** the Decision under Architecture holds for every later check.
 
 ## Related requests
@@ -14,39 +14,52 @@
 > 2. there should be a close to zero chance of a check giving a false positive/false negative - that is the WORST kind of issue with those checks because it teaches agents to NOT trust the system
 > <cite>Jordan, 11-14</cite>
 
-On 11-16 he called one parser, with no guard that parses the shell itself, "excellent". The browser check still does it today.
+> can we delete this one AND keep the delete guards (& the trash replacement) reliably working?
+> <cite>Jordan, 11-17</cite>
+
+He asked the same for git that day. Both guards stay, and judge more commands.
 
 > why would anything refuse a line the parser can't read? that makes no sense; fix the parsing & read the lines.
 > <cite>Jordan, 11-17</cite>
 
-Seven of our checks still do. This ends that too.
+Seven of our checks still do.
 
-cmod's and rulebook's parts are a suggestion, because on 11-17 he had the cmod agent design its own reader.
+> how many fucking times did I motherfucking ask you to  DO FUCKING STRING COMPARISON AND USE FUCKING CODE STRUCTURE FOR THIS FUCKING RULE?
+> <cite>Jordan, 11-25, on the check on waiting</cite>
+
+> why are we using regex again? and not AST or something structured?
+> <cite>Jordan, 12-16</cite>
+
+> We can use rules to help us enforce something sensible, as long as they're intelligent.
+>
+> (i.e. regexing or lookign for hardcoded words definitely isn't
+> <cite>Jordan, 12-24, the start of a longer sentence</cite>
+
+No script is judged by a pattern over its text after this.
 
 > make sure I motherfucking know about those checks if you plan to fcuking add them.
 > <cite>Jordan, 12-23</cite>
 
-No check is added. UX names where an existing one refuses more.
+None is added. UX names where one refuses more.
 
 ## Problem
 
 An agent writes a file, a post, or a commit message inside a shell command. A check refuses the command for words in that text, or never sees the text.
 
-- **Correct work is refused.** Of 12,013 different commands that agents ran or tried, today's browser check refuses 35. 33 of those start no browser. 26 of the 33 are Python scripts that edit a file whose text names one.
-- **Text goes unread.** For 797 of 4,830 posts, a check on what a post says got a variable's name or part of a document. For 62 of 528 commit messages, the check read nothing, because the same command writes the message's file.
+- **Correct work is refused.** Of 12,013 different commands that agents ran or tried, today's browser check refuses 35, and 33 of those start no browser.
+- **Text goes unread.** For 797 of 4,830 posts, a check got a variable's name or part of a document. For 62 of 528 commit messages, it read nothing, because the same command writes the file.
 
-**One case.** On 12-24 the builder of constructor changed an import line with a short Python script. The line said `from 'playwright'`, so the browser check refused the script. 22 such scripts were refused in constructor between 12-18 and 12-24.
+**One case.** On 12-24 the builder of constructor changed the line `from 'playwright'` in a file with a Python script, and the browser check refused it.
 
 ### Cause
 
-cmod's `parseShell` reads each document and variable, and drops its text. So five places search the raw command with their own patterns.
+cmod's `parseShell` drops the text of each document and variable, so five places search the raw command with their own patterns.
 
-With it taken away: a copy of `parseShell` that keeps the text, and checks that ask it, pass all 33. The two commands that did start a browser stay refused.
-With it back: today's checks refuse the 33 again.
+With it taken away, in a copy of `parseShell` that keeps the text, all 33 pass, and the two that start a browser stay refused. With it back, the 33 are refused again.
 
 ## Why
 
-A refusal is right when it comes, so agents trust the checks and stop rewording documents to get past them.
+Agents trust the checks, and stop rewording documents to get past them.
 
 ## Goal
 
@@ -54,25 +67,26 @@ none
 
 ## Current state
 
-An agent whose document names a browser is told not to launch one, and rewrites the words or stops.
+An agent whose document names a browser rewrites the words or stops.
 
 ## Solution
 
-One reader hands each check what a command really does. A script inside a command is judged by its code, so a name in a string it writes into a file no longer counts.
+One reader hands each check what a command does. A script in it is judged by its code, so a name in a string no longer counts.
 
 ## User's perspective
 
-- **What an agent can do now:** write any document, post, or script text through the shell.
+- **What an agent can do now:** write any text through the shell.
 - **What stays:** a command that does what a check forbids is refused.
-- **What it gives up:** none.
+- **What it gives up:** a script in Ruby, PHP, Perl, or AppleScript that starts a browser is no longer refused. Agents ran or tried 158 scripts in these four, and none did.
 
 ## UX
 
-The builder's script from the Problem runs. A script that launches a browser is refused with today's message.
+The builder's script runs. One that launches a browser is refused with today's message.
 
-The existing checks refuse real commands in three more places:
+The checks refuse real commands in four more places:
 
-- **A `sleep` behind `taskpolicy`:** 2 of the 12,013 commands.
+- **A command behind `taskpolicy`:** 2 with a `sleep`, 2 with a `git checkout` of files on another computer, and 1 delete outside `/tmp` there.
+- **A delete in a line the reader can't read today:** `rm -r ~/Documents/x` passes when the next line holds `${(f)y}`.
 - **A post whose words stand in a variable:** 9 of 7,968 commands posted an id that /board forbids, and passed.
 - **A commit message in a file the same command writes:** it is read like any other.
 
@@ -89,39 +103,33 @@ The existing checks refuse real commands in three more places:
        └─ rulebook               hands it to each rule
 +         └─ adds the syntax tree of a script that python, node, or bun is fed
             └─ our checks        decide what is refused
--              ├─ browsers: its own document pattern, reader of words, and list of prefixes
--              ├─ posts:    its own document pattern and variable pattern
--              ├─ commits:  two document patterns
--              ├─ waiting:  its own document pattern and loop pattern
--              ├─ displays: the whole raw line
+-              ├─ browsers, posts, commits, waiting, displays: patterns over the raw line
 +              └─ ask for the part they judge
 ```
 
-cmod knows shell, rulebook knows languages, and our checks know what we forbid.
+**What the reader has to read:**
 
-**What the reader has to read, found on real commands:**
-
-- A document that is fed to a program, printed into an argument, or written into a file, also through a variable.
-- A file that several commands of the line write, such as `cat > post.md` and then `printf >> post.md`. 18 posts need that, and their check reads only a part today.
-- Code after `sh -c` behind another program, as in `docker exec app sh -c '<code>'`, and a document sent to `ssh <computer> bash`.
-- A command behind `taskpolicy`. No check sees it today, a `git reset` included.
+- A document fed to a program, printed into an argument, or written into a file, also through a variable or by several commands.
+- A command behind `taskpolicy`, or `docker exec app sh -c`, and a document sent to `ssh <computer> bash`.
 - A `while` or `until` loop, with the commands of its condition.
-- Every line zsh reads. 10 of 7,968 were not read, most for a form such as `${(f)text}`. Of a line no shell can read whole, the commands above the broken place, because bash runs those.
+- Every line the shell runs. Today it reads nothing in 16 of the 12,013, and zsh runs 12 of those. zsh refuses the other 4 whole, and bash runs their lines above the broken place, so those are read.
+
+**What still protects the files.** The seven checks are on `git reset`, `git stash`, `git restore`, `git clean`, `git checkout` of files, `pkill`, and browsers. Each refuses its command by name wherever the reader finds it. I put the first six and a delete above and below all 16 lines, and the changed reader found every one a shell would run. All they refuse today in the 12,013 stays refused.
 
 **What each check does with it:**
 
-- **Browsers:** a program is judged by its name. A script is refused when its tree imports a browser driver, calls a launch, or starts a program and names a browser's file. Scripts in Ruby, PHP, Perl, and AppleScript keep today's patterns, on the script alone.
-- **Posts and commits:** they read the argument, already filled in.
-- **Waiting:** as today, with the loops the reader names.
-- **Displays:** it reads a script, and a written file of the kinds it covers on the disk. A note in Markdown passes.
+- **Browsers:** a program is judged by its name. A Python, JavaScript, or TypeScript script is refused when its tree imports a browser driver, calls a launch, or starts a program and names a browser's file.
+- **Deletes:** one inside a container passes, as today.
+- **Posts, commits, waiting:** as today, on the filled argument and the loops the reader names.
+- **Displays:** a script is refused when its tree uses a display call. A written file is judged as that file on the disk is today, so a note in Markdown passes.
 
-**Speed:** every shell command waits for the reader. It took 2.0 ms a command today, and 0.9 to 1.9 ms with the new parts.
+**Speed:** on this Mac under load, the reader takes 0.21 ms a command today and 0.24 after. The tree adds 0.08. Half of the 1,579 commands that need one wait under 0.2 ms for it, and 1 in 100 over 9 ms.
 
 **The five questions:**
 
-1. **One Precedent:** ESLint. Its processors hand the code inside another file to the rules as code.
+1. **One Precedent:** ESLint, whose processors hand rules the code inside another file.
 2. **It still holds for each Module:** yes.
-3. **First principles:** a check needs what runs and what is written where. All of it stands once, in the line.
+3. **First principles:** a check needs what runs and what is written. Both stand once, in the line.
 4. **Today's Architecture:** no, so the reader changes first.
 5. **One simple call:** yes, for each thing a rule judges.
 
@@ -129,7 +137,7 @@ cmod knows shell, rulebook knows languages, and our checks know what we forbid.
 
 > # One reader takes a command apart
 >
-> Checks that searched the raw command refused correct work. cmod's `parseShell` is the only reader of shell, and each check asks it for the part it judges. A script inside a command is judged by its syntax tree. A line that could not be read is never refused for that, because the reader learns to read it. Rejected: a pattern over the raw command, because it can not tell what runs from what is only written, and tree-sitter's shell grammar as the reader, because it misread 84 of 12,013 real commands where `parseShell` missed 16.
+> cmod's `parseShell` is the only reader of shell. A script in a command is judged by its syntax tree, or not at all. A line is never refused for being unread, because the reader learns to read it. Rejected: a pattern over the raw command, which can not tell what runs from what is written, and tree-sitter's shell grammar, which misread 84 of 12,013 commands where `parseShell` missed 16.
 
 ## Command checks, `packages/rulebook`
 
@@ -175,7 +183,7 @@ cmod knows shell, rulebook knows languages, and our checks know what we forbid.
 
 ### Precedent
 
-ESLint, https://eslint.org/docs/latest/, through rulebook. The Module has no `Precedent.md` and no `Module.md` yet, so this work adds both. Deviations: none.
+ESLint, https://eslint.org/docs/latest/, through rulebook. This work adds the Module's missing `Precedent.md` and `Module.md`. Deviations: none.
 
 ### API
 
@@ -186,7 +194,7 @@ The Module's checks are its whole API, and none is added or removed.
  `rulebook.config.ts`: which files the rules cover
 ```
 
-Deleted behind it: `tokens` and `segments` in `lib/shell.ts`, `withVariables` and the search for documents in `lib/board.ts`, and both patterns in `lib/commit.ts`.
+Deleted behind it: the second reader in `lib/shell.ts`, and the patterns in `lib/board.ts` and `lib/commit.ts`.
 
 ### Depends on
 
@@ -291,7 +299,7 @@ As today.
 
 ### Precedent
 
-ESLint, as today. A script inside a command is what ESLint's processors call a code block.
+ESLint, as today.
 
 ### API
 
@@ -326,26 +334,27 @@ Designs:
 
 ## Overlaps
 
-cmod and the browser check both read shell today. cmod owns it alone after this.
+cmod and the browser check both read shell. cmod alone will.
 
 ## Plan
 
 1. cmod: `parseShell` gives the parts above and reads the lines named. Today's fields stay.
 2. rulebook: a rule gets those parts, and the tree of a script.
-3. dotfiles: the five places read them, and their patterns, the second reader, and the refusal of unread lines go. `Module.md`, `Precedent.md`, and the Decision are added. An agent has the whole result now.
+3. dotfiles: the five places read them, and what this deletes goes. An agent has the whole result now.
 
 ## Verification
 
-- **The reader and the five places:** the 12,013 commands run through both once more. The 33 pass, the 2 real launches stay refused, and UX names each other difference.
-- **Tests:** each existing test passes unchanged, except two in `packages/rulebook/tests/browsers.sh`. Their line has a quote that is never closed, which no shell runs, so it passes now.
-- **New tests:** one real command for each part the reader gives.
+- **Real commands:** the 12,013 run through both once more. The 33 pass, the 2 launches and every refused git command and delete stay refused, and UX names each other difference.
+- **Tests:** each existing test passes unchanged, except two in `packages/rulebook/tests/browsers.sh`. No shell runs their line, because a quote never closes, so it passes now.
+- **New tests:** one real command for each part it gives.
 
 ## Done when
 
 - `rulebook check --command` passes a Python script that replaces `from 'playwright'` in a file, and a Markdown note that names a call which changes a display.
 - It refuses a Python script that imports `playwright.sync_api`. It refuses a question to Jordan with no word, whether its document ends in `END` or `END-OF`.
-- `grep -rn "sourceCode.text" packages/rulebook/rules/commands packages/rulebook/lib` finds no search for a document, a variable, or a loop.
+- No check in `packages/rulebook` searches the raw command.
 
 ## Revisions
 
 - 1: the first.
+- 2: no pattern judges a script, the git and delete guards are tried, and the tree is timed.
