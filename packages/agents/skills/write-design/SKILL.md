@@ -58,7 +58,7 @@ The line states what holds now. Change it also at each step of another Skill tha
 Under `## Architecture`, name the wait and its measured time today, such as the test suite, and what the design adds to it, measured as step 7 of /shaping says. When that is slow, the design removes the cause.
 
 ### Design connected Problems together, and unconnected ones apart
-/precedent says when Problems connect. Connected ones get one design, however big. Its whole build is one task in this thread, which stays at build until all of it is verified. The design orders the systems, the UX last, and the Builder pushes each one once its checks pass.
+/precedent says when Problems connect. Connected ones get one design, however big. Its whole build is one task in this thread, which stays at build until all of it is verified. The Builder builds it whole, so the design names no step or order of its build.
 What another project has to build is an ask to its Orchestrator, as /board says, with the line `Part of: @<this thread>` in its first post, so it builds on this design's verdict.
 Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen. So does a part other work could use without this design, per /principle-rule-of-one, and this thread waits on it.
 Never: a thread of its own for a step, a version, or a system that only this design uses.
@@ -96,7 +96,7 @@ No Proposal is written before the verdict is `accepted`, also after his correcti
 A fix that only brings back UX he approved needs no Proposal.
 When the User in the Module's `Capabilities.md` is only he, his request covers each detail it can't work without, such as where a menu opens once a long press selects text. Those are built with it, and he corrects them in use. UX his request works without, such as a new channel to look in, and UX he has today that would go away, go to him first.
 When how a whole system is built is his to decide, ask him with the whole architecture in the post, and build nothing of the design before he approves it. An order or a yes to a direction came before the design, so it approves nothing in it.
-In every other design, the system parts build while he decides. The UX parts wait for his answer and are pushed last.
+In every other design, the system parts build while he decides. The UX parts wait for his answer.
 
 ### Write the design's lines and Decisions into the project before the build starts
 Do it in the turn he approves the Proposal, or the design is accepted with nothing in it that is his to approve. From then on the design's Done when replaces the thread's.

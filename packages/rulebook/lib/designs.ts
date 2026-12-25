@@ -4,7 +4,7 @@ import { basename, dirname, join } from 'node:path'
 import { git } from './git.ts'
 
 const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', "User's perspective", 'UX', 'Architecture']
-const CLOSING = ['Related work', 'Overlaps', 'Plan', 'Verification', 'Done when', 'Revisions']
+const CLOSING = ['Related work', 'Overlaps', 'Verification', 'Done when', 'Revisions']
 const MODULE = ['Capabilities', 'Precedent', 'API', 'Depends on']
 
 // The two shapes a design had before the one above. A design that git held by then keeps the shape it was accepted in.
@@ -13,14 +13,19 @@ const MODULES_SHAPE = ['Problem', 'Modules', 'Capability changes', 'UX changes',
 const OVERLAPS_SHAPE = ['Problem', 'Overlaps', 'UX changes', 'Architecture', 'Verification', 'Done when']
 const OLD_MODULE = ['Capabilities', 'Precedent', 'API changes', 'Depends on']
 
+// A design that git held by then keeps its section of build steps.
+const UNPLANNED = '2026-12-25T20:00:00Z'
+
 const OUTSIDE_ID = /\bth_[0-9a-z]{12}\b|\bag_[0-9a-z]{12}\b|@\[person\+[\w-]+\]|@[0-9a-f]{8}\b|\b(?=\d*[a-f])[0-9a-f]{8}-[0-9a-z]{3,4}\b(?!-)|\b(?:session|agent)\b[^\n]*\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/i
 
 type Section = { readonly name: string; readonly lines: string[]; readonly parts: Section[] }
 
 export function designProblem(text: string, file: string): string | undefined {
   const sections = sectionsOf(text)
-  if (isOldShape(sections) && isOlderThanTheShape(file)) return undefined
-  const names = sections.map(({ name }) => name)
+  if (isOldShape(sections) && isHeldBefore(RESHAPED, file)) return undefined
+  const isPlanned = sections.some(({ name }) => name === 'Plan')
+  if (isPlanned && !isHeldBefore(UNPLANNED, file)) return 'It has ## Plan, and a design names no step or order of its build, because the Builder builds it whole.'
+  const names = sections.map(({ name }) => name).filter((name) => name !== 'Plan')
   const missing = [...OPENING, ...CLOSING].filter((name) => !names.includes(name))
   if (missing.length > 0) return `It has no ${missing.map((name) => `## ${name}`).join(', ')}.`
   const modules = sections.slice(names.indexOf('Architecture') + 1, names.indexOf('Related work'))
@@ -66,8 +71,8 @@ function isOldShape(sections: readonly Section[]): boolean {
   return isOrdered(sections, OVERLAPS_SHAPE) && modules.length > 0 && isPlaced && modules.every(({ parts }) => isOrdered(parts, OLD_MODULE))
 }
 
-function isOlderThanTheShape(file: string): boolean {
-  return gitAt(file, 'cat-file', '-e', `HEAD:./${basename(file)}`) !== undefined || Boolean(gitAt(file, 'log', '--all', `--before=${RESHAPED}`, '--diff-filter=A', '-1', '--format=%h', '--', basename(file)))
+function isHeldBefore(date: string, file: string): boolean {
+  return gitAt(file, 'cat-file', '-e', `HEAD:./${basename(file)}`) !== undefined || Boolean(gitAt(file, 'log', '--all', `--before=${date}`, '--diff-filter=A', '-1', '--format=%h', '--', basename(file)))
 }
 
 // A text git already holds was compared when it was written, and the Module's files have moved on since.

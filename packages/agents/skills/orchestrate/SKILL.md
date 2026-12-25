@@ -41,7 +41,7 @@ Name the mechanism, every consumer it reaches (caller, boot path, rendered page)
 
 IF the work executes a design.md:
 ### Check the design before any dispatch
-The design exists and is accepted. A Capability change the Architect did not request waits on his answer before build where roles.md makes it his, and the UX is pushed last and waits on his review. You change its Architecture yourself, written into design.md.
+The design exists and is accepted. A Capability change the Architect did not request waits on his answer before build where roles.md makes it his, and so does UX he has not approved. You change its Architecture yourself, written into design.md.
 
 IF a Capability change turns up that the design does not hold:
 ### File it as its own thread at triage with /triage, and build the design without it

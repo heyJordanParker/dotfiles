@@ -36,8 +36,8 @@ Template:
   1. <the exact words he sends to take your recommendation> (recommended)
   2. <each other answer he could really give, in the words he would type>
 
-  ## The build   <- only with two tasks or more
-  <each task in its order across all projects, drawn: who builds it, what it waits for, what he can use after it, what it deletes>
+  ## From other projects   <- only when another project builds a part
+  <each project by name, and what its part delivers>
 
   ## Not building   <- only what a reader could expect this change to build
   <small>One line per Non-goal.</small>
@@ -59,6 +59,10 @@ Example: "You still see what you answer while you write", then the box that stop
 IF it moves or removes a control:
 ### Show how he does the same thing after it, in the same post and as a picture
 The picture holds every choice he can pick, which one he is on, and how he switches. Until he has seen it, no post tells him the control goes.
+
+### Propose the work whole, because it is built whole
+Once he approves it, everything in it is built in one go.
+Never: a step, a phase, a slice, or an order of the build, in words or in a drawing.
 
 ### Name a system or a Problem in every heading
 He reads headings first, and a path or a word such as "Modules" tells him neither what changes nor why two folders share a section. Never a group per file or per Problem.

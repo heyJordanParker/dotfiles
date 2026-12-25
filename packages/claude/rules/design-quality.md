@@ -26,6 +26,10 @@ Example: a web app that folds replies while the Board keeps one read mark per th
 Before a part goes in that the Architect never asked for, ask whether it belongs in this work at all. A part another open thread holds, or a case no User has hit, stays out. So does a second Problem that can ship without the first, also when one message of his named both, or when this design needs it first. That one gets its own thread, and this thread waits on it.
 Example: a button that clears a list, a mark on the row opened last, and the order of the rows are three designs.
 
+### Design the work whole, because the Builder builds it whole
+The design says what stands once it ships. How the Builder orders and commits the work is the Builder's.
+Never: a step, a phase, a slice, a first version, or an order of the build.
+
 ### Give each UX change a gain for its User
 A change whose only reason is what a tool can't do stays out until a run shows that the UX the User has can't be kept with that tool.
 Example: a tool sends a notice only for a new message. The page the User reads still stays in one place, updated there, and a new message tells them of it.
@@ -93,12 +97,10 @@ Template:
   ## Related work
   Decisions: <each one in `docs/architecture/decisions/` about a system this work touches, linked by its file, with what it settles here, or none>
   Designs: <each design it builds on, replaces, or shares a system with, linked by its file, with how they connect, or none>
+  Other projects: <each part another project builds, with what it delivers, or none>
 
   ## Overlaps
   <each Capability, fact, or decision two Modules claim, another project's Module included, and the one that owns it now, or none>
-
-  ## Plan
-  <each task in its order, and what the User has after it. The system, front end included, is pushed first and the UX last>
 
   ## Verification
   <one check at the core of each system the design changes, with its command and expected result. For a changed Prompt, where its output is seen and what that shows when it holds, as /remember step 5 says, and never a session started to test it>

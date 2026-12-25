@@ -15,7 +15,7 @@ cat > write-designs.py <<'P'
 import re
 from pathlib import Path
 top = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', "User's perspective", 'UX', 'Architecture']
-end = ['Related work', 'Overlaps', 'Plan', 'Verification', 'Done when', 'Revisions']
+end = ['Related work', 'Overlaps', 'Verification', 'Done when', 'Revisions']
 module = '## sessions\n### Capabilities\n- A mod author can keep a secret out of its files.\n+ - A mod author can start a session.\n### Precedent\ntmux\n### API\n- `start`: a running session\n### Depends on\nnone\n'
 section = lambda name: f'## {name}\nx\n'
 whole = '# P\n\n' + ''.join(map(section, top)) + module + ''.join(map(section, end))
@@ -41,6 +41,9 @@ write('new-module', whole.replace('## sessions', '## Sleep').replace('- A mod au
 write('fenced-heading', whole.replace('## Goal\nx', '## Goal\n```markdown\n## Not a section\n```'))
 write('new-in-the-old-shape', old)
 write('accepted-before', old)
+planned = whole.replace(section('Verification'), section('Plan') + section('Verification'))
+write('build-steps', planned)
+write('accepted-with-build-steps', planned)
 write('accepted-in-the-first-shape', older)
 P
 git init -q . && mkdir sessions && cp good/{Module,Capabilities}.md sessions && python3 write-designs.py
