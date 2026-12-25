@@ -9,7 +9,7 @@ Names form the application's language. A name is right when its full callsite re
 
 ## 1. Follow the project's conventions and language with /principle-no-creativity
 
-Read the names next to the new one, its current callers, and the project's `Domain.md`. Follow the conventions those names use over your own defaults, and the framework's and the language's conventions where the project has none. Use the words the domain and the Architect already use for this Capability, never a word the project stopped using.
+Read the names next to the new one, its current callers, and the project's `Domain.md`. Follow the conventions those names use over your own defaults, and the framework's and the language's conventions where the project has none. Use the words the domain and the Architect already use for this Capability, never a word the project stopped using. When the project takes over work from another project of ours, keep that project's terms too, as its commands, types, and Decisions name them.
 Example: Cashier's `Subscription` has `onTrial()` and `onGracePeriod()`, so its new state check is `onBillingPause()`, not `isPaused()`.
 Example: a TypeScript type for a PHP response keeps the PHP side's `snake_case` keys.
 

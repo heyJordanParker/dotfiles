@@ -29,7 +29,7 @@ Name the sentence behind each Capability, screen, control, and label. A part wit
 Only the Architect's own words make one of these lines smaller or different. What they leave open is decided by its Owner in roles.md.
 
 ### Read the project's Decisions, and build within them
-`ls docs/architecture/decisions/` names each by what it decided. Read every one about the systems the work touches. A design that goes against one says so in its first lines, and replaces it. One that rests on the Architect's words changes only by his words.
+`ls docs/architecture/decisions/` names each. Read those on the systems the work touches, also in a project it replaces, whose terms stay. A design against one says so in its first lines, and replaces it. One resting on the Architect's words changes only by his.
 
 ### Write each choice that is hard to reverse, not obvious from the code, and a real trade-off as a Decision
 The design holds its whole text. A Solution refused for a reason the code does not show is one too. A Decision that replaces an older one says why that one went, and deletes its file.
