@@ -84,7 +84,7 @@ A module calls only modules above it, and a build check refuses any other call. 
 1. computers (anyhost): computers, connections, files, git, worktrees, backup.
 2. model-gateway (oneclaude): accounts, routing, usage, filters. Knows a session only as an id.
 3. agents: people, sign-in, test users, agents, roles, Skills.
-4. sessions: every conversation, its state, starter, messages, list place, forks, moves, open question. Defines the Harness interface.
+4. sessions: every conversation, an agent's main one, its state, starter, messages, list place, forks, moves, open question. Defines the Harness interface.
 5. board: channels, threads, tasks, inbox, schedules, artifacts.
 6. recall (totalrecall): histories and branches, as a model-gateway filter.
 7. rules (rulebook): what an agent may not do, and each refusal.
@@ -151,8 +151,8 @@ Designs: the project files format, its own design.
 
 Each part is one design made with Jordan, then one build. The next part's design starts while the part before it is built. This design stays open beside them, and changes when a part shows it wrong.
 
-1. Sessions: `sessions` and `computers`, on crew server and crew node, and the part of crew-claude-code that runs a session.
-2. The Board and the web app: `agents`, `board`, and `screens`.
+1. Sessions: `sessions` with each agent's main session, `computers`, and the part of crew-claude-code that runs a session.
+2. The Board and the web app: `agents`, `board`, `screens`.
 3. The model gateway: `model-gateway` and `recall`.
 4. The rest: `rules`, `agent-inspector`, `workspace`, crew-herdr, crew-opencode, and crew-t3code.
 5. cmod keeps only the mods.
