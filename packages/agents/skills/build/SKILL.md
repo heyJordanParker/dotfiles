@@ -36,7 +36,7 @@ Never: a screen built from memory.
 
 IF a test fails for a reason you did not expect, or you find a bug the design does not name:
 ### Take its cause away and see the bug gone, then put it back and see the bug return, before you fix it
-Post the cause with both runs in the thread. Without them it is a guess, so find the right one with /debug.
+Post it in the thread as /root-cause-analysis writes it. Without both runs it is a guess, so find the right one with /debug. When the decision behind it is not in the accepted design, block the thread on the Orchestrator, who changes the design first.
 
 IF a check fails again after your fix:
 ### Compare its first error with the one before

@@ -24,8 +24,8 @@ description: Run a postmortem of this project's recent sessions. Find each failu
 4. **Precedent:** each design in the window against the `Precedent.md` of the Module it changed. A design that cites another system's Precedent, mixes two, or has none is a finding.
 5. **Priority:** whether the Critical Path went first, and which work waited with no worker on it.
 
-### Ask why until the answer is in the setup
-The root cause is the Prompt line the agent did not follow, the check that did not exist, or the gap where no line exists. "The agent was careless" is never a root cause. Group failures with one root cause into one finding. A repeat raises the finding's cost, never the finding count.
+### Find the root cause of each finding with /root-cause-analysis
+"The agent was careless" is never a root cause. Group failures with one root cause into one finding. A repeat raises the finding's cost, never the finding count.
 
 ## 3. Mark every earlier action item
 
@@ -45,4 +45,4 @@ Template:
   ### Earlier action items
   - <retro date> finding <n>: held | recurred (<session>, <time>) | unfixed
   ### Findings, costliest first
-  1. **<what failed>.** Question: <1-5>. Session: <id>, <time>. Cost: <corrections, idle minutes, or runs redone>. Root cause: <the line ignored, the missing check, or the gap>. Action: <the Board thread, or the change /remember made>.
+  1. **<what failed>.** Question: <1-5>. Session: <id>, <time>. Cost: <corrections, idle minutes, or runs redone>. Root cause: <the decision, as /root-cause-analysis found it>. Action: <the Board thread, or the change /remember made>.

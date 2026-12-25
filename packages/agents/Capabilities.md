@@ -28,9 +28,8 @@
 - A person can see why a thread stopped, and who moves it on.
 - An agent can learn from the whole test suite in 90 seconds, and from a check by hand in 2 minutes.
 - A person can keep working at their Mac while agents test.
-- An agent can prove the cause of a bug.
-- An agent can find the decision that causes a Problem, and prove it, before it plans a fix. (not built)
-- A person can read in a thread why its Problem happened, and what else has the same cause. (not built)
+- An agent can find the decision that causes a Problem, and prove it, before it plans a fix.
+- A person can read in a thread why its Problem happened, and what else has the same cause.
 - A person can read in a task's thread what slowed its builder down.
 - A person can have a builder's complaint fixed by answering it.
 - An orchestrator can know that a design holds on real records before its review.

@@ -48,13 +48,8 @@ Template:
   ## Problem
   <what the User wants to do, what stops them, how often, one case that happened, and what it costs>
 
-  ### Cause   <- only in a design that fixes a bug, and before anything is planned on it
-  <what makes the bug happen>
-  With it taken away: <the run you made, and that the bug is gone>
-  With it back: <the run you made, and that the bug returns>
-  <- a cause read in the code and not run is a guess, so find the right one with /debug
-  <- an event that happened once: its logs, in place of the two runs
-  <- a mistake a Prompt caused: the lines that caused it, as /remember step 1 finds them, in place of the two runs
+  ### Cause
+  <the thread's Cause, whole, as /root-cause-analysis writes it, with each thread named by its title>
 
   ## Why
   <why solving it is useful: what its User can do better. How it works stands under Architecture only>
