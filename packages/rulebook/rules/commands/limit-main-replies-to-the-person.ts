@@ -1,8 +1,7 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardJson, boardNamed, mentionsJordan, postedArgs } from '../../lib/board.ts'
+import { boardNamed, mentionsJordan, postedArgs, readOf } from '../../lib/board.ts'
+import type { Post } from '../../lib/board.ts'
 import { withoutCode } from '../../lib/prose.ts'
-
-type Post = { readonly id?: string; readonly text?: string; readonly replyTo?: string | null; readonly by?: { readonly actor?: string }; readonly author?: { readonly handle?: string; readonly name?: string } }
 
 const AGENTS = /@\[person\+([\w-]+)\]|@([0-9a-f]{8})\b/g
 
@@ -13,13 +12,13 @@ export default defineRule({
   files: ['@command'],
   create(context) {
     return {
-      Command(command) {
+      async Command(command) {
         const [board, reply, target = '', ...rest] = postedArgs(command, context.sourceCode.text)
         if (command.program !== 'cmod' || board !== 'board' || reply !== 'reply' || !/^#?th_[0-9a-z]+$/.test(target)) return
         const text = rest.filter((arg) => !arg.startsWith('--')).join('\n')
         const agents = [...withoutCode(text).matchAll(AGENTS)].map((match) => match[1] ?? match[2] ?? '')
         if (agents.length === 0 || mentionsJordan(text)) return
-        const replies: readonly Post[] = boardJson([...boardNamed(context.sourceCode.text), 'read', target.replace(/^#/, ''), '--json'])?.replies ?? []
+        const replies = (await readOf(target, boardNamed(context.sourceCode.text)))?.replies ?? []
         if (replies.length === 0) return
         const newest = agents.map((agent) => replies.findLast((post) => isBy(post, agent)))
         const about = replies.filter((post) => post.replyTo == null || newest.includes(post))

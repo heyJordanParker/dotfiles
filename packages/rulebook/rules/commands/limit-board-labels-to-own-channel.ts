@@ -9,7 +9,7 @@ export default defineRule({
   files: ['@command'],
   create(context) {
     return {
-      Command(command) {
+      async Command(command) {
         const at = command.args.indexOf('--board')
         const named = at < 0 ? [] : command.args.slice(at, at + 2)
         const words = at < 0 ? command.args : command.args.filter((_, index) => index !== at && index !== at + 1)
@@ -19,10 +19,10 @@ export default defineRule({
         if (set.length > 0 && set.every((word) => word.startsWith('verdict='))) return
         const own = projectChannel(absolutePath(command.folder, context.call?.cwd ?? context.root))
         if (own === undefined) return
-        const read = readThread(thread, named)
+        const read = await readThread(thread, named)
         const channel = read?.channel
         if (read === undefined || channel === undefined || channel === own || SHARED_CHANNELS.has(channel)) return
-        if (!isAssignee(thread, channel, context.call?.session, named)) context.report({ node: command })
+        if (!(await isAssignee(thread, channel, context.call?.session, named))) context.report({ node: command })
       },
     }
   },

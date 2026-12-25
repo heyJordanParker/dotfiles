@@ -15,12 +15,12 @@ export default defineRule({
       if (command.program === 'cmod' && board === 'board' && label === 'label' && id && labels.includes('stage=verify')) verified.add(id)
     }
     return {
-      Command(command) {
+      async Command(command) {
         const [board, tasks, complete, id] = words(command.args)
         if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || complete !== 'complete' || !id || command.args.includes('--help')) return
         if (verified.has(id)) return
         const at = command.args.indexOf('--board')
-        const thread = readThread(id, at < 0 ? [] : command.args.slice(at, at + 2))
+        const thread = await readThread(id, at < 0 ? [] : command.args.slice(at, at + 2))
         const isPost = thread !== undefined && !thread.task
         if (!isPost && thread?.labels?.stage !== 'verify') context.report({ node: command })
       },

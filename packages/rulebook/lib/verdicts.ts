@@ -1,16 +1,7 @@
 // Reads whether a Board thread may be built, and whether it may ship.
 
-type Post = { readonly text?: string; readonly createdAt?: string; readonly by?: { readonly actor?: string }; readonly author?: { readonly kind?: string } }
-type Change = { readonly label?: string; readonly value?: string; readonly at?: string; readonly by?: { readonly actor?: string } }
-export type Read = {
-  readonly message?: Post & {
-    readonly id?: string
-    readonly labels?: Readonly<Record<string, string>>
-    readonly task?: { readonly state?: string; readonly for?: string | null } | null
-  }
-  readonly replies?: readonly Post[]
-  readonly labelChanges?: readonly Change[]
-}
+import { readOf } from './board.ts'
+import type { Change, Post, Read } from './board.ts'
 
 export function buildable(read: Read): boolean {
   const verdict = verdictOf(read)
@@ -24,10 +15,10 @@ export function buildable(read: Read): boolean {
 
 // Its orchestrator accepts a design it never handed to review. A part names its design's thread on a "Part of:" line of its first post,
 // and waits while that design waits for its own verdict or went back to design.
-export function acceptedByOwner(read: Read, named: readonly string[]): boolean {
+export async function acceptedByOwner(read: Read, named: readonly string[]): Promise<boolean> {
   if (handoverOf(read) !== undefined) return false
   const id = /^Part of:\s*[#@](th_[a-z0-9]+)/m.exec(read.message?.text ?? '')?.[1]
-  const parent = id === undefined ? undefined : readOf(id, named)
+  const parent = id === undefined ? undefined : await readOf(id, named)
   if (parent === undefined || handoverOf(parent) === undefined) return true
   return parent.message?.labels?.stage !== 'design' && buildable(parent)
 }
@@ -47,14 +38,14 @@ export function shipped(read: Read): string[] {
 }
 
 // What keeps a thread out of a release, or undefined when it can ship.
-export function lackOf(id: string, named: readonly string[]): string | undefined {
-  const read = readOf(id, named)
-  if (!approvedToShip(read, named)) return 'was never approved'
+async function lackOf(id: string, named: readonly string[]): Promise<string | undefined> {
+  const read = await readOf(id, named)
+  if (!(await approvedToShip(read, named))) return 'was never approved'
   return read?.message?.task?.state === 'completed' ? undefined : 'is not complete'
 }
 
 // Its own move to build still shows the approval once its design's thread has moved on.
-function approvedToShip(read: Read | undefined, named: readonly string[]): boolean {
+async function approvedToShip(read: Read | undefined, named: readonly string[]): Promise<boolean> {
   if (read === undefined || rejected(read)) return false
   const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
   const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('design'), steps.lastIndexOf('review'))
@@ -83,12 +74,8 @@ function answeredSince(read: Read, at: string): boolean {
   return [read.message as Post, ...(read.replies ?? [])].some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > at)
 }
 
-export function readOf(thread: string, named: readonly string[]): Read | undefined {
-  const run = Bun.spawnSync(['cmod', 'board', ...named, 'read', thread.replace(/^#/, ''), '--json'], { stdout: 'pipe', stderr: 'ignore' })
-  if (run.exitCode !== 0) return undefined
-  try {
-    return JSON.parse(run.stdout.toString())
-  } catch {
-    return undefined
-  }
+// Each thread a release ships that can't ship yet, with what it lacks.
+export async function unfinishedOf(ships: readonly string[], named: readonly string[]): Promise<readonly (readonly [id: string, lack: string])[]> {
+  const lacks = await Promise.all(ships.map(async (id) => [id, await lackOf(id, named)] as const))
+  return lacks.flatMap(([id, lack]) => (lack === undefined ? [] : [[id, lack] as const]))
 }

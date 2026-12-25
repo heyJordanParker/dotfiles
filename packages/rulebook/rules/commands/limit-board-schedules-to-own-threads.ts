@@ -10,13 +10,13 @@ export default defineRule({
   files: ['@command'],
   create(context) {
     return {
-      Command(command) {
+      async Command(command) {
         const [board, schedule, target] = command.args
         if (command.program !== 'cmod' || board !== 'board' || schedule !== 'schedule' || !target) return
         if (!MESSAGE_ID.test(target) || !command.args.some((word) => /^--(every|cron)(=|$)/.test(word))) return
         const session = context.call?.session
-        const thread = session ? readThread(target) : undefined
-        const reader = thread === undefined ? undefined : boardReader(session)
+        const thread = session ? await readThread(target) : undefined
+        const reader = session && thread ? await boardReader(session) : undefined
         if (thread !== undefined && reader !== undefined && ownerOf(thread) !== reader) context.report({ node: command })
       },
     }

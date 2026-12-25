@@ -1,9 +1,9 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardJson, boardNamed } from '../../lib/board.ts'
+import { boardNamed, readOf, threadsAt } from '../../lib/board.ts'
+import type { Read } from '../../lib/board.ts'
 import { commitsSinceLastVersion, deployedRelease, onlyRaisesTheVersion, pushedRelease, releasingChannel } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
-import { lackOf, readOf, shipped } from '../../lib/verdicts.ts'
-import type { Read } from '../../lib/verdicts.ts'
+import { shipped, unfinishedOf } from '../../lib/verdicts.ts'
 
 export default defineRule({
   description: 'Publish a version only from a release thread at build that lists every finished thread it ships.',
@@ -12,7 +12,7 @@ export default defineRule({
   files: ['@command'],
   create(context) {
     return {
-      Command(command) {
+      async Command(command) {
         const cwd = absolutePath(command.folder, context.call?.cwd ?? context.root)
         const publishes = command.program === 'cmod' && command.args[0] === 'publish' && !command.args.some((arg) => arg === '--dry-run' || arg === '--help')
         const pushes = command.program === 'git' && command.args.includes('push')
@@ -24,18 +24,18 @@ export default defineRule({
         const commit = publishes ? 'HEAD' : deployed ? deployed : project && pushedRelease(folder, command.args)
         if (project === undefined || !commit) return
         const named = boardNamed(context.sourceCode.text)
-        const lack = releaseLack(project, folder, commit, named)
+        const lack = await releaseLack(project, folder, commit, named)
         if (lack !== undefined) context.report({ node: command, data: { project, lack } })
       },
     }
   },
 })
 
-function releaseLack(project: string, folder: string, commit: string, named: readonly string[]): string | undefined {
-  const release = releaseThread(project, named)
+async function releaseLack(project: string, folder: string, commit: string, named: readonly string[]): Promise<string | undefined> {
+  const release = await releaseThread(project, named)
   if (release === undefined) return 'No open thread at build lists what it ships under `Ships:`.'
   const ships = shipped(release)
-  const unfinished = ships.map((id) => [id, lackOf(id, named)] as const).filter(([, lack]) => lack !== undefined)
+  const unfinished = await unfinishedOf(ships, named)
   if (unfinished.length > 0) return `Its thread lists ${unfinished.map(([id, lack]) => `@${id}, which ${lack}`).join(', and ')}.`
   const text = release.message?.text ?? ''
   const left = commitsSinceLastVersion(folder, commit).filter(({ id, subject, body }) => {
@@ -45,9 +45,8 @@ function releaseLack(project: string, folder: string, commit: string, named: rea
   return left.length === 0 ? undefined : `It holds commits that its thread @${release.message?.id} leaves out: ${left.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
 }
 
-function releaseThread(project: string, named: readonly string[]): Read | undefined {
-  const found = boardJson([...named, 'read', project, '--label', 'stage=build', '--limit', '50', '--json'])
-  const threads: readonly { readonly id?: string; readonly text?: string; readonly message?: { readonly id?: string; readonly text?: string } }[] = found?.messages ?? found?.threads ?? found ?? []
-  const ids = threads.map((thread) => thread.message ?? thread).filter((thread) => /^Ships:/m.test(thread.text ?? '')).map((thread) => thread.id ?? '')
-  return ids.map((id) => readOf(id, named)).find((read) => read?.message?.task?.state !== undefined && !['completed', 'canceled'].includes(read.message.task.state) && shipped(read).length > 0)
+async function releaseThread(project: string, named: readonly string[]): Promise<Read | undefined> {
+  const releases = (await threadsAt(project, 'build', named)).filter(({ text }) => /^Ships:/m.test(text ?? ''))
+  const reads = await Promise.all(releases.map(({ id = '' }) => readOf(id, named)))
+  return reads.find((read) => read?.message?.task?.state !== undefined && !['completed', 'canceled'].includes(read.message.task.state) && shipped(read).length > 0)
 }

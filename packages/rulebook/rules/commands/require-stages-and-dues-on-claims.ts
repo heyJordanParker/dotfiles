@@ -13,10 +13,10 @@ export default defineRule({
     const setsStage = /\bstage=(?:design|review|build|verify)\b/.test(line)
     const setsDue = /\bdue=\S/.test(line)
     return {
-      Command(command) {
+      async Command(command) {
         const [board, tasks, claim, id = ''] = command.args
         if ((setsStage && setsDue) || command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || claim !== 'claim' || !/^#?th_/.test(id)) return
-        const thread = readThread(id, boardNamed(line))
+        const thread = await readThread(id, boardNamed(line))
         if (thread === undefined) return
         const stage = thread.labels?.['stage'] ?? ''
         const lacks = [

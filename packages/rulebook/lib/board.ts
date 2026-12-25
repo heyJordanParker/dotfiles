@@ -1,6 +1,7 @@
 import { basename, dirname, join, resolve } from 'node:path'
 import { homedir } from 'node:os'
 import { existsSync, readFileSync, statSync } from 'node:fs'
+import { askCmod } from './cmod.ts'
 import { unquoted, withoutCode } from './prose.ts'
 
 const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
@@ -9,13 +10,17 @@ export const SHARED_CHANNELS: ReadonlySet<string> = new Set(['how-we-work'])
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
-export type Thread = {
-  readonly text?: string
+export type Post = { readonly id?: string; readonly text?: string; readonly replyTo?: string | null; readonly createdAt?: string; readonly by?: { readonly actor?: string }; readonly author?: { readonly kind?: string; readonly handle?: string; readonly name?: string } }
+
+export type Change = { readonly label?: string; readonly value?: string; readonly at?: string; readonly by?: { readonly actor?: string } }
+
+export type Thread = Post & {
   readonly channel?: string
   readonly labels?: Readonly<Record<string, string>>
-  readonly by?: { readonly actor?: string }
-  readonly task?: { readonly for?: string | null; readonly claim?: { readonly actor?: string } | null } | null
+  readonly task?: { readonly state?: string; readonly for?: string | null; readonly claim?: { readonly actor?: string } | null } | null
 }
+
+export type Read = { readonly message?: Thread; readonly replies?: readonly Post[]; readonly labelChanges?: readonly Change[] }
 
 export function projectChannel(folder: string): string | undefined {
   for (let dir = folder; dir !== dirname(dir); dir = dirname(dir)) {
@@ -104,17 +109,24 @@ export function boardNamed(command: string): readonly string[] {
   return board === undefined ? [] : ['--board', board]
 }
 
-export function boardJson(args: readonly string[]): any {
-  return json(['cmod', 'board', ...args])
+export async function readOf(thread: string, board: readonly string[] = []): Promise<Read | undefined> {
+  const id = thread.replace(/^#/, '')
+  return ask(board, ['read', id], 'thread', null, id)
 }
 
-export function readThread(thread: string, board: readonly string[] = []): Thread | undefined {
-  return json(['cmod', 'board', ...board, 'read', thread.replace(/^#/, ''), '--json'])?.message
+export async function readThread(thread: string, board: readonly string[] = []): Promise<Thread | undefined> {
+  return (await readOf(thread, board))?.message
 }
 
-export function boardReader(session: string | undefined, board: readonly string[] = []): string | undefined {
-  const env = session === undefined ? process.env : { ...process.env, CLAUDE_CODE_SESSION_ID: session }
-  const reader = json(['cmod', 'board', ...board, 'inbox', '--limit', '1', '--json'], env)?.items?.[0]?.reader
+export async function threadsAt(channel: string, stage: string, board: readonly string[]): Promise<readonly Thread[]> {
+  const label = `stage=${stage}`
+  const page = await ask<{ readonly threads?: readonly { readonly message: Thread }[] }>(board, ['read', channel, '--label', label, '--limit', '50'], 'threads', null, { channel, label: [label], limit: 50 })
+  return (page?.threads ?? []).map(({ message }) => message)
+}
+
+export async function boardReader(session: string): Promise<string | undefined> {
+  const inbox = await askCmod<{ readonly items?: readonly { readonly reader?: unknown }[] }>('Board.inboxItems', session, { limit: 1 })
+  const reader = inbox?.items?.[0]?.reader
   return typeof reader === 'string' && reader.includes('+') ? reader : undefined
 }
 
@@ -123,18 +135,18 @@ export function ownerOf(thread: Thread): string | undefined {
 }
 
 // Asks the Board by session, because an empty inbox names no reader.
-export function isAssignee(thread: string, channel: string, session: string | undefined, board: readonly string[] = []): boolean {
+export async function isAssignee(thread: string, channel: string, session: string | undefined, board: readonly string[] = []): Promise<boolean> {
   if (session === undefined) return false
-  const tasks: unknown = boardJson([...board, 'tasks', channel, '--for', session, '--state', 'all', '--limit', '500', '--json'])?.tasks
-  return Array.isArray(tasks) && tasks.some((task) => task?.id === thread.replace(/^#/, ''))
+  const page = await ask<{ readonly tasks?: readonly Thread[] }>(board, ['tasks', channel, '--for', session, '--state', 'all', '--limit', '500'], 'tasksList', null, { channel, for: session, state: 'all', limit: 500 })
+  return (page?.tasks ?? []).some((task) => task.id === thread.replace(/^#/, ''))
 }
 
-function json(argv: string[], env: Record<string, string | undefined> = process.env): any {
-  const run = Bun.spawnSync(argv, { stdout: 'pipe', stderr: 'ignore', env })
-  if (run.exitCode !== 0) return undefined
-  try {
-    return JSON.parse(run.stdout.toString())
-  } catch {
-    return undefined
-  }
+// The running cmod answers in a few milliseconds, where starting its program takes about 100, and the program marks
+// what it reads as read for Jordan when no session starts it. Only the program opens a Board of its own.
+async function ask<Answer>(board: readonly string[], command: readonly string[], method: string, ...params: unknown[]): Promise<Answer | undefined> {
+  const name = board[1] ?? process.env.CMOD_BOARD
+  if (!name) return askCmod<Answer>(`Board.${method}`, ...params)
+  const run = Bun.spawn(['cmod', 'board', '--board', name, ...command, '--json'], { stdout: 'pipe', stderr: 'ignore' })
+  const answer = await new Response(run.stdout).text()
+  return (await run.exited) === 0 ? JSON.parse(answer) : undefined
 }

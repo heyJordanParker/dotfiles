@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { postedArgs } from '../../lib/board.ts'
+import { postedArgs, readOf } from '../../lib/board.ts'
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
@@ -28,23 +28,23 @@ export default defineRule({
   message: 'A bare id or a raw date reaches Jordan as text that tells him nothing. Name a commit by what it changed, as a link, and a session by its title. Write @<thread or message id>, and @time:<YYYY-MM-DDTHH:MMZ> for a time. The form has no day-only date, so write the moment you mean to the minute.',
   fix: 'f9d522b -> [<what the commit changed>](<the link gh browse <commit> -n prints>), a session id -> its title, or @[person+<session id>] to call it, th_x -> @th_x, 6649fe37-h4y -> @6649fe37-h4y, 2026-12-20 03:30 UTC -> @time:2026-12-20T03:30Z',
   files: ['@command', '@reply'],
-  create(context) {
+  async create(context) {
     if (context.filename === '@reply') {
-      if (breaksForm(context.sourceCode.lines.join('\n'))) context.report({ node: context.sourceCode.ast })
+      if (await breaksForm(context.sourceCode.lines.join('\n'))) context.report({ node: context.sourceCode.ast })
       return {}
     }
     return {
-      Command(command) {
+      async Command(command) {
         if (command.program !== 'cmod' || command.args[0] !== 'board') return
         if (!BOARD_WRITES.some((words) => words.every((word, index) => command.args[index + 1] === word))) return
         const texts = postedArgs(command, context.sourceCode.text).slice(2).filter((arg, index, all) => !arg.startsWith('-') && !(all[index - 1] ?? '').startsWith('--'))
-        if (texts.some((text) => text.includes(' ') && breaksForm(text))) context.report({ node: command })
+        for (const text of texts) if (text.includes(' ') && (await breaksForm(text))) return context.report({ node: command })
       },
     }
   },
 })
 
-function breaksForm(raw: string): boolean {
+async function breaksForm(raw: string): Promise<boolean> {
   const text = prose(raw)
   let drawnRemoved = text
   for (const [token, value = ''] of text.matchAll(TIME_TOKEN)) {
@@ -53,7 +53,8 @@ function breaksForm(raw: string): boolean {
   }
   const withoutForms = drawnRemoved.replace(/@?\[person[^\]]*\]|\]\([^)]*\)/g, ' ')
   if (RAW_ID.test(withoutForms.replace(DEVICE_ID, ' ')) || RAW_TIME.test(drawnRemoved) || THREAD.test(drawnRemoved)) return true
-  return [...drawnRemoved.matchAll(DEVICE_ID)].some(([, id = '']) => isBoardId(id))
+  for (const [, id = ''] of drawnRemoved.matchAll(DEVICE_ID)) if (await isBoardId(id)) return true
+  return false
 }
 
 function isDrawnTime(value: string): boolean {
@@ -62,10 +63,10 @@ function isDrawnTime(value: string): boolean {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 16) === value.slice(0, 16)
 }
 
-function isBoardId(id: string): boolean {
+async function isBoardId(id: string): Promise<boolean> {
   const cached = known.get(id)
   if (cached !== undefined) return cached
-  const found = Bun.spawnSync(['cmod', 'board', 'read', id, '--json'], { stdout: 'pipe', stderr: 'ignore' }).exitCode === 0
+  const found = (await readOf(id)) !== undefined
   known.set(id, found)
   return found
 }

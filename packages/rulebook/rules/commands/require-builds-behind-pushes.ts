@@ -1,8 +1,8 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { boardNamed } from '../../lib/board.ts'
+import { boardNamed, readOf } from '../../lib/board.ts'
 import { commitsToDevelopment, filesOf, releasingChannel, threadsOf } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
-import { readOf, waitsForBuild } from '../../lib/verdicts.ts'
+import { waitsForBuild } from '../../lib/verdicts.ts'
 
 // An agent's own instructions and a design are their owner's to push before any build.
 const NO_PRODUCT = /(?:^|\/)(?:\.claude|docs)\/|(?:^|\/)(?:CLAUDE|AGENTS|Domain|Module|Capabilities|UX|Precedent)\.md$/
@@ -14,17 +14,15 @@ export default defineRule({
   files: ['@command'],
   create(context) {
     return {
-      Command(command) {
+      async Command(command) {
         if (command.program !== 'git' || !command.args.includes('push')) return
         const folder = absolutePath(command.folder, context.call?.cwd ?? context.root)
         if (releasingChannel(folder) === undefined) return
         const builds = commitsToDevelopment(folder, command.args).filter((commit) => filesOf(folder, commit).some((file) => !NO_PRODUCT.test(file)))
         const threads = new Set(builds.flatMap(({ body }) => threadsOf(body)))
         const named = boardNamed(context.sourceCode.text)
-        const waiting = [...threads].filter((thread) => {
-          const read = readOf(thread, named)
-          return read !== undefined && waitsForBuild(read)
-        })
+        const reads = await Promise.all([...threads].map(async (thread) => [thread, await readOf(thread, named)] as const))
+        const waiting = reads.filter(([, read]) => read !== undefined && waitsForBuild(read)).map(([thread]) => thread)
         if (waiting.length > 0) context.report({ node: command, data: { waiting: waiting.map((thread) => `@${thread}`).join(', ') } })
       },
     }

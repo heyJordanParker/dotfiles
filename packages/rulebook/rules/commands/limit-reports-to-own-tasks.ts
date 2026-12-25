@@ -8,7 +8,7 @@ export default defineRule({
   files: ['@command'],
   create(context) {
     return {
-      Command(command) {
+      async Command(command) {
         const line = context.sourceCode.text
         const [board, reply, target = '', ...rest] = postedArgs(command, line)
         const session = context.call?.session
@@ -16,8 +16,8 @@ export default defineRule({
         const id = /^#?(th_[0-9a-z]+)/.exec(withVariables(target, line))?.[1]
         if (id === undefined) return
         const named = boardNamed(line)
-        const thread = readThread(id, named)
-        if (thread?.channel === undefined || !thread.task?.for || isAssignee(id, thread.channel, session, named)) return
+        const thread = await readThread(id, named)
+        if (thread?.channel === undefined || !thread.task?.for || (await isAssignee(id, thread.channel, session, named))) return
         context.report({ node: command, data: { title: (thread.text ?? '').split('\n')[0]?.replace(/\*/g, '') ?? id } })
       },
     }

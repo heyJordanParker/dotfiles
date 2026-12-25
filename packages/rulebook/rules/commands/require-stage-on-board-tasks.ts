@@ -13,7 +13,7 @@ export default defineRule({
   create(context) {
     const line = context.sourceCode.text
     return {
-      Command(command) {
+      async Command(command) {
         const [board, tasks, create, first = ''] = command.args
         if (command.program !== 'cmod' || board !== 'board' || tasks !== 'tasks' || create !== 'create' || command.args.includes('--help')) return
         const target = withVariables(first, line)
@@ -23,7 +23,7 @@ export default defineRule({
             .filter(({ program, args }) => program === 'cmod' && args[0] === 'board' && args[1] === 'label' && bare(withVariables(args[2] ?? '', line)) === bare(target))
             .flatMap(({ args }) => args.slice(3))
           if (hasKeys(set)) return
-          const thread = readThread(target, boardNamed(line))
+          const thread = await readThread(target, boardNamed(line))
           if (thread === undefined || hasKeys([...set, ...Object.entries(thread.labels ?? {}).map(([key, value]) => `${key}=${value}`)])) return
           context.report({ node: command, data: { fix: `cmod board label ${bare(target)} stage=triage ${LEVELS} && cmod board tasks create ${bare(target)} --for $CLAUDE_CODE_SESSION_ID` } })
           return

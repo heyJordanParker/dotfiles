@@ -1,5 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { acceptedByOwner, buildable, lackOf, readOf, rejected, shipped } from '../../lib/verdicts.ts'
+import { readOf } from '../../lib/board.ts'
+import { acceptedByOwner, buildable, rejected, shipped, unfinishedOf } from '../../lib/verdicts.ts'
 
 export default defineRule({
   description: 'Move a thread that went to review, or a part of one, to build only once Jarvis accepted its design or Jordan answered it, and a release once every thread it ships is approved and complete.',
@@ -14,7 +15,7 @@ export default defineRule({
         .map((command) => (command.args[3] ?? '').replace(/^#/, '')),
     )
     return {
-      Command(command) {
+      async Command(command) {
         const at = command.args.indexOf('--board')
         const named = at < 0 ? [] : command.args.slice(at, at + 2)
         const words = at < 0 ? command.args : command.args.filter((_, index) => index !== at && index !== at + 1)
@@ -27,7 +28,7 @@ export default defineRule({
         }
         const thread = words[2]
         if (words[1] !== 'label' || !thread) return
-        const read = readOf(thread, named)
+        const read = await readOf(thread, named)
         if (read?.message === undefined) return
         const blocked = read.message.task?.state === 'blocked' && !unblocked.has(thread.replace(/^#/, ''))
         if (blocked) {
@@ -36,8 +37,8 @@ export default defineRule({
         }
         const ships = shipped(read)
         const releases = /^Ships:/m.test(read.message.text ?? '')
-        if (buildable(read) || (!releases && acceptedByOwner(read, named))) return
-        const lacks = ships.map((id) => [id, lackOf(id, named)] as const).filter(([, lack]) => lack !== undefined)
+        if (buildable(read) || (!releases && (await acceptedByOwner(read, named)))) return
+        const lacks = await unfinishedOf(ships, named)
         if (ships.length > 0 && lacks.length === 0 && !rejected(read)) return
         const names = lacks.map(([id, lack]) => `@${id} ${lack}`).join(', ')
         context.report({ node: command, data: { unapproved: names && ` It ships threads that are not finished: ${names}.` } })

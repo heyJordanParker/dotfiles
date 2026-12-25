@@ -10,14 +10,14 @@ export default defineRule({
   files: ['@command'],
   create(context) {
     return {
-      Command(command) {
+      async Command(command) {
         const at = command.args.indexOf('--board')
         const named = at < 0 ? [] : command.args.slice(at, at + 2)
         const words = at < 0 ? command.args : command.args.filter((_, index) => index !== at && index !== at + 1)
         const [board, label, thread] = words
         if (command.program !== 'cmod' || board !== 'board' || label !== 'label' || !thread) return
         if (!words.slice(3).some((word) => word === 'stage=review' || word === '--label=stage=review')) return
-        const first = readThread(thread, named)
+        const first = await readThread(thread, named)
         if (first !== undefined && !DESIGN.test(first.text ?? '')) context.report({ node: command })
       },
     }
