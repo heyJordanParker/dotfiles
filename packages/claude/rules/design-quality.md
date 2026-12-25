@@ -65,7 +65,7 @@ Template:
   <what ends the Problem, in a few sentences, in the words of the request>
 
   ## User's perspective
-  <what the change means for them: what they can do that they could not, what they no longer have to do, what stays, and what they give up. Steps to follow stand under UX>
+  <what the change means for them: what they can do that they could not, what they no longer have to do, what stays, and what they give up, which is never something they typed or made. Steps to follow stand under UX>
 
   ## UX
   <the case from the Problem again, step by step: what the User is in the middle of, what they do, what they see, and what they use each thing they see for. A thing with no use to them there goes>
