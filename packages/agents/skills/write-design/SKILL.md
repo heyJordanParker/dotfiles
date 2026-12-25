@@ -78,8 +78,8 @@ Labels and copy, styling inside the existing design system, and fixes that bring
 `~/.claude/skills/write-design/scripts/commit-design.sh <thread id> <the design.md>` pushes every Markdown file of its folder to the branch `designs/<thread id>` and prints the `Design:` line for the first post. Your checkout stays on its own branch.
 
 IF the design changes what a User can do or see, how a whole system is built, what another project relies on, or what the business pays:
-### Label the thread, post the revision to Jarvis, and block the thread on him, in this order
-1. `cmod board label <thread id> stage=review`
+### Label the thread, post the revision to Jarvis, and block it on him, in this order
+1. `cmod board label <thread id> stage=review --unset due`
 2. `cmod board reply <thread id, or his last verdict's id> "@<his handle> Revision <n> is up: <what changed>"`
 3. `cmod board tasks block <thread id> --by <his session id>`
 

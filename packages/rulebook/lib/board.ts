@@ -99,6 +99,11 @@ export function reportsToJordan(text: string): boolean {
   return mentionsJordan(text) && /(?<![\w#/&[])#report(?![\w:/-])/i.test(unquoted(text))
 }
 
+// The Board holds the task of a thread on him from such a reply on, as a block does.
+export function asksJordan(text: string): boolean {
+  return mentionsJordan(text) && /(?<![\w#/&[])#(?:proposal|question|options)(?![\w:/-])/i.test(unquoted(text))
+}
+
 export function mentionsAgent(text: string): boolean {
   return hasMention(text.replace(new RegExp(JORDAN.source, 'gi'), ''))
 }

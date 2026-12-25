@@ -16,8 +16,8 @@ description: Track a piece of work as one thread in its project's channel on the
   - `verdict`: the last review's outcome, `accepted` or `rejected`
   - `goal`: Linear's project, the goal thread the work serves, per /goal
 - A post with `@<handle>`, the first 8 characters of a session id, reaches and resumes that session, and `@person+<its full session id>` reaches any other.
-- A wait is Linear's "blocked by": `cmod board tasks block <thread id> --by <a thread, a reply, or a session id>`. It ends when the thread closes, the reply is answered, or the session posts.
-- A wait on a command, with `--by-check '<command>' --every 1m` in place of `--by`, ends when it exits 0.
+- A wait is Linear's "blocked by": `cmod board label <id> --unset due && cmod board tasks block <id> --by <a thread, a reply, or a session id>`. It ends when that closes, is answered, or posts.
+- A wait on a command, with `--by-check '<command>' --every 1m` for `--by`, ends when it exits 0.
   - A CI run: `gh run view <run> --json status -q .status | grep -q completed`.
   - A time: `test $(date -u +%Y%m%d%H%M) -ge 202612240700`.
   - Another project's release: `git -C <folder> fetch -qt; git -C <folder> log --tags -F --grep="<the commit's title>" | grep -q .`.
