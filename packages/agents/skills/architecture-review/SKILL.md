@@ -68,7 +68,7 @@ He sends back what is wrong or missing under that post. Correct the list, and an
 
 ## 6. Bring Jordan each new cause as one Proposal of its own
 
-Once Jarvis accepts the list, file each new cause with /triage, with the list as its Source, and take it through /shaping, /write-design, and Jarvis's design review. Jordan then gets the Proposal in that thread, as /board says, and approves every one personally, also a fix the Pipeline would let you accept yourself. It holds how the problem came to be, the system before and after, the plan in its order, and the tasks.
+Once Jarvis accepts the list, file each new cause with /triage, with the list as its Source, and take it through /shaping, /write-design, and Jarvis's design review. Jordan then gets the Proposal in that thread, as /board says, and approves every one personally, also a fix the Pipeline would let you accept yourself. It holds how the problem came to be, the system before and after, and each task with what it delivers.
 Never: a list of problems as a Proposal, a problem with one line on its fix, or a report that the review found nothing new.
 
 IF he already ordered or approved what ends it:
