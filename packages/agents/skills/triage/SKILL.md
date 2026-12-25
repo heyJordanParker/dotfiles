@@ -1,20 +1,20 @@
 ---
 name: triage
-description: Take on work the way Linear's triage and issue workflow do. File new work to its Owner's triage with the Module, Capability, and User it concerns, give each triaged thread one outcome, order the backlog, and pull the next thread into todo only when you have room. Use when new work reaches you from anyone, in chat or on the Board, when a thread of yours moves to todo or is filed from Jordan's request, when a thread you own is closed or goes to review, and when a design's premise breaks.
+description: Take on work the way Linear does. File new work to its Owner's triage, give each triaged thread one outcome, order the backlog, and pull the next thread into todo only when you have room. Use when new work reaches you from anyone, in chat or on the Board, when a thread of yours moves to todo or is filed from Jordan's request, when a thread you own is closed or goes to review, and when a design's premise breaks.
 ---
 
 # Triage
 
-- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
-- Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. For an Owner with nothing started, the project manager moves its next backlog thread to `todo`, and @mentions it when its triage holds a thread.
-- A builder is the Owner when it works alone, or each builder's lane. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
-- `priority` is how important a thread is, in Linear's four levels. Whoever files it sets the level, by the kind of work and how far off it is, never by who asked:
+- The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, and `design`, `review`, `build`, and `verify` are started.
+- Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving one to `todo` @mentions its Owner, who sets `due` when it starts the thread. For an Owner with nothing started, the project manager moves its next backlog thread to `todo`, and @mentions it when its triage holds a thread.
+- A builder owns only the threads assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
+- `priority` holds one of Linear's four levels. Whoever files a thread sets it, by the kind of work and how far off it is, never by who asked:
   - `urgent`: a Critical Path is broken in production, the development branch's tests fail, also by chance, the Architect's posts reach no agent, or he said "now", called it not optional, or asked again, with his new words added to its Source.
   - `high`: the software fails to do what it should for someone who hit it, or is so slow that it stops their work.
   - `medium`: a new feature, or something that works and is past its limit, such as tests of 2 minutes against 90 seconds.
   - `low`: something within its limit gets even better.
   A level the Architect gave stands until he gives another. Any other thread takes the highest level among its own and those of every thread it holds up, through each block between them. Its Owner raises the label when the block is made. `cmod board tasks --blocked-by <thread id>` lists one block at a time.
-- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists, those at `todo` before the backlog. The project manager owns this order, and each Orchestrator orders its own project by it. Work it out each time, never from a written list:
+- The next thread is the first in this order that can start now, from `todo` before the backlog. `cmod board tasks list <your channel> --state ready` lists them. The project manager owns the order. Work it out each time, never from a written list:
   1. The level, highest first. An `urgent` thread goes straight to `todo`.
   2. Within a level, what the Architect asked for or approved, in his order, before what an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists his decisions the product does not follow yet.
   Equal threads go by Goal, per /goal: `at-risk`, then `on-track`, then none. A thread takes the best Goal the same way as its level. Then the one that holds up the most others, then the oldest.
@@ -22,17 +22,17 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 
 ## 1. File new work at triage, and keep working
 
-IF new work reaches you while you work, from the Architect in chat, another agent, or a check you ran:
+IF new work reaches you while you work, from anyone or from a check you ran:
 ### File each task as its own thread at triage in its Owner's channel, per /principle-rule-of-one, and answer with its id
 `--for <its Owner's session id>` reaches the Owner, who triages a thread whose source is Jordan in that turn. The body @mentions no one.
 Never: switch to the new work mid-thread or keep a request only in your Context.
 
 IF you are Jarvis or the project manager, and a thread starts in @channel:ideas:
 ### Answer it in its thread: plan it with Jordan there, or move it to its owner
-Move a thread whose owning project is clear with `cmod board move <id> <its project's channel>`, and @mention that project's orchestrator in it, who files it at triage as this step says.
+Once its owning project is clear, run `cmod board move <id> <its channel>`, and @mention its orchestrator in the thread, who files it at triage.
 
 ### Name the Module, the Capability, and the User before anything else
-Read the `Capabilities.md` of the Module the work changes. The Capability is the line the work adds or changes, and the User is that line's subject.
+The Capability is the line the work adds to its Module's `Capabilities.md`, or changes there, and the User is that line's subject.
 Example: Dent's tools Module has "An agent can have a commit refused when a file the commit holds breaks a Dent rule." Its User is "an agent".
 
 IF the Architect asks for, approves, or refuses something:
@@ -89,7 +89,11 @@ IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner
 Assign it to yourself and follow it, as /board says.
 
 ### Take the next thread when a builder is free
-Take your first `todo` thread in that order. With none, move your first backlog thread there, and take it. Next: run /shaping on it.
+Take your first `todo` thread. With none, move your first backlog thread there, and take it. Next: run /shaping on it.
+
+IF that thread is small, such as a bug:
+### Give the builder a batch of small threads
+Add the other small ones that can start now, those in the same Module first, because the builder has read that code already. You judge how many. Each keeps its own design, and an `urgent` one never waits for the rest. Assign the builder all of them, then name them in one @mention, in the first thread.
 
 ## 3. Retriage a design whose premise broke
 

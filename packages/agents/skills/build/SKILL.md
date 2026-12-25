@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build one thread from its accepted design, test first, prove it, push it, and hand it over. Use at the Pipeline's step 6, when a thread at `stage=build` is assigned to you.
+description: Build a thread, or a batch of small ones, from its accepted design, test first, prove it, push it, and hand it over. Use at the Pipeline's step 6, when a thread at `stage=build` is assigned to you.
 ---
 
 # Build
@@ -20,6 +20,10 @@ IF a part of the design can't be built as it says, such as the removal of what t
 ### Block the thread on the Orchestrator with what stops it, and build nothing in its place
 The Orchestrator changes the design first, and it is reviewed again. An old way left beside the new one becomes a bug at each place that knows only one of them.
 Never: a translation between the old and the new in place of the removal.
+
+IF your Orchestrator's @mention names several threads:
+### Build them one after another, and run the full suite and the push once for all of them
+Take each thread through steps 1 and 2, run its own tests, and commit it before you start the next one. An `urgent` thread goes first, and you push it before you start the others. Once the last one is committed, run the full suite, push all the commits together, and hand over each thread with its own Proof, which holds that one run's times. A project that validates in CI gets them on `land/<the first thread's id>`.
 
 ## 2. Build it test first with /tdd
 
@@ -43,6 +47,10 @@ IF a check fails again after your fix:
 ## 3. Prove it with /prove
 
 Every line whose mark you took away, and every Done when line of the design, gets its Evidence after your last edit, and the full suite passes. The Proof holds the suite's time before your change and after it. When your change makes the suite or the product slower, remove the cause with /optimize before you hand over. A changed screen gets a picture of each state a User can reach, beside its Precedent's.
+
+IF the full suite fails on a batch:
+### Take the thread that breaks it out of the batch, and push the others
+Keep its commit with `git branch <its thread id> <its commit>`, take it out with `git rebase --onto <its commit>^ <its commit>`, and run the suite again. After the push, run `git cherry-pick <its thread id>`, and finish that thread on its own from step 2.
 
 ## 4. Commit with /commit, and push it to the development branch yourself
 
