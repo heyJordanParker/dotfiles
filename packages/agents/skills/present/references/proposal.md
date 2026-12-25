@@ -21,7 +21,7 @@ Template:
 
   ## <The system, named by what it does>
   <who is stopped today, at which step of their work, how often, and what it costs them, from the thread's Problem line>
-  <every number of the thread's `Today:` line>   <- only for something slow or weak
+  <the thread's Measured, Target, Distance, and Tried lines>   <- only for something slow or weak
   <one case that happened, named by its thread, drawn with /show-me: what they did, and what they got>
   <why it happens, in one sentence>
   <who can do what once this ships, in one sentence>

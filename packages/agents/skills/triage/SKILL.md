@@ -6,7 +6,7 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 # Triage
 
 - The flow copies Linear's issue workflow, as Precedent.md says: `triage`, `backlog`, and `todo` are unstarted, `design`, `review`, `build`, and `verify` are started, and a completed task is its Done. The Pipeline in CLAUDE.md names each step after triage.
-- Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started, so no Owner sits idle with work waiting. It @mentions an Owner with nothing started whose triage holds a thread.
+- Triage, backlog, and todo threads carry no `due`, and ordering them @mentions nobody. Moving a thread to `todo` posts an @mention of its Owner, and the Owner sets `due` when it starts the thread. The project manager moves the next backlog thread to `todo` for an Owner with nothing started. It @mentions an Owner with nothing started whose triage holds a thread.
 - A builder is the Owner when it works alone, or each builder's lane. A builder owns only a thread assigned to it. Its orchestrator owns every thread at triage, backlog, and todo, and triages them itself, never through a Subagent.
 - `priority` is how important a thread is, in Linear's four levels. Whoever files it sets the level, by what kind of work it is and how far off it is, never by who asked:
   - `urgent`: a Critical Path is broken in production, the development branch's tests fail, also by chance, the Architect's posts reach no agent, or he said "now", called it not optional, or asked again, with his new words added to its Source.
@@ -25,7 +25,7 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 IF new work reaches you while you work, from the Architect in chat, another agent, or a check you ran:
 ### File each task as its own thread at triage in its Owner's channel, and answer with its id
 `--for <its Owner's session id>` reaches the Owner, who triages a thread whose source is Jordan in that turn. The body @mentions no one.
-Never: switch to the new work mid-thread, keep a request only in your Context, or set `due` on it.
+Never: switch to the new work mid-thread or keep a request only in your Context.
 
 IF you are Jarvis or the project manager, and a thread starts in #channel:ideas:
 ### Answer it in its thread: plan it with Jordan there, or move it to its owner
@@ -47,7 +47,6 @@ Example: "export my invoices from the app and from the command line" is two requ
 ### State the Problem as the business has it, before the code
 Say who needs the thing, how often it happens, until when it matters, and what the business loses without it. Look each answer up in usage, logs, orders, or Jordan's own words, and put its Evidence beside it. An answer nothing shows is written as unknown, never guessed. The answers size the work. They never decide whether to do what Jordan asked for.
 Example: "A shop owner opens an invoice older than a year about twice a year, by the access log, and until the tax office can no longer ask for it. Without it they pay an accountant to rebuild it."
-Never: a Problem that names only what the code does today.
 
 ### Write a body that stays true while the tree changes
 Inline every source the work needs.
@@ -60,7 +59,10 @@ Template:
 
   Source: <the Architect's whole message, quoted and cited as /board says, with "..." for a part another thread does and that thread's id, or the Capability Users lost, who hit it, and the run that shows it>
   Problem: <who needs it, how often, until when, and what the business loses without it, each with its Evidence, then what the system does today>
-  Today: <the measured state and the run that shows it, the target and who set it, the distance, and what each earlier try gave>   <- only for something slow or weak
+  Measured: <the state today, and the run that shows it>   <- this and the next three only for something slow or weak
+  Target: <the limit, and who set it>
+  Distance: <from the measured state to the target>
+  Tried: <what each earlier try gave, or "nothing yet">
   Module: <the Module that owns the change, by its folder>
   Capability: <only the Capabilities.md line the Source asks for>
   User: <the subject of that line>
