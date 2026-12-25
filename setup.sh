@@ -196,7 +196,6 @@ linux_system() {
   if [ -d /run/systemd/system ]; then
     echo "==> Starting moshi (mobile terminal for agent sessions)..."
     moshi-hook service install
-    moshi-hook host enable-ssh
   else
     echo "==> Skipping moshi: no systemd runs here to keep moshi-hook running."
   fi
