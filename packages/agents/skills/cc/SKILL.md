@@ -75,6 +75,11 @@ The correction shapes the line and leaves no trace in it. The line says what hol
 Example: "A Capability names what the User gets, and never how it works."
 Never: "It also covers a session whose computer is off", which answers one design the reader never saw.
 
+### Write every line in plain, literal words, also in a Prompt only you read
+An Agent copies the language of its Prompts into its own replies. Each sentence names the real thing, says what that thing does, and has one possible meaning. An Example shows a case from our own kind of work, told as directly as the Rule and without the Task it came from.
+Example: "A paused builder sends its question to the Agent that started it. A design that posts the question on the Board goes back."
+Never: a made-up story from another trade in place of the case, such as a cook, a storeroom, and a waiter.
+
 A Fact is a plain sentence in a list:
 
   - `uv run pytest tests/hooks` runs the Hook tests.
@@ -99,7 +104,7 @@ A Rule is a `###` title with its explanation below. A Condition is one IF line a
 
 It has seen no thread, no correction, and no earlier version. Read the lines you changed and the section around them, and fix the text until both hold:
 - Each line you changed still holds what it corrected.
-- Each sentence says who does what, and each "it" or "one" has its noun right before it.
+- Each sentence is literal, says who does what, and each "it" or "one" has its noun right before it.
 
 IF the Prompt is new or redesigned:
 ### Audit it with /prompt-audit
