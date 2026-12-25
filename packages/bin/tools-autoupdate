@@ -1,15 +1,23 @@
 #!/bin/bash
 # Keeps the tools agents drive and this copy of dotfiles current, as Homebrew's `brew autoupdate` keeps brew packages current.
-#   tools-autoupdate           updates every package in packages/bun/globals to its latest release, then agent-browser's Chrome
+#   tools-autoupdate           installs ai-slop-lint at the version named here, and updates every package in packages/bun/globals to its latest release, then agent-browser's Chrome
 #   tools-autoupdate dotfiles  brings this copy of dotfiles to the newest commit and keeps its uncommitted edits, as `chezmoi update` does
 #   tools-autoupdate start     schedules the tools daily at 04:00 and dotfiles every 5 minutes, through launchd on macOS or systemd on Linux, then runs both once
 set -euo pipefail
 
 dotfiles="$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)"
 # launchd and systemd start this with a bare PATH, and agent-browser needs Homebrew's node.
-export PATH="$HOME/.local/bin:$HOME/.bun/bin:/opt/homebrew/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"
+
+# Installs it only when this computer has another version. cargo is missing until setup.sh has installed Rust.
+install_slop_lint() {
+  command -v cargo >/dev/null || { echo "==> Skipping ai-slop-lint: setup.sh installs cargo."; return 0; }
+  cargo install --quiet --git https://github.com/0xBreadguy/ai-slop-lint --rev 5c5bec8bc8e09fdbd986ee1574060a2277d9e5b9 --locked ai-slop-lint
+  echo "==> ai-slop-lint is at the version dotfiles names."
+}
 
 update() {
+  install_slop_lint
   # A new agent-browser restarts the browser of every open session, which loses that agent's page.
   if command -v agent-browser >/dev/null && agent-browser session list 2>/dev/null | grep -q '^Active sessions'; then
     echo "==> $(date '+%Y-%m-%d %H:%M') Skipping the update: agent-browser sessions are open."

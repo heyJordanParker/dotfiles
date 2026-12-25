@@ -117,9 +117,6 @@ install_tools() {
     curl -fsSL https://bun.sh/install | SHELL=/bin/sh bash
   fi
 
-  echo "==> Installing bun global packages and agent-browser's Chrome, and updating them daily..."
-  "$DOTFILES_DIR/packages/bin/tools-autoupdate" start
-
   echo "==> Installing the Rust toolchain rulebook builds with..."
   # rulebook builds through rustup's stable cargo, and its releases cross-compile the
   # Linux files with cargo-zigbuild (zig comes from the Brewfile).
@@ -128,8 +125,9 @@ install_tools() {
   rustup target add x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu >/dev/null
   cargo install cargo-zigbuild --locked >/dev/null
 
-  echo "==> Installing ai-slop-lint, which checks the drafts agents write..."
-  cargo install --git https://github.com/0xBreadguy/ai-slop-lint --rev 5c5bec8bc8e09fdbd986ee1574060a2277d9e5b9 --locked ai-slop-lint >/dev/null
+  # After Rust, because ai-slop-lint, which checks the drafts agents write, is built with it.
+  echo "==> Installing ai-slop-lint, bun global packages, and agent-browser's Chrome, and updating them daily..."
+  "$DOTFILES_DIR/packages/bin/tools-autoupdate" start
 
   echo "==> Linking the rulebook (Prompt lint) mod..."
   for mod in rulebook; do
