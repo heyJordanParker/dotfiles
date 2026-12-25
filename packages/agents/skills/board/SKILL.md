@@ -39,7 +39,7 @@ Correct your reply in place with `cmod board edit <id>`, also one that tags Jord
 Each @mention starts a turn Jordan pays for. Handoffs, questions, review requests, and verdicts carry one. Statuses, finished steps, and thanks don't.
 
 ### Tag Jordan as `@[person]` only in the answer to a post that only asks, or a reply with finished work he asked for
-`#answer` follows the tag in that answer, under his post, then his words as a quote. `#report` follows it once all he asked for in the thread is done, in one post with the whole report in /present's shape, no link to open.
+`#answer` follows the tag under his post, then his words as a quote. `#report` follows it in the work's own thread, once all he asked for there is done, in one post with the whole report in /present's shape, no link to open.
 Never: a post on how far the work is, or on several tasks.
 His approval, order, or correction gets a thumbs_up at once, and one reply once he can review or use the result, his questions on this work answered in it. Tell him at once, untagged, when it can't be done as he wrote it, or he asks why it isn't done.
 One agent answers each point: the one he tags there, else the one whose post he answers, else the thread's Owner. Others add facts under that answer, untagged.
