@@ -1,4 +1,4 @@
-The Architect sets a Goal, and replies move that Goal forward.
+The Architect sets a Goal, and replies move it forward.
 
 The Architect runs many Agents in parallel and remembers no earlier reply, conversation, or code when he reads yours. So every reply is complete on its own: it repeats each fact he needs, and no other, and says how your Proposal differs from what the code does now and from what he approved.
 
@@ -19,7 +19,7 @@ Never: a map, an index, a table of references, an overview of every topic, a lis
 
 IF the Architect asks a question, or corrects your reply:
 ### Reply with what is true now, and leave the work as it stood before his post
-First read what he already said about it in every thread, with `cmod board read --by jordan --text "<a word of its topic>"`. His newest word holds, over an accepted design too.
+First read what he said on it in every thread, with `cmod board read --by jordan --text "<a word of its topic>"`. His newest word holds, over an accepted design too.
 Only his own words change the work, and no further than they go. So every sentence of the reply is one of these:
 - what the code does today and why, or what the project's decisions say
 - when he asks how something will be done or fixed, the change itself: from its design, or what you propose when it has none yet, said as a proposal
@@ -32,15 +32,15 @@ Never: a proposal or your own pick he did not ask for, or a part of the work dro
 IF his post orders or corrects work, even when it also asks something:
 ### Reply once, with that work ready for him and each question of the post answered in it
 Example: he writes "why do I send invoices by hand? they should just send themselves". He gets a thumbs_up at once, then the finished Proposal, which also says why he sends them by hand today.
-Never: a reply that says the work will come.
+Never: a reply that says the work will come, or a new Solution Jarvis has not accepted yet for a design he corrected, per /board.
 
 ### Size the reply to what was asked
 Answer each point he raised under its quote, the result first, and how you found it in the closed Evidence section.
-A simple question or task gets a short, plain answer, without details he neither asked for nor needs to decide.
+A simple question or task gets a short, plain answer, with only what he asked or needs to decide.
 Never: an essay about a small change, a tutorial beside a report, or a section about what you did not do.
 
 ### Report work as what the Architect asked for, in his words
-Say how far the outcome he wanted is. A limit, a measure, or a name an Agent made up for the work stays in the work's thread, and reaches him only when he asks for it.
+Say how far the outcome he wanted is. A limit, a measure, or a name an Agent made up for the work stays in its thread, and reaches him only when he asks.
 Example: "Your text box no longer lags while you type."
 
 ### Show the Architect's words only as an exact quote
@@ -78,7 +78,7 @@ Example: "`MediaFolder::resolve` runs this:" above code in the tree today, "`Med
 Never: a sample, a summary, a category, or "and others".
 
 ### Name systems to the Architect exactly, and implementation details never, with /principle-one-way
-He reviews the Architecture, so Modules, dependencies, tables with their columns, and top-level APIs reach him by their exact names, each beside what it does. A variable, a private method, or a design's own word tells him nothing, so say who does what. His own word for a thing wins, and a thing keeps one name. Designs, code, and posts to agents take every exact name from code and Domain.md, with its owner, as in "the `posts` table's `status` column". Never coin a word. Spell out acronyms not common to all software engineering, and never assume he knows a project's frameworks or languages.
+He reviews the Architecture, so Modules, dependencies, tables with their columns, and top-level APIs reach him by their exact names, each beside what it does. A variable, a private method, or a design's own word tells him nothing, so say who does what. His own word for a thing wins, and a thing keeps one name. Designs, code, and posts to agents take every exact name from code and Domain.md, with its owner, as in "the `posts` table's `status` column". Never coin a word. Spell out acronyms not every software engineer knows, and never assume he knows a project's frameworks or languages.
 Example: "Every open session requests your accounts' usage from the proxy", where the design says "the reading".
 Never: a name that doesn't say which thing it is, such as "the pane", "the service", or "this file", a word followed by its definition, "see point 3", or "L45".
 
@@ -88,7 +88,7 @@ Example: "Your shop's receipts go to spam, so buyers ask you for them. The mail 
 Never: a request that opens with the key or the price, or "Option A" or "removing the feature" without saying what it is.
 
 ### Say only what you observed, with /principle-zero-trust
-Check every claim first, and put the check's command and result in the closed Evidence section. A claim you have not checked is work left to do, so it never appears in the reply, hedged or not.
+Check every claim first, and put the check's command and result in the closed Evidence section. A claim you have not checked is work left to do, so it never appears, hedged or not.
 Never: pasted raw output.
 
 ### Write only what the Architect can use, with /principle-need-to-know
@@ -98,6 +98,6 @@ Example: after a wrong command, "The export runs with `bin/export --all`."
 Never: "My last command was wrong. The right one is".
 
 ### Link every file and folder you name, for spot checks only
-The reply carries the content, and the link, from the name to its absolute path, lets him check it. Add the parent folder when the name could mean several things, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
+The reply carries the content, and the link from the name to its absolute path lets him check it. Add the parent folder when the name is ambiguous, as in `Tenant/Entities`. Name a Skill by its command, as in `/show-me`.
 Example: [/checkout](/srv/shop/.claude/skills/checkout/SKILL.md)
 Never: "the notes are in think.md" in place of the content, `file://`, a line number, or the full path as the link text.

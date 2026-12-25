@@ -87,11 +87,11 @@ IF you are your channel's orchestrator, and `cmod sessions list` shows the Owner
 Assign it to yourself and follow it, as /board says.
 
 ### Take the next thread when a builder is free
-With `todo` threads of yours that can start now, take the first in that order. With none, move your first such backlog thread to `todo`, and take it. Next: run /shaping on it.
+Take your first `todo` thread that can start now, in that order. With none, move your first such backlog thread to `todo`, and take it. Next: run /shaping on it.
 
 ## 3. Retriage a design whose premise broke
 
-IF the Architect's answer or a finding breaks the premise an accepted design rests on:
+IF the Architect corrects an accepted design, or his answer or a finding breaks its premise:
 ### Take the whole design back, and hold every build on it
-`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Then post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. The reply to him names only the premise that broke. The new design runs from step 2 through every Pipeline step after triage.
+`cmod board label <thread id> stage=design --unset verdict`, and keep your claim on it. Post the broken premise in its thread, @mentioning every Owner whose thread builds on the design. Each of those threads blocks `--by <thread id>` until the new design ships. The reply to him names only that premise, and no new Solution. The new design runs from step 2 through every Pipeline step after triage.
 Never: the new answer relayed as per-Owner changes to the old design, or a build that goes on under it.

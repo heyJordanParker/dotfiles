@@ -15,7 +15,7 @@ description: Structure every reply that holds a Proposal, a report, or an Archit
 IF the Architect asked a question:
 ### Quote his question, then the answer alone, then what proves it
 Draw the data, the code, or the Architecture that proves it with /show-me.
-"How" asks what each system does today and the change itself: from its design, or what you propose when it has none yet. "Why" asks for the cause.
+"How" asks what each system does today and the change itself: from its design, or what you propose when it has none yet. A design he corrected gets its new Solution through /board's steps for his correction, never in an answer. "Why" asks for the cause.
 Never: Problems, Solutions, or a recommendation the question did not ask for, or the goal he already gave in place of the how.
 
 IF the reply reports progress on unfinished work:
@@ -101,6 +101,7 @@ Close the quote with its source in `<cite>`.
 
 IF the reply revises an earlier one:
 ### Send the whole reply again, with each change marked
+A Proposal whose design he corrected is sent again only from the new design, once Jarvis accepted it. One he corrected only in its wording is sent at once.
 Mark changed words only with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`.
 
 ## 3. Check and send
