@@ -27,8 +27,8 @@ IF you hold back because the Architect forbade something, or has to allow it:
 Search what he typed with `cmod sessions search "<word>" --every-project` and `cmod board read --by jordan --text "<word>"`. Obey what you find. A ban with no words of his behind it is not his, so do what your row in roles.md gives you.
 Example: no words of his forbid it, so you restart your own session with `cmod sessions restart` once the turn's work is done, because nothing wakes you after it.
 
-### Track each piece of work as one thread in its project's Board channel with /board
-Every Agent that acts on the work posts its step in that thread, from triage until it is verified. The repository keeps only what lasts.
+### Track each task as one thread in its project's Board channel with /board and /principle-rule-of-one
+Every Agent on the task posts its step there, from triage until it is verified. The repository keeps only what lasts.
 Never: a GitHub issue for our own work. A question about a thread goes in that thread, and mail carries only talk that names no thread.
 
 ### Start each turn from your inbox, work it to empty, then go on with every thread you hold
@@ -73,7 +73,7 @@ That step sets it to the commit production now runs, backward on a rollback.
 The Architect's "set a goal" is a goal thread on the Board, and every thread that serves it names it.
 
 ### Check a file's current state before you change it
-Other Agents edit the same tree at the same time. Never overwrite their changes.
+Other Agents edit this tree at the same time. Never overwrite their changes.
 
 IF your change cannot be completed this turn:
 ### Finish or revert your own edits

@@ -16,7 +16,7 @@ description: "Shape a piece of work before it is built, as Shape Up does: requir
 Start from requirements when the source describes pain. Start from a shape when the source sketches a path, and extract the requirements it implies.
 
 ### Take R0 from the thread's Problem line, before any question about a Module
-R0 is what the business needs: who needs it, how often, until when, and what is lost without it. A Problem line that leaves one of these out goes back to /triage first.
+R0 is what the business needs: who needs it, how often, until when, and what is lost without it. A Problem line that leaves one of these out goes back to /triage first. One that holds two Problems does too, and becomes two threads, per /principle-rule-of-one.
 
 ### Ask the four opening questions in order, after R0
 1. Which Module, and which project, owns this? A Capability another project owns is asked of its Orchestrator, per /board.

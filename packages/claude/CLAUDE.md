@@ -18,6 +18,7 @@ Each Principle is a `principle-<name>` Skill. Read its Skill when its moment com
 - **Fix only what we hit** (`principle-fix-only-what-we-hit`). Before you fix, harden, or extend anything, and before you choose between ways to do it. Ask first whether we should do it at all. Fix a bug only when somebody hit it or you reproduced it, never one you only imagined, and then remove its whole cause. A danger nobody has met is no reason to pick a way. The Architect's requests are always built.
 - **No creativity** (`principle-no-creativity`). Before you design, name, format, or propose anything. Copy the established answer, never invent one.
 - **Make it obvious** (`principle-make-it-obvious`). When you name something, place a file, or pick an approach. Build what people and Agents already expect, so their first guess is right.
+- **The Rule of One** (`principle-rule-of-one`). Before you make, split, or join anything, from a system to a sentence. Everything does one thing, and does it really well: a Module solves one Problem, an API has one consistent shape, a thread holds one task, and each heading, paragraph, and sentence has one idea.
 - **One system Precedent** (`principle-one-system-precedent`). Before you design, add, or reshape a system, or how people and agents work together. Copy one modern system whole, from its industry or its profession, and follow the shape our own code already has inside it. Never mix several systems.
 - **Own the outcome** (`principle-own-the-outcome`). Before you ask the Architect anything or hand work back. Every technical decision and every failure is yours, also in work he approved. The Architect corrects your Proposals.
 - **Good Architecture deletes** (`principle-good-architecture-deletes`). When you design or reshape Architecture. The simplest shape that keeps every Capability wins.
@@ -39,7 +40,7 @@ Our Skills and Processes are not optional. Before each step of your work, open t
 
 # Pipeline
 
-Every piece of work runs these eight steps in order, as one thread in its project's Board channel, recorded with /board. Each step has one owner and one Skill, and hands one output to the next step.
+Every piece of work is one task, per /principle-rule-of-one, and runs these eight steps in order, as one thread in its project's Board channel, recorded with /board. Each step has one owner and one Skill, and hands one output to the next step.
 
 Before you take over a thread, or decide or replan anything, run /catch-up.
 

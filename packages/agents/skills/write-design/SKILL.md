@@ -10,17 +10,17 @@ description: Turn the shape that passed the fit check into the design.md the bui
 
 ## 1. Write design.md from the selected shape
 
-Claim the thread and label it `stage=design` in one command with /board, and set `due=<when it is verified>`. Most work is done within 2 hours. A later `due` is posted with the measured run that needs it, and a wait is a block, never padding.
+Claim the thread and label it `stage=design due=<when it is verified>` in one command with /board. Most work is done within 2 hours. A later `due` is posted with the measured run that needs it, and a wait is a block, never padding.
 
 ### Give every sentence of the thread's Source its place under `## Request`
 Quote it there with the part of the design that does it. A design whose result falls short of a sentence is the wrong design, also when it names the shortfall as a loss, a difference, or a side effect. Find how the User gets that result today, or how the Precedent gives it, and deliver it that way.
 Only when no design can deliver it, the design's Solution and the Proposal open with that: the fact that rules it out, how many Users or events it hits, counted on today's data, and each way you tried to keep it.
 
 ### Keep what a User typed or made until they send it or delete it
-It is still there after they open something else, reload, change a setting, or get a new version. When a system underneath can't keep it, the design changes that system, or asks its Owner for that as /board says, and the build waits for it. The design never lists the loss as something the User gives up, and never settles for a warning.
+It is still there after they open something else, reload, change a setting, or get a new version. When a system underneath can't keep it, the design changes that system, or asks its Owner for that as /board says, and the build waits for it. The design never lists the loss as a cost to the User, and never settles for a warning.
 
 ### Have `## Related requests` filled before you design anything
-It quotes what the Architect asked elsewhere about the same systems. For a design that goes to Jarvis's review, tag him in the thread with the systems it touches, and block the thread on him until he has filled it. For any other, fill it yourself with /catch-up.
+It quotes what the Architect asked elsewhere about the same systems. For a design that goes to Jarvis's review, tag him in the thread with the systems it touches, and block the thread on him until he fills it. For any other, fill it yourself with /catch-up.
 
 ### Take out every part no sentence of the Source asks for
 Name the sentence behind each Capability, screen, control, and label. A part with none goes, also when the Precedent has it, the thread's Capability or Done when names it, or he could pick it as a choice. A detail his request can't work without stays.
@@ -36,7 +36,7 @@ The design holds its whole text. A Solution refused for a reason the code does n
 Never: a Module's Precedent, which stands in its `Precedent.md`.
 
 ### Give each Module the work changes its own section
-Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module with no Precedent.md gets one with /precedent before the design goes to review. A Capability or a fact that two Modules claim is an overlap. Give it to one Module in the design, and name it under `Overlaps`.
+Read each Module's `Module.md`, `Capabilities.md`, and `Precedent.md`. A Module with no Precedent.md gets one with /precedent before the review. Give a Capability or a fact that two Modules claim to one of them, and name it under `Overlaps`.
 
 ### Write each Module file whole, with the changes as a diff
 Write each missing file with /module, /capabilities, or /ux, as part of the design.
@@ -52,16 +52,16 @@ Draw with /show-me. Jarvis judges the whole API, so list every call its Users ca
 
 IF the design changes a Prompt:
 ### Write each of its lines as /cc says, for an Agent that saw none of this work
-The line states what holds now. A line that also stands at a step of another Skill changes there too, and a search for the Skill's command finds each place.
+The line states what holds now. Change it also at each step of another Skill that holds it, which a search for the Skill's command finds.
 
 ### Say what the work costs in time and load wherever someone waits on it
 Under `## Architecture`, name the wait and its measured time today, such as the test suite, and what the design adds to it, measured as step 7 of /shaping says. When that is slow, the design removes the cause.
 
 ### Design connected Problems together, and unconnected ones apart
-/precedent says when Problems connect. Connected ones get one design, however big, and its whole build is one piece of work in this thread, which stays at build until all of it is verified. The design gives the order the systems are built in, with the UX last, and the Builder pushes each system once its checks pass.
+/precedent says when Problems connect. Connected ones get one design, however big. Its whole build is one task in this thread, which stays at build until all of it is verified. The design orders the systems, the UX last, and the Builder pushes each one once its checks pass.
 What another project has to build is an ask to its Orchestrator, as /board says, with the line `Part of: @<this thread>` in its first post, so it builds on this design's verdict.
-Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen.
-Never: a thread of its own for a step, a system, or a version of your own project's build.
+Each unconnected one goes to triage as its own thread with /triage, even when one message lists fifteen. So does a part other work could use without this design, per /principle-rule-of-one, and this thread waits on it.
+Never: a thread of its own for a step, a version, or a system that only this design uses.
 
 IF a Capability change turns up that the source did not request:
 ### File it as its own thread at triage with /triage
@@ -99,7 +99,7 @@ When how a whole system is built is his to decide, ask him with the whole archit
 In every other design, the system parts build while he decides. The UX parts wait for his answer and are pushed last.
 
 ### Write the design's lines and Decisions into the project before the build starts
-Do it in the turn he approves the Proposal, or in the turn the design is accepted when nothing in it is his to approve. From then on the design's Done when replaces the thread's.
+Do it in the turn he approves the Proposal, or the design is accepted with nothing in it that is his to approve. From then on the design's Done when replaces the thread's.
 
 ### Move it to build once nothing blocks it and a builder is free
 Claim it again and move it to `stage=build` under /board. The Builder commits design.md with its work, so the accepted design is pushed with the code.

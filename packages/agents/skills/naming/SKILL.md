@@ -37,7 +37,7 @@ Remove a candidate whose sentence:
 - repeats what its container or type already says: `$user->isUserValid()`, `userList`
 - has a word the reader must translate: an abbreviation (`cfg`), an academic or metaphor word (`materialize`, `mint`, `prune`), or an empty verb (`process`, `handle`, `manage`)
 - uses a word that means something else in the project or its framework, unless a qualifier tells the two apart: `TrackingEvent` where domain events are `Event`. Search the code for each word.
-- needs "and" or "or": the code does two jobs, so report the split instead of a name
+- needs "and" or "or": the code does two jobs, so report the split instead of a name, per /principle-rule-of-one
 
 Replace a removed candidate with another word for the same angle. Keep a candidate that is only long or close to a sibling, and state that downside.
 

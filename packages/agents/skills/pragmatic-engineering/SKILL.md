@@ -20,6 +20,9 @@ Climb in order and stop at the first rung that solves the whole Task:
 
 Write no abstraction, wrapper, option, config, or "for later" code nobody asked for. Between options of equal size, take the one that is correct on edge cases.
 
+### Give each class, function, and file one job with /principle-rule-of-one
+Code that does a second job goes where that job already lives, or into a class or a function of its own.
+
 ### Measure before you set a limit
 Do not pick a cap or timeout by feel. Measure the real case, set the limit well past it, and write the measurement next to the number. Then only something broken hits the limit.
 

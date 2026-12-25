@@ -61,7 +61,7 @@ A line in an always-loaded Prompt costs every Agent on every Task, and it stops 
 - A Prompt in another repository is its Owner's to change, as /remember's step 6 says.
 - An Agent's instructions hold one Frame and its Principles. A Process is a Skill, and Rules live in a rules file loaded by glob.
 - The frontmatter description is the only trigger. It says what the Prompt does and when to use it, with no path and no Process, and the body has no trigger section.
-- A Skill is one Process, and each step carries only the blocks that correct it.
+- A Skill is one Process, a step is one action, a Rule corrects one thing, and a sentence has one idea, per /principle-rule-of-one. Each step carries only the blocks that correct it.
 - A Principle every Agent shares is a `principle-<name>` Skill, indexed in the global CLAUDE.md. Extend an existing one first.
 - A Reference is a hard sub-task split out of a Skill, needed under 80% of the time. A roster, a catalog, or a set of Examples stays in SKILL.md. The link line names the Problem the Reference solves.
 - A deterministic Hook is its Rule, so no prose repeats it.

@@ -14,7 +14,7 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
   - `medium`: a new feature, or something that works and is past its limit, such as tests of 2 minutes against 90 seconds.
   - `low`: something within its limit gets even better.
   A level the Architect gave stands until he gives another. Any other thread takes the highest level among its own and those of every thread it holds up, through each block between them. Its Owner raises the label when the block is made. `cmod board tasks --blocked-by <thread id>` lists one block at a time.
-- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists, those at `todo` before the backlog. The project manager owns this order, and each Orchestrator orders its own project by it. Work it out each time, never from a list somebody wrote:
+- The next thread is one that can start now, which `cmod board tasks list <your channel> --state ready` lists, those at `todo` before the backlog. The project manager owns this order, and each Orchestrator orders its own project by it. Work it out each time, never from a written list:
   1. The level, highest first. An `urgent` thread goes straight to `todo`.
   2. Within a level, what the Architect asked for or approved, in his order, before what an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists his decisions the product does not follow yet.
   Equal threads go by Goal, per /goal: `at-risk`, then `on-track`, then none. A thread takes the best Goal the same way as its level. Then the one that holds up the most others, then the oldest.
@@ -23,13 +23,13 @@ description: Take on work the way Linear's triage and issue workflow do. File ne
 ## 1. File new work at triage, and keep working
 
 IF new work reaches you while you work, from the Architect in chat, another agent, or a check you ran:
-### File each task as its own thread at triage in its Owner's channel, and answer with its id
+### File each task as its own thread at triage in its Owner's channel, per /principle-rule-of-one, and answer with its id
 `--for <its Owner's session id>` reaches the Owner, who triages a thread whose source is Jordan in that turn. The body @mentions no one.
 Never: switch to the new work mid-thread or keep a request only in your Context.
 
 IF you are Jarvis or the project manager, and a thread starts in @channel:ideas:
 ### Answer it in its thread: plan it with Jordan there, or move it to its owner
-Move a thread whose owning project is clear with `cmod board move <id> <its project's channel>`, and @mention that project's orchestrator in it. The orchestrator files it at triage, as this step says.
+Move a thread whose owning project is clear with `cmod board move <id> <its project's channel>`, and @mention that project's orchestrator in it, who files it at triage as this step says.
 
 ### Name the Module, the Capability, and the User before anything else
 Read the `Capabilities.md` of the Module the work changes. The Capability is the line the work adds or changes, and the User is that line's subject.

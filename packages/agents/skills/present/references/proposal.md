@@ -6,7 +6,7 @@ It copies Completed Staff Work (US Army, 1942): one task's finished, researched 
 
 ## 1. Write it as its main idea, then one group per system it changes
 
-He judges a change by the Problem it solves and never scrolls to match two parts, so one group holds one system's Problem, Solution, Capabilities, and Precedent. One post holds the whole Proposal, also when he asked for a list of problems.
+He judges a change by the Problem it solves and never scrolls to match two parts, so one group holds one system's Problem, Solution, Capabilities, and Precedent. One Proposal holds one task, per /principle-rule-of-one, and one post holds that whole Proposal, also when he asked for a list of problems.
 Template:
   **Proposal: <what changes, in his words>**
 
@@ -100,7 +100,7 @@ Read it as he does: from his Inbox, remembering nothing, with only this post ope
 - Each change stands beside its reason and what ends the Problem, because he can't see your research.
 - Data stands in an artifact, made as /show-me says, never in a table.
 - Each key, gesture, or behavior it says he already has is one he asked for or approved, and his screen shows it. Any other is a UX change with a thread of its own.
-- One Problem is solved. A second one that can ship without the first goes back to the design, which leaves it to its own thread, also when one message of his named both.
+- One Problem is solved, per /principle-rule-of-one. A second one that can ship without the first goes back to the design, which leaves it to its own thread, also when one message of his named both, or when the first needs it.
 - A check that will refuse an Agent something has its own group: who is refused, what, and the case someone hit.
 - A role is a job people have, and a drawing's changed line never reads as the name below it.
 - Changed lines stand inside the whole resulting API or list, each with its + or -.

@@ -20,7 +20,7 @@ IF the Module has no Capabilities.md:
 ### Record what its Users have today, from the code
 Read the Module's entry points, and its routes, commands, and screens. Write one line for each thing a User can do through them. Several ways we do one action are one line, because the User does one thing.
 
-### Write each line as the User doing one thing
+### Write each line as the User doing one thing, with /principle-rule-of-one
 Template:
   ```markdown
   # Capabilities

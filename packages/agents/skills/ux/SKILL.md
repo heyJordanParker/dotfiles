@@ -16,7 +16,7 @@ IF the Module has no UX.md:
 ### Record them from the running app
 Open every screen, page, panel, menu, and command the Module shows. Each one is a place.
 
-## 2. Write one section per User interaction
+## 2. Write one section per User interaction, with /principle-rule-of-one
 
 Template:
   ```markdown

@@ -14,4 +14,4 @@ Agents are bad at nuance. Given two ways, they pick one by accident, and the cod
 - Write a Rule with no exception clause. When a case needs an exception, change the system so the case needs none.
 - Make the correct way the shortest one: a default, a generator, or a type that refuses the wrong shape.
 
-Related: principle-no-creativity, principle-good-architecture-deletes.
+Related: principle-rule-of-one, principle-no-creativity, principle-good-architecture-deletes.

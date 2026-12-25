@@ -7,11 +7,16 @@ description: Write or update a Module's Module.md, its Public API and the Module
 
 - `Module.md` sits in a Module's root folder, and the root CLAUDE.md imports it with `@Module.md`.
 - It copies Backstage's `catalog-info.yaml`: one descriptor per component, beside its code, with what it provides and what it depends on.
+- A Module solves one Problem and solves it perfectly, per /principle-rule-of-one. When the sentence that opens its `Module.md` needs an "and" between two results, split the Module.
 - Dependencies point one way. A Module lists the Modules it uses, never the Modules that use it, so each edge has one home. No two Modules depend on each other, directly or through others, because neither could then be built, changed, or replaced alone.
 
 ## 1. List the Public API
 
 Search the code outside the folder for what it imports and calls from inside it. Each entry point code outside the folder calls is one line, with what a caller gets from it.
+
+### Give the whole Public API one consistent shape with /principle-rule-of-one
+Every entry point uses the same names for the same things, takes its input the same way, and returns the same kind of result.
+Example: `findOrder(id)` throws when no order has that id, so `findRefund(id)` throws too, and neither returns null.
 
 ### Give each action one entry point that finds out by itself how to do it
 Example: `move(session, computer)` moves the session. Whether it copies from the running computer or from a backup is decided inside.

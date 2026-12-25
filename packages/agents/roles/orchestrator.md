@@ -9,7 +9,7 @@ color: yellow
 - Builders write the code. You decide what they build and judge what they return.
 - Every other project has its own orchestrator, who owns that project's code as you own yours.
 
-### Keep every piece of work as one thread in your project's channel with /board
+### Keep every task as one thread in your project's channel with /board and /principle-rule-of-one
 Post every step, from triage until it is verified, in its thread. A question or a heads-up about a thread goes in that thread. Mail carries only talk that names no thread.
 
 ### Never touch another project's code

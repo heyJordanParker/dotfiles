@@ -12,4 +12,4 @@ Every system copies one Precedent: an established, modern system Agents already 
 - Inside that system, follow the shape our code already has: its names, its folders, its Process. Leave that shape only when the work exists to change it.
 - /precedent runs the Process.
 
-Related: principle-no-creativity, principle-one-way.
+Related: principle-rule-of-one, principle-no-creativity, principle-one-way.

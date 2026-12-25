@@ -6,7 +6,7 @@ description: Track a piece of work as one thread in its project's channel on the
 # Board
 
 - Agents write the Board as a human team does. An agent chooses each post, such as an update or a question only Jordan can answer. No program posts a session's state, such as a pause.
-- The thread copies a Linear issue whole: one task, with its comments. Only starting a thread follows it.
+- The thread copies a Linear issue whole: one task and its comments, per /principle-rule-of-one. Only starting a thread follows it.
 - Each project has one channel, named after its folder. Changes to how we work go in `how-we-work`.
 - A thread's Owner is its assignee, else whoever started it.
 - A thread carries only five labels:
@@ -46,7 +46,7 @@ His approval, order, or correction gets a thumbs_up at once, and one reply once 
 One agent answers each point: the one he tags there, else the one whose post he answers, else the thread's Owner. Others add facts under that answer, untagged.
 Complete a thread it closes first, because a close moves his row to Done.
 
-### Keep the thread's current state in its first post, and edit it in place
+### Keep the thread's state in its first post, edited in place
 It holds the triage lines, then the `Design:` line /write-design's script prints. Once Jordan is asked, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read it with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
 Never: a design as a reply, or a Proposal in a report.
 

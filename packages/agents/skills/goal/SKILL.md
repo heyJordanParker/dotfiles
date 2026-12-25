@@ -36,7 +36,7 @@ Read what he said around that message and in his earlier posts. When it is still
 ## 2. Break it down into threads
 
 ### Shape the Goal, then file each piece of work at triage with /board, labelled `goal=<goal thread id>`
-Each thread is one task that ships on its own, also when he orders several in one post, and the threads together make every Done-when line true. A measure an agent needs for the work, such as a time limit, lives in the thread of that work and starts from the thing he felt. Meeting it never closes the Goal. A thread whose result he could not recognize as part of his outcome does not serve the Goal, and stops.
+Each thread is one task that ships on its own, per /principle-rule-of-one, also when he orders several in one post, and the threads together make every Done-when line true. A measure an agent needs for the work, such as a time limit, lives in the thread of that work and starts from the thing he felt. Meeting it never closes the Goal. A thread whose result he could not recognize as part of his outcome does not serve the Goal, and stops.
 Work another project builds goes there as an ask per /board, labelled `goal=` too.
 Then edit the goal thread's Threads line to list each thread id with what it delivers, and post the plan in the goal thread.
 

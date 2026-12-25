@@ -54,7 +54,7 @@ Write each dependency direction and each Module's Public API as a rulebook rule 
 
 ## 3. Dispatch through the thread's brief
 
-### Write the brief as the thread's body, in /board's template
+### Write the brief as the thread's body, in /board's template, for one Task per /principle-rule-of-one
 The body /board's template gives carries the WHY and the WHAT. Below it, the brief adds the HOW you decided. Name every file to read by path, and give only what the Task consumes.
 Template:
   <the body /board's template gives>

@@ -8,7 +8,7 @@ description: Draw one topic's Architecture, Public API, flow, Capability, or UX 
 - The Architect reviews Capabilities, UX, and Architecture, never the lines that changed, and scans a reply instead of reading it word for word.
 - This Skill owns every drawing in a reply. communication.md owns its sentences, and /present owns its structure when it holds a Proposal or a report.
 - Every drawing in a terminal reply lives in the reply, in a code block the terminal renders or an artifact placed between its lines.
-- Each drawing shows one topic, inside that topic's section, as communication.md groups a reply.
+- Each drawing shows one idea, per /principle-rule-of-one, inside the section of its topic, as communication.md groups a reply.
 
 IF the drawing goes into a Board post:
 ### Draw it in the form the browser app draws

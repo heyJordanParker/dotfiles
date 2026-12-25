@@ -45,8 +45,8 @@ Template:
 
 ## 2. Shape each group
 
-### Open every level with its main idea
-After his quoted words, each reply, group, and paragraph starts with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
+### Give every level one idea with /principle-rule-of-one, and open with it
+A heading states the one idea of its group, and the text, examples, drawings, and artifacts under it expand on that idea alone. A second idea gets a heading or a paragraph of its own, at the level its importance gives it. After his quoted words, each reply, group, and paragraph starts with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
 Never: meta commentary, a map, an index, an overview of every topic, a callout that lists the groups, a topic in two groups, a table of words, a pile of bullets, or a sentence telling the Architect to approve or answer.
 
 ### Write about the system, never about the post
