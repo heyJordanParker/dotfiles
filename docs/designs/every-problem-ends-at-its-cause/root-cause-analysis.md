@@ -10,7 +10,11 @@ description: Find the decision that causes a Problem. Use for every Problem befo
 
 ## 1. See what happened
 
-Find what recorded the event, such as a log, a post, a screen, or a file. Write who was doing what, and what they met. A program that fails goes through /debug, and one that is slow through /optimize, until you have the code that does it.
+Find what recorded the event, such as a log, a post, a screen, or a file. Write who was doing what, and what they met.
+
+### Make it happen again by doing what they were doing
+Use their data, and do each thing they did, until you meet what they met. A program that fails goes through /debug, and one that is slow through /optimize, until you have the code that does it. A failure you met by doing something else is another Problem, also when it looks the same.
+Example: a clerk says the till hangs while she scans. Yours hangs when it starts, and nobody has scanned yet, so her Problem is still to be found.
 
 IF Users are stopped by it now:
 ### Save what recorded the event, then bring back what they had
@@ -29,7 +33,7 @@ Example: an invoice shows a wrong total, because the page adds the lines up agai
 
 ## 3. Prove it
 
-Take the cause away, and the Problem is gone. Put it back, and it returns. Do both on a copy, never in production. What happened once is proven by its records, and what a Prompt caused by the lines that caused it.
+Take the cause away, do what the User was doing, and what they met is gone. Put it back, and it returns. Do both on a copy, never in production. When a part of what they met stays, it has a cause you have not found. What happened once is proven by its records, and what a Prompt caused by the lines that caused it.
 
 ## 4. Find what else it causes, in every project
 
@@ -48,12 +52,12 @@ Never: a Problem that nobody met.
 Two answers to why are enough for a small Problem.
 Template:
   ## Cause
-  1. <what happened, and what shows it>
+  1. <what the User was doing, what they met, and what shows it>
   2. <why, and what shows it>
 
   **Root cause:** <the decision, and where it stands>
   **Also causes:** <each other Problem it made, with its project, or nothing, and where you searched>
-  **Proof:** <both runs, the records, or the lines>
+  **Proof:** <both runs of what the User was doing, the records, or the lines>
   **Decided by:** <its Owner in roles.md>
 
 ### Change the decision, and add nothing beside it that makes up for it
