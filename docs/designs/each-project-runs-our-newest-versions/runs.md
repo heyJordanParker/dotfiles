@@ -18,11 +18,11 @@ PHP#'s releases page lists 54 public versions after 0.24.79, up to 0.24.209.
 
 ## The check, on the real Board
 
-A thread was blocked with 0.24.79 as the version tried, by a command that also asks for the time to be past 12:19Z, so that the wait shows.
+A thread was blocked with 0.24.79 as the version in use, by a command that also asks for the time to be past 12:19Z, so that the wait shows.
 
 - 12:16Z: the thread showed "waiting", with the command, and "which exited 1" after its first run.
 - 12:19:17Z: the Board made the thread ready, and its assignee got a turn with "exited 0" as the reason.
-- With 0.24.209, the newest, as the version tried, the same comparison exits 1 and holds.
+- With 0.24.209, the newest, as the version in use, the same comparison exits 1 and holds.
 - The claim ended with the block, so the builder claims the thread again when it wakes.
 
 cmod runs each check once more when it restarts, so a check can come sooner than a day.
