@@ -67,8 +67,8 @@ Never: a type invented for the test, or a method added to production code for th
 Call only what the Module's `Module.md` lists, so a change inside the Module changes no test that still holds.
 Never: a private method, one step inside a mechanism, a mock of the Module's own code, or a subprocess where a direct call runs the same code.
 
-### Give the test its size
-A small test runs in one process, touches no network, and moves time itself with a fake clock. A medium test may start a process, a database, or a browser on this computer, and waits for an event, never a time. A test that needs another computer or production runs in the release. The project's `tests.md` names the folder of each size.
+### Wait for the event, never for a time
+A test moves time itself with a clock it controls, and waits for the event it needs. A test that needs another computer or production runs in the release. The project's `tests.md` names its folders.
 Never: a sleep, a timer, or a limit on the clock in any test.
 
 ### State what must hold, never that nothing changed
@@ -90,9 +90,18 @@ Never: a delete of its own in each test.
 
 ## 5. Write the least code that makes it pass
 
-The expected result does not move. Then take the next sentence, from step 4.
+The expected result does not move.
 
-## 6. Run the whole file, and count its processor seconds with /benchmark
+## 6. Break the code on purpose, and keep the test only if it catches it
+
+Change the code the test covers the way a bug would: delete a line, flip a condition, or return a wrong value. Run the test. It turns red, or it is rewritten until it does. Put the code back.
+The project's `tests.md` names its tool that makes these breaks over the lines a change touched. Run it on those lines, and give every break no test catches a test or a reason.
+
+## 7. Take the test away, and keep it only if nothing else catches the break
+
+Break the code again, remove the new test, and run the suite. When another test turns red, the new test is a duplicate and goes. Then take the next sentence, from step 4.
+
+## 8. Run the whole file, and count its processor seconds with /benchmark
 
 The limit for one check, and for its whole file, is 1 processor second. A busy computer changes the clock and not that number.
 

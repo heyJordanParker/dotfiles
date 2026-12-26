@@ -1,4 +1,4 @@
-# Every project checks its code the way Google's engineering does
+# Every test proves it catches a break before it stays
 
 ## Request
 
@@ -14,13 +14,22 @@ Jordan, 26 December 2026:
 >
 > AND following a system precedent.
 
+> also google is struggling as shit to keep up wit hAI development. Is that the best place to learn about tests?
+>
+> also none of this is practical?
+>
+> there are PRACTICAL THINGS the agent can do to validate tests. To delete the test or delete the code or logic. To break it on purpose. I don't know. Check.
+
+> what old tests?? what the f*ck are you talking about. We are solving INSTRUCTIONS for testing. not f*cking old test. THis is out of fuckign scope
+
 - "review our test writing process", "the mistakes we already did", "the mistakes projects have right now": [history.md](history.md).
 - "from first principles": `## Solution`.
-- "a system precedent": Google's testing, `### Precedent`.
+- "a system precedent", "is that the best place to learn about tests?": Meta's mutation-guided test generation, `### Precedent`.
+- "PRACTICAL THINGS", "delete the code", "break it on purpose", "delete the test": steps 4 and 5 of /tdd.
 - "dent learnings", "formal verification", "writing rules": the five forms of /tdd's step 3.
-- "this is unvalidated": every Module proves its new checks on its own past bugs before its old tests go.
+- "this is unvalidated": no test stays that has not caught a break on purpose.
 - "projects need to have a way to control this": each project's `tests.md`.
-- "not blocking on dent": no project waits for another.
+- "INSTRUCTIONS for testing. not old test": the design changes what agents are told, and touches no suite.
 
 ## Related requests
 
@@ -48,14 +57,14 @@ Agents in every project write tests that cost more than they catch. [history.md]
 
 ### Cause
 
-**Root cause:** no shared Skill says where a test may touch the code, what it may depend on, or what a test is for. /plan-tests and /write-test ask for one example of each sentence, and nothing more.
+**Root cause:** no shared Skill makes an agent prove that a test catches a break. /plan-tests and /write-test ask for one example of each sentence, and a test stays once it passes.
 **Also causes:** suites that grow back after each cleanup, and suites split into files to fit their time while the work stays.
-**Proof:** every deletion in history.md names one of the five kinds as its reason.
+**Proof:** every deletion in history.md names one of the five kinds as its reason, and each kind passes today's steps.
 **Decided by:** Jordan, because it is how we work.
 
 ## Why
 
-A bug that is fixed stays fixed, a change to the code changes no test that still holds, and the full suite stays under Jordan's two minutes.
+A test that never caught a break costs time on every run and catches nothing. A test that caught one keeps the bug fixed.
 
 ## Goal
 
@@ -63,19 +72,19 @@ none
 
 ## Current state
 
-- /tdd sends an agent to /plan-tests and /write-test, one example per sentence.
-- Dent alone has /dent-tests and /clean-tests. It deleted its suite on 26 December and writes new checks Module by Module.
-- Every other suite grows, and nothing checks that its tests catch a bug.
+- /tdd sends an agent to /plan-tests and /write-test, one example per sentence. A test stays once it passes.
+- Dent alone has /dent-tests and /clean-tests.
+- Nothing checks that a test catches a bug.
 
 ## Solution
 
-From first principles, a check exists to turn red when a User loses something, and to stay green through every other change. So it calls only what the Module's `Module.md` lists, it depends on nothing that varies between runs, and it is seen turning red on a real break.
+From first principles, a test exists to turn red when a User loses something, and to stay green through every other change. The only way to know it does is to break the code on purpose and watch it turn red, and to take the test away and watch whether anything else does.
 
-Google's engineering runs that system at scale, and every project copies it.
+Meta builds tests with agents exactly that way, and /tdd copies it.
 
 ## User's perspective
 
-An agent in any project opens /tdd and learns which check to write and where. A refactor changes no test. Jordan's Users meet a fixed bug once.
+An agent in any project writes a test, breaks the code it covers on purpose, and keeps the test only when it turned red and no other test did. Jordan's Users meet a fixed bug once.
 
 ## UX
 
@@ -85,24 +94,21 @@ None.
 
 ```text
 before                              after
-/tdd  one example each              /tdd          the form, the size, the check seen failing
-Dent: /clean-tests                  /clean-tests  shared, first step of every release
-                                    tests.md      in each project: its tools, folders, limits
-Dent: /dent-tests                   Dent          keeps /dent-tests, adds its tests.md
+/tdd  one example each              /tdd          five steps, each test proven by a break
+├── /plan-tests                     tests.md      in each project: its tools, folders, limits
+└── /write-test
 ```
 
-1. **A test calls only the Module's public API.** What `Module.md` lists is what a test may call. Kinds 1 and 2 go.
-2. **A test has a size.** A small test runs in one process, reads no clock, sleeps never, and touches no network. A medium test may start processes, a database, or a browser on the same computer. Large tests reach other computers or production, and run in the release. Kind 4 goes.
+1. **A test calls what other code calls.** It uses the calls the Module's `Module.md` lists, never the code inside. Kinds 1 and 2 go.
+2. **A test never sleeps or reads the clock.** It waits for the event it needs, on a clock it controls. Kind 4 goes.
 3. **A check takes the first form that covers every case:** a type or a PHP# `law`, a rulebook rule, a model checked in every order of events, generated values, then a test of what the User does. Kind 5 goes.
-4. **A check is seen failing.** Its code is broken on purpose and it turns red, as Google's mutation testing shows a reviewer each break no test catches.
-5. **No change-detector test.** A check states what must hold, never that nothing changed. Kind 3 goes.
-6. **Each project controls its testing** in `.claude/rules/tests.md`, which its orchestrator writes: its tools for each form, its folder for each size, its limits, and what it never tests. /tdd and /clean-tests follow it.
+4. **A test is kept only after it caught a break.** The agent breaks the code the test covers on purpose: it deletes the line, flips the condition, or returns a wrong value. The test turns red, or it is rewritten. Kind 2 goes.
+5. **A test is kept only when it alone caught the break.** The agent removes the new test and runs the suite on the broken code again. When another test turns red, the new one is a duplicate and goes. Kinds 2 and 3 go.
+6. **Each project controls its testing** in `.claude/rules/tests.md`, which its orchestrator writes: its tool that breaks code on purpose, its folders, its limits, and what it never tests.
 
-The full suite fits two minutes, counted as work in processor seconds over the processors, plus waits.
+The full suite fits two minutes, counted as work in processor seconds over the processors, plus waits. The tool that breaks code runs only on the lines a change touched, so it adds no time to the suite.
 
-Each Module replaces its old tests in one task: its last month's bug fixes are put back one at a time, each turns a new check red, and the same commit deletes the old tests. Dent runs the same step on the Modules it already rewrote.
-
-Decision: "A test calls only a Module's public API, has a size, and is seen failing. One example per bug was refused, because suites grew, were deleted whole, and the same bug came back."
+Decision: "A test stays only once it turned red on a break made on purpose, and only when no other test did. One example per bug was refused, because suites grew, were deleted whole, and the same bug came back."
 
 ## Shared Skills, `packages/agents/skills`
 
@@ -110,34 +116,33 @@ Decision: "A test calls only a Module's public API, has a size, and is seen fail
 
 ```diff
   - An agent can learn from the whole test suite in 90 seconds of work and waits.
-+ - An agent can tell which form and size of check covers what a change must do. (not built)
++ - An agent can tell which form of check covers what a change must do. (not built)
++ - An agent can prove that a test catches a break before it keeps the test. (not built)
 + - An agent can tell which tests nobody writes in its project. (not built)
 + - An orchestrator can decide how its project tests. (not built)
-+ - An orchestrator can keep a project's test suite from growing at each release. (not built)
 ```
 
 ### Precedent
 
-Google's testing, as "Software Engineering at Google" (chapters 11 to 14) describes it: tests through public APIs, test sizes, unchanging tests, no change-detector tests, static analysis before tests, fuzzing, and mutation testing. Ours: Dent's /dent-tests and /clean-tests.
+Meta's mutation-guided test generation, ACH, from "Mutation-Guided LLM-based Test Generation at Meta" (2025). An agent makes a fault on purpose that no test catches, writes the test that catches it, and keeps only that test. Engineers accepted 73% of its tests. Ours: Dent's /dent-tests.
 
-- Deviation: a model checked in every order of events, for two programs on one thing. Google has no such form. cmod's bug fixed four times needs it.
+- Deviation: the agent breaks the code it just covered, and Meta breaks code for one named concern, such as privacy. Our concern is the change itself.
+- Deviation: a model checked in every order of events, for two programs on one thing. Meta has no such form. cmod's bug fixed four times needs it.
 - Deviation: PHP#'s `law` is the type form in PHP# projects, because its build proves it.
-- Deviation: rulebook stands for Google's Tricorder.
 
 ### API
 
 ```diff
-  /tdd              the form, the size, the check seen failing, from tests.md
-+ /clean-tests      deletes weak tests before a release, as tests.md says
+  /tdd              five steps, each test proven by a break, from tests.md
 - /plan-tests       now steps 1 to 3 of /tdd
-- /write-test       now step 4 of /tdd
+- /write-test       now steps 4 and 5 of /tdd
 ```
 
-The text stands in [tdd.md](tdd.md) and [clean-tests.md](clean-tests.md). [projects.md](projects.md) holds each project's part.
+The text stands in [tdd.md](tdd.md). [projects.md](projects.md) holds each project's part.
 
 ### Depends on
 
-rulebook for rules, pstack's /create-formal-verification-skill for models.
+pstack's /create-formal-verification-skill for models. Each project's tool that breaks code, named in its `tests.md`.
 
 ## Related work
 
@@ -149,17 +154,18 @@ Which tests nobody writes stood in /plan-tests and /dent-tests. Each project's `
 
 ## Verification
 
-- Each Module's task names every past fix it put back and the check that turned red.
+- /improve-instructions on three situations from history.md: a test of a mock, a duplicate test, and a test of one example. The agent breaks the code, deletes the duplicate, and rewrites the weak test.
 - `git grep -nE "/(plan-tests|write-test)\b"` finds no Prompt in dotfiles.
-- Each release thread holds the counts of /clean-tests.
 
 ## Done when
 
 - An agent in any project opens /tdd and finds its tools in its project's `tests.md`.
-- Every Module's old tests are replaced, each proven on its past fixes.
+- Every test an agent writes after that turned red on a break made on purpose.
 
 ## Revisions
 
 1. The first.
 2. Dent's result first, and each project's `tests.md`.
 3. Jordan's answer: no project waits for Dent. Designed from what went wrong in every project, on Google's testing.
+4. Shorter.
+5. Jordan's answer: instructions only, no old tests. Meta's mutation-guided test generation replaces Google's book, and every test proves it catches a break.

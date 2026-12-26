@@ -1,26 +1,8 @@
 # What changes in each project
 
-## Dent, `dent`
+## Every project with tests, `.claude/rules/tests.md`
 
-### Capabilities
-
-none
-
-### Precedent
-
-PHP#'s testing, as today.
-
-### API
-
-Dent keeps /dent-tests and /clean-tests, and adds its `tests.md` like every project. Each Module it already rewrote puts its last month's bug fixes back one at a time, and each must turn a new check red. What Dent finds there changes the shared Skills like any project's finding, and nothing waits for it.
-
-### Depends on
-
-nothing new.
-
-## Every other project with tests, `.claude/rules/tests.md`
-
-cmod, constructor, cmod-claude-code, cmod-web-ui, cmod-herdr-ui, totalrecall, anyhost, oneclaude, rulebook, and php-sharp.
+Dent, cmod, constructor, cmod-claude-code, cmod-web-ui, cmod-herdr-ui, totalrecall, anyhost, oneclaude, rulebook, and php-sharp.
 
 ### Capabilities
 
@@ -32,7 +14,7 @@ none
 
 ### API
 
-One new file in each, written by its orchestrator. It is the project's control over how it tests, and /tdd and /clean-tests follow it:
+One new file in each, written by its orchestrator. It is the project's control over how it tests, and /tdd follows it:
 
 ```md
 ---
@@ -46,18 +28,13 @@ paths: "**/*.test.*"
 - A model: `tests/models`, checked by TLC.
 - Generated values: fast-check.
 - What the User does: `bun:test`, in `tests/`.
+- Breaks made on purpose: StrykerJS, over the lines a change touched.
 
 Never written here: <the tests this project never writes>.
-Before each release, /clean-tests deletes: <what this project deletes>.
 ```
 
-A project leaves out a form it has no use for, and adds what it never writes.
-
-Each release Skill, or the release steps in the project's CLAUDE.md, starts with /clean-tests.
-
-**Today's tests are replaced Module by Module.** Each Module is one task: its sentences come from its `Capabilities.md`, its last month's bug fixes are put back one at a time and each turns a new check red, and one commit adds the new checks and deletes the old tests. Nothing stands unprotected in between.
-PHP# keeps its suite, because its tests are PHP#'s own forms and PHP's engine tests, and gets only the `tests.md`.
+A project leaves out a form it has no use for, and adds what it never writes. Dent keeps /dent-tests and /clean-tests as they are.
 
 ### Depends on
 
-/tdd and /clean-tests.
+/tdd.
