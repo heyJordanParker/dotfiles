@@ -64,7 +64,7 @@ Use the project's factories, seeds, or harness, and the setup of the tests besid
 Never: a type invented for the test, or a method added to production code for the test to call.
 
 ### Make the whole call the app makes, through the Module's public API
-Call only what the Module's `Module.md` lists, so a change inside the Module changes no test that still holds.
+A test runs outside the Module's namespace, so PHP# lets it reach only `public` members, and a change inside the Module changes no test that still holds. In TypeScript, import only what the package exports.
 Never: a private method, one step inside a mechanism, a mock of the Module's own code, or a subprocess where a direct call runs the same code.
 
 ### Wait for the event, never for a time

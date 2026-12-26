@@ -99,7 +99,7 @@ before                              after
 └── /write-test
 ```
 
-1. **A test calls what other code calls.** It uses the calls the Module's `Module.md` lists, never the code inside. Kinds 1 and 2 go.
+1. **A test calls what other code calls.** The code itself says what that is, and no prompt or file repeats it. In PHP#, a test runs outside the Module's namespace, so the engine lets it reach only `public` members and throws on every `internal` one. In TypeScript, a test imports only what the package exports. Kinds 1 and 2 go.
 2. **A test never sleeps or reads the clock.** It waits for the event it needs, on a clock it controls. Kind 4 goes.
 3. **A check takes the first form that covers every case:** a type or a PHP# `law`, a rulebook rule, a model checked in every order of events, generated values, then a test of what the User does. Kind 5 goes.
 4. **A test is kept only after it caught a break.** The agent breaks the code the test covers on purpose: it deletes the line, flips the condition, or returns a wrong value. The test turns red, or it is rewritten. Kind 2 goes.
