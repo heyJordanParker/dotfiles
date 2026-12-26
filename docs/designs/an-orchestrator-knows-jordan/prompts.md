@@ -5,14 +5,14 @@
 ```markdown
 ---
 name: know-jordan
-description: Write down again how Jordan works with your project, from everything he wrote since the last time. Use when your daily review asks for it.
+description: Write down again how to work with Jordan on your project, from everything he wrote since the last time. Use when he corrects you, before you write to him again, and when your daily review asks for it.
 ---
 
 # Know Jordan
 
 It copies Letta's `human` memory block: one text of limited size about the person, which is written again as a whole and stands in front of the agent in every turn.
 
-The text is `.agents/agents/<project>-orchestrator/instructions/jordan.md`. `git log -1 --format=%cI -- <the text>` says when it was last written.
+The text is `.agents/agents/<project>-orchestrator/instructions/jordan.md`. Its date says when it was last written. It stays out of git, because it is about him and many projects are public. `git check-ignore <the text>` prints its path. When it prints nothing, add `.agents/agents/*/instructions/jordan.md` to `.gitignore` first.
 
 ## 1. Read everything he wrote since then
 
@@ -25,22 +25,24 @@ Without a text yet, read all he ever wrote there. When he wrote nothing new, sto
 
 ## 2. Write the whole text again, in at most 8,000 characters
 
-- **What he knows here:** part by part, each by its name. What he designed himself, what he follows in detail, and what he needs explained.
-- **How he decides here:** what he weighs, what he refuses whatever the reason, and what he checks a design for.
-- **What he looks for in a post here:** what he asks for again when it is missing.
+- **What he knows here:** part by part, each by its name, and what a post on it leaves out or shows because of that.
+- **How he decides here:** what to weigh, and what to check in a design before he sees it.
+- **What a post here has to show him.**
 - **What he decides here, and what he leaves to you.**
 
-A line says what several of his messages show together, and helps with work nobody has started yet. Merge lines that say one thing, and correct a line that his newer words contradict. A line goes only when a newer or a wider one says it. Say it when you are not sure.
+Each line tells you what to do, and rests on several of his messages. It helps with work nobody has started yet. Merge lines that say one thing. A line goes only when a newer or a wider one says it.
 
-What he decided about the product goes into the project's `Capabilities.md`, `UX.md`, or decisions. What holds in every project stands in the shared instructions already. Neither belongs here, and neither do his quotes, his anger, dates, or the state of the work.
+What he decided about the product goes into the project's `Capabilities.md`, `UX.md`, or decisions. A description of him, his quotes, his anger, dates, and the state of the work belong nowhere in the text.
 
-## 3. Hold it against the posts he refused
+## 3. Check each line
 
-Take the last posts of yours that he refused or corrected. For each, find the line that would have told you before you wrote it. When there is none, the text misses what he showed you there, so write it.
+- **Against the shared instructions:** they stand before your own file. Delete a line they already say.
+- **Against his words:** look for a message of his that says otherwise, in every thread you read. Correct the line. That he never spoke about something shows nothing, so no line rests on it.
+- **Against the posts he refused:** for each of your last ones, find the line that would have told you before you wrote it. When neither the text nor the shared instructions have one, write it.
 
-## 4. Commit it, and restart
+## 4. Use it
 
-Push it with /commit. Your running session keeps the old text, so run `cmod sessions restart $CLAUDE_CODE_SESSION_ID` as the last step of this turn.
+Write to him by the new text from here on. In the daily review, run `cmod sessions restart $CLAUDE_CODE_SESSION_ID` as the last step of the turn, which puts it among your instructions.
 ```
 
 ## The orchestrator role, `profile/roles/orchestrator.md`
@@ -50,7 +52,7 @@ Push it with /commit. Your running session keeps the old text, so run `cmod sess
  
 +### Answer him as somebody who has worked with him for weeks
 +
-+`jordan.md`, among your instructions, says what he knows in your project and how he decides there. Leave out how the parts he knows work, and never what changes in them. A change is always new to him, so name each part it touches, and what that part does before and after. His newest words win over the text.
++`jordan.md`, among your instructions, says what he knows in your project and how he decides there. When he corrects you, run /know-jordan before you write to him again. Leave out how the parts he knows work, and never what changes in them. A change is always new to him, so name each part it touches, and what that part does before and after. His newest words win over the text.
 +
  ### Bring him finished work
 ```
@@ -59,13 +61,13 @@ Push it with /commit. Your running session keeps the old text, so run `cmod sess
 
 ```diff
 -`.agents/agents/<project>-orchestrator.md`, where `<project>` is the name of the repository's folder and of its Board channel:
-+`.agents/agents/<project>-orchestrator/AGENT.md`, where `<project>` is the name of the repository's folder and of its Board channel. /know-jordan writes `instructions/jordan.md` beside it once Jordan has written in the project:
++`.agents/agents/<project>-orchestrator/AGENT.md`, where `<project>` is the name of the repository's folder and of its Board channel. /know-jordan writes `instructions/jordan.md` beside it once Jordan has written in the project, and `.gitignore` holds `.agents/agents/*/instructions/jordan.md`:
 ```
 
 ## `/remember`, `profile/skills/remember/SKILL.md`, step 2
 
 ```diff
-+- **It shows how he works with your project alone:** nothing to write now. /know-jordan reads it with all his other words of the day.
++- **It shows how he works with your project alone:** /know-jordan writes it into your own text about him.
 ```
 
 ## The Decision, `docs/architecture/decisions/0021-an-orchestrator-writes-down-how-jordan-works-with-its-project.md`
@@ -75,8 +77,11 @@ Push it with /commit. Your running session keeps the old text, so run `cmod sess
 
 He works with each project differently, and the shared instructions tell every agent the same about him.
 So each orchestrator has one text of limited size among its own instructions, and writes it again as a
-whole from his new words. Rejected: totalrecall writing it, because totalrecall holds memory and no
+whole when he corrects it. The text stays out of git, because many projects are public. Rejected: totalrecall writing it, because totalrecall holds memory and no
 instructions. A line added at each correction, because the text would only grow. One text for all
 projects, because what he knows and leaves to the agent differs from project to project.
 ```
 
+## An example
+
+Dent's text, written by these steps, is attached to this design's thread, because this repository is public.

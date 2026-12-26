@@ -3,8 +3,10 @@
 ## In dotfiles
 
 - **An agent folder with a second file in `instructions/`:** cmod 36 starts Claude Code with both texts in the system prompt.
-- **That file changed while the session ran:** the running session keeps the old text, and `cmod sessions restart` starts it with the new one. So the Skill ends with a restart.
-- **The Skill's steps on Dent's 91 posts:** the text they gave stands in [prompts.md](prompts.md). It has 2,200 characters.
+- **That file ignored by git:** `cmod roles --json` lists it, and a started agent has its text in the system prompt.
+- **That file changed while the session ran:** the running session keeps the old text, and `cmod sessions restart` starts it with the new one. So the daily review ends with a restart.
+- **The Skill's steps on Dent's 91 posts:** revision 1's steps gave a text that described him, repeated three shared instructions, and held one false line. Revision 3's steps were run on the same posts, and the text they gave is attached to the thread.
+- **The time between his refusal and the next Proposal:** on 22 December he refused at 16:05 UTC, and the next version of that Proposal reached him at 16:36.
 
 ## In totalrecall
 

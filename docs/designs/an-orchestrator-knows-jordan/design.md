@@ -10,11 +10,11 @@ Jordan, 2026-12-25, on a Proposal another orchestrator wrote:
 
 > Individual orchestrators should have an evolving relationship with me & understand me better over time.
 
-"Individual": each orchestrator has its own text, about its own project. "Evolving": the text is written again after each day on which he wrote to it.
+"Individual": each orchestrator has its own text, about its own project. "Evolving": the text is written again when he corrects the orchestrator, and after each day he wrote to it.
 
 > Totalrecall's memory is great for FULL context but isn't particularly good at this & we need to solve this in some way – with a process, tool, hook, something.
 
-It is a process: one Skill, in the daily review each project already gets.
+It is a process: one Skill, run at his correction and in the daily review each project already gets.
 
 Jordan, 2026-12-26, on totalrecall writing that text:
 
@@ -22,7 +22,7 @@ Jordan, 2026-12-26, on totalrecall writing that text:
 >
 > Put this in a sensible f*cking place.
 
-The text is an instruction, so it stands in the orchestrator's own folder, in `instructions/`, which cmod already reads. totalrecall has no part in it.
+The text is an instruction, so it stands in the orchestrator's own `instructions/` folder, which cmod already reads.
 
 ## Related requests
 
@@ -34,17 +34,12 @@ The text has at most 8,000 characters, and each version replaces the one before.
 > PROPTS F*CKING INSTRUCT AN AGENT HOW TO ACT. THEY'RE NOT META COMMENTARY FROM YOU. THEY'RE NOT MY F*CKING WORDS QUOTED.
 > <cite>Jordan, 2026-12-22</cite>
 
-The Skill keeps his quotes, dates, and single tasks out of the text.
+Each line of the text tells the orchestrator what to do, and none describes or quotes him.
 
 > note: I LIKE my current blocks. I will ask for them if you get rid of them categorically. I will also ask why if you add more. Make sure it makes sense.
 > <cite>Jordan, 2026-12-24</cite>
 
 No block is added. It uses an agent's folder, a role, and a Skill.
-
-> we ahve a playground to test new prompt ideas.
-> <cite>Jordan, 2026-12-25</cite>
-
-The Skill and the changed lines go into the new set in parkerlabs' `profile/`, and are tried there first.
 
 ## Problem
 
@@ -56,8 +51,8 @@ Jordan reads posts that explain his own systems to him and ask him for decisions
 2. What he shows in one project has no place to go. `/remember` changes the instructions all agents share, and `/create-orchestrator` gives an orchestrator's file one section, for the project's facts.
 
 **Root cause:** nobody ever decided where an orchestrator keeps what it learns about working with him, so it stays spread over its history. The gap stands in `/create-orchestrator` and `/remember`.
-**Also causes:** some orchestrators put single lines about him among their project's facts, such as copium's on which questions go to him. Searched the files of all 15 orchestrators.
-**Proof:** totalrecall wrote the three refused posts from after his first objection again, eight times each way. 46% explained his own system to him without a text about him, and 8% with one.
+**Also causes:** some orchestrators put single lines about him among their project's facts, such as copium's on which questions go to him. Searched all 15 orchestrators' files.
+**Proof:** totalrecall wrote the three refused posts from after his first objection again, eight times each way. 46% explained his own system to him without a text about him, and 8% with one that held that first objection. Three posts are a first sign, no proof.
 **Decided by:** dotfiles
 
 ## Why
@@ -74,17 +69,17 @@ A correction becomes one line among thousands in the orchestrator's history.
 
 ## Solution
 
-Each orchestrator has one text among its instructions on how Jordan works with its project. Every day he wrote to it, the orchestrator reads all his new words together and writes that text again as a whole.
+Each orchestrator has one text among its instructions on how Jordan works with its project. When he corrects it, it writes that text again as a whole from his new words, before it writes to him again. Its daily review does the same on a day without a correction.
 
 ## User's perspective
 
-Each project's orchestrator answers him as somebody who has worked with him on it for weeks. He corrects an agent as he does now, and gives up nothing.
+Each project's orchestrator answers him as somebody who has worked with him on it for weeks. He gives up nothing.
 
 ## UX
 
-He asks for a Proposal on branched histories. The orchestrator's instructions say that he designed them. So the post opens with what changes, and leaves out how they work. He corrects one thing in it, and the text of the next daily review holds what that shows about him.
+He asks for a Proposal on branched histories. The post opens with what changes, and leaves out how they work, because he designed them. He corrects one thing in it. The orchestrator writes its text again first, so the corrected post already follows what that showed.
 
-No screen, command, or setting changes, and he has nothing to do for it.
+No screen, command, or setting changes.
 
 UX.md: none
 
@@ -97,38 +92,39 @@ UX.md: none
  dent-orchestrator/
    AGENT.md                            <- the project's facts
 -    and single lines about him
-+  instructions/jordan.md              <- how he works with Dent
++  instructions/jordan.md              <- how to work with him on Dent, kept out of git
  its history, from totalrecall         <- unchanged
 ```
 
-```diff title="The project's daily review"
-+/know-jordan reads all he wrote since the last text
-+  writes jordan.md again as a whole, and commits it in the project
- /architecture-review, as today
-+a restart of the session, which then has the new text
+```diff title="When the text is written"
+ he corrects the orchestrator
++  /know-jordan reads his new words, and writes jordan.md again as a whole
+   the corrected post                  <- written with the new text
+ the project's daily review
++  /know-jordan, when he wrote since, then a restart, which loads the text
+   /architecture-review, as today
 ```
 
 **The fault in today's Architecture:** instructions have two places, one for what holds everywhere and one for a project's facts. What holds between him and one project has none.
 
-**What places each boundary:** what changes the text. Facts change with the project, and this text with his words, so it is a file of its own.
+**What places each boundary:** what changes the text. Facts change with the project, and this text with his words, so it is a file of its own. `/know-jordan` alone writes it.
 
-- `/know-jordan` alone writes `jordan.md`, and each orchestrator runs it for its own project alone.
-- What he decided about the product stays in `Capabilities.md`, `UX.md`, and the Decisions. In a run of totalrecall's, such decisions pushed out what the text knew of him.
+**Why it stays out of git:** ten of these projects are public on GitHub, and the text says how he decides. It is worked out from his words, which the Board and the sessions keep, so a lost one is written again. Every orchestrator runs on his Mac.
 
-**Why the daily review:** it runs in 13 of the 15 projects today, one project an hour, and he gets its Proposals right after. claude-inbox and infinity get the text with their first review. A day without a word from him ends at the Skill's first step.
+**Why at his correction:** on 22 December the next Proposal followed his first refusal by 31 minutes. A daily text would have missed it. The orchestrator knows the text it just wrote, so only the review needs a restart.
 
-**What it costs:** nobody waits on it. An orchestrator's instructions grow by at most 8,000 characters, read from the cache. His 91 posts in Dent, from nine days, are 51 KB.
+**What it costs:** a correction's answer waits while his new words are read and at most 8,000 characters are written.
 
-**What was run:** cmod gives an agent the second file at its start, and a changed one at the session's next start, so the Skill ends with a restart. The text has not been measured among the instructions, so the test under Verification comes before any orchestrator works from it. [runs.md](runs.md) holds each run.
+**What was run:** cmod gives an agent the second file at its start, also when git ignores it, and a changed one at its next start. The text has not been measured there, so no orchestrator works from it before the test under Verification. [runs.md](runs.md) holds each run.
 
 **The five questions**
-1. Yes, Letta: a `human` memory block of limited size stands in every request, and an agent writes it again as a whole.
+1. Yes, Letta's `human` memory block: limited in size, in every request, and written again as a whole.
 2. Yes. No Module's Precedent changes.
-3. It needs what his words in a project show. They are stored once, on the Board and in the sessions, and the text is worked out from them and kept, because that takes a model.
+3. It needs his words, which the Board and the sessions store. The text is worked out from them and kept, because that takes a model.
 4. Yes. cmod gives an agent every file of its `instructions/` folder already.
 5. Yes. One Skill does all of it, and takes nothing.
 
-**Files:** each `<project>/.agents/agents/<project>-orchestrator.md` becomes `<project>-orchestrator/AGENT.md`, less its lines about him, with `instructions/jordan.md` beside it. Dent's `process-retro` Skill and PHP#'s `lanes.ts` name the old path, and change with it.
+**Files:** each `<project>/.agents/agents/<project>-orchestrator.md` becomes `<project>-orchestrator/AGENT.md`, less its lines about him, with `instructions/jordan.md` beside it and a line for that file in `.gitignore`. Dent's `process-retro` Skill and PHP#'s `lanes.ts` name the old path, and change with it.
 
 **Decisions:** one is added, 0021, "An orchestrator writes down how Jordan works with its project". [prompts.md](prompts.md) holds its whole text, and every changed Prompt.
 
@@ -229,11 +225,11 @@ cmod, which gives an agent its instructions and starts it again, and the Board, 
 
 Decisions: [0015](../../architecture/decisions/0015-instructions-say-what-agents-would-not-do.md) keeps his quotes out of the text, and [0005](../../architecture/decisions/0005-decisions-stand-in-the-repository.md) what he decides about a product.
 
-Designs: totalrecall's `docs/designs/knows-its-person/`, which this replaces. Its writer's task and its runs are used here.
+Designs: totalrecall's `docs/designs/knows-its-person/`, which this replaces.
 
 Other projects:
 - **parkerlabs:** the Context engineer tries the new texts in `profile/` and releases them with the new set. The project manager adds "/know-jordan, then" to the text of the 13 daily reviews.
-- **Each project:** its orchestrator moves its own file into a folder and writes its first text.
+- **Each project:** its orchestrator moves its own file into a folder, ignores `jordan.md`, and writes its first text.
 
 ## Overlaps
 
@@ -243,14 +239,16 @@ How he works with one project belongs to that orchestrator's `jordan.md` alone. 
 
 - **The new texts reach an agent:** in each project, `cmod roles --cwd <project> --json` lists `jordan.md` among the orchestrator's `instructions`.
 - **The posts get better:** the new set's own test in `profile/evals/`, on posts of three projects that he refused, written again with and without that project's `jordan.md`, each text made only from words he wrote before the post. Fewer explain his own system to him, and no more leave out how the architecture changes. He then picks between the two without knowing which is which.
-- **It goes on learning:** `git log -- '*/instructions/jordan.md'` in each project shows a new version after each day he wrote there, none over 8,000 characters.
+- **It goes on learning:** after each correction and each review, `jordan.md` is newer than his last post in the project, and has at most 8,000 characters.
+- **Nobody else reads it:** in each project, `git check-ignore` names `jordan.md`.
 
 ## Done when
 
 - He picks the posts written with the text over those without it.
-- Each orchestrator he wrote to since 17 December has its text, and the next daily review after he writes to one gives it a new version.
+- Each orchestrator he wrote to since 17 December has its text, and his next correction gives it a new version.
 
 ## Revisions
 
 - 1: the first version in dotfiles. He refused the one before, in which totalrecall wrote and delivered the text.
 - 2: runs.md says how little its numbers prove.
+- 3: the text stays out of git, is written at his correction, tells the orchestrator what to do, and repeats no shared instruction.
