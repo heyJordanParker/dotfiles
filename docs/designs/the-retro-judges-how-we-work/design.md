@@ -29,7 +29,7 @@ This repository keeps no `Capabilities.md`, so the line stands here.
 The Kanban Method's Operations Review, as today, now copied by its purpose. [Essential Kanban Condensed](https://www.thescrummaster.co.uk/wp-content/uploads/2019/09/Essential-Kanban-Condensed-v1.0.0.pdf) gives it as "to understand the balance between and across services, deploying resources to maximize the delivery of value aligned with customers' expectations". Finding work that is stuck is its Kanban Meeting.
 - Deviation: every 4 hours, where the guide suggests a slower rhythm for a review across services. Jordan set it. So one cause can stand in many reports, and it comes back with its growing cost instead of making room for a smaller one.
 ### API changes
-The Skill is written new, from 3,200 to about 7,800 characters: [SKILL.md](SKILL.md).
+The Skill is written new: [SKILL.md](SKILL.md).
 
 - **What to find:** <del>a list of small faults</del> what all the work shares, followed from Jordan's request to what he can use.
 - **Backlogs:** <del>nothing</del> why work that never started waits, and why work he never asked for is there.
@@ -125,8 +125,6 @@ Jordan judges Proposals, never the text of a Skill. The first review already ran
 
 Once he approves one of those Proposals, the project manager asks him in #th_uz2t4m5zmotl whether this review takes the place of the 4-hour report. The text goes live only on that yes, never because he answered a Proposal. When he refuses both, this design is replanned.
 
-It is a scheduled run, so no run is made up for a test.
-
 ## Done when
 - Jordan approved a Proposal from this review, for a cause that no post of his had named, and approved the review itself.
 - The new text is on `master`, and the schedule starts the session without our instructions.
@@ -138,3 +136,4 @@ It is a scheduled run, so no run is made up for a test.
 4. After Jarvis's round 3: an approved cause rests until its fix closed. The first question asks him about the new review by itself. One session at a time edits the list, from his replies.
 5. After Jordan's answer to the first list: he gets a Proposal that solves a cause, and the list stays with the reviews.
 7. After Jarvis's round 6: he holds one Proposal of these reviews at a time.
+9. After the new shared instructions went live: the review follows the files and Skills that exist now.

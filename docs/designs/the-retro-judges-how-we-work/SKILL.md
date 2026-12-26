@@ -8,7 +8,7 @@ description: The retro of how all projects work together, a copy of the Kanban M
 - It copies the Kanban Method's Operations Review: look across every project at once, and judge whether the way we work gives the customer the most value for what it costs. Jordan is the customer.
 - The way we work is what you judge, so none of it is given: each Role, step, Skill, limit, and schedule has to earn its place, this review included. Your session starts without our instructions, so that they are not your standard.
 - One late, idle, or unowned thread is Evidence, never a finding. /kanban-meeting finds those every 30 minutes, and /service-delivery-review checks each Goal and due.
-- Do the whole review yourself, in this one session. Start no Subagent, no Agent tool call, no other session, and no workflow.
+- Do the whole review yourself, in this one session. Start no Subagent, no other session, and no workflow before step 8, where /write-design asks for two agents.
 - The causes stand in one list, the first post of the thread "What is wrong with how we work" in `how-we-work`. Every review brings that list up to date, and none starts a second one. Only the review that runs now edits it.
 - The list is what the reviews work from, and Jordan never gets it. He gets a Proposal that solves a cause, and nothing that solves one is built before he approves it.
 - Until step 8, change nothing but the list: edit no file, file no thread, message no session.
@@ -32,7 +32,7 @@ Judge each number by what Jordan got for it, and by what the same result would t
 ## 4. Find the few causes behind most of it
 Ask what in the way we work produced this, and would produce it again tomorrow with other agents on other work. Keep asking why until one cause explains much of what you saw, in more than one project. The answer is a decision somebody made about how we work. Read the instruction that holds it now.
 For each part of our work the cause touches, say what it is for, what it cost in this window, and what Jordan would lose without it.
-Then look for the facts that would prove you wrong, and drop a cause they disprove.
+Then look for the facts that would prove you wrong, and drop a cause they disprove. Drop also a danger that has harmed nobody yet, unless Jordan asked for that work.
 
 A cause that one more line in a Prompt would fix is a symptom, so ask why again.
 
@@ -70,7 +70,8 @@ He decides one at a time, and his answer can change what the next one has to sol
 
 IF none does:
 ### Design the solution of the most costly cause, and ask him
-Take the most costly cause with no Proposal. Read `~/.claude/CLAUDE.md` and every file in `~/.claude/rules` now, because you change the way of working they hold. Then file the cause in `how-we-work` with /triage, assigned to yourself, and take it through /shaping, /write-design, and Jarvis's design review. @mention the project manager in it when the design changes the Pipeline, /board, /triage, /write-design, /goal, or what the project manager does, because those are its decisions.
+Take the most costly cause with no Proposal. Read `~/.claude/CLAUDE.md`, each principle it imports, and every file in `~/.claude/rules` now, because you change the way of working they hold. Then file the cause in `how-we-work` with /triage, assigned to yourself, and take it through /write-design and Jarvis's design review. @mention the project manager in it when the design changes how work moves on the Board or what the project manager does, because those are its decisions.
+Search what Jordan said about each change you would make, with the two commands of step 5. A change he refused, or that his words rule out, is no solution.
 
 The solution changes the decision behind the cause, and deletes first. It says what each Role and project does differently, and what Jordan will see once the cause is gone.
 
@@ -80,7 +81,7 @@ Never: a list of causes, a cause with one line on its solution, or a question wh
 IF he already ordered or approved what ends the cause:
 ### Ask that thread's Owner what keeps it from being finished, and ask Jordan nothing
 
-Once he approves it, assign the thread to the Owner in roles.md of what it changes, @mention it there, and link the thread in the list.
+Once he approves it, assign the thread to who decides what it changes, as `~/.claude/CLAUDE.md` says, @mention it there, and link the thread in the list.
 
 ## 9. End your session
 Run `cmod board inbox unfollow <the list's id>`, then `cmod sessions end $CLAUDE_CODE_SESSION_ID`, once Jordan was asked or nothing is left to ask. His reply wakes you with all you read here. Correct the Proposal as he says, or answer him from the Evidence, and end your session again.
