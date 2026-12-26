@@ -20,6 +20,7 @@
 - A person can hand work to another agent with `/handoff`, and that agent finds it on the Board with its author's name.
 - A person can try a prototype made for them as soon as it opens.
 - A builder can test and push several small threads in one run.
+- An orchestrator can close a finished build after reading its proof and using the work once.
 - A person can judge one Problem at a time.
 - A person can judge a design from its file alone.
 - A person can go from a design to the work and the Capabilities it touches.
