@@ -19,8 +19,10 @@ A site already running belongs to the Architect or another Agent. Drive it only 
 
 ## 2. Drive it headless
 
-### Run agent-browser in a session this run names
+### Run agent-browser in a session this run names, with Chrome's files in your thread's temporary folder
+Chrome on a Mac leaves out `TMPDIR` and often leaves its folder behind. It does not start when the folder `MAC_CHROMIUM_TMPDIR` names is missing.
 Template:
+  export MAC_CHROMIUM_TMPDIR=/tmp/<your thread's id>; mkdir -p "$MAC_CHROMIUM_TMPDIR"
   agent-browser --session <run-name> open "http://127.0.0.1:$port/<route>"
   agent-browser --session <run-name> screenshot <evidence dir>/<step>.png
   agent-browser --session <run-name> close
