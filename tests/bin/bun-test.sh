@@ -1,5 +1,5 @@
 #!/bin/bash
-# `bun test <file>` in our shell reports what the test did. Run: bash tests/bin/bun-test.sh
+# `bun test <file>` in a person's terminal reports what the test did. Run: bash tests/bin/bun-test.sh
 set -euo pipefail
 zshrc="$(cd "$(dirname "$0")/../.." && pwd)/packages/zsh/.zshrc"
 root="$(mktemp -d /tmp/bun-test.XXXXXX)"

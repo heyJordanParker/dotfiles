@@ -1,3 +1,6 @@
+# A person's terminal only. Claude Code sources this file in a shell nobody types in, and copies what it finds for its agents.
+[[ -o interactive ]] || return
+
 # --- SYSTEM LIMITS ---
 ulimit -n 65536
 
@@ -48,9 +51,6 @@ eval "$(fzf --zsh)"
 # Zoxide (smart cd) overrides `cd` with directory-frecency jumping.
 # Lives in .zshrc (not .zprofile) because terminal multiplexers spawn non-login shells.
 eval "$(zoxide init --cmd cd zsh)"
-if [[ -n "$CLAUDE_CODE_ENTRYPOINT" ]]; then
-    cd() { __zoxide_z "$@" 2>/dev/null; }
-fi
 
 # Atuin (history)
 eval "$(atuin init zsh --disable-up-arrow)"
@@ -60,12 +60,8 @@ _zsh_autosuggest_strategy_atuin() {
 ZSH_AUTOSUGGEST_STRATEGY=(atuin history completion)
 
 # --- ALIASES ---
-# A person sees eza's list. An agent's shell copies this function, and gets the ls its commands are written for.
 unalias ls 2>/dev/null
-function ls {
-  if [[ -o interactive ]]; then eza -1l --icons=always --hyperlink --group-directories-first "$@"
-  else command ls "$@"; fi
-}
+function ls { eza -1l --icons=always --hyperlink --group-directories-first "$@" }
 alias copy='pbcopy'
 alias reload='source ~/.zshrc'
 alias vim='nvim'

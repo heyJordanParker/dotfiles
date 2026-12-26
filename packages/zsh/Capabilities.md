@@ -4,4 +4,4 @@
 - An agent can free disk space by deleting its own temporary files and build output.
 - A person can get back a file that they or an agent deleted from a project.
 - An agent can run a command that reads an input nobody gives it, and have it end.
-- An agent can list files with the options every `ls` has.
+- An agent can run a command and get what that command does everywhere else.
