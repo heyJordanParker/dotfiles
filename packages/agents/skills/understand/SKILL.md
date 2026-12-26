@@ -25,11 +25,11 @@ When code and documentation disagree, the code is authoritative. Architecture.md
 
 For each named system, show its shape: its Public API, what depends on it, and what it depends on.
 
-### Show each system as an annotated file tree
-One tree per system, drawn with /show-me: each file with a role note under nine words, each Public API named in the notes.
+### Draw the systems with /show-me
+Each one with what it does, what it keeps, and its Public API.
 
 ### Name the calls between systems
-For each pair of systems that touch, draw the call with /show-me: an arrow labeled with the call, and the box that owns the data.
+For each pair of systems that touch, the same drawing names the call between them, and which one owns the data.
 
 ## 3. Read the history
 
@@ -90,7 +90,7 @@ Template:
   What it does for the User and the business. No file names.
 
   ## The architecture
-  The annotated file trees and the calls between systems. What owns what.
+  The drawing of the systems and the calls between them. What owns what.
 
   ## How it came to be
   The decision timeline: date, commit, decision, forcing Problem. The rejected designs. Each system's maturity: age, how many reshapings it held through, and what the implementing agent may change because of it.

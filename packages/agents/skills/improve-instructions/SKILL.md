@@ -38,7 +38,7 @@ IF three changes in a row do nothing:
 `bin/profile test --held` runs the cases you kept away.
 
 ### Run `rulebook check` in dotfiles, and `rulebook check --skip=agentic` in every other project
-Search each for every Skill or file name that is gone. A new error, or a name that is gone, is corrected before the release, or filed with that project's orchestrator.
+Search each for every Skill, file name, or step number that is gone, and read whole what the new version leaves as it was. A new error, or a name that is gone, is corrected before the release, or filed with that project's orchestrator.
 
 IF the new version is no worse there:
 ### Commit, and run `bin/profile release <version>`

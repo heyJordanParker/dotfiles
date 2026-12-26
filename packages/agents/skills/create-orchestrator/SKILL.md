@@ -39,7 +39,7 @@ IF an older file holds the facts:
 ## 2. Give it builders
 
 ### Start with one builder
-Each builder has its own worktree: `git worktree add worktrees/<name> -b <name> origin/<development branch>`, with `/worktrees/` in `.gitignore`. Start it with `cmod sessions start "<its first thread>" --agent-type builder --title <name> --cwd <repository>/worktrees/<name>`.
+Each builder has its own worktree: `git worktree add worktrees/<name> -b <name> origin/<development branch>`, with `/worktrees/` in `.gitignore`. Start it with `cmod sessions start "<its first thread>" --agent-type engineer --title <name> --cwd <repository>/worktrees/<name>`.
 
 IF the Architect set the project up otherwise:
 ### Keep what he set up

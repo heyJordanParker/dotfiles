@@ -101,7 +101,7 @@ Template:
   <each Capability, fact, or decision two Modules claim, another project's Module included, and the one that owns it now, or none>
 
   ## Verification
-  <one check at the core of each system the design changes, with its command and expected result. For a changed Prompt, where its output is seen and what that shows when it holds, as /remember step 5 says, and never a session started to test it>
+  <one check at the core of each system the design changes, with its command and expected result. For a changed Prompt, the situations it is rerun on with /improve-instructions, and what each shows when it holds>
 
   ## Done when
   <each outcome the User gets, with the command that shows it before the release>
