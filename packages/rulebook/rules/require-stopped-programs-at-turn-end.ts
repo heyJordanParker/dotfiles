@@ -20,12 +20,14 @@ export default defineRule({
     if (!session) return {}
     const left = await programsLeftRunning()
     if (left.length === 0) return {}
-    const mine = await sessionNamed(session)
+    // Each request takes up to a second, and every agent waits for this, so they are sent together.
+    const others = [...new Set(left.map((program) => program.session))].filter((other) => other !== session)
+    const [mine, ...owners] = await Promise.all([session, ...others].map(sessionNamed))
     const subagentWorks = mine?.process?.jobs?.some(({ type, status }) => type === 'subagent' && status === 'running') === true
     const named = new Set(subagentWorks ? [] : [session])
-    for (const other of new Set(left.map((program) => program.session))) {
-      if (other !== session && isEndedHere(await sessionNamed(other), mine)) named.add(other)
-    }
+    others.forEach((other, place) => {
+      if (isEndedHere(owners[place], mine)) named.add(other)
+    })
     const found = left.filter((program) => named.has(program.session))
     if (found.length === 0) return {}
     report({
