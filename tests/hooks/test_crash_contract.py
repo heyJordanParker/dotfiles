@@ -3,6 +3,7 @@ import importlib.util
 import inspect
 import io
 import os
+import resource
 import signal
 import subprocess
 import sys
@@ -12,7 +13,8 @@ import pytest
 
 HOOKS = Path(__file__).parents[2] / "packages" / "agents" / "hooks"
 PAYLOADS = ("", "not json", "{}", '{"value":"' + "x" * (1024 * 1024) + '"}')
-TIMEOUT_SECONDS = 1
+PROCESSOR_SECONDS = 1
+HANG_SECONDS = 120
 
 
 def hook_scripts():
@@ -27,13 +29,18 @@ def run_hook_in_process(script, payload):
     stdout = io.StringIO()
     stderr = io.StringIO()
 
-    def timeout_handler(signum, frame):
-        raise TimeoutError(f"exceeded {TIMEOUT_SECONDS}s")
+    def never_ends(signum, frame):
+        raise TimeoutError(f"worked for over {PROCESSOR_SECONDS} processor second")
 
-    previous_handler = signal.signal(signal.SIGALRM, timeout_handler)
+    def hangs(signum, frame):
+        raise TimeoutError(f"has not ended after {HANG_SECONDS}s")
+
+    previous_work_handler = signal.signal(signal.SIGPROF, never_ends)
+    previous_hang_handler = signal.signal(signal.SIGALRM, hangs)
     previous_environment = os.environ.copy()
     previous_directory = os.getcwd()
-    signal.setitimer(signal.ITIMER_REAL, TIMEOUT_SECONDS)
+    signal.setitimer(signal.ITIMER_PROF, PROCESSOR_SECONDS)
+    signal.setitimer(signal.ITIMER_REAL, HANG_SECONDS)
     try:
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             previous_stdin = sys.stdin
@@ -54,8 +61,10 @@ def run_hook_in_process(script, payload):
         os.chdir(previous_directory)
         os.environ.clear()
         os.environ.update(previous_environment)
+        signal.setitimer(signal.ITIMER_PROF, 0)
         signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, previous_handler)
+        signal.signal(signal.SIGPROF, previous_work_handler)
+        signal.signal(signal.SIGALRM, previous_hang_handler)
         sys.modules.pop(module_name, None)
     return (0 if exit_code is None else exit_code), stderr.getvalue()
 
@@ -69,7 +78,10 @@ def run_hook(script, payload):
         input=payload,
         capture_output=True,
         text=True,
-        timeout=TIMEOUT_SECONDS,
+        timeout=HANG_SECONDS,
+        preexec_fn=lambda: resource.setrlimit(
+            resource.RLIMIT_CPU, (PROCESSOR_SECONDS, PROCESSOR_SECONDS)
+        ),
     )
     return completed.returncode, completed.stderr
 
