@@ -45,11 +45,6 @@ export function directAgent(channel: string): string | undefined {
   return /^dm\/(ag_[0-9a-z]+)$/.exec(channel)?.[1]
 }
 
-export async function isOwnDirect(channel: string, session: string | undefined): Promise<boolean> {
-  const agent = directAgent(channel)
-  return agent !== undefined && session !== undefined && (await boardReader(session)) === `person+${agent}`
-}
-
 export function isBoardWrite(command: { readonly program: string; readonly args: readonly string[] }): boolean {
   return command.program === 'cmod' && command.args[0] === 'board' && BOARD_WRITES.some((words) => words.every((word, index) => command.args[index + 1] === word))
 }
@@ -95,9 +90,9 @@ export function reportsToJordan(text: string): boolean {
   return mentionsJordan(text) && /(?<![\w#/&[])#report(?![\w:/-])/i.test(unquoted(text))
 }
 
-// The three a direct message brings him. A Proposal stays in the thread of its work, where the design checks read his answer.
+// The two a direct message brings him. A report and a Proposal stay in the thread of their work.
 export function tagsJordanInDirect(text: string): boolean {
-  return /(?<![\w#/&[])#(?:question|answer|report)(?![\w:/-])/i.test(unquoted(text)) && !/(?<![\w#/&[])#(?:proposal|options)(?![\w:/-])/i.test(unquoted(text))
+  return /(?<![\w#/&[])#(?:question|answer)(?![\w:/-])/i.test(unquoted(text)) && !/(?<![\w#/&[])#(?:proposal|options|report)(?![\w:/-])/i.test(unquoted(text))
 }
 
 // The Board holds the task of a thread on him from such a reply on, as a block does.

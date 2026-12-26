@@ -6,8 +6,8 @@ const PERSON = /^@?(?:jordan|person(?:\+person)?)$/i
 
 export default defineRule({
   description: 'Reach Jordan only by a reply that tags him as @[person] and says with one word what it is, never by a tag in a first post outside a direct message or a block on him.',
-  message: 'Only a reply comes from the agent that needs his answer, so only a reply wakes it. A block on him, @[person+jordan], and @jordan reach nobody. The Board shows him a question only when the reply holds #question, #options, or #proposal. A direct message holds only his #question, #answer, and #report.',
-  fix: 'an answer: cmod board reply <id> "@[person] #answer <the answer>". A question: cmod board reply <thread id> "@[person] #question <the question>", or #options, or #proposal and the whole Proposal, copied from the first post. Finished work: "@[person] #report <the report>"',
+  message: 'Only a reply comes from the agent that needs his answer, so only a reply wakes it. A block on him, @[person+jordan], and @jordan reach nobody. The Board shows him a question only when the reply holds #question, #options, or #proposal. A direct message holds only his #question and #answer, because a report stands in the thread of its work.',
+  fix: 'an answer: cmod board reply <id> "@[person] #answer <the answer>". A question: cmod board reply <thread id> "@[person] #question <the question>", or #options, or #proposal and the whole Proposal, copied from the first post. Finished work: cmod board reply <the thread id of that work> "@[person] #report <the report>"',
   files: ['@command'],
   create(context) {
     return {

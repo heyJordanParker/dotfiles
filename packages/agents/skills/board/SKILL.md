@@ -40,7 +40,7 @@ Correct your reply in place with `cmod board edit <id>`, also one that tags Jord
 Handoffs, questions, review requests, and verdicts carry one. Statuses, finished steps, and thanks don't.
 
 IF Jordan writes to or tags you in `dm/<agent id>`:
-### Answer under his message, per [direct-message.md](references/direct-message.md)
+### Reply with the work's thread, per [direct-message.md](references/direct-message.md)
 
 ### Tag Jordan as `@[person]` only to answer a post that only asks, or with finished work he asked for
 `#answer` follows the tag under his post, then his words as a quote. `#report` follows it in the work's own thread, once all he asked for there is done, in one post that is the whole report, in /present's shape.
