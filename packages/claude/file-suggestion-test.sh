@@ -177,6 +177,17 @@ first() {
   fi
 }
 
+first_is() {
+  local label="$1" query="$2" project="$3" needle="$4"
+  local f
+  f=$(run "$query" "$project" | head -1)
+  if [[ "${f%/}" == "$needle" ]]; then
+    printf "  PASS  %s\n" "$label"; PASS=$((PASS+1))
+  else
+    printf "  FAIL  %s (first='%s', want '%s')\n" "$label" "$f" "$needle"; FAIL=$((FAIL+1))
+  fi
+}
+
 count_check() {
   local label="$1" query="$2" project="$3" op="$4" expected="$5"
   local out c
@@ -312,6 +323,7 @@ echo "── 10. Claude Code Session Awareness ──"
 has   "transcript surfaces api.php"     "api" "$PROJ" "api.php"
 has   "transcript surfaces CLAUDE.md"   "CLAUDE.md" "$PROJ" "CLAUDE.md"
 first "an opened look-alike stays below the name" "readme" "$PROJ" "README.md"
+first_is "an opened file stays below its folder with the name" "controllers" "$PROJ" "app/Controllers"
 
 echo ""
 echo "── 11. Result Quality ──"

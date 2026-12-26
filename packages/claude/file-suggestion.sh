@@ -239,8 +239,10 @@ boost_and_rank() {
 
     clean = rel; sub(/\/$/, "", clean)
     rank++; score = 10000 - rank
-    # A path that only resembles the query stays below one that holds it.
-    if (is_local && index(tolower(clean), tolower(query))) {
+    # Only a file or a folder whose own name holds the query moves up, so a
+    # look-alike, or a file in a folder with that name, stays below the name.
+    name = clean; sub(/.*\//, "", name)
+    if (is_local && index(tolower(name), tolower(query))) {
       if (clean in git_mod) score += 500
       if (clean in tr_recent) score += 200
     }
