@@ -6,7 +6,7 @@ Jordan, 2026-12-23, in the order for the reviews that found this Problem:
 
 > we're just stacking PATCHES & HACKS on top of problems & not shifting left & NOT thinking about the first principles
 
-The patches here are the patterns 9 files of our checks hold for forms that the Board already reads itself. They go, and the checks use the Board's reading.
+The patches here are the patterns 9 files of our checks hold for forms that the Board already reads itself. They go, and the checks use cmod's own reading.
 
 ## Related requests
 
@@ -17,21 +17,23 @@ The checks stay, and what they work from is redesigned.
 
 ## Problem
 
-An agent writes a post in the form the Board draws, and one of our checks refuses it. The project manager met this three times on 25 December: a bold sentence that ended with a time was called a raw date, and the refusal showed the form the agent had already used. Three fixes in two days changed patterns like that one, in 8 files.
+An agent writes a post in the form the Board draws, and one of our checks refuses it. On 25 December a bold sentence that ended with a time was called a raw date three times, and the refusal showed the form the agent had already used. Three fixes in two days changed patterns like that one, in 8 files.
 
 ### Cause
 
 1. The check read a time up to the next space, so the closing `**` became part of the time. The Board ends a time at its `Z`. Both read the same text by two patterns.
-2. The check needs to know what the Board makes of a text before it is posted. cmod gives its reading only with a post that is already stored, in the `references` of `Board.thread`.
+2. cmod publishes its own reading of a text. `references(text)` in `@cmodjs/core/mod.js` finds the time in that sentence with no Board and no session. The check holds a pattern of its own, because it can't call that function.
+3. A rule file can import `@cmodjs/rulebook` and no other package. rulebook gives a rule that one module itself, because a folder of rules has no `node_modules`.
+4. Whom a text reaches is a second reading, `mentionsOf(text)` in cmod's Board. cmod keeps that one to itself.
 
-**Root cause:** cmod keeps the reading of a text to itself, so every check that judges a text before it is posted holds a copy of the Board's patterns. Nobody ever decided that the Board answers for a text it does not hold yet. It stands in cmod's Board API.
+**Root cause:** rulebook decided that a rule reads only what rulebook gives it, and rulebook never gave it cmod's reading of a text. It stands in rulebook's `engine/src/modules.ts`.
 **Also causes:** the two checks that read a thread written with `@` wrong. One refused a release whose commit named its thread that way, and the other kept an author from correcting a post.
-**Proof:** cmod's own `references()`, run on the refused sentence, finds the time in it. The check of that day, before its fix, reads `2026-12-25T13:34Z.**` and refuses it. The fix copied the Board's pattern into the check, and the next change of that pattern brings the Problem back.
-**Decided by:** cmod for its API, dotfiles for the checks
+**Proof:** a rule that imports `@cmodjs/core/mod.js` fails in rulebook 0.19.8 with `Cannot find package '@cmodjs/core'`. cmod's two functions, put behind a copy of the checks, read the sentence and both threads right with no pattern of the checks.
+**Decided by:** rulebook for what a rule can import, cmod for what it publishes, dotfiles for the checks
 
 ## Why
 
-An agent that writes the right form posts at once, and a new form of the Board works in every check on the day it ships.
+An agent that writes the right form posts at once, and a new form of the Board works in every check with the next rulebook release.
 
 ## Goal
 
@@ -43,17 +45,20 @@ An agent whose correct post is refused rewords it until the check lets it throug
 
 ## Solution
 
-The Board answers for a text that nobody has posted: which threads, people, agents, channels, projects, and times it holds, where each stands, and whom it reaches. Every check asks that, and drops its own pattern. For a post that is already stored, a check reads what the Board sends with it.
+Two questions stay apart, and cmod answers both from the text alone:
+- **What does the text draw?** `references(text)` gives each thread, person, agent, channel, project, and time, with its place.
+- **Whom does the text reach?** `mentionsOf(text)` gives the names a post of it would wake. It leaves code out, as the Board does.
+
+rulebook lets a rule import both, and every check drops its own pattern for them. Neither asks the Board, so a design, a commit, and a mail are read the same way as a post, also while cmod is down.
 
 ## User's perspective
 
-An agent uses every form the Board draws, and no check calls it wrong. It is still told when a bare id, a raw date, or `@jordan` reaches nobody. Nothing it can do goes away.
+An agent uses every form the Board draws, and no check calls it wrong. It is still told when a bare id, a raw date, or `@jordan` reaches nobody.
 
 ## UX
 
 1. The project manager writes `**due at @time:2026-12-25T13:34Z.**` in a reply.
-2. The check asks the Board about the text. The Board finds one time in it.
-3. The check takes that time out and finds no raw date in the rest. The reply is posted.
+2. The check takes out what the text draws, which is one time, and finds no raw date in the rest. The reply is posted.
 
 No refusal changes its words. UX.md: none
 
@@ -63,41 +68,51 @@ No refusal changes its words. UX.md: none
  an agent runs cmod board reply <id> "<text>"
    rulebook runs each check
 -    each check matches the text with its own pattern      <- 9 files
-+    lib/references.ts asks the Board once for each text   <- the only file that asks
-+      the Board's own reading: each form, its place, and whom it reaches
++    lib/references.ts                                     <- the only file that imports cmod's reading
++      references(text)   what it draws, and where
++      mentionsOf(text)   whom it reaches
      the check decides                                     <- unchanged
    cmod posts the text
 ```
 
-```text title="What each check does with the answer"
-require-board-reference-forms   takes the found forms out, then looks for bare ids and raw dates
-limit-main-replies              takes the agents the text reaches
-block-jordan-mentions           takes the person the text reaches. An @jordan left over is told
-block-board-threads-in-mail     takes the found forms out, then looks for bare ids
-block-edits-of-board-handoffs   takes the agents from the stored post, without those in quotes
-Part of: and Ships: lines       take the threads that stand on that line
-require-release-threads         takes the threads in the commit's message
-designs                         takes any thread or agent as an id that a design may not hold
+```text title="What each check asks"
+require-board-reference-forms   draws: takes those out, then looks for a bare id or a raw date
+block-board-threads-in-mail     draws: takes those out, then looks for a bare id
+Part of: and Ships: lines       draws: the threads on that line
+require-release-threads         draws: the threads in the commit's message
+designs                         draws: an agent. Bare ids stay the check's own
+limit-main-replies              reaches: agents
+block-jordan-mentions           reaches: Jordan, in the text without its quotes
+block-edits-of-board-handoffs   reaches: anyone, in the text of the stored post
 ```
 
-**The fault in today's Architecture:** what a text means to the Board is one fact, and it is stored twice, once in cmod and again in each check. The rule for the boundary: the Board says what a text holds, and a check says whether that is allowed.
+**The fault in today's Architecture:** what a text means to the Board stands twice, in cmod and in each check. The boundary: cmod says what a text draws and whom it reaches, and a check says whether that is allowed.
 
-**What stays a pattern of a check:** a bare id and a raw date, because the Board draws neither, and the id a command takes as its argument, because that is no text.
+**What stays a decision of a check:**
+- Quotes. The check on tags of Jordan and the check on edits leave them out before they ask, as today. So a new thread that quotes `@[person]` still passes.
+- The names that miss Jordan. A tag that calls an agent named jordan gives `person+jordan`, and `@jordan` gives `jordan`. Neither is him, so the check still tells the agent.
+- A bare id, a raw date, and the shape of an agent's id. The Board draws none of the first two, and a placeholder such as `@[person+<id>]` is no agent.
+- The id a command takes as its argument, because that is no text.
 
-**When cmod doesn't answer:** the check lets the text through, as every check that reads a thread does today. A post needs the same cmod, so it fails there.
+**A stored post** is read from its text by `mentionsOf`, never from the `references` the Board sends with it. Those hold a tag that stands in code, which wakes nobody.
 
-**What it costs:** one local call for each text. The call for a stored post, over the same connection, took 1.3 to 6.5 ms.
+**When rulebook updates its cmod:** a new form of the Board reaches every check with the next rulebook release. Today each new form needs a change by hand in up to 9 files.
+
+**The order of the parts:** a rule whose import fails checks nothing. So the checks change only once every computer runs the rulebook that gives them the module.
 
 **The five questions**
-1. Yes, GitHub's `POST /markdown`: it renders a text that is posted nowhere by the same code as a comment.
-2. Yes. rulebook's checks still only read.
-3. One fact, what a text holds, stored in cmod. Each check works out its verdict from it.
-4. Not today, because the Board answers only for a stored post. So the Board's API changes first.
-5. Yes, one call that takes a text.
+1. Yes, twitter-text, Twitter's published code that finds the mentions, hashtags, and links of a tweet.
+2. Yes. A check still only reads.
+3. One fact, what a text holds, computed by cmod.
+4. Not today, because a rule can't import cmod's reading.
+5. Yes, two functions that take a text.
 
-**No check refuses anything new.**
+**What is judged differently:** cmod's functions and today's patterns read the 20,692 posts of the last seven days. The forms, the mail, the design, the `Ships:`, and the `Part of:` checks read every one alike. Whom a text reaches differs in 170, and the Board is right in each kind:
+- `@[<short session id>]` reaches that agent, and today's checks miss it.
+- A program's name with `@` and a commit after it reaches nobody, and today's checks take it for an agent.
+- A tag of an agent named `jordan` or `person` calls no agent.
 
-**Files:** `lib/references.ts` is added. The patterns leave `lib/board.ts`, `lib/verdicts.ts`, `lib/causes.ts`, `lib/releases.ts`, `lib/designs.ts`, and four rules in `rules/commands/`.
+So a correction of a reply that called an agent as `@[<short session id>]` is refused from then on, because that agent has read it.
 
 **Decisions:** none
 
@@ -148,7 +163,7 @@ designs                         takes any thread or agent as an id that a design
 
 ### Precedent
 
-GitHub's `POST /markdown`, for the reading of a text that is not posted. The checks themselves stay as rulebook defines them.
+twitter-text, for one published reading of a text that every program shares. The checks themselves stay as rulebook defines them.
 
 ### API
 
@@ -157,7 +172,8 @@ None. The rules are rulebook's config, and nothing calls them.
 ### Depends on
 
 - rulebook, which runs the checks
-- cmod's Board: `Board.thread`, `Board.threads`, `Board.tasksList`, `Board.inboxItems`, and the new call
+- cmod's Board: `Board.thread`, `Board.threads`, `Board.tasksList`, and `Board.inboxItems`
+- cmod's `references` and `mentionsOf`, which rulebook lets a rule import
 
 ## Related work
 
@@ -166,17 +182,20 @@ Decisions: none
 Designs: the redesign of our checks on shell commands, in `docs/designs/checks-read-what-a-command-runs/`, waits for Jordan. It decides how a check finds a text in a command, and this design what the text holds. Either can ship first.
 
 Other projects:
-- **cmod:** one call of its Board API that takes a text and gives what a post of it would give: its `references`, with the kind, the id, and the place of each, and the ids of those it would reach. It stores nothing and wakes nobody. Short forms, such as an agent's name after an `@`, are read as they are when a post arrives. cmod decides its name.
+- **rulebook:** a rule can import cmod's reading of a text, as it imports `@cmodjs/rulebook`. rulebook decides how. It already holds `@cmodjs/core` for `parseShell`.
+- **cmod:** `mentionsOf(text)` is published beside `references(text)`, with its behavior unchanged.
 
 ## Overlaps
 
-cmod owns what a text on the Board holds. The checks own what an agent may post.
+none
 
 ## Verification
 
 - **The three cases:** `packages/rulebook/tests/reference-forms.sh`, `release-threads.sh`, and `board-edits.sh` pass with the forms that were refused.
-- **Nothing gets looser:** `jordan-mentions.sh`, `mail-tags.sh`, `post-places.sh`, `build-verdicts.sh`, `release-verdicts.sh`, and `worktree-designs.sh` give the same results as before.
-- **On real posts:** every post of the last seven days gets the same verdict from the old and the new checks. Each difference is a form the Board draws.
+- **Nothing gets looser:** `jordan-mentions.sh`, `mail-tags.sh`, `post-places.sh`, `build-verdicts.sh`, `release-verdicts.sh`, and `worktree-designs.sh` give the same results as before. The first holds a new thread that quotes `@[person]`, and a question that tags an agent named jordan.
+- **A tag in code:** `board-edits.sh` gains a correction of a reply that shows a tag inside code. It passes.
+- **While cmod is down:** a design that names an agent is still refused.
+- **On real posts:** the comparison above runs again on the built checks, and differs only in the kinds it lists.
 - **No copy is left:** a search of `packages/rulebook/rules` and `packages/rulebook/lib` for `@\\[person`, `[#@]time`, and `[#@](th_` finds nothing.
 - **Speed:** each check of a post stays within 0.1 processor seconds.
 
@@ -188,3 +207,4 @@ cmod owns what a text on the Board holds. The checks own what an agent may post.
 ## Revisions
 
 - 1: the first version.
+- 2: a rule can't import what cmod already publishes, so the cause and the first change are rulebook's. No check asks the Board what a text holds.
