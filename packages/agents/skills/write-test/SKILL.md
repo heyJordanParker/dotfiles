@@ -50,3 +50,9 @@ Never: a value the code under test produced, a check weakened until it passes.
 IF the expected result is a set the system enumerates:
 ### Check the rule over the real set
 Never: a copy of that set kept by hand in the test.
+
+## 5. Run it, and count its processor seconds with /benchmark
+The limit for one test, and for its whole file, is 1 processor second. A busy computer changes the clock and not that number.
+
+IF it takes more:
+### Make it fast with /optimize
