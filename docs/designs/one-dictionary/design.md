@@ -59,7 +59,7 @@ none
 
 ## Current state
 
-An agent gets the shared file, and Dent's in Dent, whole at its start. Codex gets the shared one through `scripts/sync.py`. Whoever changes a word edits the file and pushes it.
+An agent gets the shared file, and Dent's in Dent, whole at its start. Whoever changes a word edits the file and pushes it.
 
 ## Solution
 
@@ -76,7 +76,6 @@ One dictionary keeps every word of every project, copied to all computers. An ag
 | Tags, and core words for each project | yes | yes | yes |
 | A changed word holds for every agent at once | no | no | yes |
 | What a word meant before | yes | yes | yes |
-| Codex gets the words | yes | yes | yes |
 
 An index leaves the ten double definitions in place, and needs every repository on every computer. In both ways with files, an agent on another branch or computer keeps the old meaning until it pulls.
 
@@ -105,10 +104,14 @@ There is no new screen. No `UX.md` changes.
 ## Architecture
 
 - **Dictionary**, a program: the only one that writes words. It keeps them in a `cmod/Database` with `isReplicated`, which anyhost copies to every computer, as it does the Board's.
-- **Dictionary in a session**, a mod: it asks the program, and gives the agent words at `SessionStart`, `SubagentStart`, and `UserPromptSubmit`, through each one's `additionalContext`. It knows which words the session has, and sends one again only once it changed or a compaction took it.
-- **Codex**: `scripts/sync.py` writes the output of `dictionary list --tag core` where it writes `Domain.md` today. A Codex agent looks words up with the command.
+- **Dictionary in a session**, a mod. It puts words into an agent's context in two ways:
+  - Push: cmod asks each mod before an agent reads a message, with `beforePrompt`. The mod calls `searchInText(message, project)`, which compares words and runs no model, and returns the words as its `note`, which cmod puts beside the message. At a start and in a subagent's first prompt it adds the core words. It knows which words the session has, and sends one again only once it changed or a compaction took it.
+  - Pull: the tool `search_dictionary(text)`.
 
-The program and the mod are apart because Codex, scripts, and people need the words without a Claude Code session.
+A post that reaches an agent in the middle of its work comes as context of a tool's result, and `beforePrompt` is not documented to hear it. The builder proves that way first.
+- **`scripts/sync.py`** stops copying `Domain.md`. Jordan uses no Codex.
+
+The program and the mod are apart because scripts and people need the words without a session.
 
 It is a project of its own, `dictionary`, built as totalrecall is. dotfiles holds texts, and no programs that serve them. totalrecall holds no instructions, by its decision 0007. rulebook owns checks. cmod knows no mod built on it, by its decision 0011.
 
@@ -205,3 +208,4 @@ A Dent agent asked what a Design is names both meanings with their projects, and
 ## Revisions
 
 - 1: the dictionary itself, without the features that build on it
+- 3: no Codex, and how a word reaches an agent, by push and by pull
