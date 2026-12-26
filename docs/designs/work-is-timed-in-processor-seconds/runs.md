@@ -1,0 +1,14 @@
+# What was run for this design
+
+## How `time` counts
+
+`bash -c 'time -p <command>'` counts the programs a command starts, also two at once: 0.40 for two runs of 0.20. It misses two kinds of work, so /benchmark names both:
+
+- **A server's:** it shows 0.00 for `rulebook check`, and 0.06 for a list of cmod's sessions that took 1.6 seconds. The wait for that server counts by the clock, so the slow list stands at 1.6.
+- **A lost child's:** on macOS a helper's work is gone once its parent is killed, or replaces itself with `exec`. One calculation of 0.23 processor seconds counted 0.02 that way.
+
+## When a program or a test hangs
+
+At a load average of 295, a program that only calculates gained processor time in each of 8 looks, 2 seconds apart, and one that waits for input gained none. The longest wait for a working server seen so far is 107 seconds, for `rulebook check`, so a program's hang is called after 10 minutes.
+
+A single test gets its answer sooner. In Bun, with its limit of 5 seconds, three tests that wait for an event nobody sends failed after 5 seconds each. So did a correct test of 1 processor second, which took 45 by the clock at a load of 254. The second run, all at once with 2 minutes, passed that test and failed the other three together after 120 seconds.

@@ -106,12 +106,7 @@ UX.md: none
 
 **What places each boundary:** /optimize owns how fast is fast enough, and /benchmark how it is measured.
 
-**What was run:** `bash -c 'time -p <command>'` counts the programs a command starts, also two at once: 0.40 for two runs of 0.20. It misses two kinds of work, so /benchmark names both:
-
-- **A server's:** it shows 0.00 for `rulebook check`, and 0.06 for a list of cmod's sessions that took 1.6 seconds. The wait for that server counts by the clock, so the slow list stands at 1.6.
-- **A killed program's:** a helper that worked for 0.5 seconds is lost once its parent is killed. `ps`, read before the kill, shows it.
-
-**What was run for the stop:** at a load average of 295, a program that only calculates gained processor time in each of 8 looks, 2 seconds apart, and one that waits for input gained none. The longest wait for a working server seen so far is 107 seconds, for `rulebook check`, so a hang is called after 10 minutes. A hang costs those 10 minutes once, and each false stop today costs a whole second run. `ulimit -t 1` ended an endless loop after 1 processor second, 28 seconds by the clock.
+**What was run:** `time -p` counts the programs a command starts, also two at once. It misses a server's work, and on macOS the work under a parent that is killed or replaces itself. A program that works gains processor time every 2 seconds at a load of 295, and one that hangs gains none. In a second run with 2 minutes, a correct test passed and three hanging ones failed together. [runs.md](runs.md) holds each run.
 
 **No check is added:** nothing refuses an agent that reports clock seconds, and no run fails for being slow, in either unit.
 
@@ -221,10 +216,12 @@ No Skill is added or removed. /benchmark:
 +Run `bash -c 'time -p <command>'`, and add `user` and `sys`. The sum covers every program the
 +command started, on all cores. `real` also counts the other programs on the computer.
 +
-+IF the run kills a program, such as a test browser:
-+### Read its time before the kill
-+`time` loses the work of a killed program and of those it started. Close it so it ends by itself,
-+or add what `ps -o time= -p <ids>` shows for each of them just before the kill.
++IF `real` is far above that sum:
++### Look at what runs in between with `sample <process id>`, before you call it a wait
++A program at work there means that `time` lost its share. On macOS that happens when its parent is
++killed, such as a test browser, or replaces itself with `exec`, as a shell does for the last
++command of `bash -c`. Let the parent end by itself after its programs, or add what
++`ps -o time= -p <ids>` shows for each just before.
 +
 +### Add each wait in clock seconds
 +Find each with `sample <process id>`, or `strace` on Linux: a sleep, a lock, a server, a model.
@@ -259,7 +256,12 @@ No Skill is added or removed. /benchmark:
 +  minutes. A shorter limit stops a program that waits for a server at work.
 +- **It never ends:** it used many times the processor seconds of its slowest correct run, as
 +  `ulimit -t` counts them.
-+Turn off a test runner's own limit in clock seconds.
++
++IF a test runner stops each test after some clock seconds:
++### Keep that limit short, and run only the tests it stopped once more, all at once, with 2 minutes
++The short limit shows a builder at once that a test waits for what never comes. It also stops a
++correct test on a busy computer, and the second run lets that one pass.
++Never: a second run for a test that failed for any other reason.
 +
 +IF a User hit slowness that a test has to keep away:
 +### Compare the processor time of that one call
@@ -333,7 +335,7 @@ How work is timed belongs to /benchmark alone. rulebook measures the processor t
 
 - **The unit is the same everywhere:** `grep -rniE "wall.?clock" packages/agents packages/claude/rules --include='*.md'` finds nothing.
 - **A wait counts:** a list of cmod's sessions is reported at its wait for `cmod serve`, and not at 0.06.
-- **A killed helper counts:** a helper that worked for 0.5 seconds and was killed is reported at 0.5.
+- **A lost child counts:** a helper that worked for 0.5 seconds under a killed parent is reported at 0.5.
 - **The Prompts pass:** `rulebook check --skip=agentic` on each changed file reports 0 errors.
 - **Agents follow it:** the next speed number each project posts names its work and its waits.
 
@@ -345,6 +347,7 @@ How work is timed belongs to /benchmark alone. rulebook measures the processor t
 
 ## Revisions
 
+- 4: `real` far above the sum is looked into, because macOS also loses work through `exec`. A test runner keeps its short limit, and the tests it stopped run once more, all at once, with 2 minutes.
 - 3: a wait counts by the clock unless the server behind it was measured alone, a hang is called after 10 minutes, and a killed program's work is read before the kill. Revision 2 gave each kind of wait its own count, and a shared server fit none.
 - 2: waits count, a program is stopped only when it can't finish, and the Precedent is Rust's benchmark suite.
 - 1: the first version.
