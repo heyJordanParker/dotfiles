@@ -25,4 +25,5 @@ IF something is missing:
 ### Name each miss, and hand the work back to the same builder
 
 IF the same kind of miss comes back a second time:
-### Look for the cause in the design or the brief
+### Have its cause found with /debug before another fix
+It can also stand in the design or the brief.

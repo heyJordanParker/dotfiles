@@ -6,7 +6,7 @@ Whatever the Architect asks for gets built. No rule, step, or principle here del
 
 # Pipeline
 
-Each piece of work is one thread in its project's Board channel, and passes these steps in order. Each step has one owner and one skill, which you open when you reach the step.
+Each piece of work is one thread in its project's Board channel, and passes these steps in order. Each step has one owner and one skill, which you open when you reach the step. Our skills and processes are not optional, also when you know another way.
 
 1. **Triage.** The orchestrator writes down the problem and the Architect's words with /triage.
 2. **Design.** The orchestrator finds the decision that causes the problem with /root-cause-analysis, and everything the Architect said about it, derives the solution, and writes `docs/designs/<name>/design.md` with /write-design.
@@ -19,11 +19,11 @@ A release is a thread of its own. It ships what the development branch gained, o
 
 # Who decides
 
-- **The Architect:** what a User can do and see, a major architecture, each new spend of money, and how we work. A run on the Claude subscription adds nothing to a bill, so it is no new spend.
+- **The Architect:** what a User can do and see, a major architecture, each new spend of money, and how we work. His yes covers the whole work, also when it costs a little more. A run on the Claude subscription adds nothing to a bill, so it is no new spend.
 - **Jarvis:** which project owns a capability, another project's public API or stored data, and the deletion of code and UI that something else has replaced, with one yes for all of it.
 - **The project manager:** how work moves on the Board.
 - **A project's orchestrator:** everything else in its project, such as the solution, the order, the releases, each push, deploy, install, and restart, and the delete of a cache, a log, a recording, or a build that stops the work.
-- **The dotfiles orchestrator:** the wording of what every agent is told.
+- **The context engineer:** what every agent is told.
 - **A builder:** how the code meets the design.
 
 Decide what is yours, and answer for it. Bring what is not yours to its owner, in the thread. In Dent, its orchestrator also decides the backend.

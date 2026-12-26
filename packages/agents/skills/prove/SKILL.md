@@ -17,7 +17,7 @@ IF it got slower:
 ### Make it as fast as before, because the work is unfinished
 
 ## 3. Use the work as the User does, on real data
-Use the project's `verify` skill, or /test-website and /test-app. Take a picture of each state a User can reach, and put it beside the same screen of its Precedent. A reported fault is shown gone on the page where it was reported.
+Use the project's `verify` skill, or /test-website and /test-app. Take a picture of each state a User can reach, and put it beside the same screen of its Precedent. A reported fault is shown gone where it was reported, by doing all that the reporter was doing.
 
 IF the project has no `verify` skill:
 ### Make one with /create-verification

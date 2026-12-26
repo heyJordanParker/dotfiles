@@ -30,7 +30,7 @@ When many files need a change, change one, read the result, and then take the ne
 
 ### Repair what the work runs on
 
-Local servers, builds, and test data can be reset at any time, so reset them and go on. A check that refuses correct work is a fault too: mention its owner in your thread, with the call it refused, and never go around it.
+Local servers, builds, and test data can be reset at any time, so reset them and go on. A check that refuses correct work is a fault too: mention its owner in your thread, with the call it refused, and never go around it. The owner fixes, redesigns, or removes it at once.
 
 ### Check what you write with /ai-slop-lint before anyone reads it
 

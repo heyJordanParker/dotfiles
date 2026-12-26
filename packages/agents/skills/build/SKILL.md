@@ -25,6 +25,9 @@ Match it in every state.
 IF a test fails and you don't know why:
 ### Find the cause with /debug before you change anything
 
+IF it fails the same way after your fix:
+### Find the cause again with /debug, because the fix changed nothing
+
 ## 4. Take out what the work replaces, in the same work
 That is the old path, its data, its tests, and its words in the docs.
 

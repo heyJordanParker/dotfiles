@@ -27,6 +27,10 @@ Look first whether a thread holds it already, and add his new words there. Fill 
 IF one post holds several requests:
 ### File one thread for each, unless one cause or one System joins them
 
+IF one request needs several projects:
+### File it in each project he will use the result in, with only that project's part
+What such a part needs from another project is a thread there, which blocks it.
+
 IF the work is about something slow or weak:
 ### Add these four lines under the Problem
   Measured: <the state today, and the run that shows it>
