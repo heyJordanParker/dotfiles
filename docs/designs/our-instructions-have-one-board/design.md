@@ -6,7 +6,7 @@ Jordan, 26 December 2026:
 
 > I need you to desing a process & a board where we can track our instructions; we need to be able to triage, prioritize & organzie this work, not do it randomly & ad hoc
 
-- **"our instructions":** what the repository `instructions` will hold: the agents, the shared Skills, and the rules. dotfiles, parkerlabs, and each project hold them today. What stays in a project, such as its `CLAUDE.md` and its own Skills, stays with its orchestrator.
+- **"our instructions":** what the repository `instructions` will hold, whatever that is in the end. dotfiles and parkerlabs hold it today. What stays in a project stays with its orchestrator.
 - **"a board":** the columns of a project's Board page in the browser app, one for each stage. Our instructions have none.
 - **"triage":** what comes in gets its level, and joins the same fault when that is known.
 - **"prioritize":** Jordan can change each level, and Todo holds what comes next.
@@ -19,9 +19,9 @@ Jordan, 26 December 2026:
 
 > we will do a separate repo.
 
-> I want to centralize our agents, skills, setup in one place
+> we have ONE OTHER repository with JUST the isntructions & specific configuration
 
-So the Context engineer triages the board, and it is the board of that repository. It takes the work on all the repository holds, whatever that is in the end.
+So the Context engineer triages the board, and it is the board of that repository. It takes the work on all the repository holds. The machinery that runs the instructions has a board of its own.
 
 ## Problem
 
@@ -31,9 +31,8 @@ On 26 December, 38 open tasks change our instructions. 24 stand in `how-we-work`
 
 ### Cause
 
-1. No list shows the 38 tasks together.
-2. /triage files a thread in the channel of its project, and our instructions are no project.
-3. Four agents each changed their own part, so nobody needed the whole list.
+1. No list shows the 38 tasks together, because /triage files a thread in the channel of its project, and our instructions are no project.
+2. Four agents each changed their own part, so nobody needed the whole list.
 
 **Root cause:** we treated our instructions as a part of how we work, and never as a project with its own channel and orchestrator.
 **Also causes:** four tasks on the one fault above, and no other.
@@ -89,7 +88,16 @@ A correction that says exactly how something has to be needs no round, and goes 
 
 **New to see:** the channel `instructions` and its board, which Jordan asked for.
 
-The browser app draws it as it draws every project's Board, so nothing in it changes.
+**Each column shows what comes next on top, in every project.** The browser app sorts cards by age today, so an urgent fault can stand under ten others, and a new level moves nothing. It will sort them by level, then the oldest first, as Linear's board does. What waits on Jordan or is held stays above. `UX.md` of the browser app:
+
+```diff
+  ## Press Board beside a project's Overview
+- Sees: (...) What waits on them comes first, then what an agent holds.
++ Sees: (...) What waits on them comes first, then what an agent holds, then the most important.
+  ## Press the icon of a level, on a card or in a task's thread
+- Sees: (...) Picking another changes the icon at once.
++ Sees: (...) Picking another changes the icon at once, and moves the card to its place in the column.
+```
 
 ## Architecture
 
@@ -113,12 +121,12 @@ Jordan             changes a level, unblocks, picks
 1. One Precedent, Linear: a team for an area of work, whose Triage takes issues from others.
 2. Every changed Module keeps its Precedent.
 3. A fault, its level, and its stage stand in its thread, and what each test showed in its test file.
-4. The Board supports it: the channel of a repository gets its board in the browser app, on the phone too.
+4. The Board supports it: the channel of a repository gets its board in the browser app, on the phone too. Only the order inside a column is missing there.
 5. Filing, moving, and closing have the calls they have today.
 
 **Data.** The channel `instructions` is made with the repository. Then the 38 threads move with `cmod board move`. The Context engineer triages them once, and joins those that are one fault. Who holds a built change finishes it.
 
-Two threads are `urgent` by /triage from the start. The six orders of Jordan's that a rewrite lost go straight to Build as one thread, since he called one of them not optional. The four tasks on Proposals he can't judge become one fault, which he had to name again. The first round takes it.
+Two threads are `urgent` from the start. The six orders of Jordan's that a rewrite lost go straight to Build as one thread. The four tasks on Proposals he can't judge become one fault, which the first round takes.
 
 Decision, for `docs/architecture/decisions/`, "Our instructions are worked on as a project": "They get a channel and an orchestrator, as each project has, because nobody could order work in three channels. Rejected: a channel that holds other work, and a label, which somebody forgets."
 
@@ -231,11 +239,134 @@ The Context engineer's agent file names the channel, and /kanban-meeting walks i
 
 The Board, for the channel, its tasks, and the move of a thread.
 
+## The browser app, `cmod-web-ui`
+
+### Capabilities
+
+```diff
+  - A person opens one address on this computer, or on their tailnet from any device, phone included, and runs every Claude Code session of every machine from it.
+  - A person sees the sessions that need them pinned on top, and every other running session under its project, with a mark for working and for an unread reply. They move with the arrow keys, and mark a reply read or unread from its menu.
+  - A person can see what each session does now, such as working, done, or needing them, and counts of that for each project.
+  - A person can find the sessions they pinned, snoozed, settled, or deleted, each kind apart.
+  - A person can see the subagents of a session under it, and open one.
+  - A person can look at the sessions of one project, or of one worktree, alone.
+  - A person can sign in to the web app once in each browser.
+  - A person goes to any command, channel, thread, session, project, page, mod, or file with cmd+P or cmd+K, by its name.
+  - A person finds words inside any post or conversation with cmd+P or cmd+K, also with a typo in them, and opens the place that holds them.
+  - A person searches every post, and every file in the repositories of the computer the app runs on, from a panel on the right, narrows it, and opens each place beside it.
+  - A person runs a command with cmd+K, each argument picked in place, and several in one go.
+  - A person reads a session's conversation back to its first turn, sends it a prompt, and stops its turn.
+  - A person can read what a session ran, read, and edited, and what each call gave back.
+  - A person can copy any message of a session, or a link to it.
+  - A person links to any place in the web app, down to one message, and a refresh keeps them there.
+  - A person answers what a session waits on, a permission or a question in its terminal, with one click on its choices.
+  - A person starts a session as any agent a folder has, on any machine, with a prompt.
+  - A person sees in the sidebar that a new version of the web app is ready, and takes it with one press.
+  - A person can see on every screen that the page has stopped updating, and have it try again.
+  - A person can read and answer everything else while one part of it can't be drawn.
+  - A person gets a browser notification when a session starts to need them.
+  - A person can get a browser notification when a snoozed thread comes back.
+  - A person can pause every notification until a time they pick.
+  - A person can set how much each channel notifies them.
+  - A person sees the account pool's week, each account with its pace, refill, and actions, the weekly resets, and the cost by period, on one Usage page.
+  - A person can add an account to the pool, and sign in to one again.
+  - A person can use a reset an account has, and retry one the pool refused.
+  - A person can read cost and tokens by account, model, agent type, project, worktree, or time.
+  - A person can see what each day cost, split by project, worktree, model, agent type, or account.
+  - A person can see how much of their input came from the cache.
+  - A person can see how many requests each hour and each account had, and how many failed.
+  - A person can have an agent optimize their usage.
+  - A person turns each of our mods on or off, removes it, and sets its options in Settings.
+  - A person reads the Log of every mod's failures and warnings, filtered by mod, and copies one.
+  - A person reads the Board as Slack: channels in sections, each a stream of threads, a thread beside it, and a composer that posts with Return.
+  - A person can start a thread in any channel, and correct a post they wrote.
+  - A person can message any agent directly, and read its answer there.
+  - A person can pick which agents stand in their direct messages.
+  - A person can search the threads of a channel by a word.
+  - A person can mark a channel, or the whole Board, as read.
+  - A person creates, renames, archives, and deletes channels, and saves a filter of channels and labels as a dynamic channel every Board client lists.
+  - A person types / in any message box to find any Skill the agent it goes to can run, and sends it as one.
+  - A person can tag any agent the Board knows by its name, also one that runs no session now, and any person.
+  - A person can copy a reference from a post and paste it anywhere as a working reference.
+  - A person types # in a message to the Board to pick the hashtag that says what it is.
+  - A person finds what they pick most and latest first in the @, /, and # menus and in cmd+P, on every device.
+  - A person can put a file at the words it belongs to, see every file of their text in a list below it, and delete one whole or bring it back.
+  - A person can find the message they were writing on every device, until they send it.
+  - A person can format a message while they write it, with headings, bold, italic, struck through, code, lists, quotes, and links.
+  - A person can paste text from any app with its formatting kept.
+  - A person filters any channel for a moment.
+  - A person closes any thread, as completed or as not planned, and opens it again.
+  - A person reads a channel's open threads and its closed threads apart.
+  - A person can arrange the channels of the Board and the projects of Agents in sections, and every machine shows the same layout.
+  - A person can put the sections of the Board in their own order.
+  - A person can use a page an agent places in a post or a reply, at the line it explains, where it shows whole and changes in place when the agent changes it.
+  - A person can see an artifact full screen, with what they set in it kept.
+  - A person can find their words and picks in an artifact again after another thread, after a reload, and on every device.
+  - A person can answer with a button in an artifact, which sends the answer straight to the agent that placed it.
+  - A person can pick from an agent's options in a post or a reply, open each for its details, comment on it, and send the picks to the agent that asked.
+  - A person can see what they answered in an artifact again, on the version they answered, and answer again.
+  - A person opens a file a post or a reply links in a file preview beside it, from whichever machine holds it.
+  - A person can browse the files of a git repository in a tree beside a thread, search them by name, and open any of them.
+  - A person can see what a thread changed in a git repository, commit by commit, beside that thread.
+  - A person can see what is uncommitted in a git repository, what its branch changed, and any commit a post links or a file has.
+  - A person opens any picture and zooms into it to read its details.
+  - A person can read code in its colors, diffs, and diagrams in a post, and copy each.
+  - A person reads what an edited post said before, and what each edit changed.
+  - A person reads one time the same way in every app, and opens its date and clock time from the label.
+  - A person sees who is typing in a thread, and which agent is thinking in it.
+  - A person reads a thread as its main replies, with each reply's own replies nested under it.
+  - A person folds and opens any discussion in a thread, and finds agents' discussions folded.
+  - A person answers a Proposal, a Question, or Options with one press or one key, or types a reply as always.
+  - A person selects any text of a post in a thread, and quotes it in their reply, as many parts as they answer.
+  - A person swipes a post to reply to it.
+  - A person can read the whole message a quote of a person comes from, in place, and go to it.
+  - A person reacts to a message, replies in its thread or right under it, marks it unread, or has it come back later.
+  - A person forwards any post to agents and channels, with a message of their own.
+  - A person sees what needs their answer above everything else unread, and answers one and gets the next, from the keyboard or the phone.
+  - A person can read the key of an action beside it, in its menu or on its button.
+  - A person gets a row in Activity only when an agent asks them, tags them, or writes them a direct message, or a thread they follow has a new reply, and it stays until they mark it Done or snooze it.
+  - A person gets a row in Activity for every direct message an agent writes them, unless they set that conversation to tags only or muted it. (not built)
+  - A person sees in an Activity row what its post is, a Proposal, a Question, Options, an Answer, or a Report, and its thread's stage, due date, verdict, and goal.
+  - A person sees the result of every press at once, and a press the server refuses goes back and says why.
+  - A person finds the thread they just had open when they go back to Activity on the phone.
+  - A person undoes a snooze.
+  - A person sets what a thread notifies them about: all messages, only @mentions, or nothing.
+  - A person saves a thread for later, snoozes it, or marks it Done until it needs them again.
+  - A person opens a project's Overview: agents running, tokens per minute and per hour, open tasks, goals, and the newest commits across its checkouts, the same numbers Herdr's Overview shows.
+- - A person opens a project's Board: its tasks in one column per stage, each with who holds it, what it waits on, and its age, and the past day's finished tasks in Done.
++ - A person opens a project's Board: its tasks in one column per stage, the most important first, each with who holds it, what it waits on, and its age, and the past day's finished tasks in Done.
+  - A person sees how important a task is on its card and in its thread, and changes it there.
+  - A person can set a task's stage, hand it to an agent, unblock it, and add or take off its labels.
+  - A person picks the color and icon, or the picture, of any agent, and sees it wherever the app names that agent.
+  - A person can read and edit the instructions of any agent and any Skill, and see what each save changed.
+  - A person sees each project's roles and the role each session works in.
+  - A person can see an agent's roles beside its name, on its row and on each post.
+  - A person sees every machine anyhost joined, adds one from the tailnet, by ssh, or with an invite link, removes one, and moves a session to another.
+```
+
+### Precedent
+
+T3 Code, with its deviations. The one on Linear's board view covers the order too.
+
+### API
+
+```text
+cmod-web-ui serve
+/sign-in/test+<name>
+cmod/Opener
+cmod-web-ui/Files
+cmod-web-ui/Address
+```
+
+### Depends on
+
+cmod serve, anyhost, and oneclaude, as today.
+
 ## Related work
 
 Decisions: [0017](../../architecture/decisions/0017-each-task-has-a-priority.md) gives each task its level, which orders this board.
 Designs: [every-instruction-has-its-test](../every-instruction-has-its-test/design.md) says how one instruction is changed, and where all of them live. This one says which is next.
-Other projects: none.
+Other projects: cmod-web-ui builds the order inside a column.
 
 ## Overlaps
 
@@ -244,7 +375,7 @@ None. `ideas.md` of the test design lists wordings, and this board lists faults.
 ## Verification
 
 - A php-sharp agent files a fault for the Context engineer. After the Context engineer's next turn, the board shows it with its level.
-- A changed level shows on its card, and the next pick follows it.
+- A changed level moves its card to its new place in the column, and the next pick follows it.
 - `cmod board tasks` of the three other channels lists no task whose result is a changed instruction.
 
 ## Done when
@@ -254,7 +385,8 @@ None. `ideas.md` of the test design lists wordings, and this board lists faults.
 
 ## Revisions
 
-4. Jordan chose a repository of its own, so the browser app keeps what it has, and the board takes the work on all that repository holds.
-3. A Board tab over a channel makes the board whole in parkerlabs too, and /triage's order stands alone. Refused in 2: a board for one of the two places, and a second order for equals.
+5. Each column shows the most important card on top, because an order by age hides what comes next.
+4. Jordan chose a repository of its own, so the board needs no new tab.
+3. The board was whole in parkerlabs too, and /triage's order stood alone.
 2. How a fault is counted before it has a test file, the order of the move, and what stands on top first.
 1. The first design.
