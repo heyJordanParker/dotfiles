@@ -106,7 +106,7 @@ UX.md: none
 
 **What places each boundary:** /optimize owns how fast is fast enough, and /benchmark how it is measured.
 
-**What was run:** `time -p` counts the programs a command starts, also two at once. It misses a server's work, and on macOS the work under a parent that is killed or replaces itself. A program that works gains processor time every 2 seconds at a load of 295, and one that hangs gains none. In a second run with 2 minutes, a correct test passed and three hanging ones failed together. [runs.md](runs.md) holds each run.
+**What was run:** `time -p` counts the programs a command starts, also two at once. It misses a server's work, and on macOS the work under a parent that is killed or replaces itself. A program that works gains processor time every 2 seconds at a load of 295, and one that hangs gains none. In a second run with 2 minutes, a correct test passed and three hanging ones failed together. In anyhost, a hang that came once passed its second run in 12.6 seconds, under a limit of 90, and shipped. [runs.md](runs.md) holds each run.
 
 **No check is added:** nothing refuses an agent that reports clock seconds, and no run fails for being slow, in either unit.
 
@@ -263,6 +263,11 @@ No Skill is added or removed. /benchmark:
 +correct test on a busy computer, and the second run lets that one pass.
 +Never: a second run for a test that failed for any other reason.
 +
++IF a stopped test passes the second time in less than the short limit:
++### Treat it as a failed test, and find what it waited for
++A slow computer did not stop it, unless the other tests slowed as much between the two runs. It
++waits for something that comes only sometimes, and so will the User.
++
 +IF a User hit slowness that a test has to keep away:
 +### Compare the processor time of that one call
 +Example: a search over a long name froze the page, so its test measures that search alone.
@@ -347,6 +352,7 @@ How work is timed belongs to /benchmark alone. rulebook measures the processor t
 
 ## Revisions
 
+- 5: a test that passes its second run in less than the short limit still counts as failed, because the load can't have stopped it.
 - 4: `real` far above the sum is looked into, because macOS also loses work through `exec`. A test runner keeps its short limit, and the tests it stopped run once more, all at once, with 2 minutes.
 - 3: a wait counts by the clock unless the server behind it was measured alone, a hang is called after 10 minutes, and a killed program's work is read before the kill. Revision 2 gave each kind of wait its own count, and a shared server fit none.
 - 2: waits count, a program is stopped only when it can't finish, and the Precedent is Rust's benchmark suite.
