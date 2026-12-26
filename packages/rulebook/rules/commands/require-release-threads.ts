@@ -6,9 +6,9 @@ import { absolutePath } from '../../lib/shell.ts'
 import { shipped, unfinishedOf } from '../../lib/verdicts.ts'
 
 export default defineRule({
-  description: 'Publish a version only from a release thread at build that lists every finished thread it ships.',
+  description: 'Publish a version only from a release thread at build that lists every finished thread it ships, and names every open thread it holds a part of.',
   message: 'This releases a version of {{ project }}. {{ lack }}',
-  fix: 'cmod board tasks create {{ project }} "<Release <version>, the triage lines, then Ships: with each finished thread>" --label stage=triage --label priority=<urgent|high|medium|low>, then label it stage=build and publish. Leave unfinished work out: git switch -c release-<version> <the last version\'s tag>, then git cherry-pick <the commits of each finished thread>. A project that never cuts a branch runs git revert <the unfinished commit> instead. A commit names its thread as `Part of @<thread id>`, or is linked in the first post.',
+  fix: 'cmod board tasks create {{ project }} "<Release <version>, the triage lines, then Ships: with each finished thread>" --label stage=triage --label priority=<urgent|high|medium|low>, then label it stage=build and publish. When it holds a part of an open thread that no user can reach yet, or that is finished, checked, and helps users now, name that thread in the first post, with what the release holds of it. Leave out every other part, and each one that waits for Jordan\'s approval: git switch -c release-<version> <the last version\'s tag>, then git cherry-pick <the commits of each finished thread>. A project that never cuts a branch runs git revert <the unfinished commit> instead. A commit names its thread as `Part of @<thread id>`, or is linked in the first post.',
   files: ['@command'],
   create(context) {
     return {
@@ -37,11 +37,17 @@ async function releaseLack(project: string, folder: string, commit: string): Pro
   const unfinished = await unfinishedOf(ships)
   if (unfinished.length > 0) return `Its thread lists ${unfinished.map(([id, lack]) => `@${id}, which ${lack}`).join(', and ')}.`
   const text = release.message?.text ?? ''
+  const named = new Set(threadIdsIn(text))
   const left = commitsSinceLastVersion(folder, commit).filter(({ id, subject, body }) => {
-    const listed = ships.some((thread) => new RegExp(`\\b${thread}\\b`).test(`${subject}\n${body}`))
-    return !listed && !text.includes(id.slice(0, 7)) && !onlyRaisesTheVersion(folder, { id, subject, body })
+    const isNamed = threadIdsIn(`${subject}\n${body}`).some((thread) => named.has(thread))
+    return !isNamed && !text.includes(id.slice(0, 7)) && !onlyRaisesTheVersion(folder, { id, subject, body })
   })
   return left.length === 0 ? undefined : `It holds commits that its thread @${release.message?.id} leaves out: ${left.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
+}
+
+// A reply's id names a post, never its thread.
+function threadIdsIn(text: string): readonly string[] {
+  return text.match(/\bth_[a-z0-9]+\b(?!-)/g) ?? []
 }
 
 async function releaseThread(project: string): Promise<Read | undefined> {

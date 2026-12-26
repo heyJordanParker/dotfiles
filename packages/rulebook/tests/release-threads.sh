@@ -43,6 +43,12 @@ echo "the same commit, linked in the first post: $(r 'cmod publish')"
 
 change unfinished "Part of #$open"
 echo "main with an unfinished commit: $(r 'cmod publish')"
+body=$(me read $release --json | jq -r .message.text)
+me edit $release "$body"$'\n\n'"It waits for @$open-7n3xpj." >/dev/null
+echo "the same, with only a reply of its open thread named: $(r 'cmod publish')"
+me edit $release "$body"$'\n\n'"It also holds a part of @$open that no user can reach yet." >/dev/null
+echo "the same, with its open thread named in the first post: $(r 'cmod publish')"
+me edit $release "$body" >/dev/null
 g switch -qc release-1.0.1 v1.0.0; g cherry-pick main~4 main~3 main~2 >/dev/null
 echo "the finished commits, cherry-picked onto the last version: $(r 'cmod publish')"
 echo "the same, as a push of its release branch: $(r 'git push origin release-1.0.1')"

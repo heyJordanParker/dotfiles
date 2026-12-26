@@ -42,7 +42,7 @@ Never: a timer or a loop of your own.
 ### Keep the work moving, and wait only when going on now would break something or be done twice
 Before you hold any work, yours or a builder's, name what breaks if it goes on now, or what has to be built again. When you can name neither, go on.
 - A commit and a push to the development branch run the project's local checks and its tests. A check that needs production or a release, such as a production boot, belongs to the release.
-- Development never waits for a release. A release checks one commit. A late fix it needs is cherry-picked onto its release branch, so builders keep pushing and nothing half finished ships with it. Finished threads close on their own checks.
+- Development never waits for a release. A release checks one commit. A late fix it needs is cherry-picked onto its release branch, so builders keep pushing and nothing unchecked ships with it. Finished threads close on their own checks.
 - While a CI run or a review runs, take the next work that can start.
 - An order of the Architect says what goes first. Work that builds on the first one's result waits for it. Any other thread starts while a builder is free.
 

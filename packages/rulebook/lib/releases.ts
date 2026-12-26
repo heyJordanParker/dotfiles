@@ -2,8 +2,8 @@ import { projectChannel } from './board.ts'
 import { git } from './git.ts'
 import { isInTmp } from './shell.ts'
 
-// The projects that can release a finished fix without the unfinished work around it. A project joins once its
-// release does that.
+// The projects that can release a finished fix while other work on their development branch is still open. A project
+// joins once its release does that.
 const RELEASES_FINISHED_WORK_ALONE: ReadonlySet<string> = new Set(['cmod-web-ui', 'totalrecall', 'cmod-herdr-ui', 'copium', 'php-sharp', 'dent', 'constructor', 'oneclaude', 'rulebook', 'cmod-claude-code', 'anyhost', 'cmod', 'claude-inbox'])
 
 // The commit each project's own deploy command puts in front of its users, or undefined for any other command.

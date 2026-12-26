@@ -40,7 +40,7 @@ Our Skills and Processes are not optional. Before each step of your work, open t
 
 # Pipeline
 
-Every piece of work is one task, per /principle-rule-of-one, and runs these eight steps in order, as one thread in its project's Board channel, recorded with /board. Each step has one owner and one Skill, and hands one output to the next step.
+Every piece of work is one task, per /principle-rule-of-one, and runs these eight steps in order, as one thread in its project's Board channel, recorded with /board. Each step has one owner and one Skill, and hands one output to the next.
 
 Before you take over a thread, or decide or replan anything, run /catch-up.
 
@@ -53,9 +53,9 @@ Before you take over a thread, or decide or replan anything, run /catch-up.
 7. **Proof check**, at `stage=verify`. The Architect role runs /check-proof, which checks that the Proof is sufficient. It hands on the accepted Proof, or the thread back to build.
 8. **Verify**, at `stage=verify`. The Orchestrator runs /spot-check on the pushed work and repeats nothing the Builder verified. It hands on the closed thread, or the thread back to build.
 
-A release is a task of its own, never a step of another. It ships the finished work the development branch gained since the last release, through the project's own release Skill and validation, once every thread it ships is approved and complete, so no check waits for the release. Its first post lists those threads under `Ships:`. It needs no design and no verdict of its own. No version goes out without that thread.
+A release is a task of its own, never a step of another. It ships what the development branch gained since the last release, once it passed every check, through the project's own release Skill and validation. Its first post lists each approved, complete thread under `Ships:`, and names each open thread with a part in it. That part is out of Users' reach, or finished and useful now. No version goes out without a release thread, which needs no design and no verdict.
 
-Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, then their Users, then the UX. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working in the Module loads them.
+Every step starts from the four files of each Module the work touches: `Module.md`, `Capabilities.md`, `UX.md`, and `Precedent.md`. They place the system first, then its Capabilities, their Users, and the UX. The Module's root CLAUDE.md imports all four, one `@<file>` line each, so every Agent working there loads them.
 
 What was decided stands in the repository, and work reads it first and builds within it. A decision of the Architect that later work has to follow is written there in the turn he makes it, before the work starts, in a commit that names his thread. His answer to one piece of work, such as a no to its Proposal, stays in that thread. Each line says what holds for every later task, to an Agent that never saw the thread. Who decided it, what happened, and that work's numbers stay in the thread too:
 - **How the project is built**: `docs/architecture/decisions/000N-<the-decision>.md`, one to three sentences on what in the product calls for it, the choice, what it rejects, and why.
