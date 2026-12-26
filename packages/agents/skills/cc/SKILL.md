@@ -34,13 +34,13 @@ An Example shows the right result, from our own kind of work. A Never names what
 ### Write a Fact as one sentence in a list, and a Template indented under its label
 Example:
 
-  - `uv run pytest tests/hooks` runs the Hook tests.
+  - `npm run test:mail` runs the mail tests.
 
-  IF you add a package:
-  ### Add its entry to `scripts/stow.py` before you sync
-  The sync reads only that file.
-  Example: add `"ghostty"` to `CONFIG`, then run `python3 scripts/sync.py`.
-  Never: `stow -t ~/.config/ghostty ghostty` by hand.
+  IF you add a mail:
+  ### Add its entry to the mail list before you send it
+  The sender reads only that list.
+  Example: add `"receipt"` to `MAILS`, then run `npm run mail:send receipt`.
+  Never: `sendmail < receipt.html` by hand.
 
 ### Use defined terms
 `~/.claude/Domain.md` holds the terms of every project, and a project's `Domain.md` its own. Take each term from there, with its capitals. An agent copies the words of its Prompts into its replies, so a vague word here becomes a vague reply.
@@ -59,7 +59,7 @@ Read the whole file and every other one on the subject first. A second line on o
 - An agent's head, tools, model, and context: [writing-agents.md](references/writing-agents.md)
 - A Hook, for what has to happen whatever the agent decides: [automating-with-hooks.md](references/automating-with-hooks.md)
 - A `CLAUDE.md`: [claude-md.md](references/claude-md.md)
-- A plugin that gives this setup to another repository: [plugins-marketplace.md](references/plugins-marketplace.md)
+- A plugin that gives Skills and Commands to another repository: [plugins-marketplace.md](references/plugins-marketplace.md)
 
 ## Then try it
 

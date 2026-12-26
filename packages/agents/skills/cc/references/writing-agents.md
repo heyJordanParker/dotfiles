@@ -11,8 +11,8 @@ The Process for writing an Agent: frontmatter, one Frame, and that Frame's Princ
 ## 2. Put the Agent in the one file that fits how it runs
 
 - An Agent that runs as its own session is `<project>/.agents/agents/<agent>.md`. cmod gives the session each role the Agent lists, in order, then the file's body, and Claude Code keeps its own system prompt. The instructions stay through every compaction.
-- An Agent that other Agents dispatch as a Subagent is `packages/agents/agents/<agent>.md` in dotfiles, or `.claude/agents/<agent>.md` in a project. Claude Code replaces its own system prompt with the body.
-- A role is `~/.agents/roles/<role>.md`, from `packages/agents/roles/` in dotfiles: what every Agent that holds it shares. An Agent names its roles in `roles: [<role>, <role>]`.
+- An Agent that other Agents dispatch as a Subagent is `~/.claude/agents/<agent>.md`, or `.claude/agents/<agent>.md` in a project. Claude Code replaces its own system prompt with the body.
+- A role is `~/.agents/roles/<role>.md`: what every Agent that holds it shares. An Agent names its roles in `roles: [<role>, <role>]`.
 
 `cmod roles --cwd <project>` lists each Agent with the roles it holds.
 Never: a line of a role repeated in an Agent's body.
@@ -53,7 +53,6 @@ These keys are ours, and rulebook rules enforce them on both Harnesses:
 - `ssh: enabled` lets the Agent reach another machine. Absent, it reaches none.
 
 IF a read-only Agent needs a command the guard refuses:
-### Add the command to `READERS` in the rulebook package's `lib/shell.ts`
-It is the one allowlist. The refusal names the blocked command.
+### Ask the owner of the rulebook rule for it, with the command the refusal names
 
 Never: relying on `tools:` alone to make an Agent read-only, because codex drops it and the shell stays open on both Harnesses.

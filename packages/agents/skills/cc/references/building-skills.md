@@ -51,9 +51,7 @@ A line of `!` and a backtick-wrapped command runs when the Skill loads and puts 
 Example: `` Current changes: !`git changes` ``
 Never: a copied list of files or packages.
 
-## 5. Link the Skill into every session
+## 5. Check that it loads
 
-A new Skill directory needs `python3 scripts/sync.py`, which links it into `~/.agents/skills`, and a line in the README's Talents list.
-
-### Validate the frontmatter with `claude plugin validate packages/agents/skills`
+### Validate the frontmatter with `claude plugin validate <the folder of the Skills>`
 A Skill whose frontmatter does not parse still loads its body, but the Agent never matches its description.

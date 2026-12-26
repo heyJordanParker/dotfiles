@@ -5,6 +5,8 @@ The source of every shared Skill, Agent, Command, and Hook. Each file type holds
 # Facts
 
 - A role is one `roles/<role>.md`, stowed to `~/.agents/roles/`. cmod gives its body to every session whose Agent lists it. A project's own Agent is one `<project>/.agents/agents/<agent>.md`.
+- A new Skill directory needs `python3 scripts/sync.py`, which links it into `~/.agents/skills`, and a line in the README's Talents list. `claude plugin validate packages/agents/skills` checks its frontmatter.
+- `readonlyRefusal` in `packages/rulebook/lib/shell.ts` decides what an Agent with `readonly: true` may run. The lists above it in that file hold the programs that only read, and the subcommands of `git`, `gh`, and `cmod` that do.
 - A principle is one `principles/<name>.md` in `packages/claude`, which the global CLAUDE.md imports.
 - An Agent is one `agents/<agent>.md`, dispatched as a Claude Subagent by that name. Its body is its instructions. The same holds for a profile's own Agents under `packages/claude/profiles/<name>/agents/`.
 - `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=2` caps nesting at the architect's session, its Subagent, and that Subagent's team. A call that carries `agent_id` is a Subagent's. For a call without one, `startedDefinition` in `packages/rulebook/lib/session.ts` asks cmod who started the session, and holds it to its agent's definition when an agent opened it, or when it has a parent and its definition is `readonly: true`. The architect's sessions stay his, because no agent opened them and they have no parent.

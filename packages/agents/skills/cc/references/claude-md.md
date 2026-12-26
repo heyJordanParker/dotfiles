@@ -41,8 +41,8 @@ risk. Litmus: would an Agent in a sibling folder need this line? No: it stays de
 
 ### Write what is, never what changed
 Git owns the journey. A line that reads as something that changed is cut.
-Example: "Agents source of truth: `packages/agents/agents/<name>.md`."
-Never: "Agents were moved from `packages/claude/agents/` to `packages/agents/agents/`."
+Example: "Each mail's text is in `mail/<name>.md`."
+Never: "The mail texts were moved from `src/templates/` to `mail/`."
 
 ## 4. Fill the Template
 
