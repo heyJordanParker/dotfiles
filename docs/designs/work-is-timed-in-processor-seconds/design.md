@@ -13,6 +13,8 @@ A processor second is one second in which one core runs the program's own code. 
 
 Each project lists its own places in its own task. This design gives them the one way to time.
 
+Rust judges its compiler by the work it does. Its benchmark suite, rustc-perf, also records clock time, and compares counted instructions by default, "because it has the least variation". This design copies that, in the unit he named.
+
 > I do NOT want to hear any more excuses that "the mac is overloaded". Shit should be fast & not accumulate. When agents use that excuse, they skip any performance work or half-ass it.
 
 No shared instruction accepts the load as a reason, toward Jordan or toward another agent.
@@ -46,6 +48,8 @@ The Hook tests of dotfiles, 80 of them, took 27 seconds by the clock in the same
 **Proof:** the same work, timed both ways on the same busy Mac, changed almost threefold by the clock and stayed within 0.03 seconds by the processor.
 **Decided by:** dotfiles
 
+Four projects also stop a program after some clock seconds, and that failed correct work. cmod-web-ui lost 11 tests in two runs that way on 26 December, each after about 1 processor second.
+
 ## Why
 
 A slow number then always means slow software, so it gets fixed.
@@ -60,17 +64,17 @@ An agent runs its suite, reads clock seconds, and explains a high number with th
 
 ## Solution
 
-/benchmark holds the one way to time: processor seconds, with each wait named beside them. Every other shared instruction that names a time uses that unit, and none accepts the load as a reason.
+/benchmark holds the one way to time: the processor seconds of the work, plus each wait at its own length. Only the queue for a processor is left out, because that is other programs' work. Every limit in /optimize applies to this sum. /optimize also says when a program may be stopped: when it hangs or never ends, and never because it is slow.
 
 ## User's perspective
 
-Jordan reads a number that is the same on a busy Mac and on an idle one. He keeps his limits. A wait, such as a lock or a sleep, no longer hides in the number, because it stands beside it by name.
+Jordan reads a number that is the same on a busy Mac and on an idle one. He keeps his limits. A sleep of five minutes counts as five minutes, so no wait slips under a limit.
 
 A suite that spreads its work over eight cores no longer looks eight times faster than it is, so some suites under 90 seconds today will be past the limit.
 
 ## UX
 
-An agent finishes a change to a suite. Its Proof says "61 processor seconds, before 74. It waits on no lock, server, or sleep."
+An agent finishes a change to a suite. Its Proof says "66 seconds, before 79: 61 of work, and 5 in a sleep in the checkout test." The next agent knows to remove that sleep.
 
 UX.md: none
 
@@ -79,14 +83,24 @@ UX.md: none
 ```diff title="Where an agent learns how to time its work"
  /create-verification, /prove, /write-design
 -  "wall-clock seconds", "the time"
-+  processor seconds, and each wait
-   /optimize                <- the limits, now in processor seconds
++  the time as /benchmark counts it
+   /optimize                <- the limits, and when a program may be stopped
      /benchmark             <- how to time
 -      "Time each stage"
-+      `time -p`, user plus sys, a server's share, each wait
++      the work, in processor seconds
++      plus each wait, at its own length
  rules/collaboration.md
 -  never give Jordan the load as the reason
 +  never give anyone the load as the reason
+```
+
+```diff title="What a second of a run counts as"
+ the program works                          its processor seconds
+ it sleeps or waits for a timer             the seconds the timer is set to
+ a server or a lock on this computer        the processor seconds of that work
+ another computer or a model                the clock seconds of the call
+-it waits for a processor                   counted today
++it waits for a processor                   left out
 ```
 
 **The fault in today's Architecture:** five instructions name a time, and none says how it is measured.
@@ -95,14 +109,16 @@ UX.md: none
 
 **What was run:** `bash -c 'time -p <command>'` counts the programs a command starts, also two at once: 0.40 for two runs of 0.20. It shows 0.00 for `rulebook check`, whose work is done by a server that already runs. So /benchmark adds that server's share.
 
+**What was run for the stop:** at a load average of 295, a program that only calculates gained processor time in each of 8 looks, 2 seconds apart, and one that waits for input gained none. `ulimit -t 1` ended an endless loop after 1 processor second, 28 seconds by the clock.
+
 **What it costs:** nothing is run more often. `time -p` is part of bash.
 
-**No check is added:** nothing refuses an agent that reports clock seconds.
+**No check is added:** nothing refuses an agent that reports clock seconds, and no run fails for being slow, in either unit.
 
 **The five questions**
-1. Yes, `time` as POSIX defines it, with `user` and `sys`.
+1. Yes, rustc-perf: judge a program by its own work, because the clock varies.
 2. Yes.
-3. It needs the processor time of the run, and the name of each wait. Both are read from the run.
+3. It needs the work and the length of each wait. Both are read from the run.
 4. Yes.
 5. Yes, one way to time, in /benchmark.
 
@@ -110,7 +126,7 @@ UX.md: none
 
 > # Work is timed in processor seconds
 >
-> Many agents share one computer, so a clock second also counts the work of the others. Every speed number and every limit on one is in processor seconds, added over all cores, with each wait named beside it. Rejected: clock seconds, which change with the load, and a second number by the clock next to the first, which brings the load back as an excuse.
+> Many agents share one computer, so a clock second also counts the work of the others. Every speed number and every limit on one is in processor seconds, added over all cores, plus each wait at its own length. Only the queue for a processor is left out. A program is stopped when it hangs or never ends, and never because it is slow. Rejected: clock seconds, which change with the load, and a second number by the clock next to the first, which brings the load back as an excuse.
 
 ## The shared agents, Skills, and roles, `packages/agents`
 
@@ -144,7 +160,7 @@ UX.md: none
  - An agent can keep working while something else is not ready.
  - A person can see why a thread stopped, and who moves it on.
 -- An agent can learn from the whole test suite in 90 seconds, and from a check by hand in 2 minutes.
-+- An agent can learn from the whole test suite in 90 processor seconds, and from a check by hand in 2 processor minutes.
++- An agent can learn from the whole test suite in 90 seconds of work and waits, and from a check by hand in 2 minutes of them.
  - A person can keep working at their Mac while agents test.
  - An agent can find the decision that causes a Problem, and prove it, before it plans a fix.
  - A person can read in a thread why its Problem happened, and what else has the same cause.
@@ -192,7 +208,7 @@ UX.md: none
 
 ### Precedent
 
-POSIX `time`, for the unit alone. No deviation.
+[rustc-perf](https://github.com/rust-lang/rustc-perf), Rust's benchmark suite, for how speed is measured. Two deviations: processor seconds in place of instructions, because Jordan named them, and waits are added, because our suites wait and a compiler hardly does.
 
 ### API
 
@@ -200,23 +216,22 @@ No Skill is added or removed. /benchmark:
 
 ```diff
 -## 1. Time each stage of the real workload
-+## 1. Time each stage of the real workload in processor seconds
-+Run it as `bash -c 'time -p <command>'`, and add `user` and `sys`. The sum covers every
-+program the command started, on all cores. `real` counts the other programs too, so it is
-+never a speed.
-```
-```diff
-+IF a server that already runs does part of the work:
-+### Add the server's share
-+Read `ps -o time= -p <its process id>` before and after, on a server only this run uses.
-+
-+### Name each wait beside the number
-+Processor seconds leave out a wait on a lock, the network, a server, or a sleep, and someone
-+still waits through it. Say what waits, and for what, and remove it like any other limiter.
++## 1. Time each stage of the real workload: its work, plus its waits
++### Count the work in processor seconds
++Run `bash -c 'time -p <command>'`, and add `user` and `sys`. The sum covers every program the
++command started, on all cores. `real` also counts the other programs on the computer.
++### Add each wait at its own length
++Find what the program waits on with `sample <its process id>`, or `strace` on Linux:
++- a sleep or a timer: the seconds it is set to.
++- a server or a lock on this computer: the processor seconds of that work, from
++  `ps -o time= -p <process id>` before and after, on a server only this run uses.
++- another computer or a model: the clock seconds of the call.
++Leave out only the wait for a processor.
 ```
 ```diff
 -## 3. Report the median, the range, the run count, and the limiter
-+## 3. Report the median, the range, and the run count in processor seconds, each wait, and the limiter
++## 3. Report the median, the range, the run count, the work, each wait, and the limiter
++Example: "66 seconds: 61 of work, and 5 in a sleep in the checkout test."
 +Never: the computer's load as the reason for a number.
 ```
 
@@ -224,32 +239,49 @@ No Skill is added or removed. /benchmark:
 
 ```diff
 -Fast means Jakob Nielsen's response-time limits, for whoever waits:
-+Fast means Jakob Nielsen's response-time limits, for whoever waits. Each limit here is in
-+processor seconds, added over all cores, and the work waits on nothing it could do without:
++Fast means Jakob Nielsen's response-time limits, for whoever waits, in seconds as /benchmark
++counts them:
+```
+```diff
+-Never: a check, a script, or a time limit that stops or fails a slow run whose tests pass, ...
++Never: a check, a script, or a time limit, in any unit, that stops or fails a slow run whose
++tests pass, ...
++
++IF a program or a test can hang or never end:
++### Stop it only once it can't finish
++- **It hangs:** its processor time, and that of the programs it started, has not grown for 60
++  seconds. While it waits on another computer or a model, use that call's own limit.
++- **It never ends:** it used many times the processor seconds of its slowest correct run, as
++  `ulimit -t` counts them.
++Turn off a test runner's own limit in clock seconds.
++
++IF a User hit slowness that a test has to keep away:
++### Compare the processor time of that one call
++Example: a search over a long name froze the page, so its test measures that search alone.
 ```
 
 /create-verification, its "Time" and "Timing" lines:
 
 ```diff
 -- Time: the wall-clock seconds of the full test suite, ...
-+- Time: the processor seconds of the full test suite, ..., each measured with /benchmark.
++- Time: the seconds of the full test suite, ..., as /benchmark counts them.
 -- Timing: every verification command appends `{command, files, seconds, at}` ...
-+- Timing: every verification command appends `{command, files, cpu, waits, at}` ...
++- Timing: every verification command appends `{command, files, work, waits, at}` ...
 -that the timing log holds each command's seconds within its budget
-+that the timing log holds each command's processor seconds within its budget
++that the timing log holds each command's work and waits within its budget
 ```
 
 /prove, /write-design, /triage, /build:
 
 ```diff
 -so its Proof holds the result and the time, beside the time of the last run
-+so its Proof holds the result and the processor seconds, beside those of the last run
++so its Proof holds the result and the time as /benchmark counts it, beside the time of the last run
 -name the wait and its measured time today
-+name the wait and its processor seconds today
++name the wait and its time today, as /benchmark counts it
 -such as tests of 2 minutes against 90 seconds
-+such as tests of 120 processor seconds against 90
++such as tests of 120 seconds against 90, as /benchmark counts them
 -I ran the whole suite three times, about 5 minutes, before I could push.
-+I ran the whole suite three times, 270 processor seconds, before I could push.
++I ran the whole suite three times, 270 processor seconds of work, before I could push.
 ```
 
 ### Depends on
@@ -283,9 +315,9 @@ none
 
 Decisions: [0009](../../architecture/decisions/0009-full-suite-runs-while-agents-build.md) has every agent run the full suite. It stays.
 
-Designs: [checks-answer-fast](../checks-answer-fast/design.md) set the 90 seconds and the 2 minutes. This one names their unit.
+Designs: [checks-answer-fast](../checks-answer-fast/design.md) set the 90 seconds and the 2 minutes. This one names their unit. Its line against a time limit that fails a green run stays, and now covers any unit.
 
-Other projects: the Context engineer puts the same lines into the merged setup. Each project changes its own verify Skill and its own timers.
+Other projects: the Context engineer puts the same lines into the merged setup. Each project changes its own verify Skill, its own timers, and its own limits that stop a program.
 
 ## Overlaps
 
@@ -295,14 +327,17 @@ How work is timed belongs to /benchmark alone. rulebook measures the processor t
 
 - **The unit stands everywhere:** `grep -rniE "wall.?clock" packages/agents packages/claude/rules --include='*.md'` finds nothing.
 - **The command holds on a busy Mac:** the same calculation, run five times with `bash -c 'time -p ...'`, stays within 0.05 processor seconds.
+- **A wait counts:** a script that sleeps 3 seconds and calculates is reported at 3 seconds of waiting plus its work.
 - **The Prompts pass:** `rulebook check --skip=agentic` on each changed file reports 0 errors.
-- **Agents follow it:** the next speed number each project posts is in processor seconds.
+- **Agents follow it:** the next speed number each project posts names its work and its waits.
 
 ## Done when
 
 - An agent that follows the shared instructions times its work in processor seconds.
+- A long wait counts against the limits, and a slow run that works is never stopped.
 - No shared instruction lets an agent explain a slow result with the load.
 
 ## Revisions
 
+- 2: each wait counts at its own length, a program is stopped only when it can't finish, and the Precedent is Rust's benchmark suite. Jarvis refused revision 1 for these three gaps.
 - 1: the first version.
