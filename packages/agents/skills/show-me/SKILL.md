@@ -92,7 +92,9 @@ Show a smaller Prompt change as its full diff.
 
 ## 4. Draw Architecture, flows, and logic as vertical diagrams
 
-Stack boxes from the entry point down to the final effect. A box lists, one per row, only the methods or fields the idea needs. Every arrow names its behavior, such as `calls`, `reads`, `writes`, or `emits`. A reshaped Architecture is two diagrams, before above after.
+Stack boxes from the entry point down to the final effect. Each system, program, or place has its own box with its exact name, and a box lists, one per row, only its own methods or fields the idea needs, never the systems it stands for. Every arrow names its behavior, such as `calls`, `reads`, `writes`, or `emits`. A reshaped Architecture is two diagrams, before above after.
+
+Draw each call where it runs. Callers of one kind that call different programs have no one owner, and the design changes before it is drawn.
 Example:
   Every access check asks a Group, so a Team and each later kind of group share one check.
   ```
@@ -112,7 +114,7 @@ Example:
   └──────────────────┘
   ```
 
-Draw a paragraph's logic as a call tree, pseudocode, or the states and the events between them.
+Draw a paragraph's logic as a call tree or pseudocode. Draw states as a UML state machine, one for each thing whose state changes: a start dot, a rounded box per state, and each arrow named by the event that moves it. A situation such as "a session moves" is an event, never a state.
 Example:
   ```
   running
