@@ -14,7 +14,7 @@ PHP#'s releases page lists 54 public versions after 0.24.79, up to 0.24.209.
 
 ## cmod's library in each plugin
 
-`node_modules/@cmodjs/core/package.json`, with 37.1.3 the newest on npm: cmod-claude-code 37.0.0, totalrecall 37.0.0, anyhost 36.0.1, cmod-web-ui 36.0.0, rulebook 35.5.0, oneclaude 35.3.1, cmod-herdr-ui 34.3.0. npm lists between 5 and 27 versions a day since 12-20, so the check runs once a day and a plugin raises once, where each version would wake it up to 27 times.
+`node_modules/@cmodjs/core/package.json`, with 37.1.3 the newest on npm: cmod-claude-code 37.0.0, totalrecall 37.0.0, anyhost 36.0.1, cmod-web-ui 36.0.0, rulebook 35.5.0, oneclaude 35.3.1, cmod-herdr-ui 34.3.0. totalrecall is the one plugin whose release starts with a raise. npm lists between 5 and 27 versions a day since 12-20, so the check runs once a day and a plugin raises once, where each version would wake it up to 27 times.
 
 ## The check, on the real Board
 
