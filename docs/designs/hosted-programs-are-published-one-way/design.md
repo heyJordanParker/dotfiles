@@ -40,7 +40,7 @@ A new program is online with one command, and Jordan never reads or judges a cho
 none
 
 ## Current state
-Two setups of Kamal, two places for secrets, one installer over ssh, and leftovers. The machine of a new program is an agent's guess.
+Two setups of Kamal, two places for secrets, one installer over ssh, and leftovers.
 
 ## Solution
 There are two kinds of program, and each has one way to be published. A mod is installed into Claude Code, and `cmod publish` publishes it to every computer it runs on, a server included. Every other program is hosted: Kamal publishes it to a rented server. What we sell has its own server, and everything else shares one. A hosted program can be reached only from our own computers, until its name is on the server's list of public names.
@@ -59,10 +59,10 @@ A publishes privately through a second front, as here. B gives each private prog
 
 - **B:** every private program answers the whole internet and needs a login of its own. One that isn't ours, such as Hermes, has another.
 - **C:** the proxy still picks by name on the public address too. A request from outside with the name `dictionary` would be answered.
-- **Tried, A:** Caddy with one listed name before Kamal's proxy, version 0.10.5, with one public and one private program. From the public side the public program answered. The private one never did, by HTTPS, by HTTP, or with its name sent over the public program's connection. From another computer in our private network, through Tailscale's forward, it answered.
+- **A:** it held in a trial with one public and one private program, in [trials.md](trials.md).
 
 ## User's perspective
-Jordan gives an agent a program, and it is online the way the others are. Nothing of today changes its address, its data, or its login. He gives up nothing.
+Jordan gives an agent a program, and it is online the way the others are. Nothing of today changes its address, its data, or its login.
 
 ## UX
 none
@@ -78,14 +78,18 @@ flowchart TD
   K -->|"by name, once the new version answers"| R["The running program and its volume"]
 ```
 
-**The fault today:** Kamal's proxy receives every request from the internet and also picks the program by name. It can't refuse a name because of who asks. Dent has the two apart: Caddy receives the requests, and Kamal's proxy listens only on the server itself. The shared server gets the same shape.
+**What changes on the shared server:** it gets the shape of Dent's. There Caddy receives the requests, and Kamal's proxy listens only on the server itself.
 
 **Where a program runs**, the first that fits:
 1. It is a mod: every computer that needs it, a server included.
 2. People pay for it: its own rented server, with one more for its staging.
 3. Anything else: the shared rented server.
 
-Our own computers host nothing, because they travel, sleep, and run out of memory under agents. A full server gets a bigger size, never a sibling, so the rule has no fourth line.
+Beyond mods, nothing new goes on our own computers, because they travel, sleep, and run out of memory under agents. A full server gets a bigger size, never a sibling, so the rule has no fourth line.
+
+**Left as it is:** the voice server on the Mac Studio. It needs Apple's chip, which no rented server of ours has. Its log since it started on 12-24 holds no request for speech, so nothing calls it today.
+
+**Names:** a program's name is a DNS record. A public one points at the server's public address, and a private one at its address in our private network.
 
 **Which rule places each boundary:** a project owns its program, its settings, and its secrets. The shared server owns who may come in. So a project can't make itself public by accident. When a project's settings would start Kamal's proxy on the public address, the start fails, because Caddy holds it.
 
@@ -149,7 +153,7 @@ Rails 8, as today.
 ### API
 `bin/kamal` stays the call. It runs the pinned gem, as Dent's does, and no longer a Docker image. Secrets move from `.env.production` into an encrypted file in the repository. It reads a visitor's address one step further back, because requests now pass Caddy first, and sign-in limits count by address. Hermes becomes an accessory in `config/deploy.yml`, from its makers' image, with the same address, data, and three roles. Kamal mounts the roles as files, so `bin/hermes-install` goes. One memory limit on the container replaces the four on the server. Two role scripts take Chromium's path from the image, which names it in `/etc/hermes/chromium-executable-path`.
 
-**Tried, on the MacBook:** that image ran with the three roles, each at its address of today, with its own key, and refused a wrong key. The roles also answered when they were only mounted files. With Chromium's path changed, the site researcher returned Huel's advertiser ids at Google and TikTok in 84 seconds, within 3 GB of memory. The copywriter answered too. The page finder's search was not run, and its script needs the same path.
+Hermes ran this way in a trial, except the page finder's search, in [trials.md](trials.md). The page finder's script needs the same path.
 ### Depends on
 The shared server.
 
@@ -175,3 +179,4 @@ Constructor's `deploy.yml` sets up the shared server's proxy today. The shared s
 ## Revisions
 - 1: the first.
 - 2: a mod and a hosted program are the two kinds, so the pool has one way too. Hermes was tried from its image.
+- 3: the voice server on the Mac Studio stays outside the rule, and a private name says where it points.
