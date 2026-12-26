@@ -5,7 +5,8 @@
 body{margin:0;padding:12px;font:13px/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--background);color:var(--foreground)}
 button{font:inherit;color:inherit;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.bar:has(>#flows:empty){display:none}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:none;color:var(--muted-foreground);padding:5px 11px}
 .seg button.on{background:var(--muted);color:var(--foreground);font-weight:600}
 .crumbs{display:flex;align-items:center;gap:6px;color:var(--muted-foreground)}.crumbs button{border:0;background:none;padding:4px 2px;color:var(--muted-foreground)}.crumbs button:hover{color:var(--foreground);text-decoration:underline}.crumbs b{color:var(--foreground)}
@@ -50,6 +51,7 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}code i{font-style:nor
 .nav{display:flex;gap:8px;margin-top:10px}.nav button{border:1px solid var(--border);background:var(--muted);border-radius:8px;padding:5px 12px}
 </style>
 <div class="bar"><div class="seg" id="modes"></div><div class="seg" id="views"></div><nav class="crumbs" id="crumbs"></nav></div>
+<div class="bar"><div class="seg" id="flows"></div></div>
 <div class="split" id="split"><div class="canvas" id="canvas"><div class="world" id="world"></div></div><aside class="side" id="side"></aside></div>
 <script type="module">
 const D=/*DATA*/null;
@@ -119,12 +121,12 @@ function side(){const A=$('side');
   if(S.mode==='steps'){A.innerHTML=card(S.sel??S.at??(D.systems.find(s=>s.main)??D.systems.find(s=>!s.around)).id,1);return}
   // Lists stand at the last level only, so Overview is the map.
   A.innerHTML=D.precedent&&S.view==='after'?`<p class="mut">Copies ${code(D.precedent)}</p>`:'';A.style.display=A.innerHTML?'':'none'}
-function seg(i,L,k){$(i).innerHTML='';if(L.length<2)return $(i).style.display='none';for(const[v,t]of L){const b=document.createElement('button');b.textContent=t;b.className=S[k]===v?'on':'';b.onclick=()=>{S[k]=v;if(k==='mode'){S.sel=null;S.step=0}all();if(S.mode==='sim')walk()};$(i).append(b)}}
+function seg(i,L,k){$(i).innerHTML='';$(i).style.display=L.length<2?'none':'';if(L.length<2)return;for(const[v,t]of L){const b=document.createElement('button');b.textContent=t;b.className=S[k]===v?'on':'';b.onclick=()=>{S[k]=v;if(k==='mode')S.sel=null;if(k!=='view')S.step=0;all();if(S.mode==='sim')walk()};$(i).append(b)}}
 async function go(at){pop();S.at=at;$('split').classList.remove('moves');await build();all();requestAnimationFrame(()=>$('split').classList.add('moves'))}
 // A step of a flow is shown at the level that holds both its Systems.
 async function walk(){S.step=Math.max(0,Math.min(S.step,steps().length-1));const s=steps()[S.step];if(BIG&&s){const f=up(s.from).slice(1),at=up(s.to).slice(1).find(u=>f.includes(u))??null;if(at!==S.at)return go(at)}side();paint()}
 function crumbs(){const C=$('crumbs');C.innerHTML='';if(!BIG)return;const L=[null,...(S.at?up(S.at).reverse():[])];L.forEach((i,k)=>{if(k)C.append('›');const e=document.createElement(i===S.at?'b':'button');e.textContent=i?N[i].name:'Everything';if(i!==S.at)e.onclick=()=>{S.sel=null;go(i)};C.append(e)})}
-function all(){pop();crumbs();$('side').style.display='';seg('modes',[['over','Overview'],['steps','Steps'],...(D.flows?.length?[['sim','Simulation']]:[])],'mode');seg('views',hasDiff?[['before',D.before||'Today'],['after',D.after||'Proposed']]:[],'view');$('split').className='split'+(S.mode==='over'?' over':'');side();paint();look()}
+function all(){pop();crumbs();$('side').style.display='';seg('modes',[['over','Overview'],['steps','Steps'],...(D.flows?.length?[['sim','Simulation']]:[])],'mode');seg('views',hasDiff?[['before',D.before||'Today'],['after',D.after||'Proposed']]:[],'view');seg('flows',S.mode==='sim'?D.flows.map((f,i)=>[i,f.name]):[],'flow');$('split').className='split'+(S.mode==='over'?' over':'');side();paint();look()}
 await build();all();requestAnimationFrame(()=>requestAnimationFrame(()=>$('split').classList.add('moves')));const keep=all;
 new ResizeObserver(async()=>{const w=$('split').clientWidth;if(Math.abs(w-LW)>24){await build();keep()}else look()}).observe($('split'));
 </script>
