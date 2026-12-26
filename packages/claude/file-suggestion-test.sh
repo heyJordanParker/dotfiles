@@ -81,7 +81,7 @@ touch config/database.php config/mail.php config/auth.php config/app.php \
       config/cache.php config/queue.php config/services.php
 touch database/migrations/0001_create_users.php database/migrations/0007_create_contacts.php \
       database/migrations/0014_add_subscriptions.php
-touch scripts/deploy.sh
+touch scripts/deploy.sh scripts/read-comments.sh
 touch resources/views/layout.blade.php
 touch trellis/group_vars/.gitkeep
 
@@ -136,6 +136,7 @@ mkdir -p "$TRANSCRIPT_DIR"
 cat > "$TRANSCRIPT_DIR/test.jsonl" <<EOF
 {"file_path":"$PROJ/routes/api.php"}
 {"file_path":"$PROJ/CLAUDE.md"}
+{"file_path":"$PROJ/scripts/read-comments.sh"}
 {"file_path":"$PROJ/app/Controllers/MediaController.php"}
 EOF
 
@@ -318,6 +319,7 @@ echo ""
 echo "── 10. Claude Code Session Awareness ──"
 has   "transcript surfaces api.php"     "api" "$PROJ" "api.php"
 has   "transcript surfaces CLAUDE.md"   "CLAUDE.md" "$PROJ" "CLAUDE.md"
+first "an opened look-alike stays below the name" "readme" "$PROJ" "README.md"
 
 echo ""
 echo "── 11. Result Quality ──"

@@ -16,7 +16,7 @@ if [[ -n "$TEST_MODE" ]]; then
   query="$1"
   PROJECT_DIR="$2"
 else
-  query=$(cat | jq -r '.query')
+  query=$(jq -r '.query')
   PROJECT_DIR="${CLAUDE_PROJECT_DIR:-.}"
 fi
 
@@ -70,9 +70,11 @@ GLOBAL_EXCLUDE_RE="$EXCLUDE_RE|Library|Applications|Movies|Music|Pictures|System
 # Helpers
 # ==============================================================================
 
-strip_trailing_slash() { sed 's|/$||'; }
+# One thread each: these lists are short, and starting more takes longer than searching.
+fd() { command fd -j1 "$@"; }
+fzf() { GOMAXPROCS=1 command fzf "$@"; }
 
-dedupe() { awk '!seen[$0]++'; }
+strip_trailing_slash() { sed 's|/$||'; }
 
 finalize() {
   awk -v lim="${1:-15}" '{ sub(/\/$/, ""); if (!seen[$0]++) { print; if (++n >= lim) exit } }'
@@ -126,15 +128,14 @@ resolve_workspace_segment() {
 # Data collection: git + transcripts (parallel, project-scoped)
 # ==============================================================================
 
-GIT_FILE="/tmp/fsg-git-$$"
-TR_FILE="/tmp/fsg-tr-$$"
+LISTS="${TMPDIR:-/tmp}/fsg-$UID${ABS_PROJECT//\//-}"
+GIT_FILE="$LISTS.git"
+TR_FILE="$LISTS.transcripts"
 
 collect_git() {
   [[ -d "${ABS_PROJECT}/.git" ]] || return
   cd "$ABS_PROJECT" 2>/dev/null && {
-    git diff --name-only 2>/dev/null
-    git diff --name-only --cached 2>/dev/null
-    git diff --name-only HEAD~20 HEAD 2>/dev/null
+    git diff --name-only HEAD~20 2>/dev/null || git diff --name-only HEAD 2>/dev/null
   } | sort -u
 }
 
@@ -143,13 +144,71 @@ collect_transcripts() {
   local transcript_dir="$HOME_DIR/.claude/projects/${slug}"
   [[ -d "$transcript_dir" ]] || return
   find "$transcript_dir" -name '*.jsonl' -maxdepth 1 2>/dev/null \
-    | xargs /bin/ls -t 2>/dev/null | head -5 | while read -r tf; do
-    grep -o '"file_path":"[^"]*"' "$tf" 2>/dev/null
-  done | sed 's/"file_path":"//;s/"//' | sort -u | while read -r fp; do
+    | xargs /bin/ls -t 2>/dev/null | head -5 | tr '\n' '\0' \
+    | xargs -0 rg --no-config -oIN '"file_path":"[^"]*"' 2>/dev/null | sed 's/"file_path":"//;s/"//' | sort -u | while read -r fp; do
     [[ "$fp" == "${ABS_PROJECT}/"* ]] && echo "${fp#${ABS_PROJECT}/}"
   done
 }
 
+list_workspaces() {
+  local ws
+  for ws in "${WORKSPACE_DIRS[@]}"; do
+    [[ -d "$ws" ]] && fd "$@" --max-depth 2 "${FD_GLOBAL_EXCLUDES[@]}" "" "$ws" 2>/dev/null &
+  done
+  wait
+}
+
+keep() {
+  local file="$LISTS.$1"
+  shift
+  "$@" > "$file.$$" 2>/dev/null
+  mv -f "$file.$$" "$file"
+}
+
+# Whether the list was made in the last <seconds>.
+fresh() { [[ -n $(find "$LISTS.$1" -newermt "$2 seconds ago" 2>/dev/null) ]]; }
+
+# The workspaces list holds two levels, so it changes only when a folder of the
+# first level or an ignore file does.
+collect_workspaces() {
+  local list="$LISTS.workspaces"
+  [[ -f "$list" ]] && fresh checked 5 && return
+  : > "$LISTS.checked"
+  [[ -f "$list" && -z $(find "${WORKSPACE_DIRS[@]}" -maxdepth 2 -newer "$list" \
+    \( -name .gitignore -o -name .ignore -o -name .fdignore \) -print -quit 2>/dev/null
+    find "${WORKSPACE_DIRS[@]}" -maxdepth 1 -type d -newer "$list" ! -name .git -print -quit 2>/dev/null) ]] && return
+  keep workspaces list_workspaces
+  touch -r "$LISTS.checked" "$list"
+}
+
+# What ranks a file higher: git changed it, an agent opened it, he visited it.
+collect_ranks() {
+  fresh ranks 60 && return
+  keep git collect_git &
+  keep transcripts collect_transcripts &
+  keep visited zoxide query -l &
+  wait
+  : > "$LISTS.ranks"
+}
+
+# Claude Code runs this script once for each letter typed, so the letters of one
+# search share these lists.
+collect() {
+  fresh all 5 && return
+  keep project fd --hidden "${FD_EXCLUDES[@]}" "" "$ABS_PROJECT" &
+  collect_workspaces &
+  collect_ranks &
+  wait
+  : > "$LISTS.all"
+}
+
+# The project's files under one folder. A folder the project ignores is not in
+# the project's list, so it is listed on its own.
+list_project() {
+  local dir="${1%/}/"
+  awk -v dir="$dir" 'index($0, dir) == 1 && $0 != dir { print; found = 1 } END { exit !found }' "$LISTS.project" \
+    || fd --hidden "${FD_EXCLUDES[@]}" "" "$dir" 2>/dev/null
+}
 
 # ==============================================================================
 # Boost scorer
@@ -159,10 +218,9 @@ boost_and_rank() {
   local base_dir="$1"
   local prefix="$2"
   local limit="${3:-15}"
+  local query="$4"
 
-  wait $GIT_PID 2>/dev/null
-
-  awk -v base="$base_dir" -v prefix="$prefix" -v git_file="$GIT_FILE" -v tr_file="$TR_FILE" '
+  awk -v base="$base_dir" -v prefix="$prefix" -v query="$query" -v git_file="$GIT_FILE" -v tr_file="$TR_FILE" '
   BEGIN {
     rank = 0
     while ((getline line < git_file) > 0) { if (line != "") git_mod[line] = 1 }
@@ -181,7 +239,8 @@ boost_and_rank() {
 
     clean = rel; sub(/\/$/, "", clean)
     rank++; score = 10000 - rank
-    if (is_local) {
+    # A path that only resembles the query stays below one that holds it.
+    if (is_local && index(tolower(clean), tolower(query))) {
       if (clean in git_mod) score += 500
       if (clean in tr_recent) score += 200
     }
@@ -198,8 +257,6 @@ boost_and_rank() {
 browse_rank() {
   local base_dir="$1"
   local prefix="$2"
-
-  wait 2>/dev/null
 
   awk -v base="$base_dir" -v prefix="$prefix" -v git_file="$GIT_FILE" -v tr_file="$TR_FILE" '
   BEGIN {
@@ -240,7 +297,8 @@ prefix_search() {
   [[ ! -d "$base_dir" ]] && return
 
   local candidates
-  candidates=$(fd --hidden "${FD_EXCLUDES[@]}" "" "$base_dir" 2>/dev/null)
+  collect
+  candidates=$(list_project "$base_dir")
   [[ -z "$candidates" ]] && return
 
   if [[ -n "$pat" ]]; then
@@ -280,6 +338,8 @@ smart_search() {
       | sed "s|^${ABS_PROJECT}/||" \
       | expand_sparse "$ABS_PROJECT" \
       | finalize
+    # The next letter needs the lists, and this answer does not wait for them.
+    collect < /dev/null > /dev/null 2>&1 &
     return
   fi
 
@@ -290,16 +350,14 @@ smart_search() {
       | fzf -i --filter="$pat" 2>/dev/null \
       | finalize
   else
-    # Project search: local + workspace fds in parallel through one fzf pass
+    # Project search: local and workspace lists through one fzf pass
+    collect
     {
-      fd --hidden "${FD_EXCLUDES[@]}" "" "$dir" 2>/dev/null &
-      for ws in "${WORKSPACE_DIRS[@]}"; do
-        [[ -d "$ws" ]] && fd --max-depth 2 "${FD_GLOBAL_EXCLUDES[@]}" "" "$ws" 2>/dev/null &
-      done
-      zoxide query -l 2>/dev/null | grep "^${HOME_DIR}/" | head -20 &
-      wait
+      list_project "$dir"
+      cat "$LISTS.workspaces"
+      grep "^${HOME_DIR}/" "$LISTS.visited" | head -20
     } | fzf -i --filter="$pat" 2>/dev/null \
-      | boost_and_rank "$dir" "$prefix" 15 \
+      | boost_and_rank "$dir" "$prefix" 15 "$pat" \
       | finalize
   fi
 }
@@ -328,13 +386,15 @@ home_search() {
     [[ -n "$hidden_flag" ]] && ls_hidden="-1A"
     {
       /bin/ls $ls_hidden "$dir" 2>/dev/null | sed "s|^|${dir%/}/|"
-      for ws in "${WORKSPACE_DIRS[@]}"; do
-        [[ -d "$ws" ]] && fd $hidden_flag --max-depth 2 "${FD_GLOBAL_EXCLUDES[@]}" "" "$ws" 2>/dev/null &
-      done
-      wait
+      if [[ -n "$hidden_flag" ]]; then
+        list_workspaces --hidden
+      else
+        collect_workspaces
+        cat "$LISTS.workspaces"
+      fi
       zoxide query -l "$pat" 2>/dev/null | grep "^${HOME_DIR}/"
     } | fzf -i --filter="$pat" 2>/dev/null \
-      | strip_trailing_slash | dedupe \
+      | awk '{ sub(/\/$/, "") } !seen[$0]++' \
       | expand_sparse "$dir" \
       | finalize
   fi
@@ -343,10 +403,6 @@ home_search() {
 # ==============================================================================
 # Main
 # ==============================================================================
-
-# Start parallel data collection
-collect_git > "$GIT_FILE" & GIT_PID=$!
-collect_transcripts > "$TR_FILE" &
 
 if [[ "$query" =~ ^[~\$] ]]; then
   # Explicit home navigation: @~/ or @$HOME/
@@ -360,8 +416,8 @@ if [[ "$query" =~ ^[~\$] ]]; then
   if [[ "$expanded" == */ ]]; then
     search_dir="$expanded"
   elif [[ "$expanded" == */* ]]; then
-    search_dir="$(dirname "$expanded")/"
-    pattern="$(basename "$expanded")"
+    search_dir="${expanded%/*}/"
+    pattern="${expanded##*/}"
   else
     search_dir="$HOME_DIR/"
     pattern="$expanded"
@@ -377,9 +433,9 @@ else
     search_dir="${ABS_PROJECT}/${query}"
     local_prefix="$query"
   elif [[ "$query" == */* ]]; then
-    search_dir="${ABS_PROJECT}/$(dirname "$query")/"
-    pattern="$(basename "$query")"
-    local_prefix="$(dirname "$query")/"
+    search_dir="${ABS_PROJECT}/${query%/*}/"
+    pattern="${query##*/}"
+    local_prefix="${query%/*}/"
   else
     search_dir="$ABS_PROJECT"
     pattern="$query"
@@ -387,10 +443,12 @@ else
 
   # Scope A: local directory prefix → scoped results first, fallback fills
   if [[ "$query" == */* ]] && [[ -d "$search_dir" ]] && [[ "$search_dir" == "${ABS_PROJECT}"/* ]]; then
-    {
-      prefix_search "$search_dir" "$pattern" "$local_prefix"
-      smart_search "$search_dir" "$pattern" "$local_prefix"
-    } | finalize 15
+    found=$(prefix_search "$search_dir" "$pattern" "$local_prefix" | finalize 15)
+    if (( $(grep -c . <<< "$found") >= 15 )); then
+      echo "$found"
+    else
+      { echo "$found"; smart_search "$search_dir" "$pattern" "$local_prefix"; } | grep . | finalize 15
+    fi
   else
     # Workspace fallback: resolve first path segment against workspace dirs
     if [[ ! -d "$search_dir" && "$query" == */* ]]; then
@@ -417,5 +475,4 @@ else
   fi
 fi
 
-# Cleanup
-rm -f "$GIT_FILE" "$TR_FILE" 2>/dev/null
+exit 0
