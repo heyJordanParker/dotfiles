@@ -253,3 +253,4 @@ How he works with one project belongs to that orchestrator's `jordan.md` alone. 
 ## Revisions
 
 - 1: the first version in dotfiles. He refused the one before, in which totalrecall wrote and delivered the text.
+- 2: runs.md says how little its numbers prove.

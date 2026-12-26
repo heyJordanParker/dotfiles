@@ -10,6 +10,12 @@
 
 It ran the same kind of text, which stood after the history and not among the instructions.
 
+These numbers are a first sign and no proof:
+
+- Four refused posts are a small sample, and the wording under test was changed after its faults were seen in the same four.
+- A second Opus marked the faults, and nobody checked its marks by hand.
+- An earlier test on six Dent questions was built wrong. Its numbers are void, and none of them stands here.
+
 - **More is known after each rewrite:** written 12 times over from Dent's history, it held 13% of what he later expected at the first version, and 39% at the last.
 - **A larger limit knows more:** 38% at 8,000 bytes, and 31% at 4,000.
 - **Posts leave out how the architecture changes** in 34% with the text and 47% without it. So the text does not fix this one.
