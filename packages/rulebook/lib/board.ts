@@ -2,7 +2,8 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { homedir } from 'node:os'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { askCmod } from './cmod.ts'
-import { unquoted, withoutCode } from './prose.ts'
+import { unquoted } from './prose.ts'
+import { mentionsJordan } from './references.ts'
 
 const THREAD_SUFFIX = /-[0-9a-f]{8}(?:-[0-9a-z]+)+$/
 
@@ -80,21 +81,6 @@ export function isThreadId(word: string): boolean {
   return /^#?(?:[0-9a-f]{8}-|th_)/.test(word)
 }
 
-export function hasMention(text: string): boolean {
-  return /@\[person|@[0-9a-f]{8}\b(?!-)/.test(withoutCode(text))
-}
-
-const JORDAN = /@(?:\[person(?:\+(?:person|jordan))?\]|person(?:\+(?:person|jordan))?|jordan)(?![\w+\-\]])/i
-
-export function mentionsJordan(text: string): boolean {
-  return JORDAN.test(unquoted(text))
-}
-
-// Only `@[person]` reaches him. The Board reads `@[person+jordan]` as an agent of that name, and `@jordan` as plain text.
-export function mistagsJordan(text: string): boolean {
-  return [...unquoted(text).matchAll(new RegExp(JORDAN.source, 'gi'))].some(([tag]) => tag !== '@[person]')
-}
-
 // The Board reads one of the first three words as a question to him, and /board gives the other two to an answer and to finished work.
 export function saysWhatJordanGets(text: string): boolean {
   return /(?<![\w#/&[])#(?:proposal|question|options|answer|report)(?![\w:/-])/i.test(unquoted(text))
@@ -112,10 +98,6 @@ export function tagsJordanInDirect(text: string): boolean {
 // The Board holds the task of a thread on him from such a reply on, as a block does.
 export function asksJordan(text: string): boolean {
   return mentionsJordan(text) && /(?<![\w#/&[])#(?:proposal|question|options)(?![\w:/-])/i.test(unquoted(text))
-}
-
-export function mentionsAgent(text: string): boolean {
-  return hasMention(text.replace(new RegExp(JORDAN.source, 'gi'), ''))
 }
 
 // Who rulebook's own reads are from. The program would mark what it reads as read, and take about 100 ms to start.

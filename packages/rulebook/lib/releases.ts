@@ -1,5 +1,6 @@
 import { projectChannel } from './board.ts'
 import { git } from './git.ts'
+import { threadsAfter } from './references.ts'
 import { isInTmp } from './shell.ts'
 
 // The projects that can release a finished fix while other work on their development branch is still open. A project
@@ -139,5 +140,5 @@ export function onlyRaisesTheVersion(folder: string, commit: Commit): boolean {
 }
 
 export function threadsOf(body: string): readonly string[] {
-  return [...body.matchAll(/^Part of:?\s+[#@](th_[a-z0-9]+)/gim)].map((match) => match[1] as string)
+  return threadsAfter(/^Part of:?\s+/gim, body)
 }

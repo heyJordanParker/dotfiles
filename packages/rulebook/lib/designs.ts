@@ -3,6 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { WITHOUT_ITS_SKILL, showsCause } from './causes.ts'
 import { git } from './git.ts'
+import { agentTagsIn } from './references.ts'
 
 const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', "User's perspective", 'UX', 'Architecture']
 const CLOSING = ['Related work', 'Overlaps', 'Verification', 'Done when', 'Revisions']
@@ -17,7 +18,7 @@ const OLD_MODULE = ['Capabilities', 'Precedent', 'API changes', 'Depends on']
 // A design that git held by then keeps its section of build steps.
 const UNPLANNED = '2026-12-25T20:00:00Z'
 
-const OUTSIDE_ID = /\bth_[0-9a-z]{12}\b|\bag_[0-9a-z]{12}\b|@\[person\+[\w-]+\]|@[0-9a-f]{8}\b|\b(?=\d*[a-f])[0-9a-f]{8}-[0-9a-z]{3,4}\b(?!-)|\b(?:session|agent)\b[^\n]*\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/i
+const OUTSIDE_ID = /\bth_[0-9a-z]{12}\b|\bag_[0-9a-z]{12}\b|@[0-9a-f]{8}\b|\b(?=\d*[a-f])[0-9a-f]{8}-[0-9a-z]{3,4}\b(?!-)|\b(?:session|agent)\b[^\n]*\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/i
 
 type Section = { readonly name: string; readonly lines: string[]; readonly parts: Section[] }
 
@@ -36,7 +37,7 @@ export function designProblem(text: string, file: string): string | undefined {
   for (const module of modules) {
     if (!isOrdered(module.parts, MODULE)) return `## ${module.name} needs ### Capabilities, ### Precedent, ### API, and ### Depends on, in that order, each with its content or none.`
   }
-  const id = OUTSIDE_ID.exec(text)?.[0]
+  const id = agentTagsIn(text)[0]?.tag ?? OUTSIDE_ID.exec(text)?.[0]
   if (id !== undefined) return `It holds ${id}, which nobody can follow from the repository. Name the work by its file, a person or an agent by name, and leave a Board thread out.`
   return isRevision(text, file) ? undefined : unlisted(modules, file)
 }

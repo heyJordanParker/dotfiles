@@ -1,5 +1,6 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { directAgent, isBoardWrite, mentionsJordan, mistagsJordan, postedArgs, saysWhatJordanGets, tagsJordanInDirect, withVariables } from '../../lib/board.ts'
+import { directAgent, isBoardWrite, postedArgs, saysWhatJordanGets, tagsJordanInDirect, withVariables } from '../../lib/board.ts'
+import { mentionsJordan, mistagsJordan } from '../../lib/references.ts'
 
 const PERSON = /^@?(?:jordan|person(?:\+person)?)$/i
 

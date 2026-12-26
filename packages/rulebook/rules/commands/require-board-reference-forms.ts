@@ -1,12 +1,11 @@
 import { defineRule } from '@cmodjs/rulebook'
 import { postedArgs, readOf } from '../../lib/board.ts'
+import { withoutReferences } from '../../lib/references.ts'
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
-// The Board draws a time by this pattern, in cmod's references.ts, whatever stands after it.
-const DRAWN_TIME = /(?<![\w@])[#@]time:(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z)(?!\w)/g
-
-const TIME_TOKEN = /[#@]time:/
+// A time the Board does not draw, such as one with no hour.
+const UNDRAWN_TIME = /@time:/
 
 const THREAD = /(?<![#@\w+\-/])th_[0-9a-z]{12}(?:-[0-9a-z]+)?\b/
 
@@ -46,17 +45,12 @@ export default defineRule({
 })
 
 async function breaksForm(raw: string): Promise<boolean> {
-  const drawnRemoved = prose(raw).replace(DRAWN_TIME, (token, value) => (isRealTime(value) ? '' : token))
-  if (TIME_TOKEN.test(drawnRemoved)) return true
-  const withoutForms = drawnRemoved.replace(/@?\[person[^\]]*\]|\]\([^)]*\)/g, ' ')
+  const drawnRemoved = withoutReferences(prose(raw))
+  if (UNDRAWN_TIME.test(drawnRemoved)) return true
+  const withoutForms = drawnRemoved.replace(/\]\([^)]*\)/g, ' ')
   if (RAW_ID.test(withoutForms.replace(DEVICE_ID, ' ')) || RAW_TIME.test(drawnRemoved) || THREAD.test(drawnRemoved)) return true
   for (const [, id = ''] of drawnRemoved.matchAll(DEVICE_ID)) if (await isBoardId(id)) return true
   return false
-}
-
-function isRealTime(value: string): boolean {
-  const parsed = new Date(value.length === 17 ? value.replace('Z', ':00Z') : value)
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 16) === value.slice(0, 16)
 }
 
 async function isBoardId(id: string): Promise<boolean> {

@@ -2,6 +2,7 @@
 
 import { readOf } from './board.ts'
 import type { Change, Post, Read } from './board.ts'
+import { threadsAfter, threadsIn } from './references.ts'
 
 export function buildable(read: Read): boolean {
   const verdict = verdictOf(read)
@@ -17,7 +18,7 @@ export function buildable(read: Read): boolean {
 // and waits while that design waits for its own verdict or went back to design.
 export async function acceptedByOwner(read: Read): Promise<boolean> {
   if (handoverOf(read) !== undefined) return false
-  const id = /^Part of:\s*[#@](th_[a-z0-9]+)/m.exec(read.message?.text ?? '')?.[1]
+  const id = threadsAfter(/^Part of:\s*/gm, read.message?.text ?? '')[0]
   const parent = id === undefined ? undefined : await readOf(id)
   if (parent === undefined || handoverOf(parent) === undefined) return true
   return parent.message?.labels?.stage !== 'design' && buildable(parent)
@@ -34,7 +35,7 @@ export function waitsForBuild(read: Read): boolean {
 // The threads on the first post's "Ships:" line, or in the list under it.
 export function shipped(read: Read): string[] {
   const lists = [...(read.message?.text ?? '').matchAll(/^Ships:.*(?:\n+[ \t]*[-*] .*)*/gm)].map((match) => match[0]).join('\n')
-  return [...new Set([...lists.matchAll(/[#@](th_[a-z0-9]+)/g)].map((match) => match[1] as string))]
+  return [...new Set(threadsIn(lists))]
 }
 
 // What keeps a thread out of a release, or undefined when it can ship.

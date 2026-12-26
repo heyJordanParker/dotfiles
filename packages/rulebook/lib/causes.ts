@@ -3,6 +3,7 @@
 import { postedArgs, readOf } from './board.ts'
 import type { Read } from './board.ts'
 import { unquoted } from './prose.ts'
+import { threadsAfter } from './references.ts'
 
 // It never says what is missing. 10 of 10 agents opened the Skill after these words, and 2 of 11 after a refusal that listed what to add.
 export const WITHOUT_ITS_SKILL = {
@@ -38,7 +39,7 @@ export async function hasCause(read: Read, commands: readonly Command[], line: s
   const id = read.message?.id
   const edits = commands.filter(({ program, args }) => program === 'cmod' && args[0] === 'board' && args.includes('edit') && args.some((arg) => arg.replace(/^#/, '') === id))
   if (edits.some((edit) => postedArgs(edit, line).some((text) => text.includes('$') || showsCause(text)))) return true
-  const design = /^Part of:\s*[#@](th_[a-z0-9]+)/m.exec(read.message?.text ?? '')?.[1]
+  const design = threadsAfter(/^Part of:\s*/gm, read.message?.text ?? '')[0]
   if (design === undefined) return false
   const parent = await readOf(design)
   return parent?.message === undefined || stands(parent)

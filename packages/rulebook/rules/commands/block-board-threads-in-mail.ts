@@ -1,4 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
+import { withoutReferences } from '../../lib/references.ts'
 
 const THREAD_ID = /(?<![#@\w])th_[0-9a-z]{8,}\b|(?<![#@\w-])[0-9a-f]{8}-[0-9a-z]{1,4}(?![-0-9a-z])|(?<![#@\w-])[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}-[0-9a-z]+\b/
 
@@ -11,7 +12,7 @@ export default defineRule({
     const call = context.call
     if (call?.tool === 'SendMessage') {
       const text = Object.entries(call.input).filter(([key]) => key !== 'to').map(([, value]) => JSON.stringify(value)).join(' ')
-      if (THREAD_ID.test(text)) context.report({ node: context.sourceCode.ast })
+      if (THREAD_ID.test(withoutReferences(text))) context.report({ node: context.sourceCode.ast })
       return {}
     }
     return {
@@ -19,7 +20,7 @@ export default defineRule({
         const [sessions, send] = command.args
         if (command.program !== 'cmod' || sessions !== 'sessions' || send !== 'send') return
         const text = command.args.slice(2).filter((word, index, words) => !word.startsWith('-') && index > 0 && words[index - 1] !== '--reply-to')
-        if (THREAD_ID.test(text.join(' '))) context.report({ node: command })
+        if (THREAD_ID.test(withoutReferences(text.join(' ')))) context.report({ node: command })
       },
     }
   },

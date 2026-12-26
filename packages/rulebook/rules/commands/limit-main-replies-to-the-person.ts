@@ -1,9 +1,7 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { mentionsJordan, postedArgs, readOf } from '../../lib/board.ts'
+import { postedArgs, readOf } from '../../lib/board.ts'
 import type { Post } from '../../lib/board.ts'
-import { withoutCode } from '../../lib/prose.ts'
-
-const AGENTS = /@\[person\+([\w-]+)\]|@([0-9a-f]{8})\b/g
+import { agentsReached, mentionsJordan, withoutReferences } from '../../lib/references.ts'
 
 export default defineRule({
   description: "Answer a Board post under it, Jordan's included, and write a main reply only to ask Jordan or tell him how the work goes.",
@@ -16,7 +14,7 @@ export default defineRule({
         const [board, reply, target = '', ...rest] = postedArgs(command, context.sourceCode.text)
         if (command.program !== 'cmod' || board !== 'board' || reply !== 'reply' || !/^#?th_[0-9a-z]+$/.test(target)) return
         const text = rest.filter((arg) => !arg.startsWith('--')).join('\n')
-        const agents = [...withoutCode(text).matchAll(AGENTS)].map((match) => match[1] ?? match[2] ?? '')
+        const agents = agentsReached(text)
         if (agents.length === 0 || mentionsJordan(text)) return
         const replies = (await readOf(target))?.replies ?? []
         if (replies.length === 0) return
@@ -33,6 +31,6 @@ function isBy(post: Post, agent: string): boolean {
 }
 
 function line(post: Post): string {
-  const words = (post.text ?? '').replace(/@\[person[^\]]*\]|[*#>`]/g, '').trim().split(/\s+/).slice(0, 9).join(' ')
+  const words = withoutReferences(post.text ?? '', 'agent', 'person').replace(/[*#>`]/g, '').trim().split(/\s+/).slice(0, 9).join(' ')
   return `${post.id} by ${post.author?.name ?? 'an agent'} "${words}"`
 }
