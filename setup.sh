@@ -198,7 +198,8 @@ linux_system() {
     echo "==> Keeping /tmp on the disk from the next start..."
     as_root systemctl mask tmp.mount
     echo "==> Starting moshi (mobile terminal for agent sessions)..."
-    moshi-hook service install
+    # Moshi writes its own version's folder into its service file, and Homebrew deletes that folder on an update
+    if brew list moshi-hook &>/dev/null; then brew services start moshi-hook; else moshi-hook service install; fi
   else
     echo "==> Skipping moshi: no systemd runs here to keep moshi-hook running."
   fi
