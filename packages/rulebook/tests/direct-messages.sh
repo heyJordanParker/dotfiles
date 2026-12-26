@@ -8,3 +8,4 @@ echo "a post in another agent's direct message: $(h $F 'cmod board post dm/ag_b6
 echo "a task in its own direct message: $(h $F 'cmod board tasks create dm/ag_etqwu3whgniu "x" --label stage=triage --label priority=low')"
 echo "a post in another project's channel: $(h $F 'cmod board post dent "x"')"
 echo "a post in its project's channel: $(h $F 'cmod board post dotfiles "x"')"
+echo "an answer under his message in another agent's direct message: $(h $F 'cmod board reply th_y2rj263gzbez "@[person] #answer It works."')"

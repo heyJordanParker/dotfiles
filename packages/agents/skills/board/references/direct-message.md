@@ -7,6 +7,10 @@ A direct message is a channel of the Board, `dm/<agent id>`, with two members: J
 Every message stays open, also when its work is done. Write there only to answer him or to report work he asked for there.
 Never: a direct message you open yourself, or a label or a task on a message.
 
+IF he tags you in his direct message with another agent:
+### Answer under that message with `cmod board reply <its id>`, and file what he asks of you
+You file it as below, and report its end under the same message. The other agent answers what he wrote to it.
+
 ### Tag him only for a question, the answer to his, or finished work
 Start that message with `@[person] #question`, `@[person] #answer`, or `@[person] #report`. Any other message carries no tag.
 

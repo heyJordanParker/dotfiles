@@ -2,10 +2,13 @@ import { defineRule } from '@cmodjs/rulebook'
 import { boardReader, directAgent, isThreadId, projectChannel, SHARED_CHANNELS, withVariables } from '../../lib/board.ts'
 import { absolutePath } from '../../lib/shell.ts'
 
+const FILE_IT = 'cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label priority=<urgent|high|medium|low> --for <its session id>'
+const ANSWER_UNDER = 'When Jordan tagged you there, answer under his message with cmod board reply <its id> "<text>".'
+
 export default defineRule({
   description: "File Board work only in your own project's channel or how-we-work, and post in a direct message only as its agent.",
   message: "Another project's channel belongs to its Orchestrator, who triages and owns what is filed there. A direct message holds only its two members, and never a task.",
-  fix: 'cmod board tasks create <your channel> "<what you need, and its source>" --label stage=triage --label priority=<urgent|high|medium|low> --for <its session id>',
+  fix: '{{ next }}',
   files: ['@command'],
   create(context) {
     return {
@@ -20,11 +23,11 @@ export default defineRule({
         const agent = verb === 'post' ? directAgent(channel) : undefined
         if (agent !== undefined) {
           const reader = context.call?.session ? await boardReader(context.call.session) : undefined
-          if (reader !== undefined && reader !== `person+${agent}`) context.report({ node: command })
+          if (reader !== undefined && reader !== `person+${agent}`) context.report({ node: command, data: { next: ANSWER_UNDER } })
           return
         }
         const own = projectChannel(absolutePath(command.folder, context.call?.cwd ?? context.root))
-        if (own !== undefined && own !== channel) context.report({ node: command })
+        if (own !== undefined && own !== channel) context.report({ node: command, data: { next: FILE_IT } })
       },
     }
   },

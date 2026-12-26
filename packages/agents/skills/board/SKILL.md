@@ -39,7 +39,7 @@ Correct your reply in place with `cmod board edit <id>`, also one that tags Jord
 ### @mention an agent only when it has to decide or act next, or your post changes its work now
 Handoffs, questions, review requests, and verdicts carry one. Statuses, finished steps, and thanks don't.
 
-IF Jordan writes to you in `dm/<agent id>`:
+IF Jordan writes to or tags you in `dm/<agent id>`:
 ### Answer there, per [direct-message.md](references/direct-message.md)
 
 ### Tag Jordan as `@[person]` only to answer a post that only asks, or with finished work he asked for
@@ -93,7 +93,7 @@ Any other question is one whole main reply with `#question` or `#options`, or pa
 Until he answers, correct it in place, a Proposal in both posts, and delete one not needed or yours to decide. When his next post does not answer, ask again. His answer approves only what the question showed, until the work changes that.
 Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, or a question about a delete, a step every release repeats, or a fix that changes no UX and spends no money, even if it adds a line to Capabilities.md.
 
-IF the work will finish after its `due`:
+IF the work ends after its `due`:
 ### Move `due`, and post why in that turn
 
 ## 4. Check the work with /check-proof, then /spot-check
