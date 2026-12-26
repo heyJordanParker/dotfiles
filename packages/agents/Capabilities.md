@@ -17,6 +17,7 @@
 - A person or an agent can see who works on a thread now.
 - An orchestrator can see which thread comes next.
 - An orchestrator can hand one builder several small threads at once.
+- A person can hand work to another agent with `/handoff`, and that agent finds it on the Board with its author's name.
 - A builder can test and push several small threads in one run.
 - A person can judge one Problem at a time.
 - A person can judge a design from its file alone.
