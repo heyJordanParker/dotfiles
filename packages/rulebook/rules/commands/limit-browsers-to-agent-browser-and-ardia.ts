@@ -1,5 +1,6 @@
 import { basename } from 'node:path'
 import { defineRule } from '@cmodjs/rulebook'
+import { readPython } from '../../lib/python.ts'
 import { segments, tokens } from '../../lib/shell.ts'
 
 type Assignment = readonly [string, string]
@@ -26,7 +27,7 @@ const BROWSER_APPLICATION = /^(google[ _-]?chrome(-stable)?|chrome|chromium(-bro
 const BROWSER_BUNDLE_ID = /^(com\.google\.chrome|com\.apple\.safari|org\.mozilla\.firefox|com\.microsoft\.edgemac|com\.brave\.browser|org\.chromium)/i
 const INFORMATIONAL: ReadonlySet<string> = new Set(['--version', '-v', '-V', '--help', '-h', '--product-version', 'help'])
 const PLAYWRIGHT_LAUNCHES: ReadonlySet<string> = new Set(['open', 'codegen', 'screenshot', 'pdf', 'launch-server', 'cr', 'ff', 'wk'])
-const PAYLOAD_PATTERNS: readonly RegExp[] = [
+const LAUNCH_PATTERNS: readonly RegExp[] = [
   /chromium\.launch/i,
   /firefox\.launch/i,
   /webkit\.launch/i,
@@ -35,12 +36,14 @@ const PAYLOAD_PATTERNS: readonly RegExp[] = [
   /puppeteer\.launch/i,
   /(require\s*\(|import\s+|from\s+)\s*['"]?(node:)?(@playwright\/test|playwright[\w.]*|puppeteer(-core)?|selenium[\w.]*|pyppeteer|cypress|webdriverio|splinter|helium)\b/i,
   /\bwebdriver\.\w+\(/i,
+  /\b(sync|async)_playwright\b/i,
+  /\b(chromedriver|geckodriver)\b.{0,40}\b(Service|start|launch)\b/i,
+]
+const BROWSER_PROGRAM_PATTERNS: readonly RegExp[] = [
   /\/(Google Chrome|Chromium|Firefox|Safari)\.app\//i,
   /--remote-debugging-port/i,
   /--dump-dom/i,
   /--screenshot=/i,
-  /\b(sync|async)_playwright\b/i,
-  /\b(chromedriver|geckodriver)\b.{0,40}\b(Service|start|launch)\b/i,
 ]
 const CHANNEL_CHROME = /channel\s*[:=]\s*['"]?chrome/i
 const HEREDOC = /<<-?\s*(['"]?)(\w+)\1(?!\w)([\s\S]*?)^\s*\2\s*$/gm
@@ -67,7 +70,8 @@ function launchesBrowser(command: string, depth: number): boolean {
   const { bodies, kept } = heredocs(command)
   for (const [words, body] of bodies) {
     const { executed } = effective(words)
-    if (INTERPRETERS.has(baseOf(executed[0] ?? '')) && payloadLaunches(body)) return true
+    const program = baseOf(executed[0] ?? '')
+    if (INTERPRETERS.has(program) && scriptLaunches(program, body)) return true
     if (executed.some((word) => SHELLS.has(baseOf(word))) && launchesBrowser(body, depth + 1)) return true
   }
   let text = kept
@@ -115,8 +119,8 @@ function launches(words: readonly string[], depth: number, resolved: ReadonlyMap
   if (tool === 'cypress') return sub === 'open'
   if (tool === 'puppeteer' || tool === 'puppeteer-core') return true
   if (INTERPRETERS.has(head)) {
-    const payload = scriptPayload(executed)
-    if (payload !== '') return payloadLaunches(payload)
+    const [script = '', ...rest] = scriptPayload(executed)
+    if (script !== '') return scriptLaunches(head, PYTHONS.has(head) ? script : [script, ...rest].join(' '))
   }
   return false
 }
@@ -166,18 +170,28 @@ function pastPrefixArguments(words: readonly string[], start: number): number {
   return index
 }
 
-function scriptPayload(words: readonly string[]): string {
+function scriptPayload(words: readonly string[]): readonly string[] {
   for (let index = 1; index < words.length; index += 1) {
     const word = words[index] ?? ''
-    if (PAYLOAD_FLAGS.has(word)) return words.slice(index + 1).join(' ')
+    if (PAYLOAD_FLAGS.has(word)) return words.slice(index + 1)
     const equals = word.indexOf('=')
-    if (equals >= 0 && PAYLOAD_FLAGS.has(word.slice(0, equals))) return [word.slice(equals + 1), ...words.slice(index + 1)].join(' ')
+    if (equals >= 0 && PAYLOAD_FLAGS.has(word.slice(0, equals))) return [word.slice(equals + 1), ...words.slice(index + 1)]
   }
-  return ''
+  return []
 }
 
-function payloadLaunches(payload: string): boolean {
-  return (CHANNEL_CHROME.test(payload) && /launch/i.test(payload)) || PAYLOAD_PATTERNS.some((pattern) => pattern.test(payload))
+function scriptLaunches(program: string, script: string): boolean {
+  if (!namesLaunch(script) && !namesBrowserProgram(script)) return false
+  const python = PYTHONS.has(program) ? readPython(script) : undefined
+  return python === undefined || namesLaunch(python.code) || (python.startsPrograms && namesBrowserProgram(script))
+}
+
+function namesLaunch(script: string): boolean {
+  return (CHANNEL_CHROME.test(script) && /launch/i.test(script)) || LAUNCH_PATTERNS.some((pattern) => pattern.test(script))
+}
+
+function namesBrowserProgram(script: string): boolean {
+  return BROWSER_PROGRAM_PATTERNS.some((pattern) => pattern.test(script))
 }
 
 function isHeaded(words: readonly string[]): boolean {
