@@ -7,7 +7,7 @@ The 4-hour review found this. Jordan has not asked for it by name. It serves thi
 > You SHOULD be thinking about how ALL of our projects work together & how the ENTIRE BUSINESS benefits from shit and how it does LONG TERM.
 > <cite>Jordan, 12-25, to Jarvis</cite>
 
-"Work together" covers every pair in which one project runs what another makes. This design is about the pairs with versions: PHP# in Dent, and cmod's library in seven plugins.
+"Work together" covers every pair in which one project runs what another makes. Ten such pairs have versions today: Dent runs PHP#, rulebook, and cmod's library, and seven plugins run cmod's library. infinity is written in PHP#, and is the next one.
 
 ## Related requests
 
@@ -19,7 +19,7 @@ PHP# learns nothing about who uses it. It gets a fault with an example that runs
 > we're just MOVING to our format & letting our clients migrate their packages; it's not hard
 > <cite>Jordan, 12-22</cite>
 
-The project that uses a version moves its own code.
+The project that uses it moves its own code.
 
 > why would an individual change/bugfix = release to prod? [...] Releases are in batches
 > <cite>Jordan, 12-22</cite>
@@ -35,20 +35,18 @@ A version that runs is pushed. What stops one becomes work on the Board.
 
 Jordan waits for results that take two of his projects, while each of them finishes work every hour. Dent runs PHP# 0.24.79, of 12-20. PHP# has published 54 versions since, and Dent can run none of them. Three things he asked for wait behind that: a check that answers a save in 350 ms, from 12-18, a Mac that Dent's stacks don't overload, from 12-19, and Dent without Laravel.
 
-Plugins have it too. On 12-25 cmod's orchestrator filed one task by hand in each of four plugins, because each still ran its old library. On 12-26 five of the seven are one to three major versions behind.
+Plugins have it too. On 12-26 five of the seven are one to three major versions behind, a day after cmod's orchestrator filed a raise by hand in four of them. That morning every commit in Dent was refused, because Dent ran rulebook 0.19.7 and a check of dotfiles needed 0.21.0.
 
 ### Cause
 
-1. Dent's trial of 12-23 met the changes of 79 versions at once: 549 test files and 46 other files that no longer build, a program gone from the image, an equality PHP# can't prove, and a fault of PHP#. Three more faults showed later, each once the one before it was gone.
+1. Dent's trial of 12-23 met the changes of 79 versions at once: four that PHP# made on purpose, 549 test files among them, and one fault. Three more faults showed later, each once the one before it was gone.
 2. Nobody had tried a version in between. Dent raised PHP# 156 times from 11-05 to 12-15, a median of 1.4 hours apart, and 4 times in the 11 days since, each time because other work needed it.
 3. On 12-15 Dent's orchestrator deleted the program that told a builder of each new version, together with the scoreboard it was a part of. Dent's agent file went on saying that production runs the newest PHP#, and no raise came of it.
 
 **Root cause:** taking what our other projects make is no project's work. In Dent it was a side effect of a program, so nobody missed it. `roles/orchestrator.md` says what to ask of another project, and not to take what it delivers.
-**Also causes:** the plugin tasks of 12-25. Searched in every project's package and agent files, and on the Board.
+**Also causes:** the plugin tasks of 12-25, and Dent's refused commits of 12-26. Searched in every project's package and agent files, and on the Board.
 **Proof:** Dent's records with that work and without it, in [runs.md](runs.md). With it, Dent also crossed three breaking versions, from 0.13.455 to 0.16.54, in 30 hours.
-**Decided by:** the Architect for how we work, and the project manager for how the thread moves on the Board.
-
-copium waits for constructor's labels to be right. No version is involved, so that is a Problem of its own.
+**Decided by:** the Architect, and the project manager for how the thread moves.
 
 ## Why
 
@@ -60,39 +58,38 @@ none
 
 ## Current state
 
-A project raises a version when its own work can't go on without it. It then meets every change since its last raise together, and that work waits for all of them.
+A project raises a version when its own work can't go on without it, and then meets every change since its last raise at once.
 
 ## Solution
 
-Each project always has one open thread for the next version of each thing of ours it runs. The Board wakes its builder when that version is out. The builder raises the project to it, files the thread for the version after it, and closes this one. When a version doesn't run, its thread waits for what stopped it, and the builder tries again once that ends.
+Each project has one command for each thing of ours it runs. It raises the project to the newest version, tests that, and pushes it, or puts the old version back and fails. The Board runs the command each day, as what an open thread waits for. A version that runs takes no agent. One that doesn't wakes the thread's builder, who makes it run, files the thread for the next such version, and closes this one.
 
 ## Ways
 
-| | A thread for the next version | A daily post | An instruction alone | The maker moves its users |
-|---|---|---|---|---|
-| All projects work together | yes | yes | no | yes |
-| PHP# never names Dent | yes | yes | yes | no |
-| Its users move their own code | yes | yes | yes | no |
-| Releases stay in batches | yes | yes | yes | yes |
-| No pull request, no queue | yes | yes | yes | yes |
-| The thread shows what it waits for | yes | no | no | no |
+| | The Board raises, and wakes a builder on a failure | A builder raises each version | An instruction alone |
+|---|---|---|---|
+| All projects work together | yes | yes | no |
+| PHP# never names Dent | yes | yes | yes |
+| Its users move their own code | yes | yes | yes |
+| Releases stay in batches | yes | yes | yes |
+| No pull request, no queue | yes | yes | yes |
+| No work for a version that runs | yes | no | yes |
 
-- **A daily post** leaves the thread silent on what it waits for, and comes again each day while a version fails.
+- **A builder for each version** takes a turn for nothing: 138 of Dent's 156 raises changed only the version.
 - **An instruction alone** stood in Dent's agent file from 12-13 on.
-- **The maker moving its users** is Google's way, and needs PHP# to know Dent.
+- **Google's way**, where the maker moves its users, needs PHP# to know Dent.
 
 ## User's perspective
 
-Jordan has nothing new to read. What PHP# finishes runs in Dent a day after its release, or one named thread says what stops it.
+Jordan has nothing new to read. What PHP# finishes runs in Dent a day after its release, or one thread says what stops it.
 
 ## UX
 
-PHP# publishes 0.24.80, which refuses PHPUnit.
+Most versions of PHP# run in Dent. The Board runs Dent's raise command, which pushes the version, and nobody gets a turn. Then PHP# publishes 0.24.80, which refuses PHPUnit.
 
-1. The Board sees a newer version than Dent runs, and gives the builder of the thread "Dent runs the next PHP#" a turn.
-2. The builder runs `dnt php-sharp bump 0.24.80`. The build refuses 549 test files, and the command puts 0.24.79 back.
-3. The builder files that one change, blocks the thread on it, and takes its next one. This is 12-21, two days before Dent met it together with four others.
-4. The change is done, the Board wakes the builder, and it raises Dent to the version that is newest then. It files the thread for the next version, and closes this one.
+1. The command fails, puts 0.24.79 back, and the Board gives the builder of Dent's PHP# thread a turn.
+2. The builder files the change of 549 test files, blocks the thread on it, and takes its next one. This is 12-21, two days before Dent met it together with four others.
+3. The change is done, and the Board wakes the builder. It raises Dent to the version that is newest then, files the next thread, and closes this one.
 
 No UX.md changes.
 
@@ -100,28 +97,29 @@ No UX.md changes.
 
 ```mermaid
 flowchart TB
-  thread["Dent's thread for the next PHP#, holds what it waits for"]
-  thread -->|"once a day, is it newer than what Dent runs?"| release["PHP#'s releases, hold the newest version"]
-  thread -->|"yes, so it wakes"| builder["The thread's builder"]
-  builder -->|raises| pin["Dent's image and lock, hold the version in use"]
+  thread["Dent's thread for PHP#, holds what it waits for"]
+  thread -->|"once a day"| command["Dent's raise command"]
+  command -->|asks for the newest version| release["PHP#'s releases"]
+  command -->|"it runs: pushes it"| pin["Dent's image and lock, hold the version in use"]
+  command -->|"it doesn't: wakes"| builder["The thread's builder"]
   builder -->|files a fault| maker["PHP#'s orchestrator"]
-  builder -->|"files the next one, then closes this one"| thread
 ```
 
-- **The fault today:** the newest version and the one in use each have a home, and nothing compares them.
-- **How the thread moves**, as the project manager decided: it waits at `todo` with no `due` and no claim, moves to `build` when the version is out, and stays there, blocked, while something stops the version. The next thread is filed before this one closes, so there always is one, and the orchestrator answers for that.
-- **The boundary:** the project that uses a version compares, because only it knows that it does.
-- **Checks that will refuse an agent something:** no new one. Two of today's apply: a block needs the `due` off, and a thread at build needs a root cause or a `Part of:` line for this design.
+- **The fault today:** nothing compares the newest version with the one in use.
+- **How the thread moves**, as the project manager decided: it waits at `todo` with no `due` and no claim, moves to `build` when a version doesn't run, and waits there for what stops it. The next one is filed before it closes, so there always is one, and the orchestrator answers for that.
+- **The boundary:** the project that uses a version raises itself, because only it knows that it uses it, and what proves that it still works.
+- **The move to infinity:** infinity takes the Board, and keeps every Capability of it, a wait for a check included. The threads move with it. cmod's library gets only critical fixes until it is written anew, and those have to reach the plugins. When a pair ends, so does its thread.
+- **Checks that will refuse an agent something:** no new one.
 
-1. It copies Renovate whole, with two deviations.
+1. It copies Renovate whole, with one deviation.
 2. The Precedents of /board and /build hold.
 3. The facts are the newest version and the one in use. Each has a home, and whether a project is behind follows from them.
-4. The Board supports it today: `--by-check` runs a command, and wakes the assignee when it exits 0. cmod gets no change.
+4. The Board supports it today: `--by-check '! <command>'` runs the command each day, and wakes the assignee when it fails. cmod gets no change.
 5. One call blocks the thread.
 
-**It adds** one open thread for each pair. **It deletes** the task a maker files in each project that uses its work, and a design for each raise.
+**It adds** one open thread and one command for each pair. Dent's `dnt php-sharp bump` has to find the newest version itself, and push. **It deletes** the task a maker files in each project that uses its work, and a design for each raise.
 
-Decision 0012 rejects a timer of an agent's own. It holds, because the Board runs the command, and no agent gets a turn while nothing changed.
+Decision 0012, against a timer of an agent's own, holds: the Board runs the command.
 
 ## Shared instructions, `packages/agents`
 
@@ -148,6 +146,7 @@ Decision 0012 rejects a timer of an agent's own. It holds, because the Board run
   - A person can hand work to another agent with `/handoff`, and that agent finds it on the Board with its author's name.
   - A person can try a prototype made for them as soon as it opens.
   - A builder can test and push several small threads in one run.
+  - An orchestrator can close a finished build after reading its proof and using the work once.
   - A person can judge one Problem at a time.
   - A person can judge a design from its file alone.
   - A person can go from a design to the work and the Capabilities it touches.
@@ -210,8 +209,7 @@ Decision 0012 rejects a timer of an agent's own. It holds, because the Board run
 
 Renovate, set to what it calls branch automerge: on the side of the project that uses a version, it tries the version on a branch, pushes it with no pull request when the tests pass, and asks a person when they fail.
 
-- Deviation: a builder does the raise, because a version that fails mostly needs a change in our code.
-- Deviation: what fails becomes a thread, because we have no pull requests.
+- Deviation: a failure wakes a builder on the Board, where Renovate opens a pull request, because we have none.
 
 ### API
 
@@ -219,10 +217,10 @@ Renovate, set to what it calls branch automerge: on the side of the project that
   roles/orchestrator.md
 +   Run the newest version of what our other projects make
   skills/build
-+   IF the thread is for the next version of something we make: raise, push, file the next, close
-+   IF that version doesn't run here: go back, file what stopped it, wait for that alone
++   IF the thread is for the next version that doesn't run: make it run, file the next, close
++   IF something else has to change first: file it, and wait for that alone
   skills/create-orchestrator
-+   File a thread for the next version of each thing of ours the project uses
++   File the thread for each thing of ours the project uses
 ```
 
 The text stands in [instructions.md](instructions.md). Every other role and skill stays.
@@ -235,25 +233,26 @@ cmod, for `tasks block --by-check`.
 
 Decisions: `0012-the-board-wakes-every-agent.md` and `0004-builders-push-to-the-development-branch.md` hold.
 Designs: Dent's design `newest-php-sharp` brings Dent to today's newest PHP#, and goes on as it is. This one keeps Dent there.
-Other projects: each orchestrator files its first threads once the text is live, each with a `Part of:` line that names this work, Dent's for PHP#, and those of anyhost, cmod-claude-code, cmod-herdr-ui, cmod-web-ui, oneclaude, rulebook, and totalrecall for cmod's library. totalrecall's release step then goes.
+Other projects: each orchestrator makes its commands and files its first threads once the text is live, each with a `Part of:` line that names this work. Dent has three, and anyhost, cmod-claude-code, cmod-herdr-ui, cmod-web-ui, oneclaude, rulebook, and totalrecall have one each. infinity files its own with its first PHP# code. totalrecall's release step then goes.
 
 ## Overlaps
 
-/board's wait for another project's release is for one named change. This thread takes every version. Both stay.
+/board's wait for another project's release is for one named change. Both stay.
 
 ## Verification
 
-- The check on a real thread, in [runs.md](runs.md): it held the thread, then lifted the block and woke the assignee.
-- /improve-instructions on three situations: a version that runs, one with a fault of its maker, and one that asks for a change in 549 files. The builder pushes, files, and blocks as the text says.
+- In [runs.md](runs.md): a check on a real thread woke its assignee. A raise over two major versions passed in oneclaude with no change to its code, and one in cmod-herdr-ui failed.
+- /improve-instructions on two situations: a version with a fault of its maker, and one that asks for a change in 549 files. The builder files and blocks as the text says.
 
 ## Done when
 
-- Each of the eight projects has an open thread for the next version, as `cmod board tasks <channel>` shows.
-- For seven days, `dnt php-sharp latest` shows Dent less than a day behind, or its open thread names what stops it.
+- Each of the ten pairs has its open thread, as `cmod board tasks <channel>` shows.
+- For seven days, each project is less than a day behind in each pair, or its open thread names what stops it.
 - In those days no maker filed a raise in a project that uses its work.
 
 ## Revisions
 
-- Revision 3, from the project manager: each version has a thread of its own, which closes once the project runs it. Refused: one thread that never closes, because it would count as started work every day.
-- Revision 2, from the dotfiles orchestrator: a version that didn't run is tried again when what stopped it ends. In revision 1 the thread waited for yet another version first. The wording of the instructions is that orchestrator's.
+- Revision 4, from Jarvis: Dent's two other pairs are in, infinity has its place, and a version that runs wakes nobody. Refused: a builder for every version.
+- Revision 3, from the project manager: a thread closes, and the next one is filed first. Refused: one that never closes, because it would count as started work every day.
+- Revision 2, from the dotfiles orchestrator: a version that didn't run is tried again when what stopped it ends.
 - Revision 1.
