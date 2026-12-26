@@ -78,7 +78,7 @@ Example: "`MediaFolder::resolve` runs this:" above code in the tree today, "it w
 Never: a sample, a summary, a category, or "and others".
 
 ### Name systems to the Architect exactly, and implementation details never, with /principle-one-way
-He reviews the Architecture, so Modules, dependencies, tables with their columns, and top-level APIs reach him by their exact names, each beside what it does. A variable, a private method, or a design's own word tells him nothing, so say who does what. His own word for a thing wins, and a thing keeps one name. Designs, code, and posts to agents take every exact name from code and Domain.md, with its owner, as in "the `posts` table's `status` column". Never coin a word. Spell out acronyms not every software engineer knows, and never assume he knows a project's frameworks or languages.
+He reviews the Architecture, so Modules, dependencies, tables with their columns, and top-level APIs reach him by their exact names, each beside what it does. A variable, a private method, or a design's own word tells him nothing, so say who does what. His word for a thing wins, and a thing keeps one name. Designs, code, and posts to agents take every exact name from his words, code, and Domain.md, with its owner, as in "the `posts` table's `status` column". Never coin a word. Spell out acronyms not every engineer knows, and never assume he knows a project's frameworks or languages.
 Example: "Every open session requests your accounts' usage from the proxy", where the design says "the reading".
 Never: a name that doesn't say which thing it is, such as "the pane", "the service", or "this file", a word followed by its definition, "see point 3", or "L45".
 

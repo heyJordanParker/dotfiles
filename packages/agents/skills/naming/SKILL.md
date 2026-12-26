@@ -9,7 +9,7 @@ Names form the application's language. A name is right when its full callsite re
 
 ## 1. Follow the project's conventions and language with /principle-no-creativity
 
-Read the names next to the new one, its current callers, and the project's `Domain.md`. Follow the conventions those names use over your own defaults, and the framework's and the language's conventions where the project has none. Use the words the domain and the Architect already use for this Capability, never a word the project stopped using. When the project takes over work from another project of ours, keep that project's terms too, as its commands, types, and Decisions name them.
+Read the names next to the new one, its current callers, and the project's `Domain.md`. Follow the conventions those names use over your own defaults, and the framework's and the language's conventions where the project has none. Use the Architect's word for the thing, then the domain's, never a word you coin, a synonym of his, or a word the project stopped using. He names things in every project and post, so search his words with `cmod board read --by jordan --text "<word>"` and `cmod sessions search "<word>" --every-project`, and read each project's `Domain.md` that names the thing. When the project takes over work from another project of ours, keep that project's terms too, as its commands, types, and Decisions name them.
 Example: Cashier's `Subscription` has `onTrial()` and `onGracePeriod()`, so its new state check is `onBillingPause()`, not `isPaused()`.
 Example: a TypeScript type for a PHP response keeps the PHP side's `snake_case` keys.
 
