@@ -11,7 +11,7 @@ Template:
   **Proposal: <what changes, in his words>**
 
   > <his words that set this Goal or asked for this, whole and exact>
-  > <cite>you, <date></cite>
+  > <cite>Jordan, <MM-DD>, @<his post's id></cite>   <- a post in this thread needs no id
 
   > [!IMPORTANT] <who can do what once this ships, in one line>
 
