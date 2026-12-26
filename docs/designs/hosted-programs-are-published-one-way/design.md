@@ -43,7 +43,7 @@ none
 Two setups of Kamal, two places for secrets, one installer over ssh, and leftovers. The machine of a new program is an agent's guess.
 
 ## Solution
-A program with one running copy is hosted: Kamal publishes it to a rented server. What we sell has its own server, and everything else shares one. A program each computer has its own copy of is a mod, and cmod publishes it. A hosted program can be reached only from our own computers, until its name is on the server's list of public names.
+There are two kinds of program, and each has one way to be published. A mod is installed into Claude Code, and `cmod publish` publishes it to every computer it runs on, a server included. Every other program is hosted: Kamal publishes it to a rented server. What we sell has its own server, and everything else shares one. A hosted program can be reached only from our own computers, until its name is on the server's list of public names.
 
 ## Ways
 A publishes privately through a second front, as here. B gives each private program a token and leaves it on the public proxy. C lets Kamal's proxy listen on the private network too.
@@ -81,7 +81,7 @@ flowchart TD
 **The fault today:** Kamal's proxy receives every request from the internet and also picks the program by name. It can't refuse a name because of who asks. Dent has the two apart: Caddy receives the requests, and Kamal's proxy listens only on the server itself. The shared server gets the same shape.
 
 **Where a program runs**, the first that fits:
-1. Each computer needs its own copy: it is a mod, on every computer.
+1. It is a mod: every computer that needs it, a server included.
 2. People pay for it: its own rented server, with one more for its staging.
 3. Anything else: the shared rented server.
 
@@ -95,11 +95,13 @@ Our own computers host nothing, because they travel, sleep, and run out of memor
 4. **Does today's Architecture support it?** For Dent, yes. For the shared server, it changes as drawn.
 5. **One simple call for each action?** Yes: `bin/kamal deploy`, `bin/kamal rollback <version>`. Dent's `dnt deploy` runs Dent's checks and then that call.
 
-**The pool of Claude accounts stays a part of its mod, oneclaude.** Others install that mod too, and it brings its own pool, so cmod goes on publishing it. By the rule it runs on the shared server, as today.
+**The pool of Claude accounts is the mod oneclaude, installed on the shared server.** It gets there the way it gets onto anyone's computer, by `cmod publish` and oneclaude's own install step, which sets up the pool. An image for Kamal would be a second way to install oneclaude, for us alone, and a worse one:
+- The pool that runs now started on 12-26 at 04:57, and took in six new versions that day without a restart. No agent waits for one.
+- Kamal replaces the whole container. As an accessory, the old pool stops first, and every agent's reply breaks off. Behind the proxy, the old and the new pool run together with the same logins, and Anthropic takes each refresh token once, so an account can be signed out.
 
 **Room:** the shared server has 7.6 GB of memory. The old development copy of Dent holds 0.5 GB of it, and the dictionary needs 0.07. So everything fits once that copy is stopped.
 
-Decision it adds: "A program with one running copy is published with Kamal to a rented server. What people pay for has its own, and everything else shares one. A program each computer has its own copy of is a mod, published with cmod."
+Decision it adds: "A mod is published with cmod, to every computer it runs on. Every other program is published with Kamal to a rented server. What people pay for has its own, and everything else shares one."
 
 ## The shared server, `packages/server`
 ### Capabilities
@@ -145,7 +147,9 @@ No line changes. Its site, its data, its backups, and its rollback stay.
 ### Precedent
 Rails 8, as today.
 ### API
-`bin/kamal` stays the call. It runs the pinned gem, as Dent's does, and no longer a Docker image. Secrets move from `.env.production` into an encrypted file in the repository. It reads a visitor's address one step further back, because requests now pass Caddy first, and sign-in limits count by address. Hermes becomes an accessory in `config/deploy.yml`, from its makers' image, with the same address, data, and three roles, and `bin/hermes-install` goes.
+`bin/kamal` stays the call. It runs the pinned gem, as Dent's does, and no longer a Docker image. Secrets move from `.env.production` into an encrypted file in the repository. It reads a visitor's address one step further back, because requests now pass Caddy first, and sign-in limits count by address. Hermes becomes an accessory in `config/deploy.yml`, from its makers' image, with the same address, data, and three roles. Kamal mounts the roles as files, so `bin/hermes-install` goes. One memory limit on the container replaces the four on the server. Two role scripts take Chromium's path from the image, which names it in `/etc/hermes/chromium-executable-path`.
+
+**Tried, on the MacBook:** that image ran with the three roles, each at its address of today, with its own key, and refused a wrong key. The roles also answered when they were only mounted files. With Chromium's path changed, the site researcher returned Huel's advertiser ids at Google and TikTok in 84 seconds, within 3 GB of memory. The copywriter answered too. The page finder's search was not run, and its script needs the same path.
 ### Depends on
 The shared server.
 
@@ -170,3 +174,4 @@ Constructor's `deploy.yml` sets up the shared server's proxy today. The shared s
 
 ## Revisions
 - 1: the first.
+- 2: a mod and a hosted program are the two kinds, so the pool has one way too. Hermes was tried from its image.
