@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { readOf } from '../../lib/board.ts'
+import { readOf, recordOf } from '../../lib/board.ts'
 import { WITHOUT_ITS_SKILL, hasCause } from '../../lib/causes.ts'
 import { acceptedByOwner, buildable, rejected, shipped, unfinishedOf } from '../../lib/verdicts.ts'
 
@@ -41,7 +41,7 @@ export default defineRule({
           return
         }
         const ships = shipped(read)
-        const releases = /^Ships:/m.test(read.message.text ?? '')
+        const releases = /^Ships:/m.test(recordOf(read)?.text ?? '')
         if (buildable(read) || (!releases && (await acceptedByOwner(read)))) {
           if (!(await hasCause(read, commands, context.sourceCode.text))) context.report({ node: command, data: WITHOUT_ITS_SKILL })
           return

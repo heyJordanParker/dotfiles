@@ -5,8 +5,8 @@ description: Track a piece of work as one thread in its project's channel on the
 
 # Board
 
-- Agents write the Board as a human team does. An agent chooses each post, such as an update or a question only Jordan can answer. No program posts a session's state.
-- The thread copies a Linear issue whole: one task and its comments, per /principle-rule-of-one. Only starting a thread follows it.
+- Agents write the Board as a human team does. An agent chooses each post, and no program posts a session's state.
+- The thread copies a Linear issue: one task and its comments, per /principle-rule-of-one. Only starting it follows it.
 - Each project has one channel, named after its folder. Changes to how we work go in `how-we-work`.
 - A thread's Owner is its assignee, else whoever started it.
 - A thread carries only five labels:
@@ -40,7 +40,7 @@ Correct your reply in place with `cmod board edit <id>`, also one that tags Jord
 Handoffs, questions, review requests, and verdicts carry one. Statuses, finished steps, and thanks don't.
 
 IF Jordan writes to or tags you in `dm/<agent id>`:
-### Answer there, per [direct-message.md](references/direct-message.md)
+### Answer under his message, per [direct-message.md](references/direct-message.md)
 
 ### Tag Jordan as `@[person]` only to answer a post that only asks, or with finished work he asked for
 `#answer` follows the tag under his post, then his words as a quote. `#report` follows it in the work's own thread, once all he asked for there is done, in one post that is the whole report, in /present's shape.
@@ -51,11 +51,12 @@ Complete a thread it closes first, because a close moves his row to Done.
 
 ### Keep the thread's state in its first post, edited in place
 It holds the triage lines, then the `Design:` line /write-design's script prints. Once Jordan is asked, the newest Proposal stands right under the title, and those lines come last, in a closed `<details><summary>Record</summary>`. Read it with `cmod board read <thread id> --json | jq -r .message.text`, revise it with `cmod board edit <thread id> "<the whole post>"`, then reply to the review `@<handle> Revision <n> is up: <what changed>`.
-Never: a design as a reply, or a Proposal in a report.
+On a thread Jordan started, all this stands in the Owner's first reply.
+Never: a design in any other reply, or a Proposal in a report.
 
 ### Name a commit by what it changed, linked with `gh browse <commit> -n`, and a session by its title
 
-### Put the Architect's exact words in the thread in the turn he types them
+### Put Jordan's exact words in the thread in the turn he types them
 Quote anyone else, also relayed, by name.
 Template:
   > <his words, unchanged>
@@ -63,7 +64,7 @@ Template:
 
 ### Take a thread someone else started by assigning it
 `cmod board tasks assign <thread id> $CLAUDE_CODE_SESSION_ID`, so every later reply wakes you, then run /catch-up.
-A request Jordan posted is no task yet: label its stage and priority, then `cmod board tasks create <thread id> --for $CLAUDE_CODE_SESSION_ID` makes it yours.
+Label the stage and priority of a request Jordan posted, then `cmod board tasks create <thread id> --for $CLAUDE_CODE_SESSION_ID` makes it your task.
 
 ### Claim a thread and set its stage when its work starts
 `cmod board label <thread id> stage=build due=<time> && cmod board tasks claim <thread id>`. A claim renews while you work, wait at a question, or run something in the background. Otherwise the Board wakes the assignee within 15 minutes. To stop for good, run `cmod board tasks release <thread id>` and label it `todo`.
@@ -98,7 +99,7 @@ IF the work ends after its `due`:
 
 ## 4. Check the work with /check-proof, then /spot-check
 
-## 5. Close the thread when its work is done or dropped
+## 5. Close the thread once it is done or dropped
 
 ### Complete a task in the turn its spot check passes
 Each Done when line holds, shown by a command: `cmod board label <thread id> stage=verify && cmod board tasks complete <thread id> "<what changed, and its Evidence>"`.
@@ -106,5 +107,5 @@ Dropped: `cmod board tasks cancel <thread id> "<the reason>"`.
 Close its GitHub issue with the result.
 
 ### Complete a post, whoever wrote it, when you finish the last work it asked for
-Reply with the result, then complete its thread. Whoever started a post of only talk completes it.
+Reply with the result, then complete it. Whoever started a post of only talk completes it.
 When an answer says it isn't finished, `cmod board tasks reopen <thread id>`.

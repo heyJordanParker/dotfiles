@@ -1,6 +1,6 @@
 // Reads whether a text holds the cause of its Problem, as /root-cause-analysis writes it.
 
-import { postedArgs, readOf } from './board.ts'
+import { postedArgs, readOf, recordOf } from './board.ts'
 import type { Read } from './board.ts'
 import { unquoted } from './prose.ts'
 import { threadsAfter } from './references.ts'
@@ -35,16 +35,16 @@ function isRelease(text: string): boolean {
 
 // A thread that was at build before stays as it is, a part has the cause of its design's thread, and a cause the same command writes counts.
 export async function hasCause(read: Read, commands: readonly Command[], line: string): Promise<boolean> {
-  if (isRelease(read.message?.text ?? '') || stands(read)) return true
-  const id = read.message?.id
+  if (isRelease(recordOf(read)?.text ?? '') || stands(read)) return true
+  const id = recordOf(read)?.id
   const edits = commands.filter(({ program, args }) => program === 'cmod' && args[0] === 'board' && args.includes('edit') && args.some((arg) => arg.replace(/^#/, '') === id))
   if (edits.some((edit) => postedArgs(edit, line).some((text) => text.includes('$') || showsCause(text)))) return true
-  const design = threadsAfter(/^Part of:\s*/gm, read.message?.text ?? '')[0]
+  const design = threadsAfter(/^Part of:\s*/gm, recordOf(read)?.text ?? '')[0]
   if (design === undefined) return false
   const parent = await readOf(design)
   return parent?.message === undefined || stands(parent)
 }
 
 function stands(read: Read): boolean {
-  return showsCause(read.message?.text ?? '') || (read.labelChanges ?? []).some(({ label, value }) => label === 'stage' && value === 'build')
+  return showsCause(recordOf(read)?.text ?? '') || (read.labelChanges ?? []).some(({ label, value }) => label === 'stage' && value === 'build')
 }

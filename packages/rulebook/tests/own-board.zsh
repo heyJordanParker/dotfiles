@@ -13,10 +13,12 @@ board_server=$!
 while read -rp line && [[ $line != unix:* ]]; do :; done
 zshexit() { kill $board_server; wait $board_server 2>/dev/null; rm -r $board_home; }
 
-# Jordan's reply. A script is never him, so it names him and the act, as the web app does.
-jordan_replies() {
+# Jordan's own posts. A script is never him, so it names him and the act, as the web app does.
+as_jordan() { # <the call> <its arguments, as JSON>
   local serve=$(<$HOME/.local/share/cmod/serve.json)
   local url=${$(jq -r .url <<< $serve)/#ws/http}
-  jq -nc --arg id $1 --arg text $2 '{jsonrpc: "2.0", id: 1, method: "cmod/Board.reply", params: [{account: "person", by: "type"}, $id, {text: $text}]}' |
-    curl -sf ${url%/ui*}/rpc -H "authorization: Bearer $(jq -r .token <<< $serve)" -d @- | jq -e .result >/dev/null || echo "Jordan's reply failed"
+  jq -nc --arg call cmod/Board.$1 --argjson args $2 '{jsonrpc: "2.0", id: 1, method: $call, params: [{account: "person", by: "type"}, $args[]]}' |
+    curl -sf ${url%/ui*}/rpc -H "authorization: Bearer $(jq -r .token <<< $serve)" -d @- | jq -e .result
 }
+jordan_replies() { as_jordan reply "$(jq -nc --arg id $1 --arg text $2 '[$id, {text: $text}]')" >/dev/null || echo "Jordan's reply failed"; }
+jordan_posts() { as_jordan post "$(jq -nc --arg channel $1 --arg text $2 '[$channel, {text: $text}]')" | jq -r '.id // .message.id'; }

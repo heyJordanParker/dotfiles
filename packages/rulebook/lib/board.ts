@@ -45,6 +45,11 @@ export function directAgent(channel: string): string | undefined {
   return /^dm\/(ag_[0-9a-z]+)$/.exec(channel)?.[1]
 }
 
+export async function isOwnDirect(channel: string, session: string | undefined): Promise<boolean> {
+  const agent = directAgent(channel)
+  return agent !== undefined && session !== undefined && (await boardReader(session)) === `person+${agent}`
+}
+
 export function isBoardWrite(command: { readonly program: string; readonly args: readonly string[] }): boolean {
   return command.program === 'cmod' && command.args[0] === 'board' && BOARD_WRITES.some((words) => words.every((word, index) => command.args[index + 1] === word))
 }
@@ -109,6 +114,14 @@ export async function readOf(thread: string): Promise<Read | undefined> {
 
 export async function readThread(thread: string): Promise<Thread | undefined> {
   return (await readOf(thread))?.message
+}
+
+// The post that holds a thread's triage lines, its cause, and its design. Jordan's words stay as he wrote them, so on a thread he started it is the Owner's first reply.
+export function recordOf(read: Read | undefined): Post | undefined {
+  const thread = read?.message
+  if (thread?.author?.kind !== 'person') return thread
+  const owner = ownerOf(thread)
+  return read?.replies?.find((reply) => reply.by?.actor === owner)
 }
 
 export async function threadsAt(channel: string, stage: string): Promise<readonly Thread[]> {

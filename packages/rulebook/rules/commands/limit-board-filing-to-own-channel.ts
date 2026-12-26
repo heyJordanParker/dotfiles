@@ -7,7 +7,7 @@ const ANSWER_UNDER = 'When Jordan tagged you there, answer under his message wit
 
 export default defineRule({
   description: "File Board work only in your own project's channel or how-we-work, and post in a direct message only as its agent.",
-  message: "Another project's channel belongs to its Orchestrator, who triages and owns what is filed there. A direct message holds only its two members, and never a task.",
+  message: "Another project's channel belongs to its Orchestrator, who triages and owns what is filed there. A direct message holds only its two members, and its tasks are the messages Jordan wrote there.",
   fix: '{{ next }}',
   files: ['@command'],
   create(context) {

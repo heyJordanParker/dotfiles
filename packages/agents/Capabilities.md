@@ -24,6 +24,7 @@
 - A person can see which thread a commit belongs to.
 - A person can follow a thread by its main replies.
 - A person can read one answer to each post they write.
+- A person can find what they asked an agent for, the work on it, and its result in one thread. (not built)
 - An agent can keep working while something else is not ready.
 - A person can see why a thread stopped, and who moves it on.
 - An agent can learn from the whole test suite in 90 seconds of work and waits, and from a check by hand in 2 minutes of them.
