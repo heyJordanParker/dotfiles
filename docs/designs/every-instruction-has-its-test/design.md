@@ -6,7 +6,11 @@ Jordan, 26 December 2026:
 
 > disambiguate the different ideas and principles in every fucking reference (...) and test them separately and mix and fucking match them.
 
-`ideas.md` holds each single idea, and a round tries them alone and together.
+[ideas.md](ideas.md) holds each single idea with its source and what it showed, and a round tries them alone and together.
+
+> MOTHERFUCKING TOOLS TO HELP AGENTS AFTER THE F*CKING FACT. DIFFERENT F*CKING PROMPT IDEAS. DIFFERENT F*CKING PROMPT STRUCTURE.
+
+Each round tries one of each kind: words, the shape of a Prompt, a step, and a tool once the post is written.
 
 > the big f*cking picture & POINT of it? which is for ME to motherfucking steer this with feedback.
 
@@ -18,7 +22,9 @@ A round starts at most 20 sessions. The groups are the sections: a change runs o
 
 > What are our f*cking METRICS? (...) HOW do we track them?
 
-Two, below.
+Three, below. His mood is one:
+
+> My mood gets bad when agents are f*cking retarded. That's a VERY valuable metric.
 
 > jarvis deleting instructions left & f*cking right with ZERO f*cking clue why they were there (...) We have no observability.
 
@@ -32,8 +38,6 @@ infinity runs it, and `instructions` is the other one.
 
 infinity gives them. `projects/<project>/` holds ours.
 
-> WE WANT THE CAPABILITIES OF OUR PROMPTS TO GROW NOT TO REGRESS
-
 > And let the context engineer own the f*cking prompts.
 
 ## Related requests
@@ -42,13 +46,13 @@ none
 
 ## Problem
 
-Jordan corrects agents all day, and they don't get better by it. In three days 16,500 test sessions ran, and graders decided what was written next. He approved 44% of the proposals at first sight on 23 December, and 18% on 26 December.
+Jordan corrects agents all day, and they don't get better by it. In three days 16,500 test sessions ran. He approved 44% of the proposals at first sight on 23 December, and 18% on 26 December.
 
 His corrections also get lost. On 26 December the dotfiles agent deleted "Answer the question and change nothing" to make room for another, not knowing why it was there. Since 1 December 451 commits changed instructions, and 276 name no thread.
 
 ### Cause
 
-1. An agent deleted a rule he needs, and thousands of sessions ran that he never steered.
+1. An agent deleted a rule he needs, and thousands of sessions ran unsteered.
 2. Nothing says why an instruction is there, or shows that it works.
 
 **Root cause:** nobody ever decided that an instruction has a test that says why it is there, and that Jordan's pick decides what goes live.
@@ -58,7 +62,7 @@ His corrections also get lost. On 26 December the dotfiles agent deleted "Answer
 
 ## Why
 
-His corrections work, and stay.
+His corrections stay.
 
 ## Goal
 
@@ -66,7 +70,7 @@ none
 
 ## Current state
 
-Four agents change instructions. parkerlabs holds 186 situations in four formats, 42 Python files, and an older copy of the instructions.
+parkerlabs holds 186 situations in four formats, 42 Python files, and an older copy of the instructions.
 
 ## Solution
 
@@ -81,24 +85,24 @@ Each instruction has a test file with his words and a real situation. He unblock
 | He sees whether it works | yes | yes | no |
 | Nothing he asked for gets lost | yes | no | no |
 
-B records, and changes nothing. C ran for three days, and scored the text he picked lower than the old one.
+C scored the text he picked lower than the old one.
 
 ## User's perspective
 
-Jordan picks on one page, writes notes, and sees two numbers move. He gives up nothing.
+Jordan picks on one page, writes notes, and sees three numbers move. He gives up nothing.
 
 ## UX
 
 Jordan refuses two proposals he can't follow.
 
 1. The Context engineer writes their test file, and proposes a round in one reply: the fault, the ideas, the number of sessions.
-2. He unblocks it. Each proposal is written again six times from the session that wrote it: with today's text, with each of four ideas, and with all four. That is 12 sessions.
+2. He unblocks it. Each proposal is written again six times from the session that wrote it: with today's text, with each of four ideas, one of each kind, and with all four. That is 12 sessions, and 4 readers for the tool.
 3. He gets one page, an artifact. It shows the six answers to each, unnamed and in random order. He picks, and writes what is wrong.
 4. The winning text runs on the tests of the sections it changes, 8 sessions at most. `evals/run.py` gives each answer to a fresh session that sees only the test's `Right`, a yes-or-no question about what the agent did, and writes its answer down.
 5. All pass: the text goes live. One fails: nothing goes live, and he sees which.
 6. His notes become ideas in `ideas.md`, and the next round is proposed with them. Nothing runs until he unblocks it.
 
-He waits about 6 minutes for the page, with 4 sessions at once. In 45 such runs a session took 2 minutes in the median and 10 at most. All run on the subscription.
+He waits about 10 minutes for the page, with 4 sessions at once. In 45 such runs a session took 2 minutes in the median. All run on the subscription.
 
 **He says himself how something has to be, such as "don't call me 'him'":** his post is the pick and the unblock. The change is written the same day, step 4 runs, and it goes live.
 
@@ -114,27 +118,26 @@ instructions/
   hooks/       our hooks
   settings/    of Claude Code and Codex
   evals/       <name>.md, one test file for each thing the prompts make agents do
-               ideas.md, each single idea, its source, and its results
+               ideas.md, each single idea, its source, and what it showed
                run.py, one round
 ```
 
-[example.md](example.md) is a whole test file.
-
-[repository.md](repository.md) says what goes where, who runs it, how a project changes a prompt, and how an instruction names a repository.
+[example.md](example.md) is a whole test file. [repository.md](repository.md) says what goes where, and who runs it.
 
 Two rulebook rules refuse an agent something:
 
 1. **An instruction's commit needs its tests passed on that exact text.** They are those whose section it changes, moves, or removes, and a new section needs one. A test counts only once it failed with its section taken out, which `run.py` does the first time. The case: the deleted rule.
 2. **A test file goes only with Jordan's post that gives it up,** named in the commit and read from the Board.
 
-**Metrics.** Both come from the Board and stand on one page, drawn again after each round:
+**Metrics.** They stand on one page, drawn again after each round:
 
 - Proposals he approves at first sight: 18% on 26 December.
 - Words agents send him a day: 66,000 to 78,000.
+- His messages with swearing in them: 59% on 26 December. Since 7 December a day had 19% to 70%, so a round is judged over a week.
 
-The Context engineer reads his answers for both. The board of `instructions` says which fault is next.
+The Context engineer reads his answers for the first, and programs count the others. The board of `instructions` says which fault is next.
 
-1. One Precedent, the Rust compiler's test suite. Each fixed fault gets a test file in its repository, which links the issue, and a change merges only once the tests pass.
+1. One Precedent, the Rust compiler's test suite. Each fixed fault gets a test file that links the issue, and a change merges only once the tests pass.
 2. Every other Precedent holds.
 3. The facts: what agents must do and why, and whether they do, in the test file. The text that does it, in the instruction. Who changed it, in git.
 4. The tests move.
@@ -142,7 +145,7 @@ The Context engineer reads his answers for both. The board of `instructions` say
 
 **Data.** dotfiles' packages `claude`, `agents`, `codex`, and `rulebook` move with their history. So do the Skills and agent files of Jarvis and the project manager from parkerlabs, and the 186 situations, with the mark on the 81 that no writer has read, which step 4 takes first. The other 41 Python files, `profile/bin`, and the old copy of the instructions in parkerlabs are deleted.
 
-Decision, in `instructions`: "Agents deleted instructions without knowing why they were there, and graders decided what went live. So each instruction has a test file with Jordan's words, a round runs only when he unblocks it, and his pick goes live once those tests pass. Graders were rejected, because they scored the text he picked lower."
+Decision, in `instructions`: "Each instruction has a test file with Jordan's words, a round runs only when he unblocks it, and his pick goes live once those tests pass. Graders were rejected, because they scored the text he picked lower."
 
 ## Shared instructions, `packages/agents`, which moves to `instructions`
 
@@ -318,7 +321,7 @@ The Board's reader, as other rules use it today.
 ## Related work
 
 Decisions: [0015](../../architecture/decisions/0015-instructions-say-what-agents-would-not-do.md) keeps his words out of the instructions, so they stand in the test file. [0018](../../architecture/decisions/0018-rules-control-agents.md) makes rulebook the place for what must not happen.
-Designs: [a-prompt-is-proven-by-its-output](../a-prompt-is-proven-by-its-output/design.md) ruled out sessions an agent starts to test a Prompt. This replaces it: only the Context engineer starts them, and only on Jordan's word.
+Designs: this replaces [a-prompt-is-proven-by-its-output](../a-prompt-is-proven-by-its-output/design.md). Only the Context engineer starts test sessions, and only on Jordan's word.
 Other projects: none.
 
 ## Overlaps
@@ -330,7 +333,7 @@ infinity's `telemetry` reads the runs, and `evals/` owns them. infinity's `agent
 - `rulebook/tests`: the deletion of 26 December is refused in a copy of the repository, also with its test file.
 - After the move, a session on each of the four computers loads the same text as before, by its checksum.
 - A file saved in a worktree reaches no session until it is pushed.
-- `run.py` is `profile/evals/busy/busy.py`, freed of its fixed list. It already starts a full copy of a real session on a changed text: his votes of 25 December came from it.
+- `run.py` is today's `busy.py`, freed of its fixed list. His votes of 25 December came from it.
 - The first round he unblocks is the case under UX.
 
 ## Done when
@@ -341,6 +344,7 @@ infinity's `telemetry` reads the runs, and `evals/` owns them. infinity's `agent
 
 ## Revisions
 
+7. His mood is a metric, and a round mixes kinds of ideas.
 6. Overrides are infinity's Capability, and this design only holds them.
 5. A repository of its own, and no rule on who commits.
 3. Who judges a test, and his own orders.
