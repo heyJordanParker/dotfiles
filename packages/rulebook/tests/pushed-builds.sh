@@ -30,4 +30,21 @@ me label $badge stage=verify >/dev/null; echo "at verify: $(r 'git push origin H
 sent
 fix=$(new 'A test fails'); me label $fix stage=build >/dev/null; change fix.ts "Part of #$fix"
 echo "a fix its orchestrator accepted alone, at build: $(r 'git push origin HEAD:main')"
+
+# PHP# names a thread in its land branch and in no commit, #th_qtr46msb4orz.
+mv $REPO $ROOT/php-sharp; REPO=$ROOT/php-sharp; sent
+new() { me tasks create php-sharp "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
+land() { g switch -qC lane origin/main; change $2; branch=land/$1-0.1.1-$(g rev-parse --short=11 HEAD); g push -q origin HEAD:refs/heads/$branch; }
+row=$(new 'A faster row'); me label $row stage=design >/dev/null
+echo "a merge at design, whose branch this clone lacks: $(r "sharp/bin/merge $row 'fix: a row'")"
+land $row row.rs
+echo "a merge at design: $(r "sharp/bin/merge $row 'fix: a row'")"
+echo "the same, through bash: $(r "bash sharp/bin/merge $row 'fix: a row'")"
+echo "a push of its land branch at design: $(r "git push origin origin/$branch:main")"
+echo "merge's own help: $(r 'sharp/bin/merge --help')"
+me label $row stage=build >/dev/null
+echo "a merge at build: $(r "sharp/bin/merge $row 'fix: a row'")"
+echo "a push of its land branch at build: $(r "git push origin origin/$branch:main")"
+words=$(new 'Clearer words'); me label $words stage=design >/dev/null; land $words docs/words.md
+echo "a merge of a doc at design: $(r "sharp/bin/merge $words 'docs: words'")"
 rm -rf $ROOT

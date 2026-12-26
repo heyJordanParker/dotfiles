@@ -1,3 +1,4 @@
+import type { Command } from '@cmodjs/rulebook'
 import { projectChannel } from './board.ts'
 import { git } from './git.ts'
 import { threadsAfter } from './references.ts'
@@ -90,11 +91,20 @@ export function pushedRelease(folder: string, args: readonly string[]): string |
   return undefined
 }
 
-// The commits a push adds to the development branch.
-export function commitsToDevelopment(folder: string, args: readonly string[]): readonly Commit[] {
+// What a command adds to the development branch: its commits, and the thread its land branch is named for. PHP# names a
+// thread only there. The commits are undefined when this clone doesn't hold the branch.
+export function landing(folder: string, { program, args, argv }: Pick<Command, 'program' | 'args' | 'argv'>): { readonly commits: readonly Commit[] | undefined; readonly thread: string | undefined } | undefined {
   const development = git(folder, 'rev-parse', '--abbrev-ref', 'origin/HEAD')
+  if (!development) return undefined
+  const [script = '', merged] = withoutShell(argv)
+  if (/(?:^|\/)sharp\/bin\/merge$/.test(script)) {
+    if (!merged?.startsWith('th_')) return undefined
+    const branch = git(folder, 'for-each-ref', '--sort=-committerdate', '--count=1', '--format=%(refname)', `refs/remotes/origin/land/${merged}-*`)
+    return { commits: branch ? commitsIn(folder, `${development}..${branch}`) : undefined, thread: merged }
+  }
+  if (program !== 'git' || !args.includes('push')) return undefined
   const sent = pushes(folder, args).find(({ branch }) => development === `origin/${branch}`)
-  return development && sent ? commitsIn(folder, `${development}..${sent.from}`) : []
+  return sent && { commits: commitsIn(folder, `${development}..${sent.from}`), thread: /(?:^|\/)land\/(th_[a-z0-9]+)/.exec(sent.from)?.[1] }
 }
 
 export function commitsIn(folder: string, range: string, ...options: string[]): readonly Commit[] {
