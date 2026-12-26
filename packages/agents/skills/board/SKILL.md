@@ -86,9 +86,9 @@ IF the work needs another project's agent:
 IF the work is Jordan's to decide in roles.md:
 ### Ask him in a new main reply, written by the agent that needs the answer
 First run /catch-up's first step, and ask only what his words leave open. Check finished work against the Done when and his last words, as he will, and fix it.
-He decides from the post that tags him. Once the design is accepted, write the whole Proposal from it into the first post with /present, and copy it:
-`cmod board reply <thread id> "@[person] #proposal $(cmod board read <thread id> --json | jq -r '.message.text | split("<details><summary>Record</summary>")[0]')"`
-When his correction changes the design, first take it back with `stage=design --unset verdict`, as /triage's step 3 says, through /shaping, /write-design, and Jarvis's review. No answer to him names a new Solution before its verdict. Then, or at once when he corrects only the wording, update the first post and copy it into a new main reply, his correction quoted right after `#proposal`.
+He decides from the post that tags him. Once the design is accepted, write the whole Proposal from it with /present, the Record under it, and send both posts in one command, so he gets no older text:
+`p=$(cat <its draft>); cmod board edit <thread id> "$p" && cmod board reply <thread id> "@[person] #proposal ${p%%<details><summary>Record</summary>*}"`
+When his correction changes the design, first take it back with `stage=design --unset verdict`, as /triage's step 3 says, through /shaping, /write-design, and Jarvis's review. No answer to him names a new Solution before its verdict. Then, or at once when he corrects only the wording, send both again, his correction quoted right after `#proposal`.
 Any other question is one whole main reply with `#question` or `#options`, or part of its answer.
 Until he answers, correct it in place, a Proposal in both posts, and delete one not needed or yours to decide. When his next post does not answer, ask again. His answer approves only what the question showed, until the work changes that.
 Never: a bare yes or no, an option that gives him less than he asked for with no fact that rules his out, a tag in the first post, or a question about a delete, a step every release repeats, or a fix that changes no UX and spends no money, even if it adds a line to Capabilities.md.
