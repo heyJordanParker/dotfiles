@@ -23,13 +23,13 @@ The Context engineer triages the board and orders it.
 
 Jordan wants to see what is wrong with our instructions, and decide what gets fixed first. No place shows it.
 
-On 26 December, 38 open tasks change our instructions. 24 stand in `how-we-work`, 8 in `parkerlabs`, and 6 in `dotfiles`, between tasks on Chrome, builders, and the Mac's memory. The Context engineer holds 25 of them, Jarvis 5, dotfiles 4, the project manager 3, and one has nobody.
+On 26 December, 38 open tasks change our instructions. 24 stand in `how-we-work`, 8 in `parkerlabs`, and 6 in `dotfiles`. The Context engineer holds 25 of them, Jarvis 5, dotfiles 4, the project manager 3, and one has nobody.
 
 One case: Jordan gets Proposals that can't be judged. That one fault stands in four tasks, at three stages and in two channels, and one of them has nobody: a Proposal with no real case in it, one that names a direction, one with its changes in bullets, and an essay. Each was planned without the others.
 
 ### Cause
 
-1. Jordan asked how a fault in Jarvis's review Skill gets fixed, and got a proposal beside 38 other tasks that no list shows together.
+1. No list shows the 38 tasks together.
 2. Each stands where somebody hit the fault, because /triage files a thread in the channel of its project, and our instructions are no project.
 3. Four agents each changed their own part of them, so nobody needed the whole list. Since 26 December they have one owner, and still no list.
 
@@ -48,7 +48,7 @@ none
 
 ## Current state
 
-Jordan finds an instruction change only when its thread asks for something. An agent that hits a fault writes to the Context engineer in the thread it is in, or files a task in one of three channels.
+An agent that hits a fault files a task in one of three channels, or writes in the thread it is in. Jordan finds it only when its thread asks him for something.
 
 ## Solution
 
@@ -70,7 +70,7 @@ Our instructions become a project like every other: the channel `instructions`, 
 
 ## User's perspective
 
-Jordan sees each fault, how important it is, and where it stands, and a changed level changes what comes next. There is nothing new to learn, and nothing is given up: a thread that moves keeps its id, its replies, and its links.
+Jordan sees each fault, how important it is, and where it stands, and a changed level changes what comes next. A thread that moves keeps its id, its replies, and its links.
 
 ## UX
 
@@ -90,8 +90,6 @@ A correction that says exactly how something has to be, such as "don't call me '
 
 ## Architecture
 
-Today, any agent files a fault in `how-we-work`, `dotfiles`, or `parkerlabs`, and four agents each work on their own. Then:
-
 ```text
 any agent          files a fault for the Context engineer
 Context engineer   moves, joins, levels, orders   -> instructions
@@ -105,7 +103,7 @@ Jordan             changes a level, unblocks, picks
 
 **One fault is one thread.** Its first post names what agents do wrong, never the text that would fix it, and its `Source:` line quotes every case. The cases of a fault are the situations its test file takes.
 
-**What comes next** follows /triage, with one line for equals: the fault hit most often since the last round goes first. The level alone leaves 22 of the 38 equal at `high`.
+**What comes next** follows /triage, with one line for equals: the fault hit most often since the last round goes first. Its test file holds that count, and until it has one, the cases in its `Source:` line are counted. The level alone leaves 22 of the 38 equal at `high`.
 
 **No check is added or changed.**
 
@@ -115,7 +113,9 @@ Jordan             changes a level, unblocks, picks
 4. Today's Board supports it. A project's Board page draws the channel named after its repository.
 5. Filing, moving, and closing have the calls they have today.
 
-**Data.** The 38 threads move with `cmod board move`. The Context engineer triages all of them once, and joins those that are one fault. A change that is already built is finished by who holds it.
+**Data.** The repository `instructions` comes first, because the Board page draws the channel named after it. Then the 38 threads move with `cmod board move`. The Context engineer triages all of them once, and joins those that are one fault. A change that is already built is finished by who holds it.
+
+Two things stand on top from the start. Six orders of Jordan's that a rewrite lost go from Triage to Build as one thread, because he gave them already. The first round takes the fault of the four tasks on Proposals he can't judge.
 
 Decision, for `docs/architecture/decisions/`, "Our instructions are worked on as a project": "Work on our instructions stood in three channels, so nobody could order it. They get a channel and an orchestrator, as each project has. Rejected: the dotfiles channel, which holds other work, and a label, because a forgotten one hides a fault."
 
@@ -237,7 +237,7 @@ Other projects: none.
 
 ## Overlaps
 
-`ideas.md` of the test design lists ways to word an instruction, and this board lists faults.
+None. `ideas.md` of the test design lists wordings, and this board lists faults.
 
 ## Verification
 
@@ -253,3 +253,4 @@ Other projects: none.
 ## Revisions
 
 1. The first design.
+2. How a fault is counted before it has a test file, the order of the move, and what stands on top first.
