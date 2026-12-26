@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Every check on a post's text reads the file the post comes from, #th_ayxmmv655hhs.
+source "${0:A:h}/run-folder.zsh"
 set -u
 tests=${0:A:h}
 cd "${TMPDIR:-/tmp}"

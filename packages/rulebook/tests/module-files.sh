@@ -1,5 +1,6 @@
 #!/bin/zsh
 # The Pipeline's Module files and design keep their sections: Module.md, Capabilities.md, UX.md, the CLAUDE.md imports, and docs/designs.
+source "${0:A:h}/run-folder.zsh"
 d=$(mktemp -d) && mkdir -p $d/{good,bad} && cd $d
 r() { rulebook check $2 2>&1 | grep -q "global/$1" && echo refused || echo passed; }
 printf '# sessions\n\nsessions runs agent sessions.\n\n## Public API\n\n- `start`: a running session\n\n## Depends on\n\n- none\n' > good/Module.md

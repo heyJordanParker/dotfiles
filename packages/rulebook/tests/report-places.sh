@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A report to Jordan stands in the thread of the work it reports, #th_xgzzvvnyidx4. The threads are real, and nothing is posted.
+source "${0:A:h}/run-folder.zsh"
 P=${PROJECTS_FOLDER:-$HOME/Developer}
 WEB=6a9f9ff3-75a6-48d0-b44c-e41e57558dfa
 PHP=345d8519-d589-441b-947d-8f4fe33a0768

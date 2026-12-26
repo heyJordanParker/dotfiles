@@ -1,5 +1,6 @@
 #!/usr/bin/env zsh
 # A rule finds an agent's declarations in .agents/agents, as one file or a folder, before .claude/agents.
+source "${0:A:h}/run-folder.zsh"
 d=$(mktemp -d) && cd $d && git init -q && mkdir -p .agents/agents/folder .claude/agents
 echo '---\nreadonly: true\n---' | tee .agents/agents/file.md .agents/agents/folder/AGENT.md .agents/agents/moved.md .claude/agents/old.md >/dev/null
 echo '---\ndescription: x\n---' | tee .agents/agents/writer.md .claude/agents/moved.md >/dev/null

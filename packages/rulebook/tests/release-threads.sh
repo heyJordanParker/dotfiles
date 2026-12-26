@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A version goes out only from a release thread at build that lists every finished thread it ships, #th_7wrxokhn4x22.
+source "${0:A:h}/run-folder.zsh"
 set -u
 source "${0:A:h}/own-board.zsh"
 ROOT=$(mktemp -d); REPO=$ROOT/cmod-web-ui

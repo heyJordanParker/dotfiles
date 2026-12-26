@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Jordan is reached only by a reply that tags him, an answer or a question, #th_ocqx5rh5di6l.
+source "${0:A:h}/run-folder.zsh"
 cd "${TMPDIR:-/tmp}"
 c() { rulebook check --command="cmod board $1 ${(q)2}" 2>&1 | grep -q block-jordan-mentions-on-board-posts && echo refused || echo passed; }
 echo "an answer that tags Jordan: $(c 'reply x' '@[person] #answer The row is back, and it opens at its post.')"

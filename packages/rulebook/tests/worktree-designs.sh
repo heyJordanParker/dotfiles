@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A commit from a linked worktree judges a design as the root folder does, where git hands its hooks GIT_DIR, #th_vuc5pb2fsdz5.
+source "${0:A:h}/run-folder.zsh"
 set -u
 ROOT=$(mktemp -d); REPO=$ROOT/root; TREE=$ROOT/worktree
 g() { git -C $REPO -c user.name=t -c user.email=t@t "$@"; }

@@ -1,5 +1,6 @@
 #!/bin/zsh
 # /write-design's script commits a design to its own branch and prints the link the review rule takes, #th_wsz4mtihbw23.
+source "${0:A:h}/run-folder.zsh"
 script=$HOME/dotfiles/packages/agents/skills/write-design/scripts/commit-design.sh
 write() { for name in Request "Related requests" Problem Why Goal "Current state" Solution "User's perspective" UX Architecture; do printf "## $name\n$1\n"; done | sed "s/^## Problem$/&\n### Cause\n**Root cause:** x/"; printf '## Fast\n### Capabilities\nnone\n### Precedent\nx\n### API\nnone\n### Depends on\nnone\n'; for name in "Related work" Overlaps Verification "Done when" Revisions; do printf "## $name\n$1\n"; done; }
 at=$(mktemp -d) && cd $at && git init -q --bare origin.git && git clone -q origin.git work 2>/dev/null && cd work

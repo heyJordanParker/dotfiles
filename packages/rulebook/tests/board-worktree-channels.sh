@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A git worktree's channel is its repository's, not its folder's, as th_hpxxq4wqe6je asks.
+source "${0:A:h}/run-folder.zsh"
 h() { printf '{"hook_event_name":"PreToolUse","session_id":"%s","cwd":"%s","tool_name":"Bash","tool_input":{"command":"%s"}}' "$1" "$2" "$3" | rulebook hook PreToolUse 2>&1 | grep -q "$4" && echo refused || echo passed; }
 channel() { bun -e "import { projectChannel } from '$HOME/dotfiles/packages/rulebook/lib/board.ts'; console.log(projectChannel('$1') ?? 'none')"; }
 P=${PROJECTS_FOLDER:-$HOME/Developer}

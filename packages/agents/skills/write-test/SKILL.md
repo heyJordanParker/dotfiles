@@ -31,7 +31,7 @@ Never: a type invented for the test, a method added to production code for the t
 IF the test writes a file or a folder:
 ### Write it in the one temporary folder of the test run
 The project's test setup makes one folder for each run, sets it as `TMPDIR` before the first test, and deletes it when the run ends or is stopped. `TMPDIR` keeps naming the deleted folder until the process exits, because a test that ran into its time limit goes on after the delete and would write into the computer's folder. The next run deletes the folder of a run that was killed. This holds for the whole suite and for one test file run alone. A project without that setup gets it with this test. A test that is stopped halfway never reaches its own delete, and a folder left behind slows every program that runs in the computer's temporary folder.
-A test that starts a browser needs `MAC_CHROMIUM_TMPDIR` set to the same folder, because Chrome on a Mac leaves out `TMPDIR`.
+A test that starts a browser needs `MAC_CHROMIUM_TMPDIR` set to the same folder, because Chrome on a Mac leaves out `TMPDIR`. The Mac's `mktemp` leaves it out too, so a script names the whole path, as in `mktemp -d "$TMPDIR/shop.XXXXXX"`.
 Example: a Bun project makes the folder in a file its `bunfig.toml` names under `preload`.
 Never: a delete of its own in each test.
 

@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A thread closes once its temporary folder is deleted.
+source "${0:A:h}/run-folder.zsh"
 set -u
 MINE=th_aaaaaaaaaaaa; OTHER=th_bbbbbbbbbbbb
 WORK=$(mktemp -d); mkdir -p /tmp/$MINE/build

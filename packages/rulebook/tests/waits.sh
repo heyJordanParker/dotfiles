@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A test is refused only when it waits, #th_gpfwbg25a3am.
+source "${0:A:h}/run-folder.zsh"
 d=$(mktemp -d "${TMPDIR:-/tmp}/waits.XXXX")
 cd $d
 git init -q .

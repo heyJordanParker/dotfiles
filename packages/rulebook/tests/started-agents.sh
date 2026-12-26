@@ -1,5 +1,6 @@
 #!/bin/zsh
 # An agent another agent started is held by its file, as an agent inside a session is. A stub cmod serve answers who started each session and as which agent, because a call names neither, and counts the questions.
+source "${0:A:h}/run-folder.zsh"
 home=$(mktemp -d) socket=$(mktemp -d /tmp/started.XXXX) && mkdir -p $home/.local/share/cmod $home/out $home/work/.agents/agents && ln -s ~/.config $home/.config && cd $home/work && git init -q
 echo '---\nreadonly: true\n---' > .agents/agents/reader.md
 echo '---\ndescription: x\n---' > .agents/agents/builder.md
@@ -36,7 +37,7 @@ for agent in reader builder operator; do
 done
 # A read-only agent reads: each of these is what explorer, researcher, or debugger ran in a real session, or its shape.
 for command in 'cd /repo; grep -rn x . | head -5' 'cd /repo && git log --oneline -3 && git tag --contains HEAD' 'test -f x && cat x' 'for f in a b; do echo $f; done' 'cmod board read dotfiles' 'cmod sessions search x' 'gh pr view 1' 'git branch -a --contains HEAD' 'timeout 5 ls' 'ls | xargs wc -l' 'mkdir -p /tmp/s && ls > /tmp/s/list'; do r reader agent Bash "{\"command\":\"$command\"}" $command; done
-for command in 'cd /repo; touch x' 'ls | xargs rm -rf' 'timeout 5 rm x' 'mkdir x' 'echo x > a.txt' 'git tag v1' 'git branch -D x' 'cmod sessions end x' 'gh pr merge 1' 'find . -delete' 'sh -c \"rm x\"'; do r reader agent Bash "{\"command\":\"$command\"}" $command; done
+for command in 'cd /repo; touch x' 'ls | xargs rm -rf' 'timeout 5 rm x' 'cd /repo; mkdir x' 'echo x > a.txt' 'git tag v1' 'git branch -D x' 'cmod sessions end x' 'gh pr merge 1' 'find . -delete' 'sh -c \"rm x\"'; do r reader agent Bash "{\"command\":\"$command\"}" $command; done
 for starter in person agent tool; do r reader $starter Write "{\"file_path\":\"$PWD/a.txt\",\"content\":\"x\"}" 'Write a.txt'; done
 for job in ${${(v)jobstates##*:*:}%=*}; do [[ $job == $serve ]] || wait $job; done
 kill $serve

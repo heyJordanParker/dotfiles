@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A build reaches the development branch only once its thread is at build, #th_5uphm6lyudcf.
+source "${0:A:h}/run-folder.zsh"
 set -u
 source "${0:A:h}/own-board.zsh"
 ROOT=$(mktemp -d); REPO=$ROOT/cmod-web-ui

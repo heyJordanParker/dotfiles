@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A thread closes once its own commits are on the development branch, #th_jvjp3dzixtx2.
+source "${0:A:h}/run-folder.zsh"
 set -u
 ROOT=$(mktemp -d); REPO=$ROOT/shared
 MINE=th_aaaaaaaaaaaa; OTHER=th_bbbbbbbbbbbb

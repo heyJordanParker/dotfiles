@@ -1,5 +1,6 @@
 #!/bin/zsh
 # A branch switch passes, and a checkout that overwrites files is refused, #th_krohhl2uygce.
+source "${0:A:h}/run-folder.zsh"
 d=$(mktemp -d "${TMPDIR:-/tmp}/checkouts.XXXX")
 cd $d
 git init -q .

@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Each live started session, with its parent's Stop hook result. Only one that answered, is ready, runs no background work, and holds no Board task refuses its parent.
+source "${0:A:h}/run-folder.zsh"
 rule=${0:A:h:h}/rules/require-ended-sessions-at-turn-end.ts
 cd "${TMPDIR:-/tmp}"
 h() { printf '{"hook_event_name":"Stop","session_id":"%s","cwd":"/tmp","last_assistant_message":"Done."}' "$1" | rulebook hook Stop 2>&1 | grep -q require-ended-sessions-at-turn-end && echo refused || echo passed; }

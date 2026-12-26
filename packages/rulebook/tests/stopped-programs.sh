@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Starts real programs from commands of their own, wrapped as Claude Code's Bash tool wraps them, and prints what a turn end says about each. A stub cmod serve lists the sessions.
+source "${0:A:h}/run-folder.zsh"
 home=${0:A:h:h}; rule=$home/rules/require-stopped-programs-at-turn-end.ts
 folder=$(mktemp -d); cd $folder; mkdir -p .local/share/cmod
 ln -s ${home:h}/zsh/.zshenv .zshenv

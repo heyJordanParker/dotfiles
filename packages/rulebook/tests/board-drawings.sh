@@ -1,5 +1,6 @@
 #!/bin/zsh
 # The tree of box characters Jordan could not read in th_3enwzp6khelx, and the forms the browser app draws.
+source "${0:A:h}/run-folder.zsh"
 failed=0
 expect() {
   local got=passed
