@@ -28,6 +28,12 @@ Build it from the real types, through the project's factories, seeds, or harness
 ### Reuse the setup the neighbouring tests use
 Never: a type invented for the test, a method added to production code for the test to call.
 
+IF the test writes a file or a folder:
+### Write it in the one temporary folder of the test run
+The project's test setup makes one folder for each run, sets it as `TMPDIR` before the first test, and deletes it when the run ends or is stopped. The next run deletes the folder of a run that was killed. This holds for the whole suite and for one test file run alone. A project without that setup gets it with this test. A test that is stopped halfway never reaches its own delete, and a folder left behind slows every program that runs in the computer's temporary folder.
+Example: a Bun project makes the folder in a file its `bunfig.toml` names under `preload`.
+Never: a delete of its own in each test.
+
 ## 3. Make the call
 Make the call the app makes, in this process.
 

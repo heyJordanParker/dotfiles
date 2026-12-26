@@ -21,3 +21,4 @@ await read('cccccccc-3333-4333-8333-333333333333')
 await read('a session with no children')
 server.stop(true)
 "
+rm -r $home

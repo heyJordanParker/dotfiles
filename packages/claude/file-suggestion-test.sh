@@ -25,6 +25,9 @@ SCRIPT="${1:-$TEST_DIR/file-suggestion.sh}"
 # ---- Fixture setup -------------------------------------------------------
 FIX="$(mktemp -d -t fsg-test-XXXXXX)"
 FAKE_HOME="$FIX/home"
+# The picker keeps its lists in the temporary folder, so the fixture's lists go with the fixture.
+export TMPDIR="$FIX/tmp"
+mkdir "$TMPDIR"
 WS="$FAKE_HOME/Developer"
 PROJ="$WS/proj"
 SIBLING="$WS/sibling"

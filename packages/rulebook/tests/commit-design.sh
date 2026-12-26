@@ -25,3 +25,4 @@ echo one > docs/designs/fast/board.md; echo "a file beside it is new: $($script 
 echo two > docs/designs/fast/board.md; echo "only that file changed: $($script th_abcdefgh1234 docs/designs/fast/design.md 2>&1 | grep -oE 'revision [0-9]+|has not changed'), holding $(git --git-dir=../origin.git show designs/th_abcdefgh1234:docs/designs/fast/board.md 2>/dev/null)"
 rm docs/designs/fast/board.md; echo "that file is deleted: $($script th_abcdefgh1234 docs/designs/fast/design.md 2>&1 | grep -oE 'revision [0-9]+|has not changed'), holding $(held)"
 echo "# half a design" > docs/designs/fast/design.md; echo "a design without its sections: $($script th_abcdefgh1234 docs/designs/fast/design.md 2>&1 | grep -oE 'It has no ## Request|revision [0-9]+' | head -1)"
+cd / && rm -rf $at
