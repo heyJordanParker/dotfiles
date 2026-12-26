@@ -146,13 +146,13 @@ Deviation: a project stands where Phrase has a term base of its own for each cli
 
 ### API
 
-- `search(text)`: the words with that name, or with it in their meaning, from every project
+- `search(text)`: the words with that name, or with it in their meaning, from every project, each with what it meant before
 - `searchInText(text, project)`: each word and banned word the text uses, those of the project and of every project
 - `list(project, tag)`: the words of the project and of every project, with that tag
 - `save(word)`: adds or changes a word, and keeps what it meant before
 - `delete(word)`: takes a word out
 
-Each is also a command: `dictionary search`, `check`, `list`, `edit`, and `delete`.
+Each is also a command: `dictionary search [--history]`, `check`, `list`, `edit`, and `delete`.
 
 ### Depends on
 
