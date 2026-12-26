@@ -13,7 +13,7 @@ A processor second is one second in which one core runs the program's own code. 
 
 Each project lists its own places in its own task. This design gives them the one way to time.
 
-Rust judges its compiler by the work it does. Its benchmark suite, rustc-perf, also records clock time, and compares counted instructions by default, "because it has the least variation". This design copies that, in the unit he named.
+Rust's benchmark suite, rustc-perf, judges the compiler by counted instructions and not by the clock, "because it has the least variation". This design copies that, in the unit he named.
 
 > I do NOT want to hear any more excuses that "the mac is overloaded". Shit should be fast & not accumulate. When agents use that excuse, they skip any performance work or half-ass it.
 
@@ -32,7 +32,7 @@ The number stays, and its unit becomes the processor second.
 
 ## Problem
 
-Jordan can't tell slow software from a busy Mac, because a clock second counts every other program that ran in it. Agents then blame the load, and the slow work stays.
+Jordan can't tell slow software from a busy Mac, because a clock second also counts the other programs. Agents then blame the load, and the slow work stays.
 
 One fixed calculation ran 11 times on his Mac on 26 December, under a load average of about 265. By the clock it took 2.17 to 6.01 seconds. It took 0.18 to 0.21 processor seconds each time.
 
@@ -64,7 +64,7 @@ An agent runs its suite, reads clock seconds, and explains a high number with th
 
 ## Solution
 
-/benchmark holds the one way to time: the processor seconds of the work, plus each wait at its own length. Only the queue for a processor is left out, because that is other programs' work. Every limit in /optimize applies to this sum. /optimize also says when a program may be stopped: when it hangs or never ends, and never because it is slow.
+/benchmark holds the one way to time: the processor seconds of the work, plus the clock seconds of each wait. The queue for a processor is no wait of the program, so it is left out. A wait for a server counts less than its clock seconds only when the server's own work was measured alone. Every limit in /optimize applies to this sum. /optimize also says when a program may be stopped: when it hangs or never ends, and never because it is slow.
 
 ## User's perspective
 
@@ -88,17 +88,16 @@ UX.md: none
      /benchmark             <- how to time
 -      "Time each stage"
 +      the work, in processor seconds
-+      plus each wait, at its own length
++      plus each wait, by the clock
  rules/collaboration.md
 -  never give Jordan the load as the reason
 +  never give anyone the load as the reason
 ```
 
 ```diff title="What a second of a run counts as"
- the program works                          its processor seconds
- it sleeps or waits for a timer             the seconds the timer is set to
- a server or a lock on this computer        the processor seconds of that work
- another computer or a model                the clock seconds of the call
+ the program works, or one it started       its processor seconds
+ it waits, for anything but a processor     clock seconds
+   for a server that this run alone uses    the server's processor seconds
 -it waits for a processor                   counted today
 +it waits for a processor                   left out
 ```
@@ -107,11 +106,12 @@ UX.md: none
 
 **What places each boundary:** /optimize owns how fast is fast enough, and /benchmark how it is measured.
 
-**What was run:** `bash -c 'time -p <command>'` counts the programs a command starts, also two at once: 0.40 for two runs of 0.20. It shows 0.00 for `rulebook check`, whose work is done by a server that already runs. So /benchmark adds that server's share.
+**What was run:** `bash -c 'time -p <command>'` counts the programs a command starts, also two at once: 0.40 for two runs of 0.20. It misses two kinds of work, so /benchmark names both:
 
-**What was run for the stop:** at a load average of 295, a program that only calculates gained processor time in each of 8 looks, 2 seconds apart, and one that waits for input gained none. `ulimit -t 1` ended an endless loop after 1 processor second, 28 seconds by the clock.
+- **A server's:** it shows 0.00 for `rulebook check`, and 0.06 for a list of cmod's sessions that took 1.6 seconds. The wait for that server counts by the clock, so the slow list stands at 1.6.
+- **A killed program's:** a helper that worked for 0.5 seconds is lost once its parent is killed. `ps`, read before the kill, shows it.
 
-**What it costs:** nothing is run more often. `time -p` is part of bash.
+**What was run for the stop:** at a load average of 295, a program that only calculates gained processor time in each of 8 looks, 2 seconds apart, and one that waits for input gained none. The longest wait for a working server seen so far is 107 seconds, for `rulebook check`, so a hang is called after 10 minutes. A hang costs those 10 minutes once, and each false stop today costs a whole second run. `ulimit -t 1` ended an endless loop after 1 processor second, 28 seconds by the clock.
 
 **No check is added:** nothing refuses an agent that reports clock seconds, and no run fails for being slow, in either unit.
 
@@ -126,7 +126,7 @@ UX.md: none
 
 > # Work is timed in processor seconds
 >
-> Many agents share one computer, so a clock second also counts the work of the others. Every speed number and every limit on one is in processor seconds, added over all cores, plus each wait at its own length. Only the queue for a processor is left out. A program is stopped when it hangs or never ends, and never because it is slow. Rejected: clock seconds, which change with the load, and a second number by the clock next to the first, which brings the load back as an excuse.
+> Many agents share one computer, so a clock second also counts the work of the others. Every speed number and every limit on one is in processor seconds, added over all cores, plus the clock seconds of each wait. Only the queue for a processor is left out. A program is stopped when it hangs or never ends, and never because it is slow. Rejected: clock seconds, which change with the load, and a second number by the clock next to the first, which brings the load back as an excuse.
 
 ## The shared agents, Skills, and roles, `packages/agents`
 
@@ -220,13 +220,19 @@ No Skill is added or removed. /benchmark:
 +### Count the work in processor seconds
 +Run `bash -c 'time -p <command>'`, and add `user` and `sys`. The sum covers every program the
 +command started, on all cores. `real` also counts the other programs on the computer.
-+### Add each wait at its own length
-+Find what the program waits on with `sample <its process id>`, or `strace` on Linux:
-+- a sleep or a timer: the seconds it is set to.
-+- a server or a lock on this computer: the processor seconds of that work, from
-+  `ps -o time= -p <process id>` before and after, on a server only this run uses.
-+- another computer or a model: the clock seconds of the call.
++
++IF the run kills a program, such as a test browser:
++### Read its time before the kill
++`time` loses the work of a killed program and of those it started. Close it so it ends by itself,
++or add what `ps -o time= -p <ids>` shows for each of them just before the kill.
++
++### Add each wait in clock seconds
++Find each with `sample <process id>`, or `strace` on Linux: a sleep, a lock, a server, a model.
 +Leave out only the wait for a processor.
++
++IF a wait for a server on this computer holds other programs' work too:
++### Measure the call on a server that only this run uses
++Add the server's processor seconds in place of the wait. Until you did, the clock seconds count.
 ```
 ```diff
 -## 3. Report the median, the range, the run count, and the limiter
@@ -249,8 +255,8 @@ No Skill is added or removed. /benchmark:
 +
 +IF a program or a test can hang or never end:
 +### Stop it only once it can't finish
-+- **It hangs:** its processor time, and that of the programs it started, has not grown for 60
-+  seconds. While it waits on another computer or a model, use that call's own limit.
++- **It hangs:** its processor time, and that of the programs it started, has not grown for 10
++  minutes. A shorter limit stops a program that waits for a server at work.
 +- **It never ends:** it used many times the processor seconds of its slowest correct run, as
 +  `ulimit -t` counts them.
 +Turn off a test runner's own limit in clock seconds.
@@ -325,9 +331,9 @@ How work is timed belongs to /benchmark alone. rulebook measures the processor t
 
 ## Verification
 
-- **The unit stands everywhere:** `grep -rniE "wall.?clock" packages/agents packages/claude/rules --include='*.md'` finds nothing.
-- **The command holds on a busy Mac:** the same calculation, run five times with `bash -c 'time -p ...'`, stays within 0.05 processor seconds.
-- **A wait counts:** a script that sleeps 3 seconds and calculates is reported at 3 seconds of waiting plus its work.
+- **The unit is the same everywhere:** `grep -rniE "wall.?clock" packages/agents packages/claude/rules --include='*.md'` finds nothing.
+- **A wait counts:** a list of cmod's sessions is reported at its wait for `cmod serve`, and not at 0.06.
+- **A killed helper counts:** a helper that worked for 0.5 seconds and was killed is reported at 0.5.
 - **The Prompts pass:** `rulebook check --skip=agentic` on each changed file reports 0 errors.
 - **Agents follow it:** the next speed number each project posts names its work and its waits.
 
@@ -339,5 +345,6 @@ How work is timed belongs to /benchmark alone. rulebook measures the processor t
 
 ## Revisions
 
-- 2: each wait counts at its own length, a program is stopped only when it can't finish, and the Precedent is Rust's benchmark suite. Jarvis refused revision 1 for these three gaps.
+- 3: a wait counts by the clock unless the server behind it was measured alone, a hang is called after 10 minutes, and a killed program's work is read before the kill. Revision 2 gave each kind of wait its own count, and a shared server fit none.
+- 2: waits count, a program is stopped only when it can't finish, and the Precedent is Rust's benchmark suite.
 - 1: the first version.
