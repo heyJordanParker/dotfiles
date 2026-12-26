@@ -1,5 +1,21 @@
 # What was run for this design
 
+## In the real conversations of Dent and PHP#
+
+Ten answers he refused between 23 and 25 December were written again with Opus, twice with a text and twice without. Each ran in a copy of the conversation that wrote it, cut at the minute his post arrived, with the project's code and the Board as files. The text was written only from what he had posted by then.
+
+A second Opus saw his refusal and the two answers, in both orders, and did not know which had the text.
+
+- **Preferred:** 22 judgments with the text, 10 without.
+- **Still holding what he refused:** 11 of 32 with it, 15 of 32 without.
+- **By case:** the text won every judgment in three cases, lost every one in one, won three of four in two, and split two evenly.
+- **The case it lost:** a PHP# Proposal he called a "mess of meta commentary". Neither answer said plainly what the proposal was.
+- **Left out:** two of the ten, because their copies loaded about 40,000 tokens of conversations that held over 350,000.
+
+An earlier test gave the agent only his post and no conversation. It preferred no text, 13 to 5. An orchestrator always has its conversation, so that test does not show how one works.
+
+Eight answers are few, and nobody checked the judge by hand.
+
 ## In dotfiles
 
 - **An agent folder with a second file in `instructions/`:** cmod 36 starts Claude Code with both texts in the system prompt.

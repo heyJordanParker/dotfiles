@@ -22,7 +22,7 @@ Jordan, 2026-12-26, on totalrecall writing that text:
 >
 > Put this in a sensible f*cking place.
 
-The text is an instruction, so it stands in the orchestrator's own `instructions/` folder.
+The text is an instruction, so it is a role that only this orchestrator holds, in its project's `.agents/roles/`.
 
 ## Related requests
 
@@ -39,7 +39,7 @@ Each line of the text tells the orchestrator what to do, and none describes or q
 > I LIKE my current blocks.
 > <cite>Jordan, 2026-12-24</cite>
 
-No block is added. It uses an agent's folder, a role, and a Skill.
+No block is added. It uses a role and a Skill.
 
 ## Problem
 
@@ -51,13 +51,13 @@ Jordan reads posts that explain his own systems to him and ask him for decisions
 2. What he shows in one project has no place to go. `/remember` changes the instructions all agents share, and `/create-orchestrator` gives an orchestrator's file one section, for the project's facts.
 
 **Root cause:** nobody ever decided where an orchestrator keeps what it learns about working with him, so it stays spread over its history. The gap stands in `/create-orchestrator` and `/remember`.
-**Also causes:** some orchestrators put single lines about him among their project's facts, such as copium's on which questions go to him. Searched all 15 orchestrators' files.
-**Proof:** the third refused post was written again eight times, from what the orchestrator had at that minute. All four without a text open with the purpose of branched histories, which he had just called obvious. All four with one open with the change.
+**Also causes:** some orchestrators put single lines about him among their project's facts, found in a search of all 15 orchestrators' files.
+**Proof:** eight answers he refused in PHP# and Dent were written again in the conversations that wrote them. A blind judge preferred the ones with such a text 22 times, and the others 10 times. What he had refused still stood in 11 of 32 with it, and in 15 of 32 without. So this is one cause of the refusals and not the only one. [runs.md](runs.md) holds each run.
 **Decided by:** dotfiles
 
 ## Why
 
-He can decide on a post at its first version, and says only once how he works with a project.
+He can decide on a post at its first version.
 
 ## Goal
 
@@ -73,11 +73,17 @@ Each orchestrator has one text among its instructions on how Jordan works with i
 
 ## User's perspective
 
-Each project's orchestrator answers him as somebody who has worked with him for weeks.
+He says once how he works with a project, and its orchestrator goes on from there.
 
 ## UX
 
-He asks for a Proposal on branched histories. The post opens with what changes, and leaves out how they work, because he designed them. He corrects one thing in it. The orchestrator writes its text again first, so the corrected post already follows what that showed.
+This happened in Dent on 25 December, and the last step was run with a text.
+
+1. The text written from his posts says nothing about losing a Capability.
+2. He asks about ad tracking: "how do we lose no capabilities vs the meta first party tracking".
+3. The text written after that says: "Lose no capability. When one seems to shrink, work out how it functions today and find another way to the same result."
+4. He asks for one image on the page in place of one per ad network, and refuses the answer: "I want solutions that do not f*cking regress capabilities."
+5. Written again with the text, both answers give him one hidden frame for all networks, and each network keeps its login cookie. Without it, one answer of two did, and the other said that it can't be done.
 
 No screen, command, or setting changes.
 
@@ -89,50 +95,45 @@ UX.md: none
  the shared instructions               <- the same for every agent
  the orchestrator role                 <- the same in every project
 +  answer him as somebody who has worked with him for weeks
- dent-orchestrator/
-   AGENT.md                            <- the project's facts
--    and single lines about him
-+  instructions/jordan.md              <- how to work with him on Dent, kept out of git
++the role works-with-jordan             <- how to work with him on Dent, kept out of git
+ dent-orchestrator.md                  <- the project's facts
+-  and single lines about him
  its history, from totalrecall         <- unchanged
 ```
 
 ```diff title="When the text is written"
  he corrects the orchestrator
-+  /know-jordan reads his new words, and writes jordan.md again as a whole
++  /know-jordan reads his new words, and writes the role again as a whole
    the corrected post                  <- written with the new text
- the next compaction
-+  cmod gives the orchestrator the new text again
+ the next prompt, and each compaction
+   cmod gives the orchestrator its changed role, as it does today
  the project's daily review
 +  /know-jordan, when he wrote since
    /architecture-review, as today
 ```
 
-**The fault in today's Architecture:** instructions have two places, one for what holds everywhere and one for a project's facts. What holds between him and one project has none.
+**The fault in today's Architecture:** instructions have two places, one for what holds everywhere and one for a project's facts. What holds between him and one project has none. It changes with his words and not with the project, so it is a file of its own.
 
-**What places each boundary:** facts change with the project, and this text with his words, so it is a file of its own.
-
-**Why it stays out of git:** ten of these projects are public on GitHub, and the text says how he decides. A lost one is written again from his words. Every orchestrator runs on his Mac.
+**Why it stays out of git:** ten of these projects are public on GitHub, and the text says how he decides. A lost one is written again from his words.
 
 **Why at his correction:** on 22 December the next Proposal followed his first refusal by 31 minutes. A daily text would have missed it.
 
-**Why it still holds after a compaction:** Claude Code then sends the text an agent was started with, and Dent's orchestrator started 12 new contexts on 25 December. cmod gives a running agent a changed role again then, and has to do the same for the agent's own files. No orchestrator gets its text before that.
+**Why it is a role, and not a file of the agent's own:** cmod gives a running agent a changed role at its next prompt, and again after each compaction, as a run showed. It does neither for the agent's own files. So nothing in cmod changes.
 
 **What it costs:** a correction's answer waits while his new words are read and at most 8,000 characters are written.
-
-**What was run:** cmod gives an agent the second file at its start, also when git ignores it. [runs.md](runs.md) holds each run.
 
 **The five questions**
 1. Yes, Letta's `human` memory block: limited in size, in every request, and written again as a whole.
 2. Yes.
 3. It needs his words, which the Board and the sessions store.
-4. Yes, once cmod gives a running agent its changed files.
+4. Yes, with today's cmod.
 5. Yes, one Skill.
 
-**Files:** each `<project>/.agents/agents/<project>-orchestrator.md` becomes `<project>-orchestrator/AGENT.md`, less its lines about him, with `instructions/jordan.md` beside it and a line for that file in `.gitignore`. Dent's `process-retro` Skill and PHP#'s `lanes.ts` name the old path, and change with it.
+**Files:** each project gets `.agents/roles/works-with-jordan.md`, a line for it in `.gitignore`, and `works-with-jordan` in the `roles` of its orchestrator's file, which loses its lines about him.
 
 **Decisions:** one is added, 0021, "An orchestrator writes down how Jordan works with its project". [prompts.md](prompts.md) holds its whole text, and every changed Prompt.
 
-**Undo:** delete the `jordan.md` files and revert the commits.
+**Undo:** delete the roles and revert the commits.
 
 ## The shared agents, Skills, and roles, `packages/agents`
 
@@ -233,30 +234,29 @@ Designs: totalrecall's `docs/designs/knows-its-person/`, which this replaces.
 
 Other projects:
 - **parkerlabs:** the Context engineer tries the new texts in `profile/` and releases them with the new set. The project manager adds "/know-jordan, then" to the text of the 13 daily reviews.
-- **cmod:** a running agent gets its own changed files, as it gets a changed role.
-- **Each project:** its orchestrator moves its own file into a folder, ignores `jordan.md`, and writes its first text.
+- **Each project:** its orchestrator adds the role, and writes its first text.
 
 ## Overlaps
 
-How he works with one project belongs to that orchestrator's `jordan.md` alone. What every agent does wrong with him stays with `/remember`, and what he said, in order, with totalrecall.
+How he works with one project belongs to the role `works-with-jordan` alone. What every agent does wrong with him stays with `/remember`, and what he said, in order, with totalrecall.
 
 ## Verification
 
-- **The new texts reach an agent:** in each project, `cmod roles --cwd <project> --json` lists `jordan.md` among the orchestrator's `instructions`.
-- **The posts get better:** in Dent and PHP#, a post he refused is written again as in runs.md, with and without a `jordan.md` made only from words he wrote before it. The ones with it leave out what he had already said he knows.
-- **It holds after a compaction:** an orchestrator whose `jordan.md` changed is compacted, and answers from the new text.
-- **It goes on learning:** after each correction and each review, `jordan.md` is newer than his last post in the project, and has at most 8,000 characters.
-- **Nobody else reads it:** in each project, `git check-ignore` names `jordan.md`, and no branch on GitHub holds one.
+- **The new texts reach an agent:** in each project, `cmod roles --cwd <project>` lists `works-with-jordan` among the orchestrator's roles.
+- **The posts get better:** the eight answers under Cause ran before he is asked. After the release, his refusals in Dent and PHP# are counted for a week, against the week before.
+- **It goes on learning:** after each correction and each review, the role is newer than his last post in the project, and has at most 8,000 characters.
+- **Nobody else reads it:** in each project, `git check-ignore` names the role's file, and no branch on GitHub holds one.
 
 ## Done when
 
-- The posts written with the text leave out what he knows, in Dent and PHP# too.
+- He refuses fewer posts in Dent and PHP# in the week after the texts are in use than in the week before.
 - Each orchestrator he wrote to since 17 December has its text, and his next correction gives it a new version.
 
 ## Revisions
 
-- 1: the first version in dotfiles. He refused the one before, in which totalrecall wrote and delivered the text.
+- 6: the comparison ran before he is asked, in real conversations of Dent and PHP#. The design shows one correction, the text before and after it, and the answer that came out different.
+- 5: the text is a role, so nothing in cmod changes.
+- 4: a changed text reaches a running orchestrator, also after a compaction. Dent's text left this design's branch.
+- 3: the text stays out of git, is written at his correction, and tells the orchestrator what to do.
 - 2: runs.md says how little its numbers prove.
-- 3: the text stays out of git, is written at his correction, tells the orchestrator what to do, and repeats no shared instruction.
-- 4: the new text reaches the orchestrator without a restart, also after a compaction. Dent's text is gone from this design's branch.
-- 5: the refused totalrecall post was written again with and without the text, so no vote of his comes before the build.
+- 1: the first version in dotfiles. He refused the one in which totalrecall wrote the text.

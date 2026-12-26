@@ -12,7 +12,7 @@ description: Write down again how to work with Jordan on your project, from ever
 
 It copies Letta's `human` memory block: one text of limited size about the person, which is written again as a whole and stands in front of the agent in every turn.
 
-The text is `.agents/agents/<project>-orchestrator/instructions/jordan.md`. Its date says when it was last written. It stays out of git, because it is about him and many projects are public. `git check-ignore <the text>` prints its path. When it prints nothing, add `.agents/agents/*/instructions/jordan.md` to `.gitignore` first.
+The text is your role `works-with-jordan`, in `.agents/roles/works-with-jordan.md` of your project. Its date says when it was last written. It stays out of git, because it is about him and many projects are public. `git check-ignore <the text>` prints its path. When it prints nothing, add `.agents/roles/works-with-jordan.md` to `.gitignore` first, and `works-with-jordan` to the `roles` of your agent's file.
 
 ## 1. Read everything he wrote since then
 
@@ -52,7 +52,7 @@ Write to him by the new text from here on. cmod gives it to you again after each
  
 +### Answer him as somebody who has worked with him for weeks
 +
-+`jordan.md`, among your instructions, says what he knows in your project and how he decides there. When he corrects you, run /know-jordan before you write to him again. Leave out how the parts he knows work, and never what changes in them. A change is always new to him, so name each part it touches, and what that part does before and after. His newest words win over the text.
++Your role `works-with-jordan` says what he knows in your project and how he decides there. When he corrects you, run /know-jordan before you write to him again. Leave out how the parts he knows work, and never what changes in them. A change is always new to him, so name each part it touches, and what that part does before and after. His newest words win over the text.
 +
  ### Bring him finished work
 ```
@@ -60,14 +60,14 @@ Write to him by the new text from here on. cmod gives it to you again after each
 ## `/create-orchestrator`, `profile/skills/create-orchestrator/SKILL.md`
 
 ```diff
--`.agents/agents/<project>-orchestrator.md`, where `<project>` is the name of the repository's folder and of its Board channel:
-+`.agents/agents/<project>-orchestrator/AGENT.md`, where `<project>` is the name of the repository's folder and of its Board channel. /know-jordan writes `instructions/jordan.md` beside it once Jordan has written in the project, and `.gitignore` holds `.agents/agents/*/instructions/jordan.md`:
+-roles: [orchestrator, architect]
++roles: [orchestrator, architect, works-with-jordan]   <- /know-jordan writes the last one, and git ignores it
 ```
 
 ## `/remember`, `profile/skills/remember/SKILL.md`, step 2
 
 ```diff
-+- **It shows how he works with your project alone:** /know-jordan writes it into your own text about him.
++- **It shows how he works with your project alone:** /know-jordan writes it into your role `works-with-jordan`.
 ```
 
 ## The Decision, `docs/architecture/decisions/0021-an-orchestrator-writes-down-how-jordan-works-with-its-project.md`
@@ -76,7 +76,7 @@ Write to him by the new text from here on. cmod gives it to you again after each
 # An orchestrator writes down how Jordan works with its project
 
 He works with each project differently, and the shared instructions tell every agent the same about him.
-So each orchestrator has one text of limited size among its own instructions, and writes it again as a
+So each orchestrator holds a role of its own about him, limited in size, and writes it again as a
 whole when he corrects it. The text stays out of git, because many projects are public. Rejected: totalrecall writing it, because totalrecall holds memory and no
 instructions. A line added at each correction, because the text would only grow. One text for all
 projects, because what he knows and leaves to the agent differs from project to project.
