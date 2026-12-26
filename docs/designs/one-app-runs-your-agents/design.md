@@ -88,7 +88,7 @@ clients                  call infinity server only, own no Capability
 outside: cmod, Claude mods, R2
 ```
 
-**Calls**: client → infinity server → infinity builder. Each builder holds one open connection to the server, as a runner does. Builders reach each other peer to peer for local search, indexing, and copying files. The harness a builder runs sends its model requests to model-gateway. The server and each builder write their backup to R2.
+**Calls**: client → infinity server → infinity builder. Each builder holds one open connection to the server, as a runner does. Builders reach each other peer to peer: each searches and indexes its own device. The harness a builder runs sends its model requests to model-gateway. The server and each builder write their backup to R2.
 
 A module calls only modules above it, and a build check refuses any other call. Each is one folder: its four files, one public file, and `server/`, `builder/`, `client/`, `tests/` as needed.
 
