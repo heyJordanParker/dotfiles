@@ -23,7 +23,7 @@ Jordan, 12-26, after the answer:
 none about the text of a task. [Decision 15](../../architecture/decisions/0015-instructions-say-what-agents-would-not-do.md) holds what Jordan said about lines agents don't need.
 
 ## Problem
-Jordan opens a task to see what it is about, and a builder opens it to do it. In the case Jordan hit, both read six lines, and none of them showed an order that is shipped and refunded at once.
+Jordan opens a task to see what it is about, and a builder opens it to do it. In the case Jordan hit, both found eight labeled lines. An order that is shipped while its payment is refunded was half a sentence in the second one.
 
 ### Cause
 1. Jordan opened a task about `machine` checks. Its text named the post and the thread the request came from, the folder, the Capability, and who the User is, before anything about the problem.
@@ -64,7 +64,7 @@ The post a request came from is found by its words. `cmod board read --by jordan
 Jordan reads the fault, the case, and the result. An agent writes less, and no check refuses a good task. Nothing is given up.
 
 ## UX
-Jordan opens the task about `machine` checks. The title says that a rule breaks when two requests run at once. Under it stand the sentence that asked for it, the four steps in which an order is shipped and refunded, and what the build prints when the work is done.
+Jordan opens the task about `machine` checks. The title says that a rule breaks when two requests run at once. Under it stand the sentence that asked for it, the four steps to that fault, and what the build prints when the work is done.
 
 Jordan asked for this change. No control changes, and no UX.md.
 
@@ -86,7 +86,7 @@ The Board holds who filed it, when, for whom, its stage, and its priority. The r
 2. The Precedent of /triage is Linear already, and holds.
 3. The work needs the fault, one real case, and the result, each once.
 4. Today's text works against that, so it changes.
-5. Filing stays the one call `cmod board tasks create`.
+5. Filing stays one call.
 
 ### The text in /triage
 It replaces the Template and the four lines for slow work:
@@ -276,4 +276,5 @@ none
 - A new task in each channel shows what is wrong, one real case, and the result, and names no thread it came from.
 
 ## Revisions
+- 2: the Problem says where the case stood in the old text.
 - 1: the first version.
