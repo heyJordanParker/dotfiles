@@ -5,9 +5,29 @@
 > why the f*ck is my task, your task, and your report THREE different f*cking things @jarvis? organize your f*cking work.
 > <cite>Jordan, 2026-12-26</cite>
 
-- **"my task"** is the message he wrote in his direct message with Jarvis. It becomes the task itself.
-- **"your task"** is the thread Jarvis filed in another channel. It is no longer made.
-- **"your report"** is a new message in the direct message. It becomes a reply under his message.
+- **"my task"** is the message he wrote in his direct message with Jarvis. It starts the work, and its reply links the thread.
+- **"your task"** is the thread Jarvis filed. It becomes the one place for the work.
+- **"your report"** was a new message in the direct message. It becomes a reply in that thread.
+
+> Creating a thread for the task in the corresponding channel is smart.
+> <cite>Jordan, 2026-12-26</cite>
+
+The agent files his request as a thread, in the turn he writes.
+
+> Putting the report OUTSIDE of that is retarded.
+> <cite>Jordan, 2026-12-26</cite>
+
+The report stands in that thread, and a report in a direct message is refused.
+
+> Putting the reply outside of that is retarded.
+> <cite>Jordan, 2026-12-26</cite>
+
+Each answer about the work stands in that thread too.
+
+> I post a DM → you create & reply with the triaged thread in the DM → all future work on that moves in the thread, exclusively; it's common sense
+> <cite>Jordan, 2026-12-26</cite>
+
+The reply under his message links the thread. Nothing else about the work is written in the direct message.
 
 ## Related requests
 
@@ -29,16 +49,16 @@ Jordan asked Jarvis for one exploration in a direct message. The answer was a se
 ### Cause
 
 1. Jarvis did what the Reference on direct messages says: a new message for the answer, a task in the project's channel, and a new message for the report.
-2. That Reference says "Work stands in threads of its project's channel, never there". Everywhere else, /board makes a request Jordan posted the task itself.
+2. That Reference says to report "in the direct message, in place of the thread". So the work stood in the thread, and its answer and its result beside it.
 
-**Root cause:** the design of direct messages gave them a process of their own beside /board's.
+**Root cause:** the design of direct messages told an agent to answer and report there, while the work stands in a thread. Everywhere else, /board keeps a report in the thread of its work.
 **Also causes:** an agent he tagged in another agent's conversation had no instruction that fitted.
 **Proof:** the lines of the Reference, and the threads they made.
 **Decided by:** the project manager, for /board's flow. Jordan's words above replace that part of the design he approved.
 
 ## Why
 
-He opens the message he wrote and finds everything about it.
+He opens one thread and finds everything about what he asked for.
 
 ## Goal
 
@@ -50,50 +70,51 @@ He looks for an answer, a thread in a project's channel, and a report, and joins
 
 ## Solution
 
-A message in a direct message is a thread like any other he starts. The agent answers, works, and reports under it.
+An agent files what he asks for as a thread, and replies to his message with it. From then on, everything about the work stands in that thread.
 
 ## User's perspective
 
-He writes as he does today. He reads one thread per request, and no longer searches a channel for the work he asked for.
+He writes as he does today. The reply takes him to the thread, and he reads and answers everything else there.
 
 ## UX
 
 1. He writes "Get a few one-shot agents to explore this in detail" to Jarvis.
-2. The message gets a thumbs up, and shows the stage of its task.
-3. The report stands under it.
+2. Jarvis replies under it, "I filed it as" and the thread.
+3. He opens the thread. Questions, answers, and the report stand there.
 
-He asked for each of these. A message with several separate requests gets one reply that links a thread for each. UX.md: none
+He asked for each of these. A message with several separate requests gets one reply that links a thread for each. A message that only asks something is answered under it. UX.md: none
 
 ## Architecture
 
 ```diff title="One request in a direct message"
  dm/<agent id>
    Jordan's message
-+    is the task: stage, priority, and the Orchestrator that owns the work
-+    the Owner's first reply holds the triage lines, the cause, and the Design: line
-+    reviews and handoffs, each under the post it answers
-+    the report
++    the agent's reply, with the thread of the work
 -  the agent's answer, a message of its own
 -  the agent's report, a message of its own
--<project's channel>
--  the task
+ <project's channel>
+   the thread of the work
+     its triage lines, cause, and design
+     reviews and handoffs
++    every question and answer on the work
++    the report
 ```
 
-**The fault in today's Architecture:** two processes for one kind of thing, a request Jordan starts. The boundary: /board says how any thread runs, and the Reference says only what a direct message adds, which is how many tasks one message makes.
+**The fault in today's Architecture:** the work and its report stand in two places. The boundary: a direct message is where he asks, and a thread is where work happens.
 
-**Where a thread's record stands:** in its first post. Jordan's words stay as he wrote them, so on a thread he started it is the Owner's first reply. One function, `recordOf` in `lib/board.ts`, finds it for each check that reads the cause, the design, or the thread a part belongs to.
+**Where a thread's record stands:** in its first post. Jordan also starts threads in a project's channel, and /board makes such a thread the task. His words stay as he wrote them, so on a thread he started it is the Owner's first reply. One function, `recordOf` in `lib/board.ts`, finds it for each check that reads the cause, the design, or the thread a part belongs to.
 
 **The checks that refuse something:**
-- `limit-board-labels-to-own-channel` lets an agent label a message in its own direct message. It still refuses another agent's.
-- `limit-board-filing-to-own-channel` says that Jordan's messages are the tasks of a direct message.
+- `limit-reports-to-own-tasks` refuses a `#report` under a message in a direct message, and says that it belongs in the thread of the work.
+- `block-jordan-mentions-on-board-posts` refuses a `#report` in a new message there.
 - `require-design-links-on-review` and `require-accepted-verdicts-on-board-builds` read the record.
 
 **The five questions**
 1. Yes, Linear's issue, which /board already copies.
 2. Yes.
-3. One fact, that he asked for something, stored once, in his message.
-4. Not today, because the Reference forbids a task there.
-5. Yes. The commands of every other thread work here.
+3. One fact, that he asked for something. The thread's Source holds his message, with a link to it.
+4. No. /board already keeps a report in the thread of its work.
+5. Yes. The commands of every other thread hold the work.
 
 **Decisions:** none
 
@@ -126,7 +147,7 @@ He asked for each of these. A message with several separate requests gets one re
  - A person can see which thread a commit belongs to.
  - A person can follow a thread by its main replies.
  - A person can read one answer to each post they write.
-+- A person can find what they asked an agent for, the work on it, and its result in one thread.
++- A person can ask an agent for work in a direct message, get the thread of that work as its answer, and find all the rest of the work there.
  - An agent can keep working while something else is not ready.
  - A person can see why a thread stopped, and who moves it on.
  - An agent can learn from the whole test suite in 90 seconds of work and waits, and from a check by hand in 2 minutes of them.
@@ -177,35 +198,35 @@ He asked for each of these. A message with several separate requests gets one re
 
 ### Precedent
 
-Linear, for a request, its work, and its result in one issue.
+Linear in Slack: a request in a conversation becomes an issue, the reply links it, and the work stands in the issue.
 
 ### API
 
 ```diff title="/board, references/direct-message.md"
 +# Answer a direct message
 +
-+A direct message is a channel of the Board, `dm/<agent id>`, with two members: Jordan and that agent. Each message he writes there is a thread, and /board holds for it as for any thread he starts. Several topics run beside each other, each under its own message.
-+Never: a message of your own beside his, or a direct message you open yourself.
++A direct message is a channel of the Board, `dm/<agent id>`, with two members: Jordan and that agent. He writes there what he wants, with no thread to make. Each of his messages stands alone, and several topics run beside each other.
++Never: a message of your own beside his, a direct message you open yourself, or a label or a task on one.
 +
-+### Answer, ask, and report under his message with `cmod board reply <its id>`
-+His request, the work on it, and its result are then one thread, and he finds all of it where he asked.
++IF his message asks for work:
++### File its thread with /triage, and reply with that thread under his message
++Work is anything that takes more than an answer. His whole message, with its cite, is the Source. File it in your project's channel, `--for` the Orchestrator of the project that owns it, in the turn he writes. Then `cmod board reply <his message's id> "I filed it as @<thread id>."` is the only post about that work in the direct message.
 +
-+IF his message asks for one piece of work:
-+### Make his message the task
-+`cmod board label <its id> stage=triage priority=<level> && cmod board tasks create <its id> --for <the session id of the Orchestrator whose project owns the work>`
-+That Orchestrator works on it and reports under his message.
++- Several separate pieces of work get a thread each, and that one reply links them all.
++- One order that several projects carry out is one thread of yours, blocked by an ask to each project, as /board says.
++- A message about work that already has a thread goes into that thread, in his words with their cite, and your reply links it.
 +
-+IF it asks for several separate pieces of work:
-+### File each in its own thread with /triage, and link them all in one reply under his message
-+Each is worked on and reported in its own thread.
++### Move everything after that reply in the work's thread, exclusively
++Questions, Proposals, answers about the work, reviews, and the `#report` stand there, as /board says for any thread. He opens one thread and finds all of it.
++Example: he writes "the total on the usage page is wrong, it counts deleted accounts". You reply with the thread you filed, and the report that the total is right stands in that thread.
++Never: a report or a question about the work under his message.
 +
-+IF it is one order that several projects carry out:
-+### Keep his message as your task, and ask each project for its part
-+Each ask blocks your task, as /board says. He gets one report from you, under his message.
++IF his message only asks something:
++### Answer it under his message with `cmod board reply <its id> "@[person] #answer <the answer>"`
 +
 +IF he tags you in his direct message with another agent:
-+### Answer what he wrote to you under that message
-+The other agent answers what he wrote to it. Work he asks of you there gets its own thread, and you link it in your answer and report its end under it.
++### Do the same for what he wrote to you, under that message
++The other agent answers what he wrote to it.
 +
 +IF his message answers your question:
 +### Take it as the answer to the question it names in `answers`
@@ -250,7 +271,8 @@ Linear, for a request, its work, and its result in one issue.
  - An agent can have a reply or a Board post refused when it shows a raw commit, session, or agent id.
  - An agent can tag a person in a reply, and have a tag refused where it would lose a question.
  - An agent can answer a person in a direct message.
- - An agent can have a report to a person refused in another agent's task, and read where it belongs.
+-- An agent can have a report to a person refused in another agent's task, and read where it belongs.
++- An agent can have a report to a person refused in a direct message or in another agent's task, and read where it belongs.
  - An agent can edit its thread's first post whoever it tags, correct a reply that addresses only Jordan until he posts after it, and have an edit of any other tagged reply refused.
  - An orchestrator can see on the Board which threads somebody started, and when each is to be done.
  - A person can trust that a late thread on the Board is late because of its Owner.
@@ -283,23 +305,25 @@ Decisions: none
 Designs: none
 
 Other projects:
-- **cmod:** a post that one agent writes to another under Jordan's message gives him no row in Activity. Until that ships, a verdict or a handoff there would reach him, so his message becomes the task only then. Answers and reports under his message, and the checks, need nothing from it.
+- **cmod:** its `sessions.md` rule tells an agent to answer a direct message with a new message. It has to say a reply under his message.
 
 ## Overlaps
 
-cmod's `sessions.md` rule also says how an agent answers a direct message. cmod changes that line with its part.
+cmod's `sessions.md` rule also says how an agent answers a direct message. cmod changes that line.
 
 ## Verification
 
-- `packages/rulebook/tests/direct-messages.sh` labels Jordan's message in its own direct message, which passes, and in another agent's, which is refused.
+- `packages/rulebook/tests/direct-messages.sh` sends a report, an answer, and a link under a real message of his. Only the report is refused, and the same report passes in the thread of the work.
+- `packages/rulebook/tests/jordan-mentions.sh` refuses a report in a new direct message.
 - `packages/rulebook/tests/design-links.sh` hands over threads Jordan started. It passes only with the design and the cause in the Owner's first reply.
 - `packages/rulebook/tests/build-verdicts.sh` gives the same results as before.
 - The Prompts are judged on Jordan's next requests in direct messages, which the project manager reads in the walk of the Board.
 
 ## Done when
 
-Jordan asks an agent for one thing in a direct message, and the request, its work, and its report stand in one thread.
+Jordan asks an agent for one thing in a direct message. The reply links its thread, and every later post about it, the report included, stands in that thread.
 
 ## Revisions
 
-- 1: the first version.
+- 1: the first version, where his message became the task itself.
+- 2: the thread of the work holds everything, as Jordan then said.
