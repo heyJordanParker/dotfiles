@@ -63,7 +63,7 @@ Eight projects with a release each, which homes.md lists.
 
 ## Solution
 
-infinity copies GitLab whole: one server with modules and one database, clients that call only its API, and GitLab Runner on each machine for the work that runs there.
+infinity copies GitLab whole: one server with modules and one database, and clients that call only its API. infinity builder copies Kubernetes's kubelet, the sessions part's Precedent.
 
 ## User's perspective
 
@@ -88,7 +88,7 @@ clients                  call infinity server only, own no Capability
 outside: cmod, Claude mods, R2
 ```
 
-**Calls**: client → infinity server → infinity builder. Each builder holds one open connection to the server, as a runner does. Builders reach each other peer to peer: each searches and indexes its own device. The harness a builder runs sends its model requests to model-gateway. The server and each builder write their backup to R2.
+**Calls**: client → infinity server → infinity builder. Each builder holds one open connection to the server, as a kubelet does. Builders reach each other peer to peer: each searches and indexes its own device. The harness a builder runs sends its model requests to model-gateway. The server and each builder write their backup to R2.
 
 A module calls only modules above it, and a build check refuses any other call. Each is one folder: its four files, one public file, and `server/`, `builder/`, `client/`, `tests/` as needed.
 
@@ -145,7 +145,7 @@ Homes places every line of the owners' files, unchanged, in its module's own fil
 - A person can keep a session from settling by having it on screen. (not built)
 
 ### Precedent
-GitLab: https://docs.gitlab.com/development/architecture/, and GitLab Runner: https://docs.gitlab.com/runner/.
+GitLab: https://docs.gitlab.com/development/architecture/. The builder: Kubernetes's kubelet.
 
 ### API
 none here. Each part's design gives its own.
@@ -187,5 +187,5 @@ Jordan approved the architecture.
 
 ## Revisions
 
-- 9: client → server → builder, peer-to-peer builders, the CLI as a client, the Board on the server, GitLab Runner for Orleans.
+- 9: client → server → builder, peer-to-peer builders, the CLI as a client, the Board on the server, kubelet for Orleans.
 - 5-8: one app owns every record, rule, and screen; the build in parts; the name infinity; cmod's names.
