@@ -85,10 +85,10 @@ None.
 
 ```text
 before                              after
-/tdd           order of work        /tdd          the form, the size, the check seen failing
-├── /plan-tests  one example each   /clean-tests  first step of every release
-└── /write-test  one test           tests.md      in each project: its tools, folders, limits
-Dent: /dent-tests, /clean-tests     Dent          keeps its Skills, adds its tests.md
+/tdd  one example each              /tdd          the form, the size, the check seen failing
+Dent: /clean-tests                  /clean-tests  shared, first step of every release
+                                    tests.md      in each project: its tools, folders, limits
+Dent: /dent-tests                   Dent          keeps /dent-tests, adds its tests.md
 ```
 
 1. **A test calls only the Module's public API.** What `Module.md` lists is what a test may call. Kinds 1 and 2 go.
