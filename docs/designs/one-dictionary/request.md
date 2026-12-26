@@ -32,3 +32,11 @@ A wrong word is an entry of its own with the word to use, each word has its proj
 > Jordan, 12-26
 
 A word's non-synonyms and the banned words are two different things, so they are two different fields.
+
+> we're not building new software in typescript. As I said.
+> Jordan, 12-26
+
+> we'd also want the new suite to use php# not random other languages; there's no reason not to use our own language
+> Jordan, 12-24, of infinity
+
+The server and the command are PHP#. The mod is gone. What is left of TypeScript is one rule inside rulebook, which exists, and whose rules that run a program are TypeScript.

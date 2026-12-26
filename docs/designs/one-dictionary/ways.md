@@ -20,6 +20,11 @@ An index leaves the ten double definitions in place, and needs every repository 
 4. No, so the files go.
 5. Each action is one call: look up, check a text, list, save, delete.
 
+## Where the one dictionary stands
+
+- **One server, and a command that calls it.** One copy of each word, so nothing has to be copied or can differ. It needs the network, as every agent does. This is the way.
+- **A database on every computer, with the changes sent between them.** It works without the network, and needs a program that copies. PHP# has none, and cmod's is reached from TypeScript only.
+
 ## Why it is a project of its own
 
-It is a project of its own, `dictionary`, built as totalrecall is. dotfiles holds texts, and no programs that serve them. totalrecall holds no instructions, by its decision 0007. rulebook owns checks. cmod knows no mod built on it, by its decision 0011.
+It is a project of its own, `dictionary`. dotfiles holds texts, and no programs that serve them. totalrecall holds no instructions, by its decision 0007. rulebook owns checks. cmod knows no mod built on it, by its decision 0011.

@@ -9,7 +9,10 @@
 > not just how it INTERACTS with other shit
 > Jordan, 12-26
 
-This design is the dictionary itself. [software.md](software.md) holds its files, its data, and its commands. [request.md](request.md) holds everything else he asked of it, each with the part that does it.
+> we're not building new software in typescript. As I said.
+> Jordan, 12-26
+
+This design is the dictionary itself. It is written in PHP#, and nothing of it in TypeScript. [software.md](software.md) holds its files, its data, and its commands. [request.md](request.md) holds everything else he asked of it, each with the part that does it.
 
 ## Related requests
 
@@ -51,7 +54,7 @@ An agent gets the shared file, and Dent's in Dent, whole at its start. No progra
 
 ## Solution
 
-One dictionary keeps every word of every project, copied to all computers. An agent starts with the words of its project, and can look any other word up. Whatever it writes is compared with the dictionary before it goes out, and a wrong word comes back with the right one.
+One dictionary, a server in PHP#, keeps every word of every project for all computers. An agent starts with the words of its project, and can look any other word up. Whatever it writes is compared with the dictionary before it goes out, and a wrong word comes back with the right one.
 
 ## Ways
 
@@ -91,19 +94,22 @@ There is no new screen. No `UX.md` changes.
 
 ## Architecture
 
-- **Dictionary**, a command: the only one that writes words. It keeps them in a `cmod/Database` with `isReplicated`, which anyhost copies to every computer, as it does the Board's.
-- **Dictionary in a session**, a mod. At a start, in a subagent's first prompt, and after a compaction it gives the agent the words of its project and those of every project. It offers the tool `search_dictionary(text)`. It adds nothing to a message.
-- **rulebook**, which exists, already reads each reply, Board post, and file of an agent before it goes out, and can refuse it with a reason. One rule of dotfiles hands the text to `check(text, project)`, and refuses with what comes back. Quotes and code are left out, because they hold other people's words.
+- **Dictionary**, a server on dev-nbg-1: the only one that writes words. It keeps them in SQLite, and answers inside our private network. There is one copy of each word, so a changed one holds for every agent on every computer from the next call on.
+- **The `dictionary` command**, on every computer: a client of that server with the same calls. Agents, rulebook, the start hook, and Jordan all use it.
+- **The start hook**, in dotfiles: at a start, after a compaction, and in a subagent's first prompt it runs `dictionary list --tag core` and gives the agent what it prints. It runs once for the words of every project and once for the project's own, because Claude Code takes at most 10,000 characters from each hook. Today's words take 7,901 and 6,977. It adds nothing to a message.
+- **rulebook**, which exists, already reads each reply, Board post, and file of an agent before it goes out, and can refuse it with a reason. One rule of dotfiles hands the text to `dictionary check`, and refuses with what comes back. Quotes and code are left out, because they hold other people's words.
+
+When the server can't be reached, a text goes out unchecked, and an agent starts without the words and is told so.
 
 `check` compares words and runs no model, so a post with no wrong word costs an agent nothing. It looks only for words saved as wrong. The longest word it knows wins, so "open card" can be wrong while "card on file" and Dent's other cards stay right. The "Avoid" lines are no such words, so an agent reads them as part of a word's meaning.
 
 - **`scripts/sync.py`** stops copying `Domain.md`. Jordan uses no Codex.
 
-The program and the mod are apart because scripts and people need the words without a session. [ways.md](ways.md) says why it is a project of its own.
+There is no mod, because a mod is TypeScript and nothing here needs one: an agent looks a word up with the command, as it reads the Board. [ways.md](ways.md) says why it is a project of its own.
 
 The three `Domain.md` files move into the dictionary with every word tagged `core`, so no agent starts with less. The Skills that name `Domain.md` name the dictionary.
 
-Decision it adds: one dictionary holds the words of every project. Rejected: a file for each project, because an agent can ask it for nothing.
+Decision it adds: one dictionary holds the words of every project. Rejected: a file for each project, because an agent can ask it for nothing, and cmod's database, because only TypeScript reaches it.
 
 ## Dictionary, in the new project `dictionary`
 
@@ -129,20 +135,19 @@ Deviation: a project stands where Phrase has a term base of its own for each cli
 - `check(text, project)`: each wrong word the text uses in that project, with the right one and its meaning
 - `list(project, tag)`: the words of the project and of every project, with that tag
 - `save(word)`: adds or changes a word, or saves one as wrong with the one to say, and keeps what it meant before
-- `delete(word)`: takes a word out
+- `delete(name, project)`: takes a word out
 
-Each is also a command with the same name, and `dictionary edit <word>` opens a word in the editor.
+The server answers each over HTTP, and each is a command with the same name. `dictionary edit <word>` opens a word in the editor.
 
 ### Depends on
 
-- cmod: `cmod/Database`, and the program's life
+- PHP#: its server, `Sharp.Data`, and `Sharp.System.Commands`
 
-## Dictionary in a session, in the new project `dictionary`
+## The start hook, in dotfiles
 
 ### Capabilities
 
 - An agent starts with the core words of its project, and has them again after a compaction.
-- An agent can look a word up with a tool.
 
 ### Precedent
 
@@ -150,16 +155,15 @@ The term pane of Phrase's editor. Its quality check, which reports a forbidden t
 
 ### API
 
-- `search_dictionary(text)`: the tool, for the agent
+none
 
 ### Depends on
 
-- cmod: `@cmodjs/core`
-- Dictionary
+- Dictionary, through its command
 
 ## Related work
 
-Decisions: totalrecall 0007 keeps instructions out of totalrecall. cmod 0011 keeps mods out of cmod. cmod 0017 allows cmod only critical fixes, and this needs no change there.
+Decisions: totalrecall 0007 keeps instructions out of totalrecall. cmod 0011 keeps mods out of cmod. dotfiles 0022 has new software written in PHP#.
 Designs: none
 Other projects: Dent and design-systems each drop their `Domain.md` and the line that loads it.
 
@@ -181,6 +185,7 @@ A word Jordan corrected once in Dent no longer reaches him from any Dent agent, 
 
 ## Revisions
 
+- 6: a server and a command in PHP#. Revision 5 was a TypeScript program with a mod, and kept its words in cmod's database
 - 5: the software itself, in software.md: its files, what a word holds, and its commands. Revision 4 told only how it works with other systems
 - 1: the dictionary itself, without the features that build on it
 - 3: no Codex, and how a word reaches an agent, by push and by pull
