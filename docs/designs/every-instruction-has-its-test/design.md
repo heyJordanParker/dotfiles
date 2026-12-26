@@ -24,9 +24,13 @@ Two, below.
 
 The test file says why, and an instruction goes live only when its tests passed on the new text.
 
-> I don't even f*cking know if this is a tool, does it have a separate repo, a cli? how the f*ck is it organized?
+> we have ONE motherfucking repo for whatever RUNS our setup (...) we have ONE OTHER repository with JUST the isntructions & specific configuration
 
-A folder in dotfiles, one Skill with one script, and three rulebook rules.
+infinity runs it, and `instructions` is the other one.
+
+> our machinery supports OVERRIDES
+
+`projects/<project>/` holds them.
 
 > WE WANT THE CAPABILITIES OF OUR PROMPTS TO GROW NOT TO REGRESS
 
@@ -49,7 +53,7 @@ His corrections also get lost. On 26 December the dotfiles agent deleted "Answer
 
 **Root cause:** nobody ever decided that an instruction has a test that says why it is there, and that Jordan's pick decides what goes live.
 **Also causes:** four agents who each changed instructions and ran tests of their own.
-**Proof:** commit 833c814 deletes the section, and says nothing of what it was for. Rounds began before his notes on the last one came.
+**Proof:** commit 833c814 deletes the section, and says nothing of what it was for.
 **Decided by:** nobody yet. It is Jordan's, as how we work.
 
 ## Why
@@ -90,11 +94,11 @@ Jordan refuses two proposals he can't follow.
 1. The Context engineer writes their test file, and proposes a round in one reply: the fault, the ideas, the number of sessions.
 2. He unblocks it. Each proposal is written again six times from the session that wrote it: with today's text, with each of four ideas, and with all four. That is 12 sessions.
 3. He gets one page, an artifact. It shows the six answers to each, unnamed and in random order. He picks, and writes what is wrong.
-4. The winning text runs on the tests of the sections it changes, 8 sessions at most. `run.py` gives each answer to a fresh session that sees only the test's `Right`, a yes-or-no question about what the agent did, and writes its answer down.
+4. The winning text runs on the tests of the sections it changes, 8 sessions at most. `evals/run.py` gives each answer to a fresh session that sees only the test's `Right`, a yes-or-no question about what the agent did, and writes its answer down.
 5. All pass: the text goes live. One fails: nothing goes live, and he sees which.
 6. His notes become ideas in `ideas.md`, and the next round is proposed with them. Nothing runs until he unblocks it.
 
-He waits about 6 minutes for the page, with 4 sessions at once. In 45 such runs a session took 2 minutes in the median and 10 at most, and began with about 190,000 tokens. All run on the subscription, so no bill grows.
+He waits about 6 minutes for the page, with 4 sessions at once. In 45 such runs a session took 2 minutes in the median and 10 at most. All run on the subscription.
 
 **He says himself how something has to be, such as "don't call me 'him'":** his post is the pick and the unblock. The change is written the same day, step 4 runs, and it goes live.
 
@@ -103,46 +107,44 @@ No `UX.md` changes.
 ## Architecture
 
 ```text
-dotfiles/packages/
-  claude/, agents/             the instructions
-  agents/evals/<name>.md       one test file for each thing they make agents do
-  agents/evals/ideas.md        each single idea, its source, and its results
-  agents/skills/improve-instructions/
-    SKILL.md                   the round
-    run.py                     starts a copy of a real session on a changed text
-  rulebook/rules/              three rules
+instructions/
+  prompts/     CLAUDE.md, principles, rules, roles, agents, and Skills with their scripts
+  projects/    <project>/: what one project changes in them
+  rulebook/    our rules, and their configuration
+  hooks/       our hooks
+  settings/    of Claude Code and Codex
+  evals/       <name>.md, one test file for each thing the prompts make agents do
+               ideas.md, each single idea, its source, and its results
+               run.py, one round
 ```
 
 [example.md](example.md) is a whole test file.
 
-Three rulebook rules refuse an agent something:
+[repository.md](repository.md) says what goes where, who runs it, how a project changes a prompt, and how an instruction names a repository.
 
-1. **An instruction's commit needs its tests passed on that exact text.** They are those whose section it changes, moves, or removes, and a new section needs one. A test counts only once it failed with its section taken out, which `run.py` does the first time it is used. One that passes is written again. The case: the deleted rule. Without it the agent stops the work he asks about.
-2. **A test file goes only with Jordan's post that gives it up,** named in the commit and read from the Board. The case is the same.
-3. **Only the Context engineer commits instructions and test files.** The case: four agents changed them in one day.
+Two rulebook rules refuse an agent something:
 
-They hold for dotfiles, and for the agents, roles, and Skills in parkerlabs, which are Jarvis's, the project manager's, and the Context engineer's. A project's CLAUDE.md, Module files, and agent file hold its facts, and stay its orchestrator's.
+1. **An instruction's commit needs its tests passed on that exact text.** They are those whose section it changes, moves, or removes, and a new section needs one. A test counts only once it failed with its section taken out, which `run.py` does the first time. The case: the deleted rule.
+2. **A test file goes only with Jordan's post that gives it up,** named in the commit and read from the Board.
 
 **Metrics.** Both come from the Board and stand on one page, drawn again after each round:
 
 - Proposals he approves at first sight: 18% on 26 December.
 - Words agents send him a day: 66,000 to 78,000.
 
-The Context engineer reads each answer he gives to a proposal, and notes each broken instruction in its test file. The one broken most is the next round.
+The Context engineer reads his answers for both. The board of `instructions` says which fault is next.
 
-**A correction** goes from any agent to the Context engineer in a thread, by /remember. Each file that gives the wording to another agent today names the Context engineer: both CLAUDE.md files, and three agent files.
-
-1. One Precedent, the Rust compiler's test suite. Each fixed fault gets a test file in the compiler's repository, which says what it tests and links the issue. A program compares the result, and a change merges only once the tests pass.
+1. One Precedent, the Rust compiler's test suite. Each fixed fault gets a test file in its repository, which links the issue, and a change merges only once the tests pass.
 2. Every other Precedent holds.
 3. The facts: what agents must do and why, and whether they do, in the test file. The text that does it, in the instruction. Who changed it, in git.
 4. Today's Architecture doesn't, so the tests move.
 5. Changing an instruction has one way: a round.
 
-**Data.** All 186 situations move, with the mark on the 81 that no writer has read, which step 4 takes first. The other 41 Python files, `profile/bin`, and the old copy of the instructions are deleted.
+**Data.** dotfiles' packages `claude`, `agents`, `codex`, and `rulebook` move with their history. So do the Skills and agent files of Jarvis and the project manager from parkerlabs, and the 186 situations, with the mark on the 81 that no writer has read, which step 4 takes first. The other 41 Python files, `profile/bin`, and the old copy of the instructions in parkerlabs are deleted.
 
-Decision, `docs/architecture/decisions/0022-an-instruction-lives-with-its-test.md`: "Agents deleted instructions without knowing why they were there, and graders decided what went live. So each instruction has a test file with Jordan's words, a round runs only when he unblocks it, and his pick goes live once those tests pass. Graders were rejected, because they scored the text he picked lower."
+Decision, in `instructions`: "Agents deleted instructions without knowing why they were there, and graders decided what went live. So each instruction has a test file with Jordan's words, a round runs only when he unblocks it, and his pick goes live once those tests pass. Graders were rejected, because they scored the text he picked lower."
 
-## Shared instructions, `packages/agents`
+## Shared instructions, `packages/agents`, which moves to `instructions`
 
 ### Capabilities
 
@@ -224,10 +226,14 @@ Decision, `docs/architecture/decisions/0022-an-instruction-lives-with-its-test.m
   - An agent can read which facts its rewrite dropped.
   - A person can see their post close once the work it asked for is finished.
   - An agent can wait for another project's release, and is woken once that release holds the change.
+  - A person can see every change our instructions need in one place, in the order it will be made.
+  - A person can change which fault in our instructions is fixed next.
 + - A person can pick which idea changes how agents work, from answers they read blind.
 + - A person can see whether agents got better since the last round.
 + - A person can trust that a changed instruction still does all it did.
 + - An agent can read why an instruction is there.
++ - A person can find all that agents are told in one repository.
++ - A person can change a prompt for one project, and that project still gets every other change of it.
 ```
 
 ### Precedent
@@ -241,15 +247,13 @@ The Rust compiler's test suite, for `evals/`. Deviations: he picks, because no p
 + /improve-instructions   one round, and the only way an instruction changes
 - /cc                     writes or changes an instruction, for any agent
 + /cc                     how an instruction is worded, for the Context engineer
-- /remember               leaves a correction on the Board, where the Context engineer finds it
-+ /remember               hands a correction to the Context engineer in a thread
 ```
 
 ### Depends on
 
-rulebook for the three rules, Claude Code for the copy of a session, the Board for his posts.
+rulebook for the two rules, Claude Code for the copy of a session, the Board for his posts, infinity for the overrides.
 
-## rulebook, `packages/rulebook`
+## rulebook, `packages/rulebook`, which moves to `instructions`
 
 ### Capabilities
 
@@ -295,7 +299,6 @@ rulebook for the three rules, Claude Code for the copy of a session, the Board f
   - An agent can write a thread, a person, or a time in any form the Board draws, and have every check read it as the Board does.
 + - An agent can have a changed instruction refused until its tests pass on that text.
 + - A person can trust that no agent gives up an instruction they asked for.
-+ - An agent can have a commit of instructions refused when another agent owns them.
 ```
 
 ### Precedent
@@ -307,7 +310,6 @@ ESLint, as today.
 ```diff
 + require-passed-evals-on-instructions.ts
 + require-the-persons-word-to-drop-an-eval.ts
-+ limit-instructions-to-their-owner.ts
 ```
 
 ### Depends on
@@ -326,18 +328,21 @@ infinity's `telemetry` shows what a prompt change did. It reads the runs, and `e
 
 ## Verification
 
-- `packages/rulebook/tests`: the deletion of 26 December is refused in a copy of dotfiles, also with its test file, and as another agent.
+- `rulebook/tests`: the deletion of 26 December is refused in a copy of the repository, also with its test file.
+- After the move, a session on each of the four computers loads the same text as before, by its checksum.
+- A file saved in a worktree reaches no session until it is pushed.
 - `run.py` is `profile/evals/busy/busy.py`, freed of its fixed list. It already starts a full copy of a real session on a changed text: his votes of 25 December came from it.
 - The first round he unblocks is the case under UX.
 
 ## Done when
 
-- `rulebook check` in dotfiles finds a test file for each of the 48 principles and rule sections every agent loads, and for each Skill.
-- parkerlabs holds nothing of this.
+- `rulebook check` in `instructions` finds a test file for each of the 48 principles and rule sections every agent loads, and for each Skill.
+- dotfiles and parkerlabs hold nothing of this.
 - One round ran, and he picked.
 
 ## Revisions
 
+5. A repository of its own, overrides, and no rule on who commits, because the repository has one owner.
 3. Who judges a test, a test that failed first, and his own orders.
 2. Rounds he steers, and tests that have to pass.
 1. The first design.
