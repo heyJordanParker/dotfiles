@@ -133,9 +133,9 @@ export function commitsSinceLastVersion(folder: string, commit: string): readonl
   return commits.filter(({ id }) => !undone.has(id))
 }
 
+// PHP# raises its version in the message of a commit that changes no file.
 export function onlyRaisesTheVersion(folder: string, commit: Commit): boolean {
-  const files = filesOf(folder, commit)
-  return files.length > 0 && files.every((file) => VERSION_FILES.test(file))
+  return filesOf(folder, commit).every((file) => VERSION_FILES.test(file))
 }
 
 export function threadsOf(body: string): readonly string[] {

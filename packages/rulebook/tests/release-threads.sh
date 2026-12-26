@@ -32,6 +32,10 @@ me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two" >/de
 echo "a list that holds both commits' finished threads: $(r 'cmod publish')"
 echo "the same, as a push of its release branch: $(r 'git push origin HEAD:release-1.0.1')"
 
+change bare; g commit -q --amend -m "fix: bare" -m "Refs $one"; g commit -q --allow-empty -m "release: 1.0.1"
+echo "a commit that names its finished thread with no sign, and an empty version commit: $(r 'cmod publish')"
+g switch -q --detach HEAD~2; g branch -qf main HEAD; g switch -q main
+
 change loose
 echo "a commit that names no thread: $(r 'cmod publish')"
 me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n\n'"[loose](https://github.com/x/y/commit/$(g rev-parse HEAD))" >/dev/null

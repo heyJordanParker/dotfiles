@@ -38,7 +38,7 @@ async function releaseLack(project: string, folder: string, commit: string): Pro
   if (unfinished.length > 0) return `Its thread lists ${unfinished.map(([id, lack]) => `@${id}, which ${lack}`).join(', and ')}.`
   const text = release.message?.text ?? ''
   const left = commitsSinceLastVersion(folder, commit).filter(({ id, subject, body }) => {
-    const listed = ships.some((thread) => new RegExp(`[#@]${thread}`).test(`${subject}\n${body}`))
+    const listed = ships.some((thread) => new RegExp(`\\b${thread}\\b`).test(`${subject}\n${body}`))
     return !listed && !text.includes(id.slice(0, 7)) && !onlyRaisesTheVersion(folder, { id, subject, body })
   })
   return left.length === 0 ? undefined : `It holds commits that its thread @${release.message?.id} leaves out: ${left.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
