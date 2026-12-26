@@ -50,7 +50,7 @@ His corrections also get lost. On 26 December the dotfiles agent deleted "Answer
 **Root cause:** nobody ever decided that an instruction has a test that says why it is there, and that Jordan's pick decides what goes live.
 **Also causes:** four agents who each changed instructions and ran tests of their own.
 **Proof:** commit 833c814 deletes the section, and says nothing of what it was for. Rounds began before his notes on the last one came.
-**Decided by:** Jordan, because it is how we work.
+**Decided by:** nobody yet. It is Jordan's, as how we work.
 
 ## Why
 
