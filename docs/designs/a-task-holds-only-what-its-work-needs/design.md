@@ -26,7 +26,7 @@ none about the text of a task. [Decision 15](../../architecture/decisions/0015-i
 Jordan opens a task to see what it is about, and a builder opens it to do it. In the case Jordan hit, both found eight labeled lines. An order that is shipped while its payment is refunded was half a sentence in the second one.
 
 ### Cause
-1. Jordan opened a task about `machine` checks. Its text named the post and the thread the request came from, the folder, the Capability, and who the User is, before anything about the problem.
+1. Jordan opened a task about `machine` checks. Its text named the post and the thread the request came from, the folder, the Capability, and who the User is, all around the problem.
 2. The agent that wrote it filled in the six lines of /triage, because a check refuses a task that lacks one. The rewritten task that Jordan's words led to is refused by that check today.
 3. The lines were set on 20 December so that whoever filed a task had placed it in its Module. No Skill, role, or check reads any of them afterwards. The design step finds the Module and its Capabilities again from the repository.
 4. On 23 December our prompts were checked against Anthropic's guide for Opus 5.6. That check asked how agents behave, and never what a prompt says that its reader has no use for. So the template passed. /cc, which every prompt is written with, names the guide for Skills and no guide for our model.
