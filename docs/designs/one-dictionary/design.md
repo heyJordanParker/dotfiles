@@ -5,35 +5,11 @@
 > The dictionary doesn't fucking exist. You need to propose what the fuck the dictionary is before you define what it does.
 > Jordan, 12-26
 
-This design is the dictionary itself: what it keeps, its calls, and how an agent reaches it.
-
-> having our own dictionary sounds useful to explore (right now we have disparate Domain.md dictionaries for EACH project & having the dictionary as an actual tools agents can look up thins in and check OR that can pre-inject stuff in messages can be exceptional)
+> what is the FILE F*CKING STRUCTURE. Or API? or something for me to imagine how THE F*CK does this software looks?
+> not just how it INTERACTS with other shit
 > Jordan, 12-26
 
-It replaces the three files. An agent looks words up with `search(text)`, and `check(text, project)` checks a whole text.
-
-> why the f*ck would the AGENT need my words? doesn't the agent already HAVE my words in my f*cking message?
-> the problem is that the AGENT doesn't use my f*cking words. Or correct terms.
-> And I might not HAVE ALL the f*cking words the agent needs in my last message. Obviously.
-> Jordan, 12-26
-
-Nothing is added to his message. An agent has its project's words from its start, and what it writes is checked before anybody reads it.
-
-> Also keep in mind that SOME words will have different meanings in SOME projects.
-> (i.e. "the test suite" might be one thing in a php# project and a different in dent – different stacks, tools, etc)
-> Jordan, 12-26
-
-A word belongs to one project or to all, and each project can give the same word its own meaning.
-
-> the dictionary concept can be used to ban words & direct agents to correct versions, classify words & tag them so each project can prefetch core definitions (i.e. the current Domain.md files), and so on
-> Jordan, 12-26
-
-A wrong word is an entry of its own with the word to use, each word has its project and its tags, and `list(project, 'core')` gives the core words at a start.
-
-> The avoid words are "don't use this word as a synonym for the defined word".
-> Jordan, 12-26
-
-A word's non-synonyms and the banned words are two different things, so they are two different fields.
+This design is the dictionary itself. [software.md](software.md) holds its files, its data, and its commands. [request.md](request.md) holds everything else he asked of it, each with the part that does it.
 
 ## Related requests
 
@@ -91,13 +67,13 @@ Jordan corrects a word by telling any agent, or by opening it in his editor with
 
 ## UX
 
-A Dent agent answers Jordan with "Open card shows the offer". The answer doesn't go out, and the agent reads:
+Jordan told Dent to say "Duo" and not "short phone". A Dent agent answers him with "I tried the menu on a short phone". The answer doesn't go out, and the agent reads:
 
 ```text
-Dent has no "card". Say "record": one Contact, Offer, or Product in the admin.
+Dent has no "short phone". Say "Duo": the iPhone Duo, the one short phone Dent's pages are tried on.
 ```
 
-It writes "Open record shows the offer", and Jordan reads that.
+It writes "I tried the menu on the Duo", and Jordan reads that.
 
 A word can mean something else in each project, and looking it up shows both:
 
@@ -115,11 +91,11 @@ There is no new screen. No `UX.md` changes.
 
 ## Architecture
 
-- **Dictionary**, a program: the only one that writes words. It keeps them in a `cmod/Database` with `isReplicated`, which anyhost copies to every computer, as it does the Board's.
+- **Dictionary**, a command: the only one that writes words. It keeps them in a `cmod/Database` with `isReplicated`, which anyhost copies to every computer, as it does the Board's.
 - **Dictionary in a session**, a mod. At a start, in a subagent's first prompt, and after a compaction it gives the agent the words of its project and those of every project. It offers the tool `search_dictionary(text)`. It adds nothing to a message.
 - **rulebook**, which exists, already reads each reply, Board post, and file of an agent before it goes out, and can refuse it with a reason. One rule of dotfiles hands the text to `check(text, project)`, and refuses with what comes back. Quotes and code are left out, because they hold other people's words.
 
-`check` compares words and runs no model, so a post with no wrong word costs an agent nothing. It looks only for words saved as wrong. The "Avoid" lines are no such words, so an agent reads them as part of a word's meaning.
+`check` compares words and runs no model, so a post with no wrong word costs an agent nothing. It looks only for words saved as wrong. The longest word it knows wins, so "open card" can be wrong while "card on file" and Dent's other cards stay right. The "Avoid" lines are no such words, so an agent reads them as part of a word's meaning.
 
 - **`scripts/sync.py`** stops copying `Domain.md`. Jordan uses no Codex.
 
@@ -152,10 +128,10 @@ Deviation: a project stands where Phrase has a term base of its own for each cli
 - `search(text)`: the words with that name, or with it in their meaning, from every project, each with what it meant before
 - `check(text, project)`: each wrong word the text uses in that project, with the right one and its meaning
 - `list(project, tag)`: the words of the project and of every project, with that tag
-- `save(word)`: adds or changes a word, and keeps what it meant before
+- `save(word)`: adds or changes a word, or saves one as wrong with the one to say, and keeps what it meant before
 - `delete(word)`: takes a word out
 
-Each is also a command: `dictionary search [--history]`, `check`, `list`, `edit`, and `delete`.
+Each is also a command with the same name, and `dictionary edit <word>` opens a word in the editor.
 
 ### Depends on
 
@@ -195,7 +171,7 @@ The ten double words. Each meaning stays a word of its own, with its project.
 
 - `dictionary search design` prints both meanings, each with its project.
 - A new Dent session holds every word that it gets from the two files today, compared word by word.
-- A Dent agent asked to write "Open card" in a post gets the right word back, and the post that arrives holds it. An agent of another project can write "card".
+- A Dent agent asked to write "short phone" in a post gets "Duo" back, and the post that arrives holds it. An agent of another project can write "short phone".
 - The 556 posts are checked again with the words Jordan refused saved as wrong, and each hit is one he would refuse.
 - A word saved on one computer is found on another.
 
@@ -205,6 +181,7 @@ A word Jordan corrected once in Dent no longer reaches him from any Dent agent, 
 
 ## Revisions
 
+- 5: the software itself, in software.md: its files, what a word holds, and its commands. Revision 4 told only how it works with other systems
 - 1: the dictionary itself, without the features that build on it
 - 3: no Codex, and how a word reaches an agent, by push and by pull
 - 4: nothing is added to a message. What an agent writes is checked instead, and a word can mean something else in each project
