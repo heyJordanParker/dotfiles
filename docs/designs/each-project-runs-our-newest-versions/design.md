@@ -242,7 +242,7 @@ Other projects: each orchestrator makes its commands and files its first threads
 ## Verification
 
 - In [runs.md](runs.md): a check on a real thread woke its assignee. A raise over two major versions passed in oneclaude with no change to its code, and one in cmod-herdr-ui failed.
-- /improve-instructions on two situations: a version with a fault of its maker, and one that asks for a change in 549 files. The builder files and blocks as the text says.
+- The new lines, on the first real version that fails: its builder files and blocks as they say. Jordan stopped every test of instructions.
 
 ## Done when
 
@@ -252,6 +252,7 @@ Other projects: each orchestrator makes its commands and files its first threads
 
 ## Revisions
 
+- Revision 6, from Jarvis: no instruction test.
 - Revision 5, from the dotfiles orchestrator: the command works in a fresh copy, never in a builder's worktree, and a change of ours goes in one commit with its version.
 - Revision 4, from Jarvis: Dent's two other pairs are in, infinity has its place, and a version that runs wakes nobody.
 - Revision 3, from the project manager: a thread closes, and the next one is filed first.
