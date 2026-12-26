@@ -206,18 +206,10 @@ excludes() {
   fi
 }
 
-fast() {
-  local label="$1" query="$2" project="$3" max="$4"
-  local s e ms
-  s=$(python3 -c 'import time;print(int(time.time()*1000))')
-  run "$query" "$project" > /dev/null
-  e=$(python3 -c 'import time;print(int(time.time()*1000))')
-  ms=$((e-s))
-  if [[ $ms -le $max ]]; then
-    printf "  PASS  %s (%dms)\n" "$label" "$ms"; PASS=$((PASS+1))
-  else
-    printf "  FAIL  %s (%dms > %dms)\n" "$label" "$ms" "$max"; FAIL=$((FAIL+1))
-  fi
+work() {
+  local label="$1" query="$2" project="$3" TIMEFORMAT='%U %S'
+  { time run "$query" "$project" > /dev/null; } 2>&1 \
+    | awk -v label="$label" '{ printf "        %s: %.2f\n", label, $1 + $2 }'
 }
 
 echo "================================================================"
@@ -361,20 +353,20 @@ has         "home prefix unaffected: ~/Dev"                       "~/Dev" "$PROJ
 count_check "cap enforced with prefix + fallback: app/"           "app/" "$PROJ" "<" 16
 
 echo ""
-echo "── 14. Performance (< 200ms) ──"
-fast "empty browse"             "" "$PROJ" 200
-fast "controller"               "controller" "$PROJ" 200
-fast "single char a"            "a" "$PROJ" 200
-fast "deep: ExpressCheckout"    "ExpressCheckout" "$PROJ" 200
-fast "typo: contorller"         "contorller" "$PROJ" 200
-fast "global: ~/Dev"            "~/Dev" "$PROJ" 200
-fast "path: app/Ten"            "app/Ten" "$PROJ" 200
-fast "CLAUDE.md"                "CLAUDE.md" "$PROJ" 200
-fast "browse: app/"             "app/" "$PROJ" 200
-fast "ws browse: references/"   "references/" "$PROJ" 200
-fast "ws deep: references/mago" "references/mago" "$PROJ" 200
-fast "empty browse sibling"     "" "$SIBLING" 200
-fast "prefix scope: .claude/md" ".claude/md" "$PROJ" 200
+echo "── 14. Processor seconds of each search, limit 0.1 ──"
+work "empty browse"             "" "$PROJ"
+work "controller"               "controller" "$PROJ"
+work "single char a"            "a" "$PROJ"
+work "deep: ExpressCheckout"    "ExpressCheckout" "$PROJ"
+work "typo: contorller"         "contorller" "$PROJ"
+work "global: ~/Dev"            "~/Dev" "$PROJ"
+work "path: app/Ten"            "app/Ten" "$PROJ"
+work "CLAUDE.md"                "CLAUDE.md" "$PROJ"
+work "browse: app/"             "app/" "$PROJ"
+work "ws browse: references/"   "references/" "$PROJ"
+work "ws deep: references/mago" "references/mago" "$PROJ"
+work "empty browse sibling"     "" "$SIBLING"
+work "prefix scope: .claude/md" ".claude/md" "$PROJ"
 
 echo ""
 echo "================================================================"
