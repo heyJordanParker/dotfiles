@@ -8,6 +8,17 @@
 - **The Skill's steps on Dent's 91 posts:** revision 1's steps gave a text that described him, repeated three shared instructions, and held one false line. Revision 3's steps were run on the same posts, and the text they gave is attached to the thread.
 - **The time between his refusal and the next Proposal:** on 22 December he refused at 16:05 UTC, and the next version of that Proposal reached him at 16:36.
 
+## The refused post, written again
+
+On 22 December at 16:36 UTC the totalrecall orchestrator sent the third Proposal he refused. It was written again eight times with Opus, from what the orchestrator had at that minute: its shared instructions of today, its file, the design, and the thread up to his last post.
+
+- **The text about him:** two versions were written by /know-jordan's steps, from the 15 posts he had written there by then. They have 6,648 and 5,046 bytes. Both say that he set the purpose of branched histories, and that an orchestrator shows the mechanism and never the purpose.
+- **Without the text:** 4 of 4 open with the purpose, such as "You get one answer to each post, from one Jarvis". He had called that obvious 30 minutes earlier, in the same thread.
+- **With the text:** 4 of 4 open with the change, such as "I propose that each Board thread belongs to one branch, and that the agent's main session checks every Board call its branches make against that."
+- **Length:** 689 to 826 words without it, and 507 to 618 with it.
+
+It is one post of one project, and the author of this design compared the openings.
+
 ## In totalrecall
 
 It ran the same kind of text, which stood after the history and not among the instructions.

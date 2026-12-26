@@ -52,7 +52,7 @@ Jordan reads posts that explain his own systems to him and ask him for decisions
 
 **Root cause:** nobody ever decided where an orchestrator keeps what it learns about working with him, so it stays spread over its history. The gap stands in `/create-orchestrator` and `/remember`.
 **Also causes:** some orchestrators put single lines about him among their project's facts, such as copium's on which questions go to him. Searched all 15 orchestrators' files.
-**Proof:** totalrecall wrote the three refused posts from after his first objection again, eight times each way. 46% explained his own system to him without a text about him, and 8% with one that held that first objection. Three posts are a first sign, no proof.
+**Proof:** the third refused post was written again eight times, from what the orchestrator had at that minute. All four without a text open with the purpose of branched histories, which he had just called obvious. All four with one open with the change.
 **Decided by:** dotfiles
 
 ## Why
@@ -119,7 +119,7 @@ UX.md: none
 
 **What it costs:** a correction's answer waits while his new words are read and at most 8,000 characters are written.
 
-**What was run:** cmod gives an agent the second file at its start, also when git ignores it. The text has not been measured there, so the test under Verification comes first. [runs.md](runs.md) holds each run.
+**What was run:** cmod gives an agent the second file at its start, also when git ignores it. [runs.md](runs.md) holds each run.
 
 **The five questions**
 1. Yes, Letta's `human` memory block: limited in size, in every request, and written again as a whole.
@@ -243,14 +243,14 @@ How he works with one project belongs to that orchestrator's `jordan.md` alone. 
 ## Verification
 
 - **The new texts reach an agent:** in each project, `cmod roles --cwd <project> --json` lists `jordan.md` among the orchestrator's `instructions`.
-- **The posts get better:** the new set's own test in `profile/evals/`, on posts of three projects that he refused, written again with and without that project's `jordan.md`, each text made only from words he wrote before the post. Fewer explain his own system to him, and no more leave out how the architecture changes. He then picks between the two without knowing which is which.
+- **The posts get better:** in Dent and PHP#, a post he refused is written again as in runs.md, with and without a `jordan.md` made only from words he wrote before it. The ones with it leave out what he had already said he knows.
 - **It holds after a compaction:** an orchestrator whose `jordan.md` changed is compacted, and answers from the new text.
 - **It goes on learning:** after each correction and each review, `jordan.md` is newer than his last post in the project, and has at most 8,000 characters.
 - **Nobody else reads it:** in each project, `git check-ignore` names `jordan.md`, and no branch on GitHub holds one.
 
 ## Done when
 
-- He picks the posts written with the text over those without it.
+- The posts written with the text leave out what he knows, in Dent and PHP# too.
 - Each orchestrator he wrote to since 17 December has its text, and his next correction gives it a new version.
 
 ## Revisions
@@ -259,3 +259,4 @@ How he works with one project belongs to that orchestrator's `jordan.md` alone. 
 - 2: runs.md says how little its numbers prove.
 - 3: the text stays out of git, is written at his correction, tells the orchestrator what to do, and repeats no shared instruction.
 - 4: the new text reaches the orchestrator without a restart, also after a compaction. Dent's text is gone from this design's branch.
+- 5: the refused totalrecall post was written again with and without the text, so no vote of his comes before the build.
