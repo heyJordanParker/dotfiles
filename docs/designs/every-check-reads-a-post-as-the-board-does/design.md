@@ -24,12 +24,11 @@ An agent writes a post in the form the Board draws, and one of our checks refuse
 1. The check read a time up to the next space, so the closing `**` became part of the time. The Board ends a time at its `Z`. Both read the same text by two patterns.
 2. cmod publishes its own reading of a text. `references(text)` in `@cmodjs/core/mod.js` finds the time in that sentence with no Board and no session. The check holds a pattern of its own, because it can't call that function.
 3. A rule file can import `@cmodjs/rulebook` and no other package. rulebook gives a rule that one module itself, because a folder of rules has no `node_modules`.
-4. Whom a text reaches is a second reading, `mentionsOf(text)` in cmod's Board. cmod keeps that one to itself.
 
 **Root cause:** rulebook decided that a rule reads only what rulebook gives it, and rulebook never gave it cmod's reading of a text. It stands in rulebook's `engine/src/modules.ts`.
 **Also causes:** the two checks that read a thread written with `@` wrong. One refused a release whose commit named its thread that way, and the other kept an author from correcting a post.
-**Proof:** a rule that imports `@cmodjs/core/mod.js` fails in rulebook 0.19.8 with `Cannot find package '@cmodjs/core'`. cmod's two functions, put behind a copy of the checks, read the sentence and both threads right with no pattern of the checks.
-**Decided by:** rulebook for what a rule can import, cmod for what it publishes, dotfiles for the checks
+**Proof:** a rule that imports `@cmodjs/core/mod.js` fails in rulebook 0.19.8 with `Cannot find package '@cmodjs/core'`. The same function, from the cmod inside that rulebook, reads the sentence and both threads right.
+**Decided by:** rulebook for what a rule can import, dotfiles for the checks
 
 ## Why
 
@@ -45,11 +44,9 @@ An agent whose correct post is refused rewords it until the check lets it throug
 
 ## Solution
 
-Two questions stay apart, and cmod answers both from the text alone:
-- **What does the text draw?** `references(text)` gives each thread, person, agent, channel, project, and time, with its place.
-- **Whom does the text reach?** `mentionsOf(text)` gives the names a post of it would wake. It leaves code out, as the Board does.
+rulebook lets a rule import cmod's `references(text)`. It gives each thread, person, agent, channel, project, and time that a text draws, with its place. Every check asks it, and drops its own pattern for those forms.
 
-rulebook lets a rule import both, and every check drops its own pattern for them. Neither asks the Board, so a design, a commit, and a mail are read the same way as a post, also while cmod is down.
+It needs no Board, so a design, a commit, and a mail are read the same way as a post, also while cmod is down. cmod changes nothing.
 
 ## User's perspective
 
@@ -68,33 +65,31 @@ No refusal changes its words. UX.md: none
  an agent runs cmod board reply <id> "<text>"
    rulebook runs each check
 -    each check matches the text with its own pattern      <- 9 files
-+    lib/references.ts                                     <- the only file that imports cmod's reading
-+      references(text)   what it draws, and where
-+      mentionsOf(text)   whom it reaches
++    lib/references.ts                                     <- the only file that imports cmod's
++      references(text)   what the text draws, and where
      the check decides                                     <- unchanged
    cmod posts the text
 ```
 
-```text title="What each check asks"
-require-board-reference-forms   draws: takes those out, then looks for a bare id or a raw date
-block-board-threads-in-mail     draws: takes those out, then looks for a bare id
-Part of: and Ships: lines       draws: the threads on that line
-require-release-threads         draws: the threads in the commit's message
-designs                         draws: an agent. Bare ids stay the check's own
-limit-main-replies              reaches: agents
-block-jordan-mentions           reaches: Jordan, in the text without its quotes
-block-edits-of-board-handoffs   reaches: anyone, in the text of the stored post
+```text title="What each check does with the answer"
+require-board-reference-forms   takes the forms out, then looks for a bare id or a raw date
+block-board-threads-in-mail     takes the forms out, then looks for a bare id
+Part of: and Ships: lines       take the threads on that line
+require-release-threads         takes the threads in the commit's message
+designs                         take an agent as an id. Bare ids stay the check's own
+limit-main-replies              takes the agents, outside code
+block-jordan-mentions           takes the person, outside code and quotes
+block-edits-of-board-handoffs   takes the agents and the person in the stored post, outside code
 ```
 
-**The fault in today's Architecture:** what a text means to the Board stands twice, in cmod and in each check. The boundary: cmod says what a text draws and whom it reaches, and a check says whether that is allowed.
+**The fault in today's Architecture:** what a text draws stands twice, in cmod and in each check. The boundary: cmod says what a text draws, and a check says whether that is allowed.
 
-**What stays a decision of a check:**
-- Quotes. The check on tags of Jordan and the check on edits leave them out before they ask, as today. So a new thread that quotes `@[person]` still passes.
-- The names that miss Jordan. A tag that calls an agent named jordan gives `person+jordan`, and `@jordan` gives `jordan`. Neither is him, so the check still tells the agent.
-- A bare id, a raw date, and the shape of an agent's id. The Board draws none of the first two, and a placeholder such as `@[person+<id>]` is no agent.
-- The id a command takes as its argument, because that is no text.
-
-**A stored post** is read from its text by `mentionsOf`, never from the `references` the Board sends with it. Those hold a tag that stands in code, which wakes nobody.
+**What stays a decision of a check,** because the Board draws none of it:
+- **Code and quotes.** A tag in code wakes nobody, so the three checks on tags leave code out before they ask. The check on tags of Jordan leaves quotes out too, as today.
+- **An agent's short id after an `@`.** It wakes that agent and stays plain text. One helper in `lib/references.ts` looks for it in what is left once the forms are out, so a post's older id is never read as an agent.
+- **The names that miss Jordan.** `@jordan` stays plain text, and a tag of an agent named jordan is drawn as an agent nobody has. The check tells the agent about both.
+- **A bare id and a raw date.**
+- **The id a command takes as its argument,** because that is no text.
 
 **When rulebook updates its cmod:** a new form of the Board reaches every check with the next rulebook release. Today each new form needs a change by hand in up to 9 files.
 
@@ -105,14 +100,14 @@ block-edits-of-board-handoffs   reaches: anyone, in the text of the stored post
 2. Yes. A check still only reads.
 3. One fact, what a text holds, computed by cmod.
 4. Not today, because a rule can't import cmod's reading.
-5. Yes, two functions that take a text.
+5. Yes, one function that takes a text.
 
-**What is judged differently:** cmod's functions and today's patterns read the 20,692 posts of the last seven days. The forms, the mail, the design, the `Ships:`, and the `Part of:` checks read every one alike. Whom a text reaches differs in 170, and the Board is right in each kind:
-- `@[<short session id>]` reaches that agent, and today's checks miss it.
-- A program's name with `@` and a commit after it reaches nobody, and today's checks take it for an agent.
-- A tag of an agent named `jordan` or `person` calls no agent.
+**What is judged differently:** the function and today's patterns read the 20,692 posts of the last seven days. The forms, the mail, the design, the `Ships:`, and the `Part of:` checks read every one alike. The checks on tags read 17 differently, and in each the tag reaches no agent:
+- a tag with no id in it, or with a placeholder such as `<id>`
+- a tag of an agent named `jordan` or `person`
+- a post's older id, which starts like an agent's short id
 
-So a correction of a reply that called an agent as `@[<short session id>]` is refused from then on, because that agent has read it.
+So an author can now correct a reply whose tag was empty, because it woke nobody. Nothing else changes.
 
 **Decisions:** none
 
@@ -173,7 +168,7 @@ None. The rules are rulebook's config, and nothing calls them.
 
 - rulebook, which runs the checks
 - cmod's Board: `Board.thread`, `Board.threads`, `Board.tasksList`, and `Board.inboxItems`
-- cmod's `references` and `mentionsOf`, which rulebook lets a rule import
+- cmod's `references`, which rulebook lets a rule import
 
 ## Related work
 
@@ -182,8 +177,7 @@ Decisions: none
 Designs: the redesign of our checks on shell commands, in `docs/designs/checks-read-what-a-command-runs/`, waits for Jordan. It decides how a check finds a text in a command, and this design what the text holds. Either can ship first.
 
 Other projects:
-- **rulebook:** a rule can import cmod's reading of a text, as it imports `@cmodjs/rulebook`. rulebook decides how. It already holds `@cmodjs/core` for `parseShell`.
-- **cmod:** `mentionsOf(text)` is published beside `references(text)`, with its behavior unchanged.
+- **rulebook:** a rule can import cmod's reading of a text, as it imports `@cmodjs/rulebook`. rulebook decides how. It already holds `@cmodjs/core` for `parseShell`, and that version has the function.
 
 ## Overlaps
 
@@ -208,3 +202,4 @@ none
 
 - 1: the first version.
 - 2: a rule can't import what cmod already publishes, so the cause and the first change are rulebook's. No check asks the Board what a text holds.
+- 3: the checks need `references` alone, so cmod changes nothing.
