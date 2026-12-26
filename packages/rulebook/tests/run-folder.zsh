@@ -5,6 +5,7 @@ export TMPDIR=/tmp/dotfiles-test.$$
 mkdir $TMPDIR
 # The Mac's mktemp leaves out TMPDIR unless its call names the whole path.
 mktemp() { if [[ "$*" == */* ]]; then command mktemp "$@"; else command mktemp "$@" $TMPDIR/tmp.XXXXXX; fi; }
-delete_run_folder() { cd /; command rm -rf $TMPDIR; }
+# rulebook starts a server for each TMPDIR, and it would run on for 30 minutes.
+delete_run_folder() { cd /; local server=$(pgrep -f -- "--socket $TMPDIR/"); [[ -n $server ]] && kill ${=server}; command rm -rf $TMPDIR; }
 zshexit_functions+=(delete_run_folder)
 trap 'exit 143' TERM INT HUP
