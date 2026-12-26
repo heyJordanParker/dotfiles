@@ -5,11 +5,11 @@ description: Audit our Prompts for dated wording and breaks of our /cc rules. Us
 
 # Prompt Audit
 
-- Scope: the paths given, else `packages/agents` and `packages/claude`.
+- Scope: the paths given, else `packages/agents` and `packages/claude` in dotfiles.
 
 ## 1. Run /claude-api prompt-audit on the scope
 
-## 2. Check the same scope against /cc steps 3-6
+## 2. Check the same scope against /cc
 
 Find each wrong file type, wrong block shape, word outside Domain.md, Process or Principle that two Prompts hold whole, step's line that disagrees with the Skill it names, and line a rulebook rule could check. A step that holds one line of the Skill it names is correct.
 

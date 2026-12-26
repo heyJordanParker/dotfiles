@@ -1,73 +1,45 @@
 ---
 name: build
-description: Build a thread, or a batch of small ones, from its accepted design, test first, prove it, push it, and hand it over. Use at the Pipeline's step 6, when a thread at `stage=build` is assigned to you.
+description: Build one accepted design, prove it, and push it. Use when a thread at stage=build is assigned to you.
 ---
 
 # Build
 
-- The accepted design.md, and the lines of `Capabilities.md` and `UX.md` it changes, are the contract. How the code meets them is yours. A behavior, name, or cost they leave open is a question for the Orchestrator.
-- You own the work until it is verified and pushed. Nobody else tests it for you.
+The accepted design says what the User gets. How the code does it is yours.
 
-## 1. Take the thread
+IF you got several small threads at once:
+### Build them one after another, and run the whole suite and the push once for all
+Each is tested and committed on its own before the next starts. An `urgent` one goes first and is pushed first. When the suite fails, take the commit of the thread that breaks it out, push the others, and finish that one alone. Each thread gets its own proof.
 
-Claim it at `stage=build` with /board, and read it whole. A thread somebody else started goes through /catch-up first.
+## 1. Read the design, the thread, and the Module files, and claim the thread
 
-IF the thread has no accepted design, or its brief leaves something open that you need:
-### Post the one question, @mention the Orchestrator, and wait on it with a block
-Work on the parts it does not touch.
+IF something in the design can't be built, or would cost the User something it doesn't name:
+### Post that to the orchestrator, and take your next thread
+Never: something else built in its place.
 
-IF a part of the design can't be built as it says, such as the removal of what the change replaces:
-### Block the thread on the Orchestrator with what stops it, and build nothing in its place
-The Orchestrator changes the design first, and it is reviewed again. An old way left beside the new one becomes a bug at each place that knows only one of them.
-Never: a translation between the old and the new in place of the removal.
+## 2. Look at the Precedent in its own app, docs, or code, before you write a line or a screen
+Match it in every state.
 
-IF your Orchestrator's @mention names several threads:
-### Build them one after another, and run the full suite and the push once for all of them
-Take each thread through steps 1 and 2, run its own tests, and commit it before you start the next one. An `urgent` thread goes first, and you push it before you start the others. Once the last one is committed, run the full suite, push all the commits together, and hand over each thread with its own Proof, which holds that one run's times. A project that validates in CI gets them on `land/<the first thread's id>`.
+## 3. Build test first with /tdd
 
-## 2. Build it test first with /tdd
+IF a test fails and you don't know why:
+### Find the cause with /debug before you change anything
 
-Write the test the design's Done when names, and watch it fail for the reason the design gives. Then write the change that makes it pass. Build the final version, and change only what the design covers. The commit that makes a line true takes its mark away, as /capabilities step 4 says.
+## 4. Take out what the work replaces, in the same work
+That is the old path, its data, its tests, and its words in the docs.
 
-IF the change touches anything a User sees:
-### Design it with /design, from its Precedent's own screen
-Open the same screen in the Precedent's app or its docs, or read its code in `$REFERENCES_FOLDER`. Match it in every state a User can reach, such as the pointer on a row, a row selected, an open menu, an empty list, and data still on its way.
-Never: a screen built from memory.
+## 5. Prove it with /prove, after your last change, the way the User uses it
+The whole test suite passes, and is no slower than before.
 
-IF a test fails for a reason you did not expect, or you find a bug the design does not name:
-### Take its cause away and see the bug gone, then put it back and see the bug return, before you fix it
-Post it in the thread as /root-cause-analysis writes it. Without both runs it is a guess, so find the right one with /debug. When the decision behind it is not in the accepted design, block the thread on the Orchestrator, who changes the design first.
+## 6. Commit with /commit, and push to the development branch without waiting for anyone
+The commit takes the `(not built)` mark off each line it makes true.
 
-IF a check fails again after your fix:
-### Compare its first error with the one before
-- The same check with the same first error means the fix changed nothing. Find the cause with /debug before another fix.
-- A different failure is new. Fix it and go on.
-- A failure of the test setup is no failure of the product. Repair the setup, and do not count it.
+## 7. Hand it over in the thread
+Say what the User can do now, what shows it, and the commit.
 
-## 3. Prove it with /prove
-
-Every line whose mark you took away, and every Done when line of the design, gets its Evidence after your last edit, and the full suite passes. The Proof holds the suite's time before your change and after it. When your change makes the suite or the product slower, remove the cause with /optimize before you hand over. A changed screen gets a picture of each state a User can reach, beside its Precedent's.
-
-IF the full suite fails on a batch:
-### Take the thread that breaks it out of the batch, and push the others
-Keep its commit with `git branch <its thread id> <its commit>`, take it out with `git rebase --onto <its commit>^ <its commit>`, and run the suite again. After the push, run `git cherry-pick <its thread id>`, and finish that thread on its own from step 2.
-
-## 4. Commit with /commit, and push it to the development branch yourself
-
-Push as collaboration.md says, without waiting for anyone. After a conflict, fix it in your checkout and run step 3 again.
-
-## 5. Hand it over
-
-Post once in the thread: `DONE [<what the commit changed>](<its link>) <the Evidence> @<the Orchestrator's handle>`, or `BLOCKED <the one thing you need> @<the Orchestrator's handle>`. A thread that comes back from a failed check starts again at step 2.
-
-IF you posted DONE, and something slowed you down in this task, such as a flaky test, a broken script, or a wrong doc:
-### Complain about it in the same thread, for Jordan to read
-Pick the worst two at most, and give each its own main reply that tags nobody: what happened, and what it cost you, in a few plain sentences. Fix neither now. A complaint nobody answers starts no work.
+IF something slowed you down, such as a flaky test, a broken script, or a wrong doc:
+### Complain about it in the same thread, for the Architect to read
+Pick the worst two at most, and give each its own reply that tags nobody. Say in a few plain sentences what happened and what it cost you. Fix neither now. When he orders a fix under one, mention your orchestrator there, who files it with /triage.
 Example: "The export test failed twice by chance. I ran the whole suite three times, 270 processor seconds of work, before I could push."
-When Jordan orders a fix under one, @mention your Orchestrator under his post, and it files the fix with /triage as its own task in this channel.
 
-### Release the thread, and take the next one
-Assign the thread to the Orchestrator, release your claim, and stop following it, as /board says.
-Then take the next thread assigned to you that can start, from step 1, also while this one is blocked. Commit or revert every file of this one first. When Jordan answers on work of yours, go back to it before anything else. With none, say in your DONE or BLOCKED post that you are free, and end your turn.
-
-Next: the Architect role runs /check-proof.
+### Assign the thread to the orchestrator, and take the next one

@@ -1,121 +1,94 @@
 ---
 name: present
-description: Structure every reply that holds a Proposal, a report, or an Architecture discussion, so the Architect understands it by scanning its headings, first sentences, drawings, and callouts. Use when writing one of those replies.
+description: Work out what the Architect wants from a post, and give it its shape, for a proposal, an answer to him, a status, or finished work. Use before every post he reads, also one to another agent, and when he says a proposal is not a proposal.
 ---
 
-# Present
+# Present work to the Architect
 
-- The Architect scans a reply by its headings.
-- This Skill owns the reply's structure, communication.md its sentences, /show-me its drawings, and cmod's rules its marks and callouts.
-- The Architect is an expert software architect, so explain only what is specific to this project.
-- A report copies Completed Staff Work (US Army, 1942): one task's finished, researched result.
+The Rules on writing to him hold for every step.
 
-## 1. Pick the structure from what the Architect asked for
+## 1. Find his goal
 
-IF the Architect asked a question:
-### Quote his question, then the answer alone, then what proves it
-Draw the data, the code, or the Architecture that proves it with /show-me.
-"How" asks what each system does today and the change itself: from its design, or what you propose when it has none yet. A design he corrected gets its new Solution through /board's steps for his correction, never in an answer. "Why" asks for the cause.
-Never: Problems, Solutions, or a recommendation the question did not ask for, or the goal he already gave in place of the how.
+Take his newest post word for word: what does each sentence ask for? Then read his posts in order: the thread, then the subject in every thread, with `cmod board read --by jordan --text "<word>"`. Write down for yourself what he asked for, in his words, what of it is done, what is being done now, and by whom. The post starts there.
 
-IF the reply reports progress on unfinished work:
-### Say how far the outcome he asked for is, and what changed since his last message
-Name what works now and what does not yet. A number appears only when he gave or asked for it.
-Never: a progress word such as "building".
+IF the answer needs something you don't have, such as a cause or a way nobody has tried:
+### Find it before you write
 
-IF the reply is a Proposal:
-### Write it and check it with [proposal.md](references/proposal.md), and give no other reply its shape
-A Proposal brings him an accepted design to approve. An answer, a report, and a question bring him none, so they hold no Problem and Solution groups, no plan, and no request to approve.
+IF you are about to tell him that something can't be done:
+### Ask the agent who owns that System first
 
-IF the reply reports finished work:
-### Write it as its main idea, then one group per Capability, all of it in the reply
-A link only proves what the reply already shows.
-Template:
-  > [!IMPORTANT] <the main idea, in one line>
-  > [!CAUTION] <costs money, deletes data, or breaks Users>   <- only when true
+## 2. Draw the Systems
 
-  ## <What the User gets>
-  <the group's main idea, in one sentence>   <- plain text, never highlighted
-  <one /show-me drawing, its changes marked + and ->
-  <small>Copies <Precedent>: <the part copied></small>
-  <details><summary>Evidence</summary>, holding <command> → <result>
+IF the post is about a System, a flow, or a before and after:
+### Draw it with /show-me, and take what it shows out of the text
 
-  ## Not building   <- only what a reader could expect this work to build
-  <small>One line per Non-goal.</small>
+IF the post is about numbers over time or across things:
+### Draw one chart with /design, and take what it shows out of the text
 
-## 2. Shape each group
+## 3. Write it in its shape
 
-### Give every level one idea with /principle-rule-of-one, and open with it
-A heading states the one idea of its group, and the text, examples, drawings, and artifacts under it expand on that idea alone. A second idea gets a heading or a paragraph of its own, at the level its importance gives it. After his quoted words, each reply, group, and paragraph starts with the idea the rest supports, as in Minto's Pyramid Principle. Highlight only the reply's main idea. The red Caution callout appears only when the change costs money, deletes data, or breaks something a User runs today.
-Never: meta commentary, a map, an index, an overview of every topic, a callout that lists the groups, a topic in two groups, a table of words, a pile of bullets, or a sentence telling the Architect to approve or answer.
+IF it is an answer:
+### Write the state of his goal, then what he asked about, then what you are doing now
 
-### Write about the system, never about the post
-Every sentence says what a User, a system, or the change does.
-Never: what the post is, what it replaces, how it differs from an earlier revision, "here is", "as you approved", or "it asks you nothing".
+IF something is finished, or being built because he asked for it:
+### Write what he can do now, or when he can, and show how it looks
 
-### Show the system as it stands after the change, never the lines that changed
-Draw its parts, what each one does, and how they connect, with `-` and `+` on each part, API call, Capability, or UX step it removes or adds, and the reason on it as `  <- why`.
-Example:
-  ```diff title="A shop's pictures"
-    Upload   <- keeps the original
-  - Page     <- resized it on every visit
-  + Resizer  <- makes each size once
-  ```
-Code stands in it only when he asks for it. A Prompt's lines do only when he decides or corrects their wording, copied old and new.
-Never: a list of edits, a paragraph that explains a drawing, or a story of what an agent did and now does.
+IF it goes to another agent and is about his words:
+### Quote his sentences exactly, then write what that agent does next
 
-### Keep each fact inside the group of the system it explains
-Never: a heading of its own for a Precedent, a release, a cost, a risk, or an example.
+IF it is a proposal:
+### Fill in this Template
+It solves one problem. A second one that can ship without it is a proposal of its own. What it says he has today is there today.
 
-IF a decision is the Architect's:
-### End its group with the replies he would send, the recommended one first
-He picks from a list on top of his message box, so each is the whole answer, in the words he would type.
-Never: a reply that is only there to lose.
+  **Proposal: <the System or thing, and what it becomes for him, in his words for it>**
 
-### Name whose work, project, and folder each one is
-"You" means the Architect, so it fits only what he uses himself. Name every other User by who they are and what they do, and their project and its folders as theirs.
-Example: "A developer starts a new console project and adds a database. Their `app/Module.sharp` lists it."
+  > <the sentence of his that asks for it>
+  > <cite>Jordan, <MM-DD>, @<his post's id></cite>   <- a post in this thread needs no id
 
-### Show a UI as a screenshot of the real app, changed with /design
-Take it from the running app, with its components and real data, cropped so its text reads.
-Never: a page drawn by hand to look like the app.
+  <what this was meant to do, and what it does instead, with its number>
+  <the decision that made it so, and what changes in the Architecture>
 
-### Give a report one group per Capability, named by what the User gets
-A Module's drawing names its files.
-Never: a group per file or per Problem.
+  <the drawing: today, the change, and what is proposed>
 
-### Write a section only when it holds something
-Never: a section that says "none" or "not yet".
+  ## <The largest problem or change, in a few words that mean something alone>
+  <the change, its Precedent, and what it costs>
+  <the other way he would think of, and the problem it leaves>
+  <folded: what shows it. For a language, its code: today, proposed, then the same in its Precedent and in another language>
 
-### Recommend one Solution for each decision you own
-Research it before the reply, so each group names its Precedent and carries its Evidence.
-Never: options for a decision you own, an unverified claim, or a Problem without its Solution.
+  ## <At most three more, each whole in the same way>
 
-IF the Architecture rests on a direction only the Architect can settle:
-### Ask that first, one line for the question and one for each answer, with the Architecture and every call by system right below
-Each answer's line says what he gets and loses. The Architecture holds your recommended answers.
-Never: an essay, or the questions without reasons or the Architecture.
+IF it proposes a new System, or the architecture of a whole project:
+### Fill in this Template instead
 
-### Mark a peer Agent's words as a quote
-Close the quote with its source in `<cite>`.
+  **Proposal: <the System, and what it is for him>**
 
-IF the reply revises an earlier one:
-### Send the whole reply again, with each change marked
-A Proposal whose design he corrected is sent again only from the new design, once Jarvis accepted it. One he corrected only in its wording is sent at once.
-Mark changed words only with `<ins>` and `<del>`, and give each changed group heading `<mark>Updated</mark>`.
+  > <the sentence of his that asks for it>
 
-## 3. Check and send
+  <the drawing: every System, what it keeps, its whole API, and who calls whom>
 
-Read only the headings, first sentences, drawings, and callouts, as someone who knows nothing else. They hold the complete answer. Restructure a reply that fails this, and never append to it.
+  ## <each System by what it does for him, the most important first>
+  <what it does, what it keeps, its public API, and the Precedent it copies, for every System in this order>
 
-IF the reply places an artifact:
-### Read it once more with every artifact left out
-The formatted text still gives the whole answer, each artifact shows one thing under the sentence it proves, and none repeats the text. Move an answer that stands only in an artifact back into the reply.
-Never: a reply that is a sentence and one artifact holding the rest.
+  ## Every Capability of today, and where it is then
+  <a list under each System, never a table: the Capability, and the call that gives it>
 
-IF the reply is a final report:
-### Check that it holds every item settled since the session's first message
+Users do today what these Systems will do in more than the project they replace, such as in its screens. So search every project for its `Capabilities.md` files, a project has one for each Module, and read each one that holds any of it whole. Give each line that concerns these Systems a place, and lines that one call gives may stand together. A line with no place sends the design back to /write-design, unless what gives it today stays. The list ends with this sentence:
 
-IF invoked as /present:
-### Re-present the previous reply
-Rebuild it through this Process and send only the result.
+  <N> of the <M> Capabilities in <each file, by its project and Module> have a place here. The others stay where they are: <each one, and the project that goes on giving it>.
+
+The names are the ones he settled, also where a new System takes over from an old one. The proposal ends there, with no word on how it gets built.
+
+IF there is no design for the proposal yet:
+### Run /write-design first
+
+## 4. Have it edited
+
+### Give the draft, the thread's first post, and every post of his in it to a fresh agent, with the text of [editor.md](editor.md)
+Hand over those and nothing else: no fact, no reason, and no word about what can't be done. What you tell it beside them makes it read with your eyes. Check the edited version against yours for a changed fact, and send it. A proposal you revise goes through this whole, also where its old text stays.
+
+### Check its words with /ai-slop-lint before you send it
+Save the draft in `/tmp/drafts/`. Reword a stock phrase, and keep a sentence that only states a fact.
+
+IF it comes back with "Not solved":
+### Go back to step 3 of /write-design, find the way that keeps it, and write the post again
+Never: the same way, with its cost told earlier or better.

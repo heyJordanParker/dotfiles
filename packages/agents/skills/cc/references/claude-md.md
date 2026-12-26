@@ -13,7 +13,7 @@ Never: "Checkout (`src/checkout/`) wraps the Stripe SDK in `CartService`, and In
 
 IF the folder is a Module's root:
 ### Import the Module's four files
-/module writes `Module.md`, /capabilities writes `Capabilities.md`, /ux writes `UX.md`, and /precedent writes `Precedent.md`, each beside the CLAUDE.md. The CLAUDE.md imports them under its WHY with `@Module.md`, `@Capabilities.md`, `@UX.md`, and `@Precedent.md`, so they load with the folder.
+/module-files writes `Module.md`, `Capabilities.md`, and `UX.md`, and /precedent writes `Precedent.md`, each beside the CLAUDE.md. The CLAUDE.md imports them under its WHY with `@Module.md`, `@Capabilities.md`, `@UX.md`, and `@Precedent.md`, so they load with the folder.
 
 IF the folder holds a `Domain.md`, a `Capabilities.md`, or a `UX.md`:
 ### Import each from the CLAUDE.md beside it

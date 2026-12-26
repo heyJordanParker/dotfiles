@@ -7,7 +7,7 @@ description: Name a code identifier so it matches the names around it. Use when 
 
 Names form the application's language. A name is right when its full callsite reads as a plain sentence, in the project's domain language, about the Capability it gives the caller.
 
-## 1. Follow the project's conventions and language with /principle-no-creativity
+## 1. Follow the project's conventions and language
 
 Read the names next to the new one, its current callers, and the project's `Domain.md`. Follow the conventions those names use over your own defaults, and the framework's and the language's conventions where the project has none. Use the Architect's word for the thing, then the domain's, never a word you coin, a synonym of his, or a word the project stopped using. He names things in every project and post, so search his words with `cmod board read --by jordan --text "<word>"` and `cmod sessions search "<word>" --every-project`, and read each project's `Domain.md` that names the thing. When the project takes over work from another project of ours, keep that project's terms too, as its commands, types, and Decisions name them.
 Example: Cashier's `Subscription` has `onTrial()` and `onGracePeriod()`, so its new state check is `onBillingPause()`, not `isPaused()`.
@@ -37,7 +37,7 @@ Remove a candidate whose sentence:
 - repeats what its container or type already says: `$user->isUserValid()`, `userList`
 - has a word the reader must translate: an abbreviation (`cfg`), an academic or metaphor word (`materialize`, `mint`, `prune`), or an empty verb (`process`, `handle`, `manage`)
 - uses a word that means something else in the project or its framework, unless a qualifier tells the two apart: `TrackingEvent` where domain events are `Event`. Search the code for each word.
-- needs "and" or "or": the code does two jobs, so report the split instead of a name, per /principle-rule-of-one
+- needs "and" or "or": the code does two jobs, so report the split instead of a name
 
 Replace a removed candidate with another word for the same angle. Keep a candidate that is only long or close to a sibling, and state that downside.
 

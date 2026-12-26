@@ -15,7 +15,7 @@ printf '# WHY\n\nRuns sessions.\n\n@Module.md\n' > bad/CLAUDE.md
 cat > write-designs.py <<'P'
 import re
 from pathlib import Path
-top = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', "User's perspective", 'UX', 'Architecture']
+top = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', 'Ways', "User's perspective", 'UX', 'Architecture']
 end = ['Related work', 'Overlaps', 'Verification', 'Done when', 'Revisions']
 module = '## sessions\n### Capabilities\n- A mod author can keep a secret out of its files.\n+ - A mod author can start a session.\n### Precedent\ntmux\n### API\n- `start`: a running session\n### Depends on\nnone\n'
 section = lambda name: f'## {name}\nx\n'
@@ -33,6 +33,9 @@ write('cause-in-a-sentence', whole.replace(cause, '### Why it happens\nThe root 
 write('held-with-no-cause', whole.replace(cause, ''))
 write('no-module', whole.replace(module, ''))
 write('no-why', whole.replace(section('Why'), ''))
+write('no-ways', whole.replace(section('Ways'), ''))
+write('held-with-no-ways', whole.replace(section('Ways'), ''))
+write('ways-after-the-ux', whole.replace(section('Ways'), '').replace(section('UX'), section('UX') + section('Ways')))
 write('no-precedent', whole.replace('### Precedent\ntmux\n', ''))
 write('other-order', whole.replace(section('Why'), '').replace(section('Goal'), section('Goal') + section('Why')))
 write('thread-id', whole.replace('## Goal\nx', '## Goal\nx, as th_abcdefgh1234 says'))

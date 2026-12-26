@@ -13,7 +13,7 @@ description: Design UI components, page styling, CSS Architecture, and interacti
 
 Name the User, what they are in the middle of doing when they reach the surface, and what it gets done for them. Then name its mode, the existing patterns it must respect, and the one memorable element. Then write a compact plan: the palette as named tokens, the type roles, and the layout as an ASCII wireframe.
 
-### Give each thing on the surface its use to the User there, as /principle-work-backwards says
+### Give each thing on the surface its use to the User there
 A label, a value, a state, or a control the User has no use for at that moment goes. Everything they came to do there can be done there.
 
 ### Check the plan against the generated defaults

@@ -5,7 +5,7 @@ import { WITHOUT_ITS_SKILL, showsCause } from './causes.ts'
 import { git } from './git.ts'
 import { agentTagsIn } from './references.ts'
 
-const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', "User's perspective", 'UX', 'Architecture']
+const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', 'Ways', "User's perspective", 'UX', 'Architecture']
 const CLOSING = ['Related work', 'Overlaps', 'Verification', 'Done when', 'Revisions']
 const MODULE = ['Capabilities', 'Precedent', 'API', 'Depends on']
 
@@ -28,11 +28,13 @@ export function designProblem(text: string, file: string): string | undefined {
   const isPlanned = sections.some(({ name }) => name === 'Plan')
   if (isPlanned && !isHeldBefore(UNPLANNED, file)) return 'It has ## Plan, and a design names no step or order of its build, because the Builder builds it whole.'
   const names = sections.map(({ name }) => name).filter((name) => name !== 'Plan')
-  const missing = [...OPENING, ...CLOSING].filter((name) => !names.includes(name))
+  // A design that git held before ## Ways was asked for keeps the sections it was accepted with.
+  const opening = names.includes('Ways') || !isHeld(file) ? OPENING : OPENING.filter((name) => name !== 'Ways')
+  const missing = [...opening, ...CLOSING].filter((name) => !names.includes(name))
   if (missing.length > 0) return `It has no ${missing.map((name) => `## ${name}`).join(', ')}.`
   if (!showsCause(text) && !isHeld(file)) return WITHOUT_ITS_SKILL.problem
   const modules = sections.slice(names.indexOf('Architecture') + 1, names.indexOf('Related work'))
-  if (names.join('\n') !== [...OPENING, ...modules.map(({ name }) => name), ...CLOSING].join('\n')) return 'Its sections stand in another order.'
+  if (names.join('\n') !== [...opening, ...modules.map(({ name }) => name), ...CLOSING].join('\n')) return 'Its sections stand in another order.'
   if (modules.length === 0) return 'It has no section for a Module it changes, between ## Architecture and ## Related work.'
   for (const module of modules) {
     if (!isOrdered(module.parts, MODULE)) return `## ${module.name} needs ### Capabilities, ### Precedent, ### API, and ### Depends on, in that order, each with its content or none.`

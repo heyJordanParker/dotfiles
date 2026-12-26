@@ -1,41 +1,32 @@
 ---
 name: check-proof
-description: Check that a builder's Proof is sufficient against its accepted design, by reading its Evidence. Use at the Pipeline's step 7, when a builder posts DONE for a build. A prototype is checked with /prototype.
+description: Decide whether finished work gives the User what the design promised, and close its thread or send it back. Use when a builder says its work is done.
 ---
 
-# Check the Proof
+# Check the proof
 
-- The builder verified its own work and pushed it. You judge whether what it posted shows that, and you run nothing the builder ran.
-- The Architect role runs this. An Orchestrator that holds both roles goes straight on to /spot-check.
+The builder tested its work. You judge whether what it shows is enough.
 
-## 1. Compare each line of the design files with its Evidence
+## 1. Compare it with the Architect's words
+Go through each sentence he wrote in the thread's source, and each line under "Verification" and "Done when" in the design. Each needs something shown after the last change: a run, a picture, or a number. Open every picture. A reported fault is shown gone on the page where it was reported, and a changed screen in each state a User can reach, beside its Precedent's. A line of this work still marked `(not built)` goes back.
+Never: a claim accepted with nothing shown.
 
-Label the thread `stage=verify`. `git diff` of `Capabilities.md` and `UX.md` over the pushed commits shows each line the work made true, and design.md holds the Done when. Each of these lines needs all of these:
-- Evidence made after the builder's last edit.
-- Evidence that shows what the line claims. Open every screenshot, because one that shows the failure kills the claim.
-- The full suite's time, before the change and after it. A Proof with no time, or with a suite or a product that got slower, sends it back, also when a new thread holds the slowness.
-- For a reported symptom, Evidence from the reporter's own page, made by doing what the reporter was doing. One that leaves out a part of it sends the work back.
-- For a changed screen, a picture of each state a User can reach, the pointer on a row included, beside its Precedent's. A defect you see in one, or a state with no picture, sends it back.
+## 2. Compare it with the design, both ways
+What the design has and the work doesn't goes back. What the work has and the design doesn't goes back too. What the work replaces is gone.
 
-### Compare the product with the files both ways, and with his words where no line holds them
-Each of these sends the work back, also when every other line passes:
-- a line of this work that is still marked
-- something a User can now do or see that the accepted design does not name, also when the work wrote a line for it
-- a sentence of the thread's Source that no line and no other thread holds, and the work does not do
+## 3. Use the pushed work once as the User, where a fault would hurt most
+Don't repeat the builder's tests.
 
-## 2. Compare the Architecture the work added with its design
+## 4. Decide
 
-`git diff --stat` over the pushed commits lists the files, and `git diff` shows the public members they added, changed, and removed. One that design.md, or the brief's architecture.md, does not name goes back, or proves that file wrong, and then you correct the file. A fix that narrows the problem goes back with its root cause named.
-What the design replaces is gone from the code and from the stored data. One that is still there goes back, also behind a translation. Only an old name a User types or opens, such as a link, is translated, once, where it comes in.
-Never: reading the diff for bugs.
+IF it is good:
+### Complete the thread
 
-## 3. Pass it on, or send it back
+IF all that the Architect asked for in the thread is there:
+### Tell him with /present
 
-IF a line falls short:
-### Send the thread back to the same builder at `stage=build`
-Name each line and what its Evidence lacks, assign the thread to the builder, and @mention it. When it is the same failure as last time, with the same first error, say so, and the builder starts with /debug. Otherwise it runs /build from step 2.
+IF something is missing:
+### Name each miss, and hand the work back to the same builder
 
-IF every line holds:
-### Say so in a reply under the DONE post
-
-Next: the Orchestrator runs /spot-check.
+IF the same kind of miss comes back a second time:
+### Look for the cause in the design or the brief

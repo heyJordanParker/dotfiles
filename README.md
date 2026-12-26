@@ -16,22 +16,21 @@ Requires [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
 Invoked as `/talents:<name>`:
 
 - **board**: track a piece of work as one thread in its project's Board channel, from triage to release
-- **capabilities**: write a Module's Capabilities.md, what the Module lets its Users do, one per line
 - **cc**: write and fix Claude Code skills, agents, commands, hooks, rules, and CLAUDE.md
 - **commit**: commit your own changes with a type prefix, a Problem and Solution body, and a file tree
 - **create-verification**: write a repository its own verify Skill, which launches the app and drives each Critical Path
 - **critical-path**: measure the blast radius of a risky change, and wait for the Architect only on actions outside the repository
 - **debug**: systematic debugging that traces the root cause before any fix
+- **decisions**: write down a decision a project follows, so every later design builds within it
 - **design**: UI components, styling, CSS architecture, and interaction decisions
 - **discover**: find every option that solves a problem before proposing one
 - **domain-design**: build a project's Domain.md
 - **handoff**: compact the conversation into a handoff document for another agent
+- **improve-instructions**: try a change to an agent's instructions on past situations before any agent gets it
 - **modeling**: turn a shaped change into a database schema, UX flows, and architecture
-- **module**: write a Module's Module.md, its Public API and the Modules it depends on
+- **module-files**: write the files that say what a Module is: its Public API, Capabilities, UX, and Precedent
 - **naming**: name a code identifier, or review the names code already has
 - **orchestrate**: run work through subagents: the agent decides every change, dispatches subagents through task.md, and judges what returns
-- **plan-tests**: list the tests a change needs before any code is written
-- **pragmatic-engineering**: keep engineering boring and complete
 - **precedent**: copy a whole system from one established, modern system instead of designing it
 - **present**: present proposals and findings so the reader can act on them
 - **prove**: prove work is done by running it the way the User does, and write the Evidence
@@ -40,14 +39,12 @@ Invoked as `/talents:<name>`:
 - **remember**: turn a correction into a change that stops every agent from repeating it
 - **research**: source-grounded research of current library, API, framework, and vendor behavior
 - **retro**: a postmortem of recent sessions: each correction, its root cause, and the fix /remember lands
-- **shaping**: shape a rough idea into requirements, boundaries, and solution options
 - **show-me**: draw every code change as a diff, an annotated file tree, or a diagram
 - **slicing**: break a modeled change into vertical slices with acceptance criteria
 - **tdd**: implement an approved change one Capability at a time, test first
 - **understand**: deep research of the systems behind a change, written up for another agent
-- **write-test**: write one test that goes red when the app loses a Capability
 
-Principles load on their own when their moment comes, and the global CLAUDE.md indexes them: `principle-work-backwards`, `principle-no-creativity`, `principle-make-it-obvious`, `principle-rule-of-one`, `principle-one-system-precedent`, `principle-own-the-outcome`, `principle-good-architecture-deletes`, `principle-five-step-algorithm`, `principle-api-first`, `principle-only-excellent-ux`, `principle-dont-break-userspace`, `principle-one-way`, `principle-solve-the-root-cause`, `principle-code-sets-the-pattern`, `principle-zero-trust`, `principle-delivered-work-is-fast`, `principle-prove-by-running`, and `principle-need-to-know`.
+The principles behind them are the files in `packages/claude/principles`, which the global CLAUDE.md imports. The marketplace install leaves them out.
 
 ### Commands
 

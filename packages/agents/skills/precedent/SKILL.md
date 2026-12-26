@@ -5,7 +5,6 @@ description: Copy a whole system from one established, modern system Agents alre
 
 # Precedent
 
-- Copy one system whole with /principle-one-system-precedent.
 - A Precedent covers a system, such as a job queue, an auth flow, a plugin API, or how a homeowner works with an architect. It never covers one feature, or one Problem inside a system.
 
 ## 1. Name the system the work belongs to
@@ -42,7 +41,7 @@ Example: Stripe's API for a public API, Git's object model for versioned content
 Never: PHP, WordPress, Django, jQuery, or another architecture of an earlier era.
 Never: two Precedents mixed in one system, or a Precedent picked for one Problem, such as Dagger's compile-time check for a test runner's access rule. A case the Precedent does not answer is a deviation line, never a second Precedent.
 
-### Write the Module's Precedent.md in the Proposal that introduces it
+### Write the Module's Precedent.md in the design that introduces it, with /module-files
 Put it in the Module's root folder, beside `Module.md` and `Capabilities.md`, and add `@Precedent.md` to the Module's root CLAUDE.md.
 Template:
   ```markdown
@@ -65,15 +64,7 @@ Never: a command, screen, setting, or code path that serves one channel, one thr
 
 ## 4. Show the mapping
 
-Draw with /show-me each part of the Precedent and the part of ours that copies it, then every deviation.
-Template:
-  ```text
-  Jobs                           <- Precedent: Temporal workflows
-  ├── Workflow  -> FunnelRun     <- same lifecycle and retry policy
-  ├── Activity  -> Step          <- one side effect, retried alone
-  ├── Signal    -> VisitorEvent  <- resumes a waiting run
-  └── deviation: no child runs   <- a funnel never nests
-  ```
+Name each part of the Precedent and the part of ours that copies it, one a line, then every deviation with the Capability it serves.
 
 IF invoked as /precedent:
 ### Realign the current work to its Precedent

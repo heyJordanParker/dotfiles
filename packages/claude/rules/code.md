@@ -1,44 +1,13 @@
 ---
 paths:
-  - "**/*.php"
-  - "**/*.ts"
-  - "**/*.tsx"
-  - "**/*.js"
-  - "**/*.jsx"
-  - "**/*.py"
-  - "**/*.rb"
-  - "**/*.go"
-  - "**/*.rs"
-  - "**/*.java"
-  - "**/*.c"
-  - "**/*.cpp"
-  - "**/*.h"
-  - "**/*.hpp"
-  - "**/*.cs"
-  - "**/*.swift"
-  - "**/*.kt"
-  - "**/*.sh"
-  - "**/*.sql"
-  - "**/*.css"
-  - "**/*.scss"
-  - "**/*.vue"
+  - "**/*.{php,sharp,ts,tsx,js,jsx,py,go,rs,swift,sh,sql,css,vue}"
 ---
 
-### Write no comments
-Write code that doesn't need comments or special cases. Use deterministic lints and tests for everything important or unusual.
+# Code
 
-### Support no legacy code with /principle-good-architecture-deletes
-Production code serves only the current shape. Move old data with a one-time
-migration, then delete the old path.
-Never: a shim for an old field or state, a re-export of a removed type, an
-unused variable renamed to `_x`, or a `// removed for X` comment.
-
-### Verify by running what changed and what it reaches with /prove
-
-IF adding error handling, try/catch blocks, or recovery logic in development:
-### Fail fast in development
-Every error stops with a clear message. Never catch silently.
-
-IF adding error handling, try/catch blocks, or recovery logic in production:
-### Log production errors and degrade only non-critical features
-Log everything in production. Non-critical features degrade gracefully.
+- Every agent copies the code it finds, so each line is written the way all of it should be.
+- Names say what a thing is, as the code around them does. Code that needs a comment is written again.
+- Only the current shape exists. Old data moves once, and the old path goes.
+- Input is checked where it comes in. Security, and whatever keeps data from being lost, stay when code is moved or cut.
+- A limit is set well past what was measured, and its error names it and what was asked for.
+- An error stops with a message that says what to do. In production it is also logged, and only a feature a User can miss may go on without its result.

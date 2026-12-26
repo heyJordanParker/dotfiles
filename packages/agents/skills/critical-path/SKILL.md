@@ -1,39 +1,44 @@
 ---
 name: critical-path
-description: Measure the blast radius of a risky change, and make every action outside the repository undoable before you run it. Use before editing a file that 20 or more files import, and before any push, pull-request operation, deploy, production or shared-infrastructure change, paid run, or third-party upload.
+description: Make a risky step safe before you take it. Use before a deploy, a change to production or its data, a delete, a paid run, and before you change a file that 20 or more others use.
 ---
 
-# Critical Path
+# A risky step
 
-## 1. Measure the blast radius
+The step is yours to take.
 
-Search for every caller and importer of what you are changing. Read the nearest CLAUDE.md for what it protects.
+IF it spends money the Architect has not approved:
+### Ask him first
 
-## 2. Make every action outside the repository undoable, then run it yourself
+## 1. Find every user of what you change
+Look in the code, the jobs, the other projects, and the stored data.
 
-### Write down how you undo it before you run it
-A deploy names the release it rolls back to. A production data change runs on a backup taken first. A delete proves nothing reads the file, from its callers and its access log, and keeps a copy until the next release.
+## 2. Write down how you take it back, and try that way where you can
 
-### Run it, and post the command and its Evidence in the work's Board thread
-The Owner runs the push, the deploy, the delete, or the install.
-Never: a push, a deploy, a delete, or an install handed to the Architect for his yes.
+IF it is a deploy:
+### Name the version to return to
 
-IF the action changes existing data at scale, such as a backfill, a re-tag, or a list publish:
-### Run it on at most 20 items first, and ask the Architect to look at them before the rest
-An Agent misjudges what good output looks like, and the whole run spends a day and a budget before anyone sees one result.
+IF it changes data:
+### Make a copy just before
 
-IF the action spends money he has not approved, such as a paid CI run, a paid API, or a new subscription:
-### Ask the Architect in the thread with /board before you run it
+IF it deletes something:
+### Prove from its log and its callers that nobody reads it
 
-IF the action is a run the business pays for, such as training a model on a rented machine:
-### Look at what its cheapest part produces before you pay for the rest
-Write in the thread what the last run produced, what this run changes, and why that change gives a better result. A run that ends with no error can still produce nothing anyone can use, so judge what came out, never only that it ran. When the cheap part fails the way the last run failed, stop, and change the work before you spend more.
-Example: before 40,000 letters are printed, one is printed and read.
+## 3. Try it small, and look at what came out
+Use one item, one machine, or one minute of a paid run.
 
-### Never bypass safety checks
-Never: `--no-gpg-sign` to get past a guard.
+IF the business pays for the run, such as training a model on a rented machine:
+### Judge what its cheapest part produces before you pay for the rest
+Write in the thread what the last run produced, what this one changes, and why that gives a better result. A run that ends with no error can still produce nothing anyone can use. When the cheap part fails as the last run did, stop, and change the work first.
 
-### Find the root cause of an obstacle instead of deleting it
-Unfamiliar files, branches, and locks are another Agent's work in progress until you trace them.
+IF it changes many items:
+### Change 20 first
 
-## 3. Prove the dependent Capability held with /prove
+## 4. Take it, and look at the result as its User
+Post in the thread what you ran and what it shows.
+
+IF a guard refuses the step:
+### Find the reason for the guard, and never go around it
+
+IF you find files or locks you don't know:
+### Leave them, because they are another agent's work

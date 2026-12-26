@@ -3,6 +3,8 @@
 - A person can write a role once for every agent that holds it.
 - An agent can hold several roles.
 - An agent can keep its instructions for a whole session.
+- An agent can know how the Architect thinks before it opens a Skill.
+- An agent that runs in Codex can read every term and principle.
 - An agent can estimate when its work is done.
 - A person can see what a Proposal gives them and what is theirs to decide.
 - An agent can see which step of the work comes next.

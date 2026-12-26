@@ -1,5 +1,5 @@
 description: Write each Capability as one line of a User doing one thing.
-message: Each list line in Capabilities.md reads "- A <User> can <do one thing>.", as /capabilities says.
+message: Each list line in Capabilities.md reads "- A <User> can <do one thing>.", as /module-files says.
 files: ['**/Capabilities.md']
 regex: '^\s*[-*+] (?!An? \S.* can \S)'
 valid:

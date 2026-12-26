@@ -1,48 +1,54 @@
 ---
 name: retro
-description: Run a postmortem of this project's recent sessions. Find each failure in how the work ran and its root cause, check every earlier action item, and file each fix. Use when the Architect says "retro", and when the project manager's scheduled retro asks for it.
+description: Find out what went wrong in how the recent work of a project ran, down to its cause, and file what keeps it from happening again. Use when the Architect says "retro", and when the scheduled review of the work asks for it.
 ---
 
 # Retro
 
-- It copies Google SRE's postmortem: each failure gets its root cause and one owned action item, and each later retro reports every earlier action item as held, recurred, or unfixed.
-- It judges how the work ran: the corrections, the idle time, the rework, the triage, and the Precedents. It never reviews the code.
-- The window runs from the previous retro report to now, or covers the window the Architect names.
+- Precedent: the postmortem of Google's SRE teams. Each failure gets its cause and one action with an owner, and the next retro says whether the earlier actions held.
+- It covers the time since the last retro, or the time the Architect names.
+- It judges how the work ran. The code is /architecture-review's.
 
-## 1. Read the window
+## 1. Read what happened
 
-- `cmod sessions list --since <window> --json` lists this project's sessions in the window, as `--since 4h`, and `cmod sessions read messages <id> --json` reads each one.
-- The newest `docs/agents/<YYYYMMDD>-retro/report.md` holds the earlier action items.
-- `cmod board read <channel>` shows the project's threads, each with its stage, owner, due, and trail.
-- `git log` since the window's start shows what changed in the Prompts, hooks, rules, and Skills, and `gh run list` shows the CI runs.
+- **The sessions:** `cmod sessions list --since <time> --json`, then `cmod sessions read messages <id> --json` for each.
+- **The threads:** `cmod board read <channel>`, with their stages, owners, and due times.
+- **The earlier actions:** the newest `docs/agents/<YYYYMMDD>-retro/report.md`.
+- **What changed meanwhile:** `git log` of the instructions and checks, and the CI runs with `gh run list`.
 
-## 2. Answer the five questions
+## 2. Find the failures
 
-1. **Corrections:** each prompt the Architect typed that corrected the work. A prompt that starts with `Another Claude session sent a message:`, a dispatch, or a Skill body is not one.
-2. **Orchestration:** each worker's idle minutes, each run or round redone, and each tick or retro that started late.
-3. **Triage:** each brief that came back as a worker's question, a missed file, or a wrong root cause.
-4. **Precedent:** each design in the window against the `Precedent.md` of the Module it changed. A design that cites another system's Precedent, mixes two, or has none is a finding.
-5. **Priority:** whether the Critical Path went first, and which work waited with no worker on it.
+### Look for these five kinds
+1. **Corrections:** each time the Architect corrected the work. A message from another session is not his.
+2. **Waiting:** a builder without work, work done twice, and a step that began late.
+3. **Wrong starts:** a design a builder had to ask back about, and a cause that turned out false.
+4. **Precedents:** a design with none, with a mix of several, or with another one than its Module's `Precedent.md` names.
+5. **Order:** work that mattered more and waited.
 
-### Find the root cause of each finding with /root-cause-analysis
-"The agent was careless" is never a root cause. Group failures with one root cause into one finding. A repeat raises the finding's cost, never the finding count.
+### Ask why until the answer is in what the agent was given
+That is a line that led it wrong, two lines that disagree, a check that doesn't exist, or a step nobody owns. Failures with one cause are one finding, and each repeat raises what it costs.
+Never: "the agent was careless" as a cause.
 
-## 3. Mark every earlier action item
+## 3. Say of each earlier action whether it held, is not done yet, or happened again, with the session and the time
 
-Mark each one held, recurred with the session and time, or unfixed.
+## 4. File one action for each finding
 
-## 4. File each finding's action item
+IF it is about how agents think or write:
+### Send it where /remember says
 
-### File it at triage with /board, in the channel of the project that owns the fix
-Its Owner makes the change with /remember.
+IF it is about anything else:
+### File it with /triage, in the channel of the project that owns the fix
 
-## 5. Write the report
+## 5. Write the report to `docs/agents/<YYYYMMDD>-retro/report.md`, and reply with it
+Fill in this Template:
 
-Write it to `docs/agents/<YYYYMMDD>-retro/report.md`, and reply with it.
+  ## Retro, <start> to <end>
 
-Template:
-  ## Retro <window start> to <window end>
-  ### Earlier action items
-  - <retro date> finding <n>: held | recurred (<session>, <time>) | unfixed
-  ### Findings, costliest first
-  1. **<what failed>.** Question: <1-5>. Session: <id>, <time>. Cost: <corrections, idle minutes, or runs redone>. Root cause: <the decision, as /root-cause-analysis found it>. Action: <the Board thread, or the change /remember made>.
+  ### Earlier actions
+  - <what it was to stop>: <held, happened again, or not done>
+
+  ### Findings, the most costly first
+  1. **<What failed.>** <Where and when.>
+     What it cost: <corrections, waiting, or work done twice>
+     Cause: <the line, the missing check, or the step nobody owns>
+     Action: <the thread, and who has it>

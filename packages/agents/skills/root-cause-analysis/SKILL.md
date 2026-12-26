@@ -45,7 +45,7 @@ Take the cause away, do what the User was doing, and what they met is gone. Put 
 
 ## 4. Find what else it causes, in every project
 
-Search for the decision and not for the event, in the `### Cause` of every project's designs and on the Board with `cmod board read --text "<words of the decision>"`. Read what you find side by side.
+Search for the decision and not for the event, in the **Cause** of every project's designs and on the Board with `cmod board read --text "<words of the decision>"`. Read what you find side by side.
 
 IF another Problem has a cause close to yours:
 ### Ask why once more, until one decision explains both
@@ -66,9 +66,9 @@ Template:
   **Root cause:** <the decision, and where it stands>
   **Also causes:** <each other Problem it made, with its project, or nothing, and where you searched>
   **Proof:** <both runs of what the User was doing, the records, or the lines>
-  **Decided by:** <its Owner in roles.md>
+  **Decided by:** <its owner>
 
 ### Change the decision, and add nothing beside it that makes up for it
 When its Owner is somebody else, ask them for the change as /board says.
 
-Next: /shaping, for the change to the decision.
+Next: /write-design, for the change to the decision.

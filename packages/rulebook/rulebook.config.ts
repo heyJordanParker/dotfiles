@@ -15,6 +15,7 @@ export default defineConfig({
     '**/rules/**/*.md',
     '**/agents/*.md',
     '**/roles/*.md',
+    '**/principles/*.md',
     '**/commands/**/*.md',
     '**/skills/**/*.md',
   ],

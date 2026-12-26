@@ -7,10 +7,10 @@ A design.md is Google's design doc for one piece of work. Jarvis judges the chan
 file, and the Builder builds from it, so it is written for them, in exact technical terms. The
 Architect never reads it: /present turns the accepted design into his Proposal. It says what the
 User gets first, then how it works. Each system has its own section, because agents build from the
-file, and no section argues against solutions that lost. For an Architectural Goal, the developer
+file, and only `## Ways` holds the solutions that lost. For an Architectural Goal, the developer
 working on the codebase is the User.
 
-### Solve every open Problem before writing the design with /principle-work-backwards
+### Solve every open Problem before writing the design
 Research it and find its Solution. Then check the design against the thread: every failure somebody hit is gone, every Capability it asks for is there, and the five questions below hold. When those three are true, the design is finished. A design under review lives on the branch `designs/<thread id>`, as /write-design says, and is committed here with the Builder's work once it is accepted.
 
 ### Answer the Architect's five questions on every change, under the drawing in `## Architecture`
@@ -22,7 +22,7 @@ Each answer is checked against the code and the Precedent's own docs. An answer 
 5. Does each action a caller wants have one simple call, with how it is done decided inside? Join calls that differ only in how or when they work, and split one that does several actions. Give all calls of one API one consistent shape.
 Example: a web app that folds replies while the Board keeps one read mark per thread works around the Board, so the Board's read record changes first.
 
-### Keep the design to its one Problem with /principle-rule-of-one
+### Keep the design to its one Problem
 Before a part goes in that the Architect never asked for, ask whether it belongs in this work at all. A part another open thread holds, or a case no User has hit, stays out. So does a second Problem that can ship without the first, also when one message of his named both, or when this design needs it first. That one gets its own thread, and this thread waits on it.
 Example: a button that clears a list, a mark on the row opened last, and the order of the rows are three designs.
 
@@ -62,6 +62,9 @@ Template:
 
   ## Solution
   <what ends the Problem, in a few sentences, in the words of the request>
+
+  ## Ways
+  <a table with a row for each thing he wants, in his words, and for each Capability Users have there today, and a column for each way, with yes or no. Under it, the run that shows each no>
 
   ## User's perspective
   <what the change means for them: what they can do that they could not, what they no longer have to do, what stays, and what they give up, which is never something they typed or made. Steps to follow stand under UX>

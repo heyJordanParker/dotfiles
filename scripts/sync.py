@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Repo maintenance entry point.
 
-Restows every package and regenerates the Hook wiring. Run by setup.sh and the
-pre-commit hook; idempotent.
+Writes Codex's instructions, restows every package, and regenerates the Hook wiring.
+Run by setup.sh and the pre-commit hook; idempotent.
 """
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -30,7 +31,24 @@ def remove_retired_mcp_servers():
             subprocess.run(["claude", "mcp", "remove", name, "-s", "user"], check=True)
 
 
+def write_codex_instructions():
+    """Codex doesn't open the files an `@` line names, so its copy holds their text."""
+    source = os.path.join(PACKAGES, "claude")
+
+    def text_of(name):
+        with open(os.path.join(source, name)) as f:
+            return f.read().strip()
+
+    whole = re.sub(r"^@(\S+\.md)$", lambda line: text_of(line[1]), text_of("CLAUDE.md"), flags=re.M)
+    target = os.path.join(PACKAGES, "codex", "AGENTS.md")
+    with open(target + ".new", "w") as f:
+        f.write(whole + "\n")
+    # Replaces the file at once, so a Codex session that starts now never reads half of it.
+    os.replace(target + ".new", target)
+
+
 def main():
+    write_codex_instructions()
     stow.restow(PACKAGES)
     remove_retired_mcp_servers()
     hooks.generate(

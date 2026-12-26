@@ -1,0 +1,130 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ok:var(--chart-2,#16a34a);--bad:var(--destructive,#dc2626);--chg:var(--chart-3,#d97706);--line:color-mix(in srgb,var(--muted-foreground) 60%,transparent)}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font:13px/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--background);color:var(--foreground)}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--muted-foreground);padding:5px 11px}
+.seg button.on{background:var(--muted);color:var(--foreground);font-weight:600}
+.crumbs{display:flex;align-items:center;gap:6px;color:var(--muted-foreground)}.crumbs button{border:0;background:none;padding:4px 2px;color:var(--muted-foreground)}.crumbs button:hover{color:var(--foreground);text-decoration:underline}.crumbs b{color:var(--foreground)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
+.split.over{grid-template-columns:minmax(0,1fr)}
+@media(max-width:720px){.split{grid-template-columns:minmax(0,1fr)}}
+.canvas{position:relative;min-height:240px;height:440px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background-image:radial-gradient(color-mix(in srgb,var(--muted-foreground) 22%,transparent) 1px,transparent 1px);background-size:16px 16px}
+.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.moves .world{transition:transform .35s cubic-bezier(.3,.7,.2,1)}.moves .canvas{transition:height .35s cubic-bezier(.3,.7,.2,1)}
+.moves .node,.moves .group,.moves .lab,.moves .edge{transition:opacity .3s,border-color .3s,stroke .3s,box-shadow .12s}
+.world svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.group{position:absolute;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--muted) 45%,transparent)}
+.group>b{position:absolute;left:12px;top:8px;font-size:12px;color:var(--muted-foreground)}
+.node{position:absolute;border:1.5px solid var(--border);border-radius:9px;background:var(--card);color:var(--card-foreground);padding:8px 11px;text-align:left}
+.node .more{margin-top:1px;font-size:11px}.node b{display:block;font-size:13px}.node span{display:block;font-size:12px;color:var(--muted-foreground)}
+.node:hover,.node:focus-visible,.node.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 55%,transparent);outline:0}
+.node.main{background:var(--primary);color:var(--primary-foreground)}.node.main span{color:inherit;opacity:.8}
+.node.wrong,.node.removed,.group.wrong,.group.removed{border-color:var(--bad)}.node.added,.group.added{border-color:var(--ok)}.node.changed{border-color:var(--chg)}
+.node.gone,.group.gone{opacity:.13;border-style:dashed;pointer-events:none}.node.gone .tag{display:none}
+.edge.gone,.lab.gone{opacity:0}.far{opacity:.45}.dim{opacity:.25}
+.tag{position:absolute;right:-7px;top:-9px;border-radius:9px;padding:1px 7px;font-size:10.5px;font-weight:700;font-style:normal;color:#fff;background:var(--ok)}
+.tag:empty{display:none}.tag.t-wrong,.tag.t-removed{background:var(--bad)}.tag.t-changed{background:var(--chg)}
+.edge{fill:none;stroke:var(--line);stroke-width:1.5}.edge.e-wrong,.edge.e-removed{stroke:var(--bad)}
+.edge.e-added{stroke:var(--ok);stroke-width:2}.edge.e-changed{stroke:var(--chg);stroke-width:2}.edge.on{stroke:var(--primary);stroke-width:3}
+.lab{position:absolute;font-size:12px;line-height:16px;text-align:center;background:var(--background);border-radius:5px;padding:1px 4px}
+.lab.e-wrong,.lab.e-removed{color:var(--bad)}.lab.e-added{color:var(--ok)}.lab.e-changed{color:var(--chg)}
+.side,.pop{border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--card-foreground);padding:12px 14px}
+.pop{position:absolute;z-index:9;width:280px;box-shadow:0 8px 30px #0005;pointer-events:none;background:var(--popover,var(--card))}
+.over .side{columns:3 230px;column-gap:26px}.over .side>p{column-span:all}.over .side>div{break-inside:avoid-column}.over .side>div.long{break-inside:auto}code{overflow-wrap:anywhere}
+h3{margin:0 0 2px;font-size:14px}h4{margin:12px 0 4px;font-size:12px;font-weight:600;color:var(--muted-foreground)}
+p{margin:4px 0}.mut{color:var(--muted-foreground)}
+.rows{margin:0;padding:0;list-style:none}.rows li{padding:3px 0 3px 16px;position:relative}
+.rows li::before{content:"";position:absolute;left:3px;top:11px;width:4px;height:4px;border-radius:9px;background:var(--muted-foreground)}
+.rows li.added::before,.rows li.removed::before,.rows li.changed::before{width:auto;height:auto;background:none;top:3px;left:0;font-weight:700}
+.rows li.added::before{content:"+";color:var(--ok)}.rows li.removed::before{content:"−";color:var(--bad)}.rows li.changed::before{content:"~";color:var(--chg)}
+.rows li.added{color:var(--ok)}.rows li.removed{color:var(--bad)}.rows li.changed{color:var(--chg)}
+code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}code i{font-style:normal;color:var(--muted-foreground)}
+.rows small{display:block;font-size:12px;color:var(--muted-foreground)}
+.why{background:color-mix(in srgb,var(--bad) 9%,transparent);border-radius:8px;padding:8px 10px;margin-top:8px}
+.step{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:6px 8px;color:var(--muted-foreground)}
+.step.on{background:var(--muted);color:var(--foreground)}.step i{font-style:normal;min-width:16px;font-weight:600}
+.nav{display:flex;gap:8px;margin-top:10px}.nav button{border:1px solid var(--border);background:var(--muted);border-radius:8px;padding:5px 12px}
+</style>
+<div class="bar"><div class="seg" id="modes"></div><div class="seg" id="views"></div><nav class="crumbs" id="crumbs"></nav></div>
+<div class="split" id="split"><div class="canvas" id="canvas"><div class="world" id="world"></div></div><aside class="side" id="side"></aside></div>
+<script type="module">
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const code=x=>esc(x).replace(/`([^`]+)`/g,'<code>$1</code>'),call=x=>{const i=x.indexOf('(');return i<0?`<code>${esc(x)}</code>`:`<code>${esc(x.slice(0,i))}<i>${esc(x.slice(i))}</i></code>`};
+const N=Object.fromEntries(D.systems.map(s=>[s.id,s])),kids=i=>D.systems.filter(s=>s.in===i);
+const hasDiff=D.systems.some(s=>s.diff||[...(s.owns??[]),...(s.api??[])].some(x=>x.diff))||D.calls.some(c=>c.diff);
+const BIG=D.systems.length>12&&D.systems.some(s=>s.in);
+const S={at:null,mode:'over',view:hasDiff?'after':'before',sel:null,flow:0,step:0};
+const here=x=>S.view==='after'?x.diff!=='removed':x.diff!=='added';
+// Today marks what is wrong and what goes. Proposed marks what is new and what changed.
+const mark=x=>S.view==='after'?(['added','changed'].includes(x.diff)?x.diff:''):x.wrong?'wrong':x.diff==='removed'?'removed':'';
+const WORD={added:'new',removed:'goes',changed:'changed',wrong:'wrong'};
+const ctx=document.createElement('canvas').getContext('2d');
+function wrap(t,max,font){ctx.font=font;const L=[];let l='';for(const w of String(t).split(' ')){const n=l?l+' '+w:w;if(l&&ctx.measureText(n).width>max){L.push(l);l=w}else l=n}L.push(l);return{L,w:Math.max(...L.map(x=>ctx.measureText(x).width))}}
+let elk;const ELK=()=>elk??=import('https://cdn.jsdelivr.net/npm/elkjs@0.9.3/+esm').then(m=>new m.default());
+const F='600 13px ui-sans-serif,system-ui',G='12px ui-sans-serif,system-ui';
+let O,abs={},LW=0,A={},E=[];
+// A small architecture stands open. A large one opens level by level, as C4 draws it: the Systems, and inside each one its own.
+const up=i=>{const r=[];for(let s=N[i];s;s=N[s.in])r.push(s.id);return r};
+const under=i=>[N[i],...kids(i).flatMap(k=>under(k.id))];
+function graph(){
+  if(!BIG){A=Object.fromEntries(D.systems.map(s=>[s.id,s]));E=D.calls.filter(c=>N[c.from]&&N[c.to]);const tree=s=>({id:s.id,kids:kids(s.id).map(tree)});return D.systems.filter(s=>!N[s.in]).map(tree)}
+  const at=S.at,inside=(at?kids(at):D.systems.filter(s=>!N[s.in])).map(s=>s.id),above=at?up(at):[];
+  const lift=i=>{const U=up(i),k=U.find(u=>inside.includes(u));if(k)return k;if(above.includes(i))return null;const x=U.filter(u=>!above.includes(u));return x[x.length-1]};
+  const P={};for(const c of D.calls){if(!N[c.from]||!N[c.to])continue;const f=lift(c.from),t=lift(c.to);if(!f||!t||f===t||!inside.includes(f)&&!inside.includes(t))continue;(P[f+'>'+t]??=[]).push({...c,from:f,to:t})}
+  E=Object.values(P).map(L=>{if(L.length===1)return L[0];const d=new Set(L.map(c=>c.diff||''));return{...L[0],was:undefined,does:[...new Set(L.map(c=>c.does).filter(Boolean))].slice(0,2).join(', '),diff:d.size===1?L[0].diff:'changed',wrong:L.find(c=>c.wrong)?.wrong}});
+  A={};const add=(i,around)=>{const s=N[i],U=under(i);A[i]={...s,around:around||s.around,diff:s.diff||(U.some(x=>x.diff)?'changed':undefined),wrong:s.wrong||U.find(x=>x.wrong)?.wrong,more:kids(i).length}};
+  inside.forEach(i=>add(i));const out=[...new Set(E.flatMap(c=>[c.from,c.to]))].filter(i=>!inside.includes(i));out.forEach(i=>add(i,true));
+  const leaf=i=>({id:i,kids:[]});if(at){A[at]={...N[at],diff:undefined,wrong:undefined};return[{id:at,kids:inside.map(leaf)},...out.map(leaf)]}return inside.map(leaf)}
+// One layout holds both versions and everything around them, so nothing moves between the tabs.
+async function lay(dir,R){
+  const node=n=>{const s=A[n.id];if(n.kids.length)return{id:n.id,children:n.kids.map(node),layoutOptions:{'elk.padding':'[top=36,left=14,bottom=14,right=14]'}};
+    const a=wrap(s.name,170,F),b=wrap(s.does||'',170,G);return{id:s.id,width:Math.ceil(Math.max(a.w,b.w))+28,height:a.L.length*19+(s.does?b.L.length*18:0)+(s.more?18:0)+19}};
+  const g={id:'root',children:R.map(node),edges:E.map((c,i)=>{const W=[c.does,c.was].filter(Boolean).map(t=>wrap(t,130,G));return{id:'e'+i,sources:[c.from],targets:[c.to],labels:W.length?[{text:'x',width:Math.max(...W.map(a=>a.w))+12,height:Math.max(...W.map(a=>a.L.length))*16+4}]:[]}}),
+    layoutOptions:{'elk.algorithm':'layered','elk.direction':dir,'elk.hierarchyHandling':'INCLUDE_CHILDREN','elk.edgeRouting':'ORTHOGONAL','elk.layered.spacing.nodeNodeBetweenLayers':'34','elk.spacing.nodeNode':'26','elk.spacing.edgeNode':'14','elk.spacing.edgeLabel':'4','elk.edgeLabels.placement':'CENTER','elk.padding':'[top=16,left=16,bottom=16,right=16]','elk.layered.considerModelOrder.strategy':'NODES_AND_EDGES'}};
+  return(await ELK()).layout(g)}
+async function build(){const W=$('split').clientWidth;LW=W;const R=graph(),L=[await lay('RIGHT',R),await lay('DOWN',R)],q=l=>Math.min(1,W/l.width,560/l.height);O=q(L[0])>=q(L[1])?L[0]:L[1];
+  const w=$('world');w.innerHTML='';abs={};
+  const box=(n,x,y)=>{for(const c of n.children??[]){c.x+=x;c.y+=y;abs[c.id]=c;const s=A[c.id],e=document.createElement(c.children?'div':'button');e.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.width}px;height:${c.height}px`;e.dataset.id=c.id;
+    e.dataset.c=c.children?'group':`node${s.main?' main':''}`;e.innerHTML=c.children?`<b>${esc(s.name)}</b>`:`<b>${esc(s.name)}</b>${s.does?`<span>${esc(s.does)}</span>`:''}${s.more?`<span class="more">${s.more} inside</span>`:''}<i class="tag"></i>`;
+    if(!c.children){e.onmouseenter=()=>pop(c.id);e.onmouseleave=()=>pop();e.onclick=()=>{if(s.more){S.sel=null;return go(c.id)}S.sel=S.mode==='steps'&&S.sel===c.id?null:c.id;S.mode='steps';all()}}
+    w.append(e);box(c,c.x,c.y)}};
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width',O.width);svg.setAttribute('height',O.height);svg.innerHTML='<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>';
+  box(O,0,0);w.append(svg);
+  for(const e of O.edges){const i=+e.id.slice(1),o=abs[e.container]??{x:0,y:0};for(const s of e.sections??[]){const P=[s.startPoint,...(s.bendPoints??[]),s.endPoint],p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',P.map((q,k)=>(k?'L':'M')+(q.x+o.x)+','+(q.y+o.y)).join(' '));p.dataset.i=i;p.dataset.c='edge';p.setAttribute('marker-end','url(#a)');svg.append(p)}
+    for(const l of e.labels??[]){const d=document.createElement('div');d.dataset.i=i;d.dataset.c='lab';d.style.cssText=`left:${l.x+o.x}px;top:${l.y+o.y}px;width:${l.width}px`;w.append(d)}}}
+// The camera: Overview holds everything, Steps and Simulation the Systems the change is about.
+function look(){const c=$('canvas'),B=Object.values(abs).filter(n=>!n.children&&(S.mode==='over'||!A[n.id].around)),pad=S.mode==='over'?16:26;
+  let x=Math.min(...B.map(n=>n.x))-pad,y=Math.min(...B.map(n=>n.y))-pad-(S.mode==='over'?0:14),X=Math.max(...B.map(n=>n.x+n.width))+pad,Y=Math.max(...B.map(n=>n.y+n.height))+pad;if(S.mode==='over'){x=0;y=0;X=O.width;Y=O.height}
+  const k=Math.min(1.15,c.clientWidth/(X-x),620/(Y-y)),h=Math.max(240,(Y-y)*k);c.style.height=h+'px';$('world').style.transform=`translate(${(c.clientWidth-(X-x)*k)/2-x*k}px,${(h-(Y-y)*k)/2-y*k}px) scale(${k})`}
+const flow=()=>D.flows?.[S.flow],steps=()=>(flow()?.steps??[]).filter(here);
+function paint(){const raw=S.mode==='sim'?steps()[S.step]:null,on1=i=>A[i]?i:up(i).find(u=>A[u]&&u!==S.at),st=raw&&{from:on1(raw.from),to:on1(raw.to)},near=i=>i===S.sel||E.some(c=>here(c)&&(c.from===S.sel&&c.to===i||c.to===S.sel&&c.from===i));
+  document.querySelectorAll('[data-id]').forEach(e=>{const i=e.dataset.id,s=A[i],m=here(s)?mark(s):'',n=e.dataset.c.startsWith('node');e.className=`${e.dataset.c} ${m}${here(s)?'':' gone'}${n&&S.mode==='steps'&&i===S.sel?' sel':''}${n&&(st?![st.from,st.to].includes(i):S.mode==='steps'&&S.sel&&!near(i))?' dim':n&&S.mode!=='over'&&s.around?' far':''}`;const t=e.querySelector('.tag');if(t){t.className='tag t-'+m;t.textContent=WORD[m]??''}});
+  document.querySelectorAll('[data-i]').forEach(e=>{const c=E[e.dataset.i],on=st&&c.from===st.from&&c.to===st.to,dim=st?!on:S.mode==='steps'&&S.sel&&c.from!==S.sel&&c.to!==S.sel;e.setAttribute('class',`${e.dataset.c} ${here(c)?'e-'+mark(c):'gone'}${on?' on':''}${dim&&here(c)?' dim':''}`);if(e.dataset.c==='lab')e.textContent=S.view==='before'&&c.was?c.was:c.does??''})}
+// What moved: the same thing owned by one System today and by another one after the change.
+const moved=(s,o)=>{const other=D.systems.find(z=>z!==s&&(z.owns??[]).some(p=>(p.text??p)===o.text&&p.diff&&p.diff!==o.diff));return other&&o.diff?(o.diff==='added'?`from ${other.name}`:`goes to ${other.name}`):''};
+const rows=(t,L)=>L.length?`<h4>${t}</h4><ul class="rows">${L.join('')}</ul>`:'';
+const owns=s=>(s.owns??[]).map(o=>typeof o==='string'?{text:o}:o).filter(here).map(o=>`<li class="${mark(o)}">${code(o.text)}${moved(s,o)?`<small>${esc(moved(s,o))}</small>`:''}</li>`);
+const api=s=>(s.api??[]).filter(here).map(a=>`<li class="${mark(a)}">${call(S.view==='before'&&a.was?a.was:a.call)}${a.does&&!(S.view==='before'&&a.was)?`<small>${code(a.does)}</small>`:''}${S.view==='after'&&a.was?`<small>was <code>${esc(a.was)}</code></small>`:''}</li>`);
+const card=(i,full)=>{const s=N[i];return`<h3>${esc(s.name)}</h3>${s.does?`<p class="mut">${esc(s.does)}</p>`:''}${s.wrong&&S.view==='before'?`<div class="why">${code(s.wrong)}</div>`:''}${rows('Keeps',owns(s))}${rows('Public API',api(s))}${full&&s.why&&S.view==='after'?`<h4>Why it changes</h4><p>${code(s.why)}</p>`:''}`};
+function pop(i){document.querySelector('.pop')?.remove();if(!i||S.mode==='sim'||S.mode==='steps'&&S.sel===i)return;const e=document.querySelector(`.node[data-id="${i}"]`),r=e.getBoundingClientRect(),p=document.createElement('div');p.className='pop';p.innerHTML=card(i);document.body.append(p);
+  const h=p.offsetHeight,H=innerHeight,right=r.right+296<innerWidth,left=r.left-288>0,x=right?r.right+8:left?r.left-288:Math.min(Math.max(8,r.left),innerWidth-290),y=right||left?Math.max(4,Math.min(r.top,H-h-8)):r.bottom+8;p.style.left=x+scrollX+'px';p.style.top=y+scrollY+'px'}
+function side(){const A=$('side');
+  if(S.mode==='sim'){const L=steps();S.step=Math.max(0,Math.min(S.step,L.length-1));A.innerHTML=`<h3>${esc(flow().name)}</h3>${L.map((s,k)=>`<button class="step ${k===S.step?'on':''}" data-k="${k}"><i>${k+1}</i><span>${code(s.text)}</span></button>`).join('')}<div class="nav"><button data-d="-1">Back</button><button data-d="1">Next</button></div>`;
+    A.querySelectorAll('.step').forEach(b=>b.onclick=()=>{S.step=+b.dataset.k;walk()});A.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.step+=+b.dataset.d;walk()});return}
+  if(S.mode==='steps'){A.innerHTML=card(S.sel??S.at??(D.systems.find(s=>s.main)??D.systems.find(s=>!s.around)).id,1);return}
+  // Lists stand at the last level only, so Overview is the map.
+  A.innerHTML=D.precedent&&S.view==='after'?`<p class="mut">Copies ${code(D.precedent)}</p>`:'';A.style.display=A.innerHTML?'':'none'}
+function seg(i,L,k){$(i).innerHTML='';if(L.length<2)return $(i).style.display='none';for(const[v,t]of L){const b=document.createElement('button');b.textContent=t;b.className=S[k]===v?'on':'';b.onclick=()=>{S[k]=v;if(k==='mode'){S.sel=null;S.step=0}all();if(S.mode==='sim')walk()};$(i).append(b)}}
+async function go(at){pop();S.at=at;$('split').classList.remove('moves');await build();all();requestAnimationFrame(()=>$('split').classList.add('moves'))}
+// A step of a flow is shown at the level that holds both its Systems.
+async function walk(){S.step=Math.max(0,Math.min(S.step,steps().length-1));const s=steps()[S.step];if(BIG&&s){const f=up(s.from).slice(1),at=up(s.to).slice(1).find(u=>f.includes(u))??null;if(at!==S.at)return go(at)}side();paint()}
+function crumbs(){const C=$('crumbs');C.innerHTML='';if(!BIG)return;const L=[null,...(S.at?up(S.at).reverse():[])];L.forEach((i,k)=>{if(k)C.append('›');const e=document.createElement(i===S.at?'b':'button');e.textContent=i?N[i].name:'Everything';if(i!==S.at)e.onclick=()=>{S.sel=null;go(i)};C.append(e)})}
+function all(){pop();crumbs();$('side').style.display='';seg('modes',[['over','Overview'],['steps','Steps'],...(D.flows?.length?[['sim','Simulation']]:[])],'mode');seg('views',hasDiff?[['before',D.before||'Today'],['after',D.after||'Proposed']]:[],'view');$('split').className='split'+(S.mode==='over'?' over':'');side();paint();look()}
+await build();all();requestAnimationFrame(()=>requestAnimationFrame(()=>$('split').classList.add('moves')));const keep=all;
+new ResizeObserver(async()=>{const w=$('split').clientWidth;if(Math.abs(w-LW)>24){await build();keep()}else look()}).observe($('split'));
+</script>

@@ -1,45 +1,42 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another Agent to pick up. Use when the Architect types /handoff.
-argument-hint: "What will the next session be used for?"
+description: Write down what another agent needs to go on with this work. Use when the Architect types /handoff.
+argument-hint: "Who gets it, and what for?"
 disable-model-invocation: true
 ---
 
-# Handoff
+# Hand the work off
 
-- A handoff document lets a fresh Agent continue from the current Context.
-- The document is saved outside the workspace.
+The reader is an agent that saw nothing of this session. The Architect's words say who it is, what it goes on with, and whether he wants a file or your reply.
 
-## 1. Set the focus
+IF they don't say:
+### Hand on all of this work, as a file
 
-IF the Architect passed arguments:
-### Use them as the next session focus
-Tailor the handoff document to the work the next Agent will continue.
+### Fill in this Template
 
-## 2. Write the handoff document
+  # <What this is about>
 
-### Summarise the current Context
-Include the Goal, current state, Decisions made, unresolved Decisions, work completed, Verification already run, and the next concrete Task.
+  ## What has to be true in the end
+  <the Architect's words, quoted, and what they come to>
 
-### Reference existing artifacts instead of duplicating them
-Do not copy content already captured in product documents, designs, Decisions, issues, commits, or diffs. Reference each by path or link.
+  ## Where it stands
+  <what is done and what showed it, and what is not>
 
-### Redact sensitive information
-Remove application programming interface keys, passwords, and personally identifiable information.
+  ## What is decided, and what is open
+  <each decision with its reason, and each question with whose it is>
 
-## 3. Save it outside the workspace
+  ## What you would find out the hard way
+  <what was tried and why it failed, and what surprised you>
 
-### Use the operating system temporary directory
-Save the handoff document in the temporary directory, never in the current workspace.
+  ## What to do first
+  <one step, and the skills it takes>
 
-## 4. Add suggested Skills
+### Link what is written down already, and say in a few words what it holds
 
-### Include a suggested Skills section
-Name the Skills the next Agent should use.
+IF it goes to another project:
+### Write what is wrong, what you need, and what you know
+How it is built is theirs to decide, so a Solution of yours is marked as a proposal.
 
-Template:
-  ```markdown
-  ## Suggested Skills
-
-  - /skill-name: why the next Agent needs it
-  ```
+IF it is a file:
+### Save it as `/tmp/handoff-<subject>.md`, and reply with its full path and one line on what it holds
+Never: a file in a repository, or a password, a key, or what is private about a person in it.
