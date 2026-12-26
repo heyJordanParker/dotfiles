@@ -194,6 +194,9 @@ linux_system() {
     agent-browser install --with-deps
   fi
   if [ -d /run/systemd/system ]; then
+    # Agents clone and build in /tmp, and systemd keeps it in memory unless this unit is masked
+    echo "==> Keeping /tmp on the disk from the next start..."
+    as_root systemctl mask tmp.mount
     echo "==> Starting moshi (mobile terminal for agent sessions)..."
     moshi-hook service install
   else
