@@ -12,9 +12,7 @@ PHP#'s testing, as today.
 
 ### API
 
-None changes. Dent keeps /dent-tests and /clean-tests, and decides its own forms in them.
-
-Dent's result informs the shared Skills: of the 387 bugs Dent fixed in the 14 days before 26 December, how many turn one of its new checks red when the bug is put back. Dent's orchestrator decides how it measures that. The shared /tdd takes only the forms and steps that result proves.
+Dent keeps /dent-tests and /clean-tests, and adds its `tests.md` like every project. Each Module it already rewrote puts its last month's bug fixes back one at a time, and each must turn a new check red. What Dent finds there changes the shared Skills like any project's finding, and nothing waits for it.
 
 ### Depends on
 
@@ -34,7 +32,7 @@ none
 
 ### API
 
-Once Dent's result is in, one new file in each, written by its orchestrator. It is the project's control over how it tests, and /tdd and /clean-tests follow it:
+One new file in each, written by its orchestrator. It is the project's control over how it tests, and /tdd and /clean-tests follow it:
 
 ```md
 ---
@@ -57,7 +55,7 @@ A project leaves out a form it has no use for, and adds what it never writes.
 
 Each release Skill, or the release steps in the project's CLAUDE.md, starts with /clean-tests.
 
-**Today's tests are replaced Module by Module.** Each Module is one task: its sentences come from its `Capabilities.md`, and one commit adds the new checks and deletes the old tests. Nothing stands unprotected in between.
+**Today's tests are replaced Module by Module.** Each Module is one task: its sentences come from its `Capabilities.md`, its last month's bug fixes are put back one at a time and each turns a new check red, and one commit adds the new checks and deletes the old tests. Nothing stands unprotected in between.
 PHP# keeps its suite, because its tests are PHP#'s own forms and PHP's engine tests, and gets only the `tests.md`.
 
 ### Depends on
