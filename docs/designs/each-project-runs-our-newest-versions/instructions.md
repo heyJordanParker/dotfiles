@@ -6,11 +6,12 @@ Each block is added, and no line of today goes.
 
 ```diff
 + ### Run the newest version of what our other projects make
-+ Each thing of ours your project uses has one command that raises the project to its newest
-+ version, tests that, and pushes it, or puts the old one back and fails. An open thread in your
-+ channel waits for that command to fail. The Board runs it each day, and wakes the builder whose
-+ lane uses the thing when a version doesn't run. You answer for that thread always being there. A
-+ day of changes is quick to take in, and a month of them is a project of its own.
++ Each thing of ours your project uses has one command. In a fresh copy of the development branch,
++ it raises the project to the newest version, tests it, and pushes it. It fails when that version
++ doesn't run, and passes when there is no newer one. An open thread in your channel waits for it
++ to fail: the Board runs it each day, and then wakes the builder whose lane uses the thing. You
++ answer for that thread always being there. A day of changes is quick to take in, and a month of
++ them is a project of its own.
 ```
 
 `skills/build/SKILL.md`, above step 1:
@@ -18,9 +19,10 @@ Each block is added, and no line of today goes.
 ```diff
 + IF the thread is for the next version of something we make that doesn't run here:
 + ### Make it run, and file the next thread before you close this one
-+ Change what the version asks of our code here, with no design of its own, and run the raise
-+ command. The next thread has this one's text, with its `Part of:` line, and is assigned to you at
-+ `stage=todo`. Block it with `--every 24h --by-check '! <the raise command>'`.
++ Raise to the newest version in your worktree, change what it asks of our code, with no design of
++ its own, and push both in one commit. The next thread has this one's text, with its `Part of:`
++ line, and is assigned to you at `stage=todo`. Block it with
++ `--every 24h --by-check '! <the raise command>'`.
 ```
 
 ```diff
