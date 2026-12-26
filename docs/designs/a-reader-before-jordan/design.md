@@ -10,12 +10,12 @@ One system for the largest fault, in place of a small one for each tool.
 > How do we fucking use those tools? All of those tools in the fucking most useful way.
 > Jordan, 12-26
 
-Each of the seven tools has one job in the Reader.
+Each of the seven tools has one job in the editor's desk.
 
 > Tools that can save us motherfucking time and effort to stop me from returning 70 fucking percent of your fucking answers because they're fucking incomprehensible.
 > Jordan, 12-26
 
-The Reader sends such a post back before he gets it.
+The editor's desk sends such a post back before he gets it.
 
 > I want the fucking architecture in that proposal.
 > Jordan, 12-26
@@ -37,7 +37,7 @@ No trial runs before he approves how the votes work.
 > can tools help find the INTENT behind my questions; i.e. "What Bun?" or "Bun??" being signals of surprise
 > Jordan, 12-26
 
-The Reader has his question, and stops at an answer that explains what he knows.
+The editor's desk has his question, and stops at an answer that explains what he knows.
 
 ## Problem
 
@@ -68,11 +68,11 @@ rulebook can refuse a Board post before it goes out, and can have an agent do th
 
 ## Solution
 
-The Board holds each post for Jordan. The Reader reads it with his eyes, and it goes out once the Reader can say back what he gets and how it is built.
+The Board holds each post for Jordan. The editor's desk reads it with his eyes, and it goes out once the editor's desk can say back what he gets and how it is built.
 
 ## Ways
 
-| What Jordan wants, or has today | A small system for each tool | A better editor step | The Reader |
+| What Jordan wants, or has today | A small system for each tool | A better editor step | The editor's desk |
 | --- | --- | --- | --- |
 | Incomprehensible posts don't reach him | no | no | yes |
 | Every tool in its most useful place | no | no | yes |
@@ -99,41 +99,38 @@ Not sent. Jordan would stop here:
 
 ## Architecture
 
-The Board asks rulebook before a post goes out, as today. The Reader's parts work in this order, the cheapest first:
+The Board asks rulebook before a post goes out, as today. The editor's desk's parts work in this order, the cheapest first:
 
 1. **Facts.** LettuceDetect compares each number with what the agent's own commands printed. textlint reads the Markdown as a tree, and finds words given to Jordan without his quote, and several facts packed into one line.
 2. **Names.** fumint finds each name that stands in no dictionary and in none of his posts. model2vec finds the word of his that it stands for.
-3. **Cold reader.** An agent that gets his posts in the thread, the draft, the unknown names, and the cases below. It says what he gets and how it is built, and stops where it can't. sentence-transformers shows it which parts of the agent's last post the draft gives up.
-4. **Lessons.** An answer of his with swearing, or a sentence all in capitals, marks the post it answers as refused. That is right in 282 of 285 answers, and finds 282 of 351 refusals. The post, the sentence he quoted, and his words become a case. Gemma is trained on the cases, and takes the cold reader's place once it stops at as many of the posts he refused.
+3. **Editor.** An agent that gets his posts in the thread, the draft, and the unknown names. It says what he gets and how it is built, and stops where it can't. sentence-transformers shows it which parts of the agent's last post the draft gives up.
+Gemma is trained on the posts he refused, and reads in the editor's place on this Mac once it stops as many of them. Those posts are kept by the tests of the instructions, which the Context engineer owns.
 
 The five questions:
 
-1. It copies one system, Markup AI, which was Acrolinx: a company's terms and rules, a check of every text, and a gate before it is published. Its deviation is the part that learns from one reader's answers.
+1. It copies one system, a newspaper's desk: nothing is printed before an editor who didn't write it has read it. It has no deviation.
 2. rulebook keeps its Precedent, and needs no change.
 3. The work needs three facts: what he knows, what the agent saw, and what he refused.
 4. rulebook can hold a post today. What he knows has no place yet, which the dictionary gives it.
 5. `read(post, thread)` is the one call.
 
-The check that refuses an agent something is the Reader: a post for Jordan, that a reader without the work can't say back. The case is the one in the Problem.
+The check that refuses an agent something is the editor's desk: a post for Jordan, that a reader without the work can't say back. The case is the one in the Problem.
 
-## The Reader, in dotfiles
+## The editor's desk, in dotfiles
 
 ### Capabilities
 
 - An agent gets a post for Jordan back, with each sentence that would stop him and his question there.
 - An agent gets a post back with each number that differs from what its own commands printed.
 - An agent reads Jordan's word for a name he doesn't know.
-- Jordan sees how many of the posts he refused the Reader had let through.
 
 ### Precedent
 
-Markup AI.
+A newspaper's desk.
 
 ### API
 
 - `read(post, thread)`: passed, or each sentence that stops him, with his question
-- `learn(answer)`: keeps a refused post as a case
-- `missed()`: the refused posts it let through
 
 ### Depends on
 
@@ -144,15 +141,15 @@ Markup AI.
 
 Decisions: none
 Designs: `docs/designs/one-dictionary/design.md`, on its own branch, which holds the names he knows
-Other projects: none. rulebook runs rules and knows nothing of Jordan, so the Reader is a rule of ours beside the other ones in dotfiles.
+Other projects: none. rulebook runs rules and knows nothing of Jordan, so the editor's desk is a rule of ours beside the other ones in dotfiles.
 
 ## Overlaps
 
-The editor's text in `/present` moves to the Reader, and step 4 goes.
+The editor's text in `/present` moves to the editor's desk, and step 4 goes.
 
 ## Verification
 
-His blind vote: the same refused posts, answered with the Reader and as they are live. It is kept only when it wins.
+His blind vote: the same refused posts, answered with the editor's desk and as they are live. It is kept only when it wins.
 
 What is known, both against it and for it:
 
@@ -162,8 +159,9 @@ What is known, both against it and for it:
 
 ## Done when
 
-He picks the posts that passed the Reader in his vote, and the share of posts he refuses falls once it is live.
+He picks the posts that passed the editor's desk in his vote, and the share of posts he refuses falls once it is live.
 
 ## Revisions
 
 - 1: one Reader, in place of a system for each tool
+- 2: it is an editor, as a newspaper has one, and the refused posts belong to the tests of the instructions
