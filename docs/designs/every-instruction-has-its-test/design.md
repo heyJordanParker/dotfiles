@@ -30,7 +30,7 @@ infinity runs it, and `instructions` is the other one.
 
 > our machinery supports OVERRIDES
 
-`projects/<project>/` holds them.
+infinity gives them. `projects/<project>/` holds ours.
 
 > WE WANT THE CAPABILITIES OF OUR PROMPTS TO GROW NOT TO REGRESS
 
@@ -137,7 +137,7 @@ The Context engineer reads his answers for both. The board of `instructions` say
 1. One Precedent, the Rust compiler's test suite. Each fixed fault gets a test file in its repository, which links the issue, and a change merges only once the tests pass.
 2. Every other Precedent holds.
 3. The facts: what agents must do and why, and whether they do, in the test file. The text that does it, in the instruction. Who changed it, in git.
-4. Today's Architecture doesn't, so the tests move.
+4. The tests move.
 5. Changing an instruction has one way: a round.
 
 **Data.** dotfiles' packages `claude`, `agents`, `codex`, and `rulebook` move with their history. So do the Skills and agent files of Jarvis and the project manager from parkerlabs, and the 186 situations, with the mark on the 81 that no writer has read, which step 4 takes first. The other 41 Python files, `profile/bin`, and the old copy of the instructions in parkerlabs are deleted.
@@ -233,7 +233,6 @@ Decision, in `instructions`: "Agents deleted instructions without knowing why th
 + - A person can trust that a changed instruction still does all it did.
 + - An agent can read why an instruction is there.
 + - A person can find all that agents are told in one repository.
-+ - A person can change a prompt for one project, and that project still gets every other change of it.
 ```
 
 ### Precedent
@@ -324,7 +323,7 @@ Other projects: none.
 
 ## Overlaps
 
-infinity's `telemetry` shows what a prompt change did. It reads the runs, and `evals/` owns them.
+infinity's `telemetry` reads the runs, and `evals/` owns them. infinity's `agents` owns overrides, and `projects/<project>/` only holds ours. Without infinity's part that folder isn't made, and the rest stands.
 
 ## Verification
 
@@ -342,7 +341,8 @@ infinity's `telemetry` shows what a prompt change did. It reads the runs, and `e
 
 ## Revisions
 
-5. A repository of its own, overrides, and no rule on who commits, because the repository has one owner.
-3. Who judges a test, a test that failed first, and his own orders.
-2. Rounds he steers, and tests that have to pass.
+6. Overrides are infinity's Capability, and this design only holds them.
+5. A repository of its own, and no rule on who commits.
+3. Who judges a test, and his own orders.
+2. Rounds he steers.
 1. The first design.
