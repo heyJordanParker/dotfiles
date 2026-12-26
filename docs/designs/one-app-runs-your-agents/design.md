@@ -86,12 +86,12 @@ clients                  call infinity server only, own no Capability
 outside: cmod, Claude mods, R2
 ```
 
-**Calls**: client → infinity server → infinity builder. Each builder holds one open connection to the server. Builders reach each other peer to peer: each searches and indexes its own device. The server and each builder write their copy to R2.
+**Calls**: client → infinity server → infinity builder. Each builder holds one open connection to the server. A search goes from the server to each builder, which searches and indexes its own device and returns only matches, as `kubectl logs` reaches a kubelet. No builder calls another. The server and each builder write their copy to R2.
 
 A module calls only modules above it, as a build check enforces. Each is one folder: its four files, one public file, and `server/`, `builder/`, `client/`, `tests/`.
 
 1. ui: how each part paints in each place: the message reader, the parts kit, the theme, notifications and their pause.
-2. workspace: what a person arranges, the same on every client and device: windows, tabs, splits, the session, terminal, thread, or widget in each pane, saved layouts, project order, drafts, keys, commands, and the config a person writes. Precedent: Superlogical's Rex.
+2. workspace: what a person arranges, the same on every client and device: windows, tabs, splits, the session, terminal, thread, or widget in each pane, saved layouts, project order, drafts, keys, commands, and the config a person writes, as Rex does.
 3. devices: each device, its connections, files, git, worktrees, and their copy in R2, as restic does.
 4. model-gateway (oneclaude): accounts, routing, usage, filters. Knows a session only as an id.
 5. agents: people, sign-in, test users, agents, roles, Skills.
@@ -123,16 +123,16 @@ workspace decides where a thing is and what a key does. ui decides how it looks.
 
 **Ticketing**: `board` copies GitLab's issues and To-Do List.
 
-Deviations: builders talk peer to peer, run on while the server is down, and keep sessions open to type into, which GitLab's runners don't. A Rex pane can't hold a module's widget.
+Deviations: builders search their own devices, run on while the server is down, and keep sessions open to type into, which GitLab's runners don't. A Rex pane can't hold a module's widget.
 
 Decision, written into infinity's repository on approval: "Our agent suite is one app, infinity, copied from GitLab: one server, many clients, and a builder on each device. Plugins connect places and own no Capability. cmod stays outside. It rejects one project per system, because each fact stood in several."
 
-**Homes**: every line of today's projects has one module, in [homes.md](homes.md).
+**Homes**: [homes.md](homes.md) gives each line of today's projects one module.
 
 ## infinity, `infinity/`
 
 ### Capabilities
-Homes places every owner's line, unchanged, in its module's file. infinity's own lines stay:
+Homes places every owner's line in its module. infinity's own lines:
 - A person can confirm every move of a session before it starts. (not built)
 - A person can force quit the app, and find every session still running. (not built)
 - A person can go on with a session whose program crashed. (not built)
@@ -184,6 +184,6 @@ Jordan approved the architecture.
 
 ## Revisions
 
-- 10: telemetry; model-gateway traced; workspace copies Rex, split from ui; devices holds network and backup.
+- 10: telemetry; model-gateway traced; workspace as Rex; devices; searches via the server.
 - 9: client → server → builder; the CLI a client; the Board on the server.
 - 5-8: one app; the build in parts; the name infinity.
