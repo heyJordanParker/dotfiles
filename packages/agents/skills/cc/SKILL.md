@@ -12,8 +12,8 @@ The reader is a strong model that knows software, writing, and how to plan. It f
 - **Principle,** `principles/<name>.md`: how to think, true everywhere. A few sentences. There are few, because each costs every agent on every turn.
 - **Rule,** `rules/<topic>.md`: how one kind of thing is done, wherever it comes up. `paths:` in its head loads it only for those files.
 - **Skill,** `skills/<job>/SKILL.md`: the steps of one job, loaded when it is done. Its description says what it does and when to use it, and is all an agent sees before it opens it.
-- **Role,** `roles/<role>.md`: what somebody decides and answers for, and how they see the work. Its head holds a description and a color.
-- **Agent,** `agents/<name>.md`: one worker, its roles, and the facts only it needs.
+- **Role,** `roles/<role>.md`: what somebody decides and answers for, and how they see the work. Its head holds a description, a color, and what every agent with the role runs with, such as its model, its effort, its tools, or its permissions.
+- **Agent,** `agents/<name>/AGENT.md`, or `agents/<name>.md` when that one file holds all of it: one worker, its roles, and the facts only it needs.
 - **CLAUDE.md:** why a folder exists, how work runs there, and facts the code can't show.
 - **The files beside it, designs, and decisions:** what a product is and was decided to be. /module-files and /decisions write them.
 - **A check in code:** whatever a program can decide. It takes the place of the line.
