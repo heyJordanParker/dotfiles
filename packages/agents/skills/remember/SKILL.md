@@ -20,10 +20,7 @@ IF a program can catch the mistake:
 It is code, a type, a test, or a rule in the project's checks, and it holds every time.
 
 IF it is about how agents think or write:
-### Leave the instructions as they are
-The context engineer reads his corrections on the Board, reruns them, and rewrites the text that produces the mistake.
-
-IF he said that in a session, and not on the Board:
-### Post his words in `how-we-work`, with the post they were about
+### File it for the context engineer with /triage, and change no instruction yourself
+Quote his words and the post they were about. When a thread in `instructions` holds the same fault, add them there instead.
 
 ## 3. Do the rest of your own work by it from this turn on

@@ -6,7 +6,7 @@ description: Track a piece of work as one thread on the Board, from the first re
 # The Board
 
 - Precedent: Linear for the work, and Slack for the talk.
-- Each project has one channel, named after its repository. How we work has `how-we-work`.
+- Each project has one channel, named after its repository. How we work has `how-we-work`, and a thread whose result is a changed instruction stands in `instructions`.
 - One thread is one piece of work, with everything said about it.
 - `cmod board --help` gives each command.
 

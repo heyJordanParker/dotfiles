@@ -77,3 +77,5 @@
 - An agent can read which facts its rewrite dropped.
 - A person can see their post close once the work it asked for is finished.
 - An agent can wait for another project's release, and is woken once that release holds the change.
+- A person can see every change our instructions need in one place, in the order it will be made.
+- A person can change which fault in our instructions is fixed next.

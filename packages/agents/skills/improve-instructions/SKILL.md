@@ -8,6 +8,8 @@ description: Improve what agents are told, by rerunning real situations where th
 The cases remember each correction, and no agent loads them. So the instructions can be rewritten and cut at any time, and the cases show what was lost. Nobody can tell from reading a text how agents will act on it.
 
 ## 1. Make the situation a case
+Take the thread at `todo` in the channel `instructions`. Its Source holds every case of the fault.
+
 `bin/profile case <the refused post's id>` reads the thread, and writes `evals/cases/<name>/` with the task and conditions drawn from the Architect's words. Each condition has to be true of what he wanted, false of the post he refused, and something the agent could have known. Add `--held` to every third case. You look at those only before a release.
 
 ## 2. See it fail
@@ -42,7 +44,7 @@ Search each for every Skill, file name, or step number that is gone, and read wh
 
 IF the new version is no worse there:
 ### Commit, and run `bin/profile release <version>`
-The first number changes when the setup is built differently, the second when agents are told something new, the third for wording. Write what changed and its results in `CHANGELOG.md`.
+The first number changes when the setup is built differently, the second when agents are told something new, the third for wording. Write what changed and its results in `CHANGELOG.md`, and complete the thread.
 
 IF agents do worse in real work after a release:
 ### Run `bin/profile rollback` first, and then find out why
