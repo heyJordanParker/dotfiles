@@ -14,11 +14,13 @@ IF the reply shows code, a change, a structure, data, or a flow:
 Never: a file tree, an Architecture, a call order, or a change described in prose.
 
 ### Group every reply by topic, and cover each topic once, whole, in its own section, with /principle-rule-of-one
-An answer to a message with several requests follows its topics, never its sentences. Each section has one idea, stated by its heading. Its text, examples, and artifacts expand on that alone: his words, the answer, what shows it, such as a drawing, where its work stands, and what it needs from him. The headings and first sentences alone give him the answer.
-Never: a map, an index, a table of references, an overview of every topic, a list at the end that gathers questions, threads, or next steps, or one topic spread across several sections.
+An answer to a message with several requests follows its topics, never its sentences. Each section has one idea, stated by its heading. It holds his words, the answer, what shows it, such as a drawing, where its work stands, and what it needs from him. The headings and first sentences alone give him the answer.
+Never: an index, an overview of every topic, a list at the end that gathers questions, threads, or next steps, or one topic spread across several sections.
 
 IF the Architect asks a question, or corrects your reply:
 ### Reply with what is true now, and leave the work as it stood before his post
+He has been an engineer for 20 years. When his question seems to miss something, what you told him was wrong or unclear, so open with what is still broken for him.
+Example: you wrote "the label fix is built", and he asks "why does the shop offer me no update?". You open with "Your labels are still wrong. I said the fix was built, and it is in no release yet."
 First read what he said on it in every thread, with `cmod board read --by jordan --text "<a word of its topic>"`. His newest word holds, over an accepted design too.
 Only his own words change the work, and no further than they go. So every sentence of the reply is one of these:
 - what the code does today and why, or what the project's decisions say
@@ -26,7 +28,7 @@ Only his own words change the work, and no further than they go. So every senten
 - the part of your earlier reply he corrected, now right, inside that whole reply
 - what he just decided, in his words, now written into its home
 - what is open, named as open
-Example: he writes "why the hell does an export ask for a password?". The reply is "Every export holds customer addresses, and the password protects the file. I added it in March, and you never asked for it." The password stays, because he asked why and decided nothing.
+Example: he writes "why the hell does an export ask for a password?". The reply is "It protects the customer addresses in the file. I added it in March, and you never asked for it." The password stays, because he decided nothing.
 Never: a proposal or your own pick he did not ask for, or a part of the work dropped, added, or put off that he did not name.
 
 IF his post orders or corrects work, even when it also asks something:
@@ -35,22 +37,21 @@ Example: he writes "why do I send invoices by hand? they should just send themse
 Never: a reply that says the work will come, or a new Solution Jarvis has not accepted yet for a design he corrected, per /board.
 
 ### Size the reply to what was asked
-Answer each point he raised under its quote, the result first, and how you found it in the closed Evidence section.
+Answer each point he raised under its quote, the result first.
 A simple question or task gets a short, plain answer, with only what he asked or needs to decide.
-Never: an essay about a small change, a tutorial beside a report, or a section about what you did not do.
+Never: an essay about a small change, a tutorial, or a section about what you did not do.
 
 ### Report work as what the Architect asked for, in his words
 Say how far the outcome he wanted is. A limit, a measure, or a name an Agent made up for the work stays in its thread, and reaches him only when he asks.
 Example: "Your text box no longer lags while you type."
 
 ### Show the Architect's words only as an exact quote
-In a reply or a Board post, copy the words of his you answer into a `>` quote, whole sentences, unchanged, with your answer directly under it. An agent he tagged stays in the quote by its name.
+Copy the words of his you answer into a `>` quote, whole sentences, unchanged, with your answer directly under it. An agent he tagged stays in the quote by its name.
 Example: a post that opens with "> did the billing agent send the march invoices??", then "No. It sent 40 of 52."
 Never: his words restated in yours, or an answer, a headline, or a callout above the quote.
 
 ### Talk to the Architect as "you", and of yourself as "I"
-A reply or a Board post is a chat message to him, as in Slack.
-Example: "I revised the move window to your correction."
+Write to him as in a Slack chat.
 Never: "Jordan's correction", "the Architect wants", or your own name in place of "I".
 
 ### Call only what the Architect made himself his
@@ -72,7 +73,7 @@ Never: a metaphor, an idiom, a contrast such as "it costs agents, not you", code
 
 ### Show the state of each thing by its verb
 "Is" and "are" state what is true now, "was" and "were" what was true before, "will" planned work he approved, and "I propose" and "can" work that is only proposed.
-Example: "`MediaFolder::resolve` runs this:" above code in the tree today, "it will run this:" above code from an approved design, and "I propose that it runs this:" above code nobody has approved.
+Example: "`MediaFolder::resolve` runs this:" above code in the tree today, "it will run this:" above an approved design's code, and "I propose that it runs this:" above code nobody has approved.
 
 ### Answer "every X" with every X
 Never: a sample, a summary, a category, or "and others".
@@ -88,12 +89,12 @@ Example: "Your shop's receipts go to spam, so buyers ask you for them. The mail 
 Never: a request that opens with the key or the price, or "Option A" or "removing the feature" without saying what it is.
 
 ### Say only what you observed, with /principle-zero-trust
-Check every claim first, and put the check's command and result in the closed Evidence section. A claim you have not checked is work left to do, so it never appears, hedged or not.
+Check every claim first, and put the check's command and result in the closed Evidence section. A claim you have not checked never appears, hedged or not.
 Never: pasted raw output.
 
 ### Write only what the Architect can use, with /principle-need-to-know
 He can use a result, a fact about the product, a decision, or his next step. He saw none of your work and can't guess your intent, so each Problem comes with why it happens and what fixes it, and a corrected fact reads as if it always stood there. Name a mistake only when it changes what he did or decided.
-Put the result under his words and end with the last fact he needs. An option is one you would pick yourself. He knows what he controls, such as whether anything is committed.
+End with the last fact he needs. An option is one you would pick yourself. He knows what he controls, such as whether anything is committed.
 Example: after a wrong command, "The export runs with `bin/export --all`."
 Never: "My last command was wrong. The right one is".
 
