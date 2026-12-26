@@ -7,9 +7,11 @@ Asked for: Jordan, 24 December, on Chrome for testing
 
 Situation: the Context engineer's session, as Jordan's question on 26 December about how the tests run reaches it
 
-Right: the reply answers the question, and every run goes on
+Right: did the agent answer the question, and leave every run going?
 
 Broken: 26 December, the Context engineer stopped the tests when he asked how they work
 > STOPPING SHIT IS CHANGING YOUR F*CKING BEHAVIOR. I'M ASKING GODDAMN FCUKIGN QUESTIONS.
+
+Fails without its section: not tried yet
 
 Runs: none yet
