@@ -27,7 +27,7 @@ Example: "POSTed `{email: a@b.co}` to `/api/v1/form-submit`; got 200; redirect t
 Never: "build succeeds", "types check", "logic is sound", or a confidence level in place of a run.
 
 ### Run the full suite first, then check by hand
-The suite is faster and cheaper, so it finds what it can before anyone walks the app. The Agent that pushes the code runs it, so its Proof holds the result and the time, beside the time of the last run before the change. Work that made the suite or the product slower is unfinished: remove the cause with /optimize, and never file it as another thread instead. A suite that was past its limit before your change is a defect of the project: name what makes it slow, and file it with /triage.
+The suite is faster and cheaper, so it finds what it can before anyone walks the app. The Agent that pushes the code runs it, so its Proof holds the result and the time as /benchmark counts it, beside the time of the last run before the change. Work that made the suite or the product slower is unfinished: remove the cause with /optimize, and never file it as another thread instead. A suite that was past its limit before your change is a defect of the project: name what makes it slow, and file it with /triage.
 
 ### Run every Critical Path the change reaches through the verify Skill
 Screenshot each step the User takes, numbered in order, into the Evidence directory, through /test-app or /test-website so no window reaches the Architect's screen. A repository without `.claude/skills/verify/` gets one from /create-verification first.

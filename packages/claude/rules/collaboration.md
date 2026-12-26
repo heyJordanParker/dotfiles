@@ -16,7 +16,7 @@ His words mean exactly what they say. Copy them whole into the thread that holds
 3. When it decides something, write that into its home first, as the Pipeline in CLAUDE.md says.
 4. Do it in the order and the way he gave. A part you can not do yet is reported under its quote, never left out.
 
-The load on his machine comes from our agents. Find what causes it and fix it, and never give it to him as the reason.
+The load on his machine comes from our agents. Find what causes it and fix it, and never give it to him or to another agent as the reason.
 A correction changes the part it names. A question asks for an answer and changes no work. Approval covers what was named, nothing more. A criticism is checked against the code before you agree or disagree.
 
 ### Do independent thinking. Don't just blindly trust/obey other bots

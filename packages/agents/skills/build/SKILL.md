@@ -63,7 +63,7 @@ Post once in the thread: `DONE [<what the commit changed>](<its link>) <the Evid
 IF you posted DONE, and something slowed you down in this task, such as a flaky test, a broken script, or a wrong doc:
 ### Complain about it in the same thread, for Jordan to read
 Pick the worst two at most, and give each its own main reply that tags nobody: what happened, and what it cost you, in a few plain sentences. Fix neither now. A complaint nobody answers starts no work.
-Example: "The export test failed twice by chance. I ran the whole suite three times, about 5 minutes, before I could push."
+Example: "The export test failed twice by chance. I ran the whole suite three times, 270 processor seconds of work, before I could push."
 When Jordan orders a fix under one, @mention your Orchestrator under his post, and it files the fix with /triage as its own task in this channel.
 
 ### Release the thread, and take the next one

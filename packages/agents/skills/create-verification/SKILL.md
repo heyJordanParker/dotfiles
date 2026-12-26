@@ -25,7 +25,7 @@ Answer each question from the code and the repository's docs. Ask the Architect 
 - Drive: the harness the repository already has (test specs, expect scripts, PTY helpers, curl-able endpoints, a debug port). Otherwise /test-website for web and Electron, /test-app for Mac apps, CLI, and TUI, and HTTP for services.
 - Observe: the Evidence the app yields, as screenshots, terminal transcripts, response bodies, logs, exit codes, and database state.
 - Isolate: whether two instances run side by side on separate ports, data folders, and profiles.
-- Time: the wall-clock seconds of the full test suite, one focused test, each check run before a commit, launch to ready, each walk through the app, and a deploy.
+- Time: the seconds of the full test suite, one focused test, each check run before a commit, launch to ready, each walk through the app, and a deploy, as /benchmark counts them.
 
 IF the checkout does not build or start:
 ### Fix it or report it exactly before generating
@@ -45,7 +45,7 @@ Write `.claude/skills/verify/SKILL.md` with `name: verify` and a `description` t
 - Evidence: what to capture and where to save it. Drive the real User path, never internal setters or test-only endpoints. Capture the action and the resulting state. Check side effects such as files written, rows inserted, and messages sent. Mock only where a production boundary already isolates the external system. Check what a dry run or test mode really skips by watching files, network, and git refs.
 - Cleanup: tear down only the instances the run started, by process id, never by process name. Evidence survives cleanup at the location the Skill names.
 - Helpers: every script the Skill ships is executable, and the Skill body shows its invocation.
-- Timing: every verification command appends `{command, files, seconds, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it. A run whose tests pass stays green however long it took. The log shows its time.
+- Timing: every verification command appends `{command, files, work, waits, at}` to one log the Skill names, as Vitest's reporter writes its durations. The Skill lists each command's budget beside it. A run whose tests pass stays green however long it took. The log shows its time.
 
 ### Hold the full test suite and the checks by hand under the limits /optimize sets, always
 An Agent improves only as fast as its feedback loop, so a command over its budget is a defect. Name the root cause of its time and fix it there: delete a test that proves no Capability, and share a browser, model, or booted app across tests instead of starting one per test.
@@ -60,7 +60,7 @@ When the seed data lacks a precondition, the journey reports a failure and the r
 
 ## 4. Run the generated Skill end to end
 
-Launch, run Doctor, drive one mapped Capability, capture Evidence, and clean up. Then check the Evidence still exists at its named location, and that the timing log holds each command's seconds within its budget. Run the generated cleanup after every failed attempt too, so no process keeps running and no port stays taken.
+Launch, run Doctor, drive one mapped Capability, capture Evidence, and clean up. Then check the Evidence still exists at its named location, and that the timing log holds each command's work and waits within its budget. Run the generated cleanup after every failed attempt too, so no process keeps running and no port stays taken.
 
 ### Ship only a Skill you ran
 A generated Skill that never ran is a draft.

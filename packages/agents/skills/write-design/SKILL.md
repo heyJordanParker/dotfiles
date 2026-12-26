@@ -55,7 +55,7 @@ IF the design changes a Prompt:
 The line states what holds now. Change it also at each step of another Skill that holds it, which a search for the Skill's command finds.
 
 ### Say what the work costs in time and load wherever someone waits on it
-Under `## Architecture`, name the wait and its measured time today, such as the test suite, and what the design adds to it, measured as step 7 of /shaping says. When that is slow, the design removes the cause.
+Under `## Architecture`, name the wait, such as the test suite, and its time today, as /benchmark counts it, and what the design adds, measured as step 7 of /shaping says. When that is slow, the design removes the cause.
 
 ### Design connected Problems together, and unconnected ones apart
 /precedent says when Problems connect. Connected ones get one design, however big. Its whole build is one task in this thread, which stays at build until all of it is verified. The Builder builds it whole, so the design names no step or order of its build.

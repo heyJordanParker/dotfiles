@@ -11,10 +11,10 @@ description: Take on work the way Linear does. File new work to its Owner's tria
 - `priority` holds one of Linear's four levels. Whoever files a thread sets it, by the kind of work and how far off it is, never by who asked:
   - `urgent`: a Critical Path is broken in production, the development branch's tests fail, also by chance, the Architect's posts reach no agent, or he said "now", called it not optional, or asked again, with his new words added to its Source.
   - `high`: the software fails to do what it should for someone who hit it, or is so slow that it stops their work.
-  - `medium`: a new feature, or something that works and is past its limit, such as tests of 2 minutes against 90 seconds.
+  - `medium`: a new feature, or something that works and is past its limit, such as tests of 120 seconds against 90, as /benchmark counts them.
   - `low`: something within its limit gets even better.
-  A level the Architect gave stands until he gives another. Any other thread takes the highest level among its own and those of every thread it holds up, through each block between them. Its Owner raises the label when the block is made. `cmod board tasks --blocked-by <thread id>` lists one block at a time.
-- The next thread is the first in this order that can start now, from `todo` before the backlog. `cmod board tasks list <your channel> --state ready` lists them. The project manager owns the order. Work it out each time, never from a written list:
+  A level the Architect gave stands until he gives another. Any other thread takes the highest level of its own and of every thread it holds up, through each block between them. Its Owner raises the label when the block is made. `cmod board tasks --blocked-by <thread id>` lists one block at a time.
+- The next thread is the first in this order that can start, `todo` before the backlog. `cmod board tasks list <your channel> --state ready` lists them. The project manager owns the order. Work it out each time, never from a written list:
   1. The level, highest first. An `urgent` thread goes straight to `todo`.
   2. Within a level, what the Architect asked for or approved, in his order, before what an agent found. `git grep -nE '\((not built|to remove)\)' -- '*Capabilities.md' '*UX.md'` lists his decisions the product does not follow yet.
   Equal threads go by Goal, per /goal: `at-risk`, then `on-track`, then none. A thread takes the best Goal the same way as its level. Then the one that holds up the most others, then the oldest.
@@ -93,7 +93,7 @@ Take your first `todo` thread, or with none, move your first backlog thread ther
 
 IF that thread is small, such as a bug:
 ### Give the builder a batch
-Add the other small ones that can start now, those in the same Module first, because the builder knows that code. You judge how many. Each keeps its own design, and an `urgent` one never waits for the rest. Assign the builder all of them, then name them in one @mention, in the first thread.
+Add the other small ones that can start now, the same Module's first, because the builder knows that code. You judge how many. Each keeps its own design, and an `urgent` one never waits for the rest. Assign the builder all of them, then name them in one @mention, in the first thread.
 
 ## 3. Retriage a design whose premise broke
 

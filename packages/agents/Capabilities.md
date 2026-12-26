@@ -26,7 +26,7 @@
 - A person can read one answer to each post they write.
 - An agent can keep working while something else is not ready.
 - A person can see why a thread stopped, and who moves it on.
-- An agent can learn from the whole test suite in 90 seconds, and from a check by hand in 2 minutes.
+- An agent can learn from the whole test suite in 90 seconds of work and waits, and from a check by hand in 2 minutes of them.
 - A person can keep working at their Mac while agents test.
 - An agent can find the decision that causes a Problem, and prove it, before it plans a fix.
 - A person can read in a thread why its Problem happened, and what else has the same cause.
