@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { WITHOUT_ITS_SKILL, showsCause } from './causes.ts'
-import { git } from './git.ts'
+import { git, holdsObject } from './git.ts'
 import { agentTagsIn } from './references.ts'
 
 const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', 'Ways', "User's perspective", 'UX', 'Architecture']
@@ -88,7 +88,7 @@ function isHeld(file: string): boolean {
 // A text git already holds was compared when it was written, and the Module's files have moved on since.
 function isRevision(text: string, file: string): boolean {
   const bytes = Buffer.from(text)
-  return gitAt(file, 'cat-file', '-e', createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')) !== undefined
+  return holdsObject(folderOf(file), createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'))
 }
 
 function unlisted(modules: readonly Section[], file: string): string | undefined {
@@ -141,8 +141,10 @@ function title(file: string): string | undefined {
   return existsSync(file) ? /^# (.+?)\s*$/m.exec(readFileSync(file, 'utf8'))?.[1] : undefined
 }
 
-function gitAt(file: string, ...args: readonly string[]): string | undefined {
+const gitAt = (file: string, ...args: readonly string[]): string | undefined => git(folderOf(file), ...args)
+
+function folderOf(file: string): string {
   let folder = existsSync(file) && statSync(file).isDirectory() ? file : dirname(file)
   while (!existsSync(folder)) folder = dirname(folder)
-  return git(folder, ...args)
+  return folder
 }

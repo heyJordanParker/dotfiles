@@ -67,4 +67,10 @@ for k in good bad; do while read file rule; do echo "$k $file: $(r $rule $k/$fil
 for design in docs/designs/*; do echo "design $(basename $design): $(r require-design-sections $design/design.md)" > $design/result & done; wait; cat docs/designs/*/result
 for k in long-lists long-text; do echo "the length of $k: $(r block-long-prompts docs/designs/$k/design.md)"; done
 git add -f docs/designs/no-capability && echo "a revision git already holds, once the Module has gained a line: $(r require-design-sections docs/designs/no-capability/design.md)"
+# A partial clone lacks some files, so git asks the server for each one it does not hold, over minutes in a large repository.
+git config uploadpack.allowFilter true && git add sessions && git commit -q --no-verify -m "docs: designs a clone gets"
+git clone -q --filter=blob:none "file://$d" clone && cd clone && mkdir -p docs/designs/changed
+printf '#!/bin/sh\necho asked >> %s\nexec git-upload-pack "$@"\n' $d/asked > $d/upload-pack && chmod +x $d/upload-pack && git config remote.origin.uploadpack $d/upload-pack
+cp ../docs/designs/whole/design.md docs/designs/changed/ && echo changed >> docs/designs/changed/design.md
+echo "a changed design in a partial clone: $(r require-design-sections docs/designs/changed/design.md), and git asks the server $(cat $d/asked 2>/dev/null | wc -l | tr -d ' ') times"
 rm -rf $d
