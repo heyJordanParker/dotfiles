@@ -11,7 +11,8 @@ unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME CMOD_AS
 coproc env -u CLAUDE_CODE_SESSION_ID cmod serve 2>/dev/null
 board_server=$!
 while read -rp line && [[ $line != unix:* ]]; do :; done
-zshexit() { kill $board_server; wait $board_server 2>/dev/null; rm -r $board_home; }
+# cmod's server starts a terminal server for this home, which runs on until it is told to stop.
+zshexit() { kill $board_server; wait $board_server 2>/dev/null; command -v hc >/dev/null && hc server stop >/dev/null; rm -r $board_home; }
 
 # Jordan's own posts. A script is never him, so it names him and the act, as the web app does.
 as_jordan() { # <the call> <its arguments, as JSON>
