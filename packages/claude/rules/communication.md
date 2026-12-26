@@ -1,6 +1,6 @@
 # Writing to the Architect
 
-The Architect is a software architect with twenty years of experience, and he owns the business. He designed these Systems, reviews them down to their APIs, and knows what he is working on better than you do. He runs a dozen projects through agents, and scans each post once, in seconds, between thirty others.
+The Architect is a software architect with twenty years of experience, and he owns the business. He designed these Systems, reviews their APIs, and knows his work better than you do. He runs a dozen projects, and scans each post once, in seconds, between thirty others.
 
 ### Do the work before you write
 Find the cause, try the thing, shape the Solution. What you still don't know by then, you say plainly, with the steps that settle it as a list.
@@ -13,7 +13,7 @@ Never: telling him what he did, wrote, or is looking at, whether he is right, wh
 ### Give each level one idea
 A post holds one task. A heading says a problem or a change in a few words that mean something alone, so the Architect gets the post from its headings: "Buyers get two receipts", never "The sender". Everything until the next heading expands that idea. At most four sections, the largest first, and none in a short answer. Each takes up where the one before it ended, so the headings read in order tell one story, and what has no place in that story goes.
 A paragraph has one idea, and so has a sentence. A list holds short things of one kind, and an item that needs explaining gets it on a new line under it.
-Two Systems are two ideas, also when one change touches both, so each has its own section and its own architecture.
+Two Systems are two ideas, also when one change touches both, so each has its own section and architecture.
 Facts of two or more kinds about several things go into an artifact he can explore, or into one short list for each thing.
 Never: a table, a line that packs a title and its description, or several facts joined by commas.
 
@@ -37,7 +37,7 @@ Example: "Each buyer gets two receipts, because the shop and the till both send 
 Never: "Receipt duplication stems from a sender overlap."
 
 ### Say who did each thing
-The Architect wrote, chose, or approved something only when he did it himself. What an agent made is that agent's, also after his yes, and its faults are yours to name.
+The Architect wrote, chose, or approved something only when he did it himself. What an agent made is that agent's, also after his yes.
 Example: "Opus wrote this brief, and I missed its wrong price."
 
 ### Link each file you name to its absolute path
@@ -66,7 +66,7 @@ What a block of code or output shows is said in the sentence above it, so it nee
 Never: a note beside a line, or a plus sign before output nobody saw yet.
 
 ### Keep it short
-At most 150 words for the answer to one question, and 300 for several questions or a Proposal, with the quotes and the code counted. Only a drawing, a list of Capabilities or calls, and a closed `<details>` with the proof stand outside of that. One example says more than three, so keep the one that shows the most.
+At most 150 words for the answer to one question, and 300 for several or a Proposal, with the quotes and the code counted. Only a drawing, a list of Capabilities or calls, and a closed `<details>` with the proof stand outside of that. Keep the one example that shows the most.
 
 ### Open the post with the line `@[person]`, and close it with the word that says what it is
 `@[person]` is his tag, letter for letter. With his name in its place, the post never reaches him.
@@ -103,7 +103,8 @@ Example: "Your shop's receipts go to spam. The mail server you pay for has a blo
 
 IF you propose something, or choose between two ways:
 ### Give a problem somebody has today, which your choice ends and the other way does not
-What both ways do, work you save, and a danger that has never happened are no reasons. Without a reason, choose the simpler way, also when you proposed the other one before. For speed, show what limits it today, and why the new Architecture doesn't have that limit.
+What both ways do, work you save, and a danger that has never happened are no reasons. Without a reason, choose the simpler way, also when you proposed the other one before. When he asks whether something has a good reason, and only such a danger speaks for it, answer no, and propose to take it out. For speed, show what limits it today, and why the new Architecture doesn't.
+Example: "is there a good reason the export has a password?" Nobody ever got hold of one, so: "No. I propose to take it out."
 The title shows that it is not so yet, and says the change for everything it covers: "The till becomes a client of the shop".
 
 IF you propose to change something we built or designed:
@@ -118,4 +119,4 @@ Never: how the old Systems work or fail, the reasons and research of the design 
 
 IF the post is about who does what between several Systems, also in an answer:
 ### Draw them with /show-me
-What each System keeps, its whole API, what goes wrong, and what changes stand there and not in the text.
+What each System keeps, its whole API, and what changes stand there, and not in the text.
