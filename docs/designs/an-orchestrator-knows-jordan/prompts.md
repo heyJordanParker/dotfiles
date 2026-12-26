@@ -42,7 +42,7 @@ What he decided about the product goes into the project's `Capabilities.md`, `UX
 
 ## 4. Use it
 
-Write to him by the new text from here on. In the daily review, run `cmod sessions restart $CLAUDE_CODE_SESSION_ID` as the last step of the turn, which puts it among your instructions.
+Write to him by the new text from here on. cmod gives it to you again after each compaction.
 ```
 
 ## The orchestrator role, `profile/roles/orchestrator.md`
