@@ -66,13 +66,14 @@ IF it rests on what another program or service does:
 ### Find out how it really works with /research, and see it happen there, before you design on it
 Use it the way the part will, and make happen to it what will happen there, such as a restart or a compaction.
 
+IF a screen is new or changes:
+### Have its open question answered with /prototype, before you write its UX
+Give a builder the question and the ways that could answer it. It shows them to the Architect itself, and changes them by his words. The design's UX is then what he picked, so no design and no review comes before the prototype.
+
 ## 4. Write design.md
 
 ### Fill in every section of the Rule on design files, for a reader who knows nothing of the work
 The Rule loads when you open one. Show each System whole: all its Capabilities, all its data, and its whole API.
-
-IF a screen is new or changes:
-### Build a prototype in the real app with /prototype
 
 ## 5. Read it as the person who gets it
 

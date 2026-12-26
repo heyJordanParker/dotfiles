@@ -21,7 +21,7 @@ What he asked for goes first, then faults somebody hit, by how many people they 
 
 Each builder keeps one part of the project, its lane, for good. Start it once with `cmod sessions start --agent-type <your project's builder agent, or engineer>`, and mark it with `cmod sessions update <id> --metadata lane='"<lane>"'`. An idle builder starts only on a post that mentions it, so every answer to its report or its block names its next thread.
 
-What the Architect has to look at stays with one builder and at one address, so the page he opens is always the newest.
+What the Architect has to look at stays with one builder and at one address, so the page he opens is always the newest. That builder shows him each prototype itself, and works in what he says. You don't try it, check it, or send it back.
 
 ### Run your Board yourself
 
