@@ -40,7 +40,7 @@ Template:
   # <what the User can do once it ships, in the words of the request>
 
   ## Request
-  <every post of the Architect it comes from, as whole quotes with the day. Under each sentence: the part of this design that does it>
+  <every post of the Architect it comes from, as whole quotes with the day. Under each sentence: the exact meaning of each technical term in it and in each page it links, what our projects already have of that, and the part of this design that does it. A part that does something else goes, whatever its reason>
 
   ## Related requests
   <what he asked elsewhere about the same systems, quoted>

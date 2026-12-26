@@ -13,7 +13,7 @@ description: Turn the shape that passed the fit check into the design.md the bui
 Claim the thread and label it `stage=design due=<when it is verified>` in one command with /board. Most work is done within 2 hours. A later `due` is posted with the measured run that needs it, and a wait is a block, never padding.
 
 ### Give every sentence of the thread's Source its place under `## Request`
-Quote it there with the part of the design that does it. A design whose result falls short of a sentence is the wrong design, also when it names the shortfall as a loss, a difference, or a side effect. Find how the User gets that result today, or how the Precedent gives it, and deliver it that way.
+Quote it there with what its words mean exactly, and the part of the design that does that. A design that does less, or something else, is wrong, also when it gives a reason or calls that a loss, a difference, or a side effect. Find how the User gets that result today, or how the Precedent gives it, and deliver it that way.
 Only when no design can deliver it, the design's Solution and the Proposal open with that: the fact that rules it out, how many Users or events it hits, counted on today's data, and each way you tried to keep it.
 
 ### Keep what a User typed or made until they send it or delete it
