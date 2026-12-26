@@ -5,6 +5,6 @@ A secret that stands in an agent session is no Problem, because sessions run on 
 Never: print a secret.
 
 IF your work writes anything temporary, such as a clone, a build, a test's home folder, or a script:
-### Keep it in `/tmp/<your thread's id>/`, and delete that folder when the thread closes
-The folder serves every turn and every agent of the thread. Evidence the thread names goes on the Board with `--attach`, so it outlives the folder. A program that picks its own temporary folder writes there too when you run it with `TMPDIR=/tmp/<your thread's id>`. A test that runs again and again deletes its copy at the end of each run. Work with no thread uses the scratchpad folder Claude Code gave your session.
+### Keep it in `/tmp/<your thread's id>/`, and delete that folder only when you complete the thread
+The folder belongs to every agent of the thread, so only the one who completes the thread deletes it, right before that. Evidence the thread names goes on the Board with `--attach`, so it outlives the folder. A program that picks its own temporary folder writes there too when you run it with `TMPDIR=/tmp/<your thread's id>`. A test that runs again and again deletes its copy at the end of each run. Work with no thread uses the scratchpad folder Claude Code gave your session.
 Example: `git clone <repository> /tmp/th_u433li6gtpsc/app`, and `rm -r /tmp/th_u433li6gtpsc` before `cmod board tasks complete th_u433li6gtpsc`.
