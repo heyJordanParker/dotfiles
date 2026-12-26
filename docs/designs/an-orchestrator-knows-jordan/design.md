@@ -6,7 +6,7 @@ Jordan, 2026-12-25, on a Proposal another orchestrator wrote:
 
 > It is too high level, doesn't acknowledge the fact of how CLOSE am I technically to this & is written in a generic way for a random person, not for me.
 
-The text about him opens with what he knows and designed in the project, part by part.
+Each section of the text about him opens with what he designed or knows in one system.
 
 > Individual orchestrators should have an evolving relationship with me & understand me better over time.
 
@@ -14,7 +14,7 @@ Each orchestrator has its own text, about its own project. It is written again w
 
 > Totalrecall's memory is great for FULL context but isn't particularly good at this & we need to solve this in some way – with a process, tool, hook, something.
 
-It is one Skill, run at his correction and in each project's daily review.
+It is one Skill, run at his correction and in each daily review.
 
 Jordan, 2026-12-26, on totalrecall writing that text:
 
@@ -34,7 +34,7 @@ The text has at most 8,000 characters, and each version replaces the one before.
 > PROPTS F*CKING INSTRUCT AN AGENT HOW TO ACT. THEY'RE NOT META COMMENTARY FROM YOU. THEY'RE NOT MY F*CKING WORDS QUOTED.
 > <cite>Jordan, 2026-12-22</cite>
 
-Each line of the text tells the orchestrator what to do, and none describes or quotes him.
+The text holds no quote of his and nothing about his character.
 
 > I LIKE my current blocks.
 > <cite>Jordan, 2026-12-24</cite>
@@ -43,7 +43,7 @@ No block is added. It uses a role and a Skill.
 
 ## Problem
 
-Jordan reads posts that explain his own systems to him and ask him for decisions he left to the agent. On 22 December the totalrecall orchestrator sent him three Proposals on branched histories within 33 minutes. He had designed them, and refused all three.
+Jordan reads posts that explain his own systems to him and ask him for decisions he left to the agent. On 22 December the totalrecall orchestrator sent him three Proposals within 33 minutes on branched histories, which he had designed. He refused all three.
 
 ### Cause
 
@@ -52,7 +52,7 @@ Jordan reads posts that explain his own systems to him and ask him for decisions
 
 **Root cause:** nobody ever decided where an orchestrator keeps what it learns about working with him, so it stays spread over its history. The gap stands in `/create-orchestrator` and `/remember`.
 **Also causes:** some orchestrators put single lines about him among their project's facts, found in a search of all 15 orchestrators' files.
-**Proof:** eight answers he refused in PHP# and Dent were written again in the conversations that wrote them. A blind judge preferred the ones with such a text 22 times, and the others 10 times. What he had refused still stood in 11 of 32 with it, and in 15 of 32 without. So this is one cause of the refusals and not the only one. [runs.md](runs.md) holds each run.
+**Proof:** the gap is read from the two Skills. That such a text makes him refuse fewer posts is not shown. Eight answers he refused in PHP# and Dent were written again in their own conversations. What he had refused still stood in 34 of 64 judgments with the text, and in 33 of 64 without. [runs.md](runs.md) holds each run.
 **Decided by:** dotfiles
 
 ## Why
@@ -69,21 +69,22 @@ A correction becomes one line among thousands in the orchestrator's history.
 
 ## Solution
 
-Each orchestrator has one text among its instructions on how Jordan works with its project. When he corrects it, it writes that text again as a whole from his new words, before it writes to him again. Its daily review does the same on a day without a correction.
+Each orchestrator has one text among its instructions on Jordan and its project. It has one section for each system he worked on, with what he designed or knows there, what he settled, what he left to the agent, what he refused, and which of his questions is open. When he corrects it, it writes that text again as a whole from his new words, before it writes to him again. Its daily review does the same on a day without a correction.
 
 ## User's perspective
 
-He says once how he works with a project, and its orchestrator goes on from there.
+He settles a thing once, and its orchestrator builds the next answer on it.
 
 ## UX
 
-This happened in Dent on 25 December, and the last step was run with a text.
+This happened in Dent on 23 and 24 December, and the last step was run with a text.
 
-1. The text written from his posts says nothing about losing a Capability.
-2. He asks about ad tracking: "how do we lose no capabilities vs the meta first party tracking".
-3. The text written after that says: "Lose no capability. When one seems to shrink, work out how it functions today and find another way to the same result."
-4. He asks for one image on the page in place of one per ad network, and refuses the answer: "I want solutions that do not f*cking regress capabilities."
-5. Written again with the text, both answers give him one hidden frame for all networks, and each network keeps its login cookie. Without it, one answer of two did, and the other said that it can't be done.
+1. He refuses a tracking design: "The meta integration should be contained and not leak hacks and forwards and hardcode them in our scripts."
+2. The text written from his posts holds it as settled, beside his order to send each event through both of Meta's ways in.
+3. He asks about the next version: "Does this have all the capabiliteis we discussed previously & everything I asked for?"
+4. Written again with the text, both answers send the browser's copy through the Site's own address, so the page names no platform, and both list every Capability. Without it, both answers let the page call Meta directly.
+
+A blind judge preferred those with the text every time, and still found in each a part he would refuse.
 
 No screen, command, or setting changes.
 
@@ -95,7 +96,7 @@ UX.md: none
  the shared instructions               <- the same for every agent
  the orchestrator role                 <- the same in every project
 +  answer him as somebody who has worked with him for weeks
-+the role works-with-jordan             <- how to work with him on Dent, kept out of git
++the role works-with-jordan             <- what he designed, settled, and refused in Dent, out of git
  dent-orchestrator.md                  <- the project's facts
 -  and single lines about him
  its history, from totalrecall         <- unchanged
@@ -112,13 +113,13 @@ UX.md: none
    /architecture-review, as today
 ```
 
-**The fault in today's Architecture:** instructions have two places, one for what holds everywhere and one for a project's facts. What holds between him and one project has none. It changes with his words and not with the project, so it is a file of its own.
+**The fault in today's Architecture:** instructions have two places, one for what holds everywhere and one for a project's facts. What holds between him and one project has none.
 
 **Why it stays out of git:** ten of these projects are public on GitHub, and the text says how he decides. A lost one is written again from his words.
 
-**Why at his correction:** on 22 December the next Proposal followed his first refusal by 31 minutes. A daily text would have missed it.
+**Why at his correction:** on 22 December the next Proposal followed his refusal by 31 minutes.
 
-**Why it is a role, and not a file of the agent's own:** cmod gives a running agent a changed role at its next prompt, and again after each compaction, as a run showed. It does neither for the agent's own files. So nothing in cmod changes.
+**Why it is a role, and not a file of the agent's own:** cmod gives a running agent a changed role at its next prompt, and again after each compaction, as a run showed. It does neither for the agent's own files.
 
 **What it costs:** a correction's answer waits while his new words are read and at most 8,000 characters are written.
 
@@ -166,7 +167,7 @@ UX.md: none
  - A person can read one answer to each post they write.
  - An agent can keep working while something else is not ready.
  - A person can see why a thread stopped, and who moves it on.
- - An agent can learn from the whole test suite in 90 seconds, and from a check by hand in 2 minutes.
+ - An agent can learn from the whole test suite in 90 seconds of work and waits, and from a check by hand in 2 minutes of them.
  - A person can keep working at their Mac while agents test.
  - An agent can find the decision that causes a Problem, and prove it, before it plans a fix.
  - A person can read in a thread why its Problem happened, and what else has the same cause.
@@ -238,12 +239,14 @@ Other projects:
 
 ## Overlaps
 
+A decision that every agent of the project needs stands in its `Capabilities.md`, `UX.md`, or decisions, as today. The text repeats it in a few words, for an answer on a system whose files the orchestrator has not opened.
+
 How he works with one project belongs to the role `works-with-jordan` alone. What every agent does wrong with him stays with `/remember`, and what he said, in order, with totalrecall.
 
 ## Verification
 
 - **The new texts reach an agent:** in each project, `cmod roles --cwd <project>` lists `works-with-jordan` among the orchestrator's roles.
-- **The posts get better:** the eight answers under Cause ran before he is asked. After the release, his refusals in Dent and PHP# are counted for a week, against the week before.
+- **The posts get better:** the replayed answers under Cause show no gain, so only real use can. After the release, his refusals in Dent and PHP# are counted for a week, against the week before.
 - **It goes on learning:** after each correction and each review, the role is newer than his last post in the project, and has at most 8,000 characters.
 - **Nobody else reads it:** in each project, `git check-ignore` names the role's file, and no branch on GitHub holds one.
 
@@ -254,9 +257,10 @@ How he works with one project belongs to the role `works-with-jordan` alone. Wha
 
 ## Revisions
 
-- 6: the comparison ran before he is asked, in real conversations of Dent and PHP#. The design shows one correction, the text before and after it, and the answer that came out different.
+- 7: the text has one section for each system, with his decisions in it, in place of general advice on how he works. The claim that it lowers his refusals is gone, because three more runs did not show it.
+- 6: the comparison ran in real conversations of Dent and PHP#.
 - 5: the text is a role, so nothing in cmod changes.
-- 4: a changed text reaches a running orchestrator, also after a compaction. Dent's text left this design's branch.
-- 3: the text stays out of git, is written at his correction, and tells the orchestrator what to do.
+- 4: a changed text reaches a running orchestrator, also after a compaction.
+- 3: the text stays out of git and is written at his correction.
 - 2: runs.md says how little its numbers prove.
-- 1: the first version in dotfiles. He refused the one in which totalrecall wrote the text.
+- 1: the first version in dotfiles, after he refused totalrecall's.

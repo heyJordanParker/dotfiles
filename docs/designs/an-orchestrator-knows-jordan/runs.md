@@ -16,6 +16,23 @@ An earlier test gave the agent only his post and no conversation. It preferred n
 
 Eight answers are few, and nobody checked the judge by hand.
 
+## The same answers, after each agent checked its own draft
+
+The 22 to 10 above did not hold. The same eight answers were written again by agents that also had to check their draft against his posts before they sent it. Every text was compared, blind and in both orders, with answers written without one.
+
+- **The text of revision 6, written once:** preferred 17 times, and the others 15. What he had refused still stood in 14 of 32 with it, and in 14 of 32 without.
+- **That text, written again after each eight of his later posts:** preferred 10 times, and the others 14. It still stood in 18 of 24, against 12 of 24.
+- **The text of revision 7, one section for each system:** preferred 36 times, and the others 28. It still stood in 34 of 64, against 33 of 64.
+
+By case, the text of revision 7 won all 8 judgments in one, 7 of 8 in another, and lost all 8 in a third. In the third it named the limits of SvelteKit against PHP#'s present backend, which he had said is not fixed.
+
+- **Explaining what he knows:** 10 of 16 answers with the text of revision 7, and 10 of 16 without.
+- **Asking what he had settled:** 7 of 16 with it, and 6 of 16 without.
+
+So no text changed how often he would refuse. Most of these agents opened the file with all his posts, also when they had no text, so this test can't show what a text does for an agent that no longer has them.
+
+The texts of revision 7 had 8,191 to 9,615 characters where the step allowed 8,000, so the step now counts them.
+
 ## In dotfiles
 
 - **An agent folder with a second file in `instructions/`:** cmod 36 starts Claude Code with both texts in the system prompt.
