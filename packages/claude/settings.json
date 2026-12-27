@@ -352,23 +352,19 @@
       "effortLevel": "medium"
     },
     "opus": {
-      "effortLevel": "high",
-      "autoCompactWindow": 600000
+      "effortLevel": "high"
     },
     "claude-opus-5": {
-      "effortLevel": "high",
-      "autoCompactWindow": 600000
+      "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high",
-      "autoCompactWindow": 600000
+      "effortLevel": "high"
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
     },
     "claude-opus-5-6": {
-      "effortLevel": "high",
-      "autoCompactWindow": 600000
+      "effortLevel": "high"
     },
     "sonnet": {
       "effortLevel": "medium"
@@ -377,7 +373,7 @@
       "effortLevel": "medium"
     }
   },
-  "autoCompactWindow": 400000,
+  "autoCompactWindow": 300000,
   "promptSuggestionEnabled": false,
   "pluginConfigs": {
     "totalrecall@Developer-linked": {

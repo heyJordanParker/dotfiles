@@ -53,7 +53,7 @@
       "effortLevel": "high"
     }
   },
-  "autoCompactWindow": 700000,
+  "autoCompactWindow": 300000,
   "promptSuggestionEnabled": false,
   "agent": "copy-chief",
   "autoUpdatesChannel": "latest",
