@@ -293,7 +293,8 @@ infinity's `agents` owns overrides and which version agents start on. Without it
 
 ## Revisions
 
-8. No automated tests: a round he reads is the whole process. Every agent stands in `agents/`, and a version is released. A change is one idea, a project keeps the Skills of its own code, and Jarvis's and the project manager's Skills are the Context engineer's.
+9. A change is one idea, a project keeps the Skills of its own code, and Jarvis's and the project manager's Skills are the Context engineer's.
+8. No automated tests: a round he reads is the whole process. Every agent stands in `agents/`, and a version is released.
 7. His mood is a metric, and a round mixes kinds of ideas.
 6. Overrides are infinity's Capability, and this design only holds them.
 5. A repository of its own, and no rule on who commits.
