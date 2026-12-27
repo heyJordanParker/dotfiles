@@ -89,7 +89,7 @@ async function lay(dir,R){
   const g={id:'root',children:R.map(node),edges:E.map((c,i)=>{const W=[c.does,c.was].filter(Boolean).map(t=>wrap(t,130,G));return{id:'e'+i,sources:[c.from],targets:[c.to],labels:W.length?[{text:'x',width:Math.max(...W.map(a=>a.w))+12,height:Math.max(...W.map(a=>a.L.length))*16+4}]:[]}}),
     layoutOptions:{'elk.algorithm':'layered','elk.direction':dir,'elk.hierarchyHandling':'INCLUDE_CHILDREN','elk.edgeRouting':'ORTHOGONAL','elk.layered.spacing.nodeNodeBetweenLayers':'34','elk.spacing.nodeNode':'26','elk.spacing.edgeNode':'14','elk.spacing.edgeLabel':'4','elk.edgeLabels.placement':'CENTER','elk.padding':'[top=16,left=16,bottom=16,right=16]','elk.layered.considerModelOrder.strategy':'NODES_AND_EDGES'}};
   return(await ELK()).layout(g)}
-async function build(){const W=$('split').clientWidth;LW=W;const R=graph(),L=[await lay('RIGHT',R),await lay('DOWN',R)],q=l=>Math.min(1,W/l.width,560/l.height);O=q(L[0])>=q(L[1])?L[0]:L[1];
+async function build(){const W=$('split').clientWidth;LW=W;O=await lay('DOWN',graph());
   const w=$('world');w.innerHTML='';abs={};
   const box=(n,x,y)=>{for(const c of n.children??[]){c.x+=x;c.y+=y;abs[c.id]=c;const s=A[c.id],e=document.createElement(c.children?'div':'button');e.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.width}px;height:${c.height}px`;e.dataset.id=c.id;
     e.dataset.c=c.children?'group':`node${s.main?' main':''}`;e.innerHTML=c.children?`<b>${esc(s.name)}</b>`:`<b>${esc(s.name)}</b>${s.does?`<span>${esc(s.does)}</span>`:''}${s.more?`<span class="more">${s.more} inside</span>`:''}<i class="tag"></i>`;
@@ -102,7 +102,7 @@ async function build(){const W=$('split').clientWidth;LW=W;const R=graph(),L=[aw
 // The camera: Overview holds everything, Steps and Simulation the Systems the change is about.
 function look(){const c=$('canvas'),B=Object.values(abs).filter(n=>!n.children&&(S.mode==='over'||!A[n.id].around)),pad=S.mode==='over'?16:26;
   let x=Math.min(...B.map(n=>n.x))-pad,y=Math.min(...B.map(n=>n.y))-pad-(S.mode==='over'?0:14),X=Math.max(...B.map(n=>n.x+n.width))+pad,Y=Math.max(...B.map(n=>n.y+n.height))+pad;if(S.mode==='over'){x=0;y=0;X=O.width;Y=O.height}
-  const k=Math.min(1.15,c.clientWidth/(X-x),620/(Y-y)),h=Math.max(240,(Y-y)*k);c.style.height=h+'px';$('world').style.transform=`translate(${(c.clientWidth-(X-x)*k)/2-x*k}px,${(h-(Y-y)*k)/2-y*k}px) scale(${k})`}
+  const W=c.clientWidth,k=Math.min(W>900?2:1.15,W/(X-x),Math.max(620,W*.7)/(Y-y)),h=Math.max(240,(Y-y)*k);c.style.height=h+'px';$('world').style.transform=`translate(${(c.clientWidth-(X-x)*k)/2-x*k}px,${(h-(Y-y)*k)/2-y*k}px) scale(${k})`}
 const flow=()=>D.flows?.[S.flow],steps=()=>(flow()?.steps??[]).filter(here);
 function paint(){const raw=S.mode==='sim'?steps()[S.step]:null,on1=i=>A[i]?i:up(i).find(u=>A[u]&&u!==S.at),st=raw&&{from:on1(raw.from),to:on1(raw.to)},near=i=>i===S.sel||E.some(c=>here(c)&&(c.from===S.sel&&c.to===i||c.to===S.sel&&c.from===i));
   document.querySelectorAll('[data-id]').forEach(e=>{const i=e.dataset.id,s=A[i],m=here(s)?mark(s):'',n=e.dataset.c.startsWith('node');e.className=`${e.dataset.c} ${m}${here(s)?'':' gone'}${n&&S.mode==='steps'&&i===S.sel?' sel':''}${n&&(st?![st.from,st.to].includes(i):S.mode==='steps'&&S.sel&&!near(i))?' dim':n&&S.mode!=='over'&&s.around?' far':''}`;const t=e.querySelector('.tag');if(t){t.className='tag t-'+m;t.textContent=WORD[m]??''}});
