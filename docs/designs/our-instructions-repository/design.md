@@ -2,7 +2,13 @@
 
 ## Request
 
-Jordan, 27 December 2026, on revision 7:
+Jordan, 27 December 2026, on revision 9:
+
+> I'm designing a new project that's supposed to be f*cking empty. There shouldn't be ANYTHING to delete from it. And you're not touching other shit for this plan.
+
+This plan builds `instructions` alone. It deletes nothing, and changes nothing outside it.
+
+On revision 7:
 
 > No. I never approved or asked for evals for prompts.
 >
@@ -50,7 +56,7 @@ Jordan, 24 December 2026:
 
 > setup your versioning too
 
-A version is a tag, and agents start on the one released.
+A version is a tag, with what changed in it.
 
 ## Related requests
 
@@ -82,7 +88,7 @@ none
 
 ## Current state
 
-dotfiles holds the live instructions, and a saved file is live at once. Each project keeps its agent file. parkerlabs holds Jarvis's and the project manager's agents and Skills, and `profile/`: an older copy, 186 situations, 42 Python files, and the versioning of 24 December.
+`instructions` is empty, but for the Context engineer's agent file. dotfiles holds the live instructions, each project its agent file, and parkerlabs Jarvis's and the project manager's.
 
 ## Solution
 
@@ -113,7 +119,7 @@ He waits about 10 minutes, with 4 sessions at once, on the subscription.
 
 **He says himself how something has to be, such as "don't call me 'him'":** the change is written and released the same day, with no round.
 
-**A change is one idea, or his own words.** The move copies the live text whole. A change takes out a line only after the Context engineer read the thread its commit names, and his words on its subject.
+**A change is one idea, or his own words.** The first commit copies the live text whole. A change takes out a line only after the Context engineer read the thread its commit names, and his words on its subject.
 
 No `UX.md` changes.
 
@@ -140,7 +146,7 @@ instructions/
 
 **A round** is `/improve-instructions`. It copies a session's transcript beside the variant's text, without what the session loaded, such as its instructions and Skill list. So the copy loads the variant, as for his vote of 25 December.
 
-**A version** is a tag. infinity hands agents the released one, and until then dotfiles links a copy of it, with `release` and `rollback` from `profile/bin`.
+**A version** is a tag, with its changes in `CHANGELOG.md`. Which version agents start on is infinity's.
 
 **Metrics.** They stand on one page, drawn again after each round:
 
@@ -153,14 +159,14 @@ The Context engineer counts all three from the Board.
 1. One Precedent, error analysis, as under Solution. Deviations: no automated evaluator, by his word, and he reads a round's answers blind, because he picks between versions.
 2. Every other Precedent holds.
 3. The facts: his words, in the fault's thread. The text, in the instruction. Who changed it and for which thread, in git.
-4. The instructions move to one repository.
+4. The instructions get one repository.
 5. Changing an instruction has one way: a round, or his own words.
 
-**Data.** dotfiles' `claude`, `agents`, `codex`, and `rulebook` packages move with their history, and so do the agents and shared Skills of the projects and parkerlabs. `profile/evals/` and the old copy are deleted.
+**Data.** The first commit copies dotfiles' `claude`, `agents`, `codex`, and `rulebook` packages, and the agents and shared Skills of the projects and parkerlabs. Their sources stay as they are.
 
 Decision, in `instructions`: "A change to the instructions is tried only in a round Jordan unblocks and reads. Graders were rejected, because they scored his pick lower."
 
-## Shared instructions, `packages/agents`, which moves to `instructions`
+## Shared instructions, `packages/agents`, copied into `instructions`
 
 ### Capabilities
 
@@ -248,7 +254,7 @@ Decision, in `instructions`: "A change to the instructions is tried only in a ro
 + - A person can see whether agents got better since the last round.
 + - An agent can read why an instruction is there, in the thread its commit names.
 + - A person can find all that agents are told in one repository.
-+ - A person can release a version of the instructions, and take it back, with one command each.
++ - A person can see each version of the instructions, and what changed in it.
 ```
 
 ### Precedent
@@ -266,33 +272,33 @@ Error analysis with one expert, for rounds. The deviations stand under Architect
 
 ### Depends on
 
-Claude Code for the copy of a session, the Board for his posts, infinity for the overrides and the released version.
+Claude Code for the copy of a session, the Board for his posts, infinity for the overrides and the version agents start on.
 
 ## Related work
 
 Decisions: [0015](../../architecture/decisions/0015-instructions-say-what-agents-would-not-do.md) keeps his words out of the instructions, so they stand in the fault's thread.
 Designs: this replaces [a-prompt-is-proven-by-its-output](../a-prompt-is-proven-by-its-output/design.md).
-Other projects: each project's agent file and overrides move here, and its Skills about its own code stay. parkerlabs' CLAUDE.md gives Jarvis and the project manager no Skill, by Jordan's words above.
+Other projects: none. This plan changes nothing outside `instructions`.
 
 ## Overlaps
 
-infinity's `agents` owns overrides and which version agents start on. Without it, `projects/` waits, and dotfiles links the released copy.
+infinity's `agents` owns overrides and which version agents start on. Without it, `projects/` waits.
 
 ## Verification
 
-- After the move, a session of each agent on each of the four computers loads the same text as before, by its checksum.
+- A session of each agent started on `instructions` loads the same text as one started today, by its checksum.
 - A copied session whose variant changes one line of CLAUDE.md shows that line in what it loaded, and not the old one.
-- A saved file reaches no session before its release, and `rollback` brings the version before back on all four.
 - The first round he unblocks is the case under UX.
 
 ## Done when
 
-- `instructions` holds every agent, every shared Skill, rule, hook, and setting. dotfiles and parkerlabs hold none of them, and a project holds only what describes its own code, such as its verify Skill.
-- `profile/evals/` is gone, and no program runs a session he doesn't read.
+- `instructions` holds every agent, every shared Skill, rule, hook, and setting, and a project keeps what describes its own code, such as its verify Skill.
+- Nothing outside `instructions` changed, and no program runs a session he doesn't read.
 - One round ran, and he picked.
 
 ## Revisions
 
+10. The plan builds `instructions` alone, deletes nothing, and changes nothing outside it.
 9. A change is one idea, a project keeps the Skills of its own code, and Jarvis's and the project manager's Skills are the Context engineer's.
 8. No automated tests: a round he reads is the whole process. Every agent stands in `agents/`, and a version is released.
 7. His mood is a metric, and a round mixes kinds of ideas.
