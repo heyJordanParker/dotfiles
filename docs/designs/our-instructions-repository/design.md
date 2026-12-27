@@ -2,7 +2,13 @@
 
 ## Request
 
-Jordan, 27 December 2026, on revision 13:
+Jordan, 27 December 2026, on revision 15:
+
+> how does this solve the original problem we're solving which is VERSIONING our prompts & tracking which prompts were active when & how did they affect shit?
+
+Each session carries its version, and each version gets the three metrics beside the one before.
+
+On revision 13:
 
 > principles are not a core root concept
 >
@@ -160,13 +166,7 @@ instructions/
   Changelog.md   each version, and what changed in it
 ```
 
-[repository.md](repository.md) says what goes where, how rounds, principles, and versions work, and the metrics. [ideas.md](ideas.md) holds each idea and what it showed.
-
-1. One Precedent, error analysis, as under Solution. Deviations: no automated evaluator, by his word, and he reads a round's answers blind, because he picks between versions.
-2. Every other Precedent holds.
-3. The facts: his words, in the fault's thread. The text, in the instruction. Who changed it and for which thread, in git.
-4. The instructions get one repository.
-5. Changing an instruction has one way: a round, or his own words.
+[repository.md](repository.md) says what goes where, how rounds, principles, and versions work, the metrics, and the Precedents. [ideas.md](ideas.md) holds each idea and what it showed.
 
 **Data.** This plan makes the folders, `Agents.md`, and the Context engineer's agent. The switch, a plan of its own once infinity can start agents on `instructions`, moves dotfiles' packages and the projects' and parkerlabs' agents and shared Skills in one step, so each instruction has one place. Until then, the text and every pick stay in dotfiles.
 
@@ -258,6 +258,8 @@ instructions/
 + - A person can see whether agents got better since the last round.
 + - An agent can read why an instruction is there, in the thread its commit names.
 + - A person can see each version of the instructions, and what changed in it.
++ - A person can see which version of the instructions a session ran.
++ - A person can see each version's metrics beside the version before it.
 ```
 
 ### Precedent
@@ -275,7 +277,7 @@ Error analysis with one expert, for rounds. The deviations stand under Architect
 
 ### Depends on
 
-infinity for every file a harness loads, the overrides, and the version agents start on. The harness that ran a session, for its copy. The Board for his posts.
+infinity for every file a harness loads, the overrides, the version agents start on, and that version on each session. The harness that ran a session, for its copy. The Board for his posts.
 
 ## Related work
 
@@ -300,6 +302,7 @@ infinity turns each file here into what a harness loads, the rules through ruleb
 
 ## Revisions
 
+16. Each session carries its version, and each version its metrics. The Precedent list moves to repository.md.
 15. Principles are named by their folder, and listed nowhere. The Decision and the metrics move to repository.md, and `docs/designs/` takes two lines.
 14. Principles are Skills in `skills/principles/`, loaded for the work each names. The tree stands one entry to a line. Rounds and versions move unchanged to repository.md.
 13. infinity turns every file into what a harness loads, and a round copies a session in its own harness.

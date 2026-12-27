@@ -12,7 +12,7 @@
 
 **A principle** is a Skill in `skills/principles/<name>/`, named by its folder, such as `one-way`, as Jordan asked on 26 December: "those should just be nestable". It loads as any Skill does, and no file lists it.
 
-**A version** is a tag, with its changes in `Changelog.md`. Which version agents start on is infinity's.
+**A version** is a tag, with its changes in `Changelog.md`. Which version agents start on is infinity's, and infinity writes that tag onto each session it starts, as Langfuse ties each trace to the prompt version it ran. So the Context engineer counts the three metrics for each version, from the posts of its sessions, beside the version before it. Until the switch, agents run on dotfiles, and no session carries a version.
 
 **An override** of ours stands in `projects/<project>/`. How it is written and joined is infinity's. It stands beside the text it changes, so one commit changes both. The case: `/write-test` went on 26 December, and Dent's Skill for tests still sends agents to it. What describes a project's code stays in the project, such as its own instructions file, its Module files, and its verify Skill, because it changes with the code on one branch.
 
@@ -27,3 +27,12 @@ Decision, in `instructions`: "A change to the instructions is tried only in a ro
 - His messages with swearing in them: 59% on 26 December. Since 7 December a day had 19% to 70%, so a round is judged over a week.
 
 The Context engineer counts all three from the Board.
+
+**Precedents and facts:**
+
+1. One Precedent, error analysis, as under Solution. Deviations: no automated evaluator, by his word, and he reads a round's answers blind, because he picks between versions.
+2. Versions copy Langfuse: each trace names the prompt version it ran.
+3. Every other Precedent holds.
+4. The facts: his words, in the fault's thread. The text, in the instruction. Who changed it and for which thread, in git.
+5. The instructions get one repository.
+6. Changing an instruction has one way: a round, or his own words.
