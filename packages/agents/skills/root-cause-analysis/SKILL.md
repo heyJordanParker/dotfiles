@@ -45,7 +45,7 @@ Take the cause away, do what the User was doing, and what they met is gone. Put 
 
 ## 4. Find what else it causes, in every project
 
-Search for the decision and not for the event, in the **Cause** of every project's designs and on the Board with `cmod board read --text "<words of the decision>"`. Read what you find side by side.
+Search for the decision and not for the event, in the **Root cause** of every project's designs and on the Board with `cmod board read --text "<words of the decision>"`. Read what you find side by side.
 
 IF another Problem has a cause close to yours:
 ### Ask why once more, until one decision explains both

@@ -48,9 +48,6 @@ Template:
   ## Problem
   <what the User wants to do, what stops them, how often, one case that happened, and what it costs>
 
-  ### Cause
-  <the thread's Cause, whole, as /root-cause-analysis writes it, with each thread named by its title>
-
   ## Why
   <why solving it is useful: what its User can do better. How it works stands under Architecture only>
 
@@ -59,6 +56,9 @@ Template:
 
   ## Current state
   <what the User does and gets before this ships>
+
+  ## Root cause
+  <the thread's Cause, whole, as /root-cause-analysis writes it, with each thread named by its title>
 
   ## Solution
   <what ends the Problem, in a few sentences, in the words of the request>

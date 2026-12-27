@@ -1,11 +1,12 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { WITHOUT_ITS_SKILL, showsCause } from './causes.ts'
 import { git, holdsObject } from './git.ts'
 import { agentTagsIn } from './references.ts'
 
-const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Solution', 'Ways', "User's perspective", 'UX', 'Architecture']
+const OPENING = ['Request', 'Related requests', 'Problem', 'Why', 'Goal', 'Current state', 'Root cause', 'Solution', 'Ways', "User's perspective", 'UX', 'Architecture']
+// A design that git held before one of these was asked for keeps the sections it was accepted with.
+const ADDED = ['Root cause', 'Ways']
 const CLOSING = ['Related work', 'Overlaps', 'Verification', 'Done when', 'Revisions']
 const MODULE = ['Capabilities', 'Precedent', 'API', 'Depends on']
 
@@ -28,11 +29,10 @@ export function designProblem(text: string, file: string): string | undefined {
   const isPlanned = sections.some(({ name }) => name === 'Plan')
   if (isPlanned && !isHeldBefore(UNPLANNED, file)) return 'It has ## Plan, and a design names no step or order of its build, because the Builder builds it whole.'
   const names = sections.map(({ name }) => name).filter((name) => name !== 'Plan')
-  // A design that git held before ## Ways was asked for keeps the sections it was accepted with.
-  const opening = names.includes('Ways') || !isHeld(file) ? OPENING : OPENING.filter((name) => name !== 'Ways')
+  const unasked = ADDED.filter((name) => !names.includes(name))
+  const opening = unasked.length > 0 && isHeld(file) ? OPENING.filter((name) => !unasked.includes(name)) : OPENING
   const missing = [...opening, ...CLOSING].filter((name) => !names.includes(name))
   if (missing.length > 0) return `It has no ${missing.map((name) => `## ${name}`).join(', ')}.`
-  if (!showsCause(text) && !isHeld(file)) return WITHOUT_ITS_SKILL.problem
   const modules = sections.slice(names.indexOf('Architecture') + 1, names.indexOf('Related work'))
   if (names.join('\n') !== [...opening, ...modules.map(({ name }) => name), ...CLOSING].join('\n')) return 'Its sections stand in another order.'
   if (modules.length === 0) return 'It has no section for a Module it changes, between ## Architecture and ## Related work.'
