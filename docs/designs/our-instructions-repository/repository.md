@@ -6,7 +6,7 @@
 
 **Every agent stands in `agents/`:** Jarvis, the project manager, the Context engineer, and each project's orchestrator. Today dent's stands in `dent/.agents/agents/`, and Jarvis's in `parkerlabs/.agents/agents/`. They move in with the switch, together with the rest of the text, once infinity can start agents on this repository.
 
-**infinity runs it,** as its design every-agent-runs-from-our-files says: it joins the prompts with their overrides, hands them to the harness, and decides which version agents start on.
+**infinity runs it,** as its design every-agent-runs-from-our-files says: it joins the prompts with their overrides, turns each file into what a harness loads, and decides which version agents start on. No file here follows one harness.
 
 **A version** is a tag, with its changes in `Changelog.md`.
 

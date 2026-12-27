@@ -10,7 +10,7 @@ Jordan, 27 December 2026, on revision 11:
 >
 > We're using Agents.md (& our other md files normally)
 
-`Agents.md` holds what every agent reads, and files are named as `Domain.md` is. No word stands in capitals, and the settings follow no harness.
+`Agents.md` holds what every agent reads, and files are named as `Domain.md` is. No word stands in capitals, no file follows one harness, and infinity gives each harness its form.
 
 On revision 9:
 
@@ -72,15 +72,15 @@ none
 
 Jordan corrects agents all day, and they don't get better by it. In three days 16,500 test sessions ran that he never saw.
 
-His corrections also get lost. On 26 December the dotfiles agent deleted "Answer the question and change nothing" to make room in its own files, not knowing why it was there. My own rewrite in parkerlabs' `profile/` lost six things he had asked for or approved.
+His corrections also get lost. On 26 December the dotfiles agent deleted "Answer the question and change nothing" from its own files, and my rewrite in parkerlabs lost six things he had asked for.
 
 ### Cause
 
-1. Thousands of sessions ran unsteered, and his words got lost twice.
-2. Graders decided what changed, the instructions lay in another agent's repository, and I rewrote the whole text without reading why each line was there.
+1. Sessions ran unsteered, and his words got lost twice.
+2. Graders decided, the text lay in another agent's repository, and I rewrote all of it without reading why each line was there.
 
 **Root cause:** we decided that programs judge a change to the instructions, and that a change can be any size. The instructions never got one owner and a repository of their own.
-**Also causes:** four agents who each changed instructions and ran tests of their own.
+**Also causes:** four agents who each ran tests of their own.
 **Proof:** the graders scored the text he picked lower than the old one. Commit 833c814 deletes the section in a change to dotfiles' own files.
 **Decided by:** Jordan, as how we work.
 
@@ -117,11 +117,11 @@ Jordan unblocks a round, picks on one page, and writes notes. He gives up the gr
 Jordan refuses two proposals he can't follow.
 
 1. The Context engineer files both under the fault "you can't judge the proposal", and proposes a round: the fault, four ideas, 12 sessions.
-2. He unblocks it. Each proposal is written again six times from a copy of the session that wrote it: with today's text, with each of four ideas, one of each kind, and with all four. That is 12 sessions, and 4 readers for the tool.
-3. He gets one page, an artifact, with the six answers to each, unnamed and in random order. He picks, and writes what is wrong.
+2. He unblocks it. Each proposal is written again from a copy of its session: with today's text, with each of four ideas, one of each kind, and with all four. That is 12 sessions, and 4 readers for the tool.
+3. He gets one page with the six answers to each, unnamed and shuffled. He picks, and writes what is wrong.
 4. His pick is committed where agents load the text. His notes go into `ideas.md`, and the next round is proposed with them. Nothing runs until he unblocks it.
 
-He waits about 10 minutes, with 4 sessions at once, on the subscription.
+He waits about 10 minutes, on the subscription.
 
 **He says how something has to be, such as "don't call me 'him'":** it is committed that day, with no round.
 
@@ -144,13 +144,13 @@ instructions/
   projects/      <project>/: what one project changes in them
   rulebook/      our rules, and their configuration
   hooks/
-  settings/      our configuration, which infinity gives each harness in its form
+  settings/      our configuration
   Changelog.md   each version, and what changed in it
 ```
 
 [repository.md](repository.md) says what goes where. [ideas.md](ideas.md) holds each idea and what it showed.
 
-**A round** is `/improve-instructions`. It copies a session's transcript beside the variant's text, without what the session loaded, such as its instructions and Skill list. So the copy loads the variant, as for his vote of 25 December.
+**A round** is `/improve-instructions`. It copies a session, in the harness that ran it, beside the variant's text, without what the session loaded, such as its instructions and Skill list. So the copy loads the variant, as for his vote of 25 December.
 
 **A version** is a tag, with its changes in `Changelog.md`. Which version agents start on is infinity's.
 
@@ -168,7 +168,7 @@ The Context engineer counts all three from the Board.
 4. The instructions get one repository.
 5. Changing an instruction has one way: a round, or his own words.
 
-**Data.** This plan makes the folders, `Agents.md`, and the Context engineer's agent. The text comes in with the switch, a plan of its own once infinity can start agents on `instructions`. It moves dotfiles' packages and the agents and shared Skills of the projects and parkerlabs in one step, so each instruction has one place at any time. Until then, the live text and every pick stay in dotfiles.
+**Data.** This plan makes the folders, `Agents.md`, and the Context engineer's agent. The switch, a plan of its own once infinity can start agents on `instructions`, moves dotfiles' packages and the projects' and parkerlabs' agents and shared Skills in one step, so each instruction has one place. Until then, the text and every pick stay in dotfiles.
 
 Decision, in `instructions`: "A change to the instructions is tried only in a round Jordan unblocks and reads. Graders were rejected, because they scored his pick lower."
 
@@ -277,17 +277,17 @@ Error analysis with one expert, for rounds. The deviations stand under Architect
 
 ### Depends on
 
-Claude Code for the copy of a session, the Board for his posts, infinity for the overrides and the version agents start on.
+infinity for every file a harness loads, the overrides, and the version agents start on. The harness that ran a session, for its copy. The Board for his posts.
 
 ## Related work
 
 Decisions: [0015](../../architecture/decisions/0015-instructions-say-what-agents-would-not-do.md) keeps his words out of the instructions, so they stand in the fault's thread.
-Designs: this replaces [a-prompt-is-proven-by-its-output](../a-prompt-is-proven-by-its-output/design.md).
+Designs: it replaces [a-prompt-is-proven-by-its-output](../a-prompt-is-proven-by-its-output/design.md).
 Other projects: none. This plan changes nothing outside `instructions`.
 
 ## Overlaps
 
-infinity's `agents` owns overrides and which version agents start on. Without it, `projects/` waits.
+infinity turns each file here into what a harness loads, the rules through rulebook's engine. Its `agents` owns overrides and which version agents start on. Without it, `projects/` waits.
 
 ## Verification
 
@@ -302,6 +302,7 @@ infinity's `agents` owns overrides and which version agents start on. Without it
 
 ## Revisions
 
+13. infinity turns every file into what a harness loads, and a round copies a session in its own harness.
 12. Harness agnostic: `Agents.md` in place of CLAUDE.md, files named as `Domain.md` is, and no word in capitals.
 11. The text moves in with the switch, in one step, and until then a pick is committed in dotfiles.
 10. The plan builds `instructions` alone, deletes nothing, and changes nothing outside it.
