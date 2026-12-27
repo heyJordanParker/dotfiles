@@ -8,8 +8,8 @@
 
 **infinity runs it,** as its design every-agent-runs-from-our-files says: it joins the prompts with their overrides, hands them to the harness, and decides which version agents start on.
 
-**A version** is a tag, with its changes in `CHANGELOG.md`.
+**A version** is a tag, with its changes in `Changelog.md`.
 
-**An override** of ours stands in `projects/<project>/`. How it is written and joined is infinity's. It stands beside the text it changes, so one commit changes both. The case: `/write-test` went on 26 December, and Dent's Skill for tests still sends agents to it. What describes a project's code stays in the project, such as its CLAUDE.md, its Module files, and its verify Skill, because it changes with the code on one branch.
+**An override** of ours stands in `projects/<project>/`. How it is written and joined is infinity's. It stands beside the text it changes, so one commit changes both. The case: `/write-test` went on 26 December, and Dent's Skill for tests still sends agents to it. What describes a project's code stays in the project, such as its own instructions file, its Module files, and its verify Skill, because it changes with the code on one branch.
 
 **A repository** stands at `$PROJECTS_FOLDER/<its name on GitHub>`, and one we only read at `$REFERENCES_FOLDER/<name>`. An agent that misses one gets it there.

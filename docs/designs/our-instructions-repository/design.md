@@ -2,7 +2,17 @@
 
 ## Request
 
-Jordan, 27 December 2026, on revision 9:
+Jordan, 27 December 2026, on revision 11:
+
+> This is a harness agnostic setup. It can't have Claude.md files
+>
+> also we're NOT using f*cking ALLCAPS. In anything.
+>
+> We're using Agents.md (& our other md files normally)
+
+`Agents.md` holds what every agent reads, and files are named as `Domain.md` is. No word stands in capitals, and the settings follow no harness.
+
+On revision 9:
 
 > I'm designing a new project that's supposed to be f*cking empty. There shouldn't be ANYTHING to delete from it. And you're not touching other shit for this plan.
 
@@ -24,19 +34,15 @@ Jordan, 26 December 2026:
 >
 > the machinery behind everything shouldn't be in the same repository
 
-Every agent, every Skill, and the settings stand in `instructions`. What runs them is infinity's.
+All of them stand in `instructions`, and infinity runs them.
 
-> we have ONE motherfucking repo for whatever RUNS our setup (...) we have ONE OTHER repository with JUST the isntructions & specific configuration
->
 > our machinery supports OVERRIDES
 
-infinity runs it, and gives the overrides. `projects/<project>/` holds ours.
+`projects/<project>/` holds ours, and infinity joins them.
 
 > No. Most of those are PART of our instructions.
 
 The rules, the hooks, and the scripts of our Skills stand here too.
-
-> the big f*cking picture & POINT of it? which is for ME to motherfucking steer this with feedback.
 
 > disambiguate the different ideas and principles in every fucking reference (...) and test them separately and mix and fucking match them.
 
@@ -50,7 +56,7 @@ Three numbers, below.
 
 > And let the context engineer own the f*cking prompts.
 
-Only the Context engineer changes this repository, also the Skills Jarvis and the project manager own today. Each line's commit names the thread with his words.
+Only the Context engineer changes this repository, and each line's commit names the thread with his words.
 
 Jordan, 24 December 2026:
 
@@ -88,11 +94,11 @@ none
 
 ## Current state
 
-`instructions` is empty, but for the Context engineer's agent file. dotfiles holds the live instructions, each project its agent file, and parkerlabs Jarvis's and the project manager's.
+`instructions` holds only the Context engineer's agent file. dotfiles holds the live instructions.
 
 ## Solution
 
-Error analysis, as Hamel Husain and Shreya Shankar teach it: one expert reads real answers and notes what is wrong, and the most common fault is fixed first. Jordan is that expert, and his notes are on the Board. Each fault is a thread on the `instructions` board. A round tries ideas on one fault, he reads every answer blind, and his pick is released.
+Error analysis, as Hamel Husain and Shreya Shankar teach it: one expert notes what is wrong in real answers, and the most common fault is fixed first. Jordan is that expert, and his notes are on the Board. Each fault is a thread on the `instructions` board. A round tries ideas on one fault, he reads every answer blind, and his pick is released.
 
 ## Ways
 
@@ -127,26 +133,26 @@ No `UX.md` changes.
 
 ```text
 instructions/
-  CLAUDE.md, Domain.md
+  Agents.md, Domain.md
   principles/
   rules/
   roles/
   agents/        every agent: Jarvis, the project manager, me, and each project's orchestrator
-  skills/        <skill>/SKILL.md, with its scripts
+  skills/        <skill>/Skill.md, with its scripts
   decisions/     how we work, as Jordan decided it
   docs/designs/  one design for each change to them
   projects/      <project>/: what one project changes in them
   rulebook/      our rules, and their configuration
   hooks/
-  settings/      of Claude Code and Codex
-  CHANGELOG.md   each version, and what changed in it
+  settings/      our configuration, which infinity gives each harness in its form
+  Changelog.md   each version, and what changed in it
 ```
 
 [repository.md](repository.md) says what goes where. [ideas.md](ideas.md) holds each idea and what it showed.
 
 **A round** is `/improve-instructions`. It copies a session's transcript beside the variant's text, without what the session loaded, such as its instructions and Skill list. So the copy loads the variant, as for his vote of 25 December.
 
-**A version** is a tag, with its changes in `CHANGELOG.md`. Which version agents start on is infinity's.
+**A version** is a tag, with its changes in `Changelog.md`. Which version agents start on is infinity's.
 
 **Metrics.** They stand on one page, drawn again after each round:
 
@@ -162,7 +168,7 @@ The Context engineer counts all three from the Board.
 4. The instructions get one repository.
 5. Changing an instruction has one way: a round, or his own words.
 
-**Data.** This plan makes the folders, CLAUDE.md, and the Context engineer's agent. The text comes in with the switch, a plan of its own once infinity can start agents on `instructions`. It moves dotfiles' packages and the agents and shared Skills of the projects and parkerlabs in one step, so each instruction has one place at any time. Until then, the live text and every pick stay in dotfiles.
+**Data.** This plan makes the folders, `Agents.md`, and the Context engineer's agent. The text comes in with the switch, a plan of its own once infinity can start agents on `instructions`. It moves dotfiles' packages and the agents and shared Skills of the projects and parkerlabs in one step, so each instruction has one place at any time. Until then, the live text and every pick stay in dotfiles.
 
 Decision, in `instructions`: "A change to the instructions is tried only in a round Jordan unblocks and reads. Graders were rejected, because they scored his pick lower."
 
@@ -285,17 +291,18 @@ infinity's `agents` owns overrides and which version agents start on. Without it
 
 ## Verification
 
-- A copied session whose variant changes one line of CLAUDE.md shows that line in what it loaded, and not the old one.
+- A copied session whose variant changes one line of `Agents.md` shows that line in what it loaded, and not the old one.
 - The first round he unblocks is the case under UX.
 
 ## Done when
 
-- `instructions` stands with its folders, CLAUDE.md, and the Context engineer's agent.
+- `instructions` stands with its folders, `Agents.md`, and the Context engineer's agent.
 - Nothing outside `instructions` changed, and no program runs a session he doesn't read.
 - One round ran, and he picked.
 
 ## Revisions
 
+12. Harness agnostic: `Agents.md` in place of CLAUDE.md, files named as `Domain.md` is, and no word in capitals.
 11. The text moves in with the switch, in one step, and until then a pick is committed in dotfiles.
 10. The plan builds `instructions` alone, deletes nothing, and changes nothing outside it.
 9. A change is one idea, a project keeps the Skills of its own code, and Jarvis's and the project manager's Skills are the Context engineer's.
