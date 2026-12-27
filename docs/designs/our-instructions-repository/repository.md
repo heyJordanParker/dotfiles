@@ -10,6 +10,6 @@
 
 **What is live is what is released.** A version is a tag, with its changes in `CHANGELOG.md`. `release <version>` copies the tag to each computer and points the links at it, and `rollback` points them at the version before. Today a file saved in dotfiles is live before anybody committed it.
 
-**An override** of ours stands in `projects/<project>/`. How it is written and joined is infinity's. It stands beside the text it changes, so one commit changes both. The case: `/write-test` went on 26 December, and Dent's Skill for tests still sends agents to it. What describes a project's code stays in the project, such as its CLAUDE.md and Module files, because it changes with the code on one branch.
+**An override** of ours stands in `projects/<project>/`. How it is written and joined is infinity's. It stands beside the text it changes, so one commit changes both. The case: `/write-test` went on 26 December, and Dent's Skill for tests still sends agents to it. What describes a project's code stays in the project, such as its CLAUDE.md, its Module files, and its verify Skill, because it changes with the code on one branch.
 
 **A repository** stands at `$PROJECTS_FOLDER/<its name on GitHub>`, and one we only read at `$REFERENCES_FOLDER/<name>`. An agent that misses one gets it there.
