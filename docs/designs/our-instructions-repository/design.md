@@ -8,7 +8,9 @@ Jordan, 27 December 2026, on revision 13:
 >
 > principles are a subfolder in skills
 
-Each principle is a Skill in `skills/principles/`, as he asked on 4 December.
+> agents shouldn't need to list f*cking pricniples in a system WE are designing
+
+No file lists them. Each is `skills/principles/<name>/`, by his "those should just be nestable" of 26 December.
 
 On revision 11:
 
@@ -147,9 +149,10 @@ instructions/
   roles/
   rules/
   skills/        <skill>/Skill.md, with its scripts
-    principles/  each principle, as a Skill
+    principles/  <name>/Skill.md
   decisions/     how we work, as Jordan decided it
-  docs/designs/  one design for each change to them
+  docs/
+    designs/     one design for each change to them
   projects/      <project>/: what one project changes in them
   rulebook/      our rules, and their configuration
   hooks/
@@ -157,15 +160,7 @@ instructions/
   Changelog.md   each version, and what changed in it
 ```
 
-[repository.md](repository.md) says what goes where, and how rounds, principles, and versions work. [ideas.md](ideas.md) holds each idea and what it showed.
-
-**Metrics.** They stand on one page, drawn again after each round:
-
-- Proposals he approves at first sight: 18% on 26 December.
-- Words agents send him a day: 66,000 to 78,000.
-- His messages with swearing in them: 59% on 26 December. Since 7 December a day had 19% to 70%, so a round is judged over a week.
-
-The Context engineer counts all three from the Board.
+[repository.md](repository.md) says what goes where, how rounds, principles, and versions work, and the metrics. [ideas.md](ideas.md) holds each idea and what it showed.
 
 1. One Precedent, error analysis, as under Solution. Deviations: no automated evaluator, by his word, and he reads a round's answers blind, because he picks between versions.
 2. Every other Precedent holds.
@@ -174,8 +169,6 @@ The Context engineer counts all three from the Board.
 5. Changing an instruction has one way: a round, or his own words.
 
 **Data.** This plan makes the folders, `Agents.md`, and the Context engineer's agent. The switch, a plan of its own once infinity can start agents on `instructions`, moves dotfiles' packages and the projects' and parkerlabs' agents and shared Skills in one step, so each instruction has one place. Until then, the text and every pick stay in dotfiles.
-
-Decision, in `instructions`: "A change to the instructions is tried only in a round Jordan unblocks and reads. Graders were rejected, because they scored his pick lower."
 
 ## Shared instructions, `packages/agents`, copied into `instructions`
 
@@ -307,6 +300,7 @@ infinity turns each file here into what a harness loads, the rules through ruleb
 
 ## Revisions
 
+15. Principles are named by their folder, and listed nowhere. The Decision and the metrics move to repository.md, and `docs/designs/` takes two lines.
 14. Principles are Skills in `skills/principles/`, loaded for the work each names. The tree stands one entry to a line. Rounds and versions move unchanged to repository.md.
 13. infinity turns every file into what a harness loads, and a round copies a session in its own harness.
 12. Harness agnostic: `Agents.md` in place of CLAUDE.md, files named as `Domain.md` is, and no word in capitals.

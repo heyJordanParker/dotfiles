@@ -10,10 +10,20 @@
 
 **A round** is `/improve-instructions`. It copies a session, in the harness that ran it, beside the variant's text, without what the session loaded, such as its instructions and Skill list. So the copy loads the variant, as for his vote of 25 December.
 
-**A principle** is a Skill named `principle-<name>`, whose description says the work it applies to, as pstack's do. `Agents.md` lists them as their entrypoint, and a Skill's step names the principle it needs. So an agent loads one when its work calls for it. Which work each names is written at the switch, and Jordan sees that list there.
+**A principle** is a Skill in `skills/principles/<name>/`, named by its folder, such as `one-way`, as Jordan asked on 26 December: "those should just be nestable". It loads as any Skill does, and no file lists it.
 
 **A version** is a tag, with its changes in `Changelog.md`. Which version agents start on is infinity's.
 
 **An override** of ours stands in `projects/<project>/`. How it is written and joined is infinity's. It stands beside the text it changes, so one commit changes both. The case: `/write-test` went on 26 December, and Dent's Skill for tests still sends agents to it. What describes a project's code stays in the project, such as its own instructions file, its Module files, and its verify Skill, because it changes with the code on one branch.
 
 **A repository** stands at `$PROJECTS_FOLDER/<its name on GitHub>`, and one we only read at `$REFERENCES_FOLDER/<name>`. An agent that misses one gets it there.
+
+Decision, in `instructions`: "A change to the instructions is tried only in a round Jordan unblocks and reads. Graders were rejected, because they scored his pick lower."
+
+**Metrics.** They stand on one page, drawn again after each round:
+
+- Proposals he approves at first sight: 18% on 26 December.
+- Words agents send him a day: 66,000 to 78,000.
+- His messages with swearing in them: 59% on 26 December. Since 7 December a day had 19% to 70%, so a round is judged over a week.
+
+The Context engineer counts all three from the Board.
