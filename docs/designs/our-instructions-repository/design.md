@@ -6,7 +6,7 @@ Jordan, 27 December 2026, on revision 15:
 
 > how does this solve the original problem we're solving which is VERSIONING our prompts & tracking which prompts were active when & how did they affect shit?
 
-Each change agents load is a version, and each session carries its tag. A version's metrics are read over a week.
+Each change agents load is a version, and each session carries its tag. A change's effect shows in its round and in his corrections.
 
 On revision 13:
 
@@ -302,6 +302,7 @@ infinity turns each file here into what a harness loads, the rules through ruleb
 
 ## Revisions
 
+18. A change's effect is read from its round and his corrections.
 17. Each change agents load is a version, infinity is asked for the tag on each session, and metrics are read over a week.
 16. Each session carries its version, and each version its metrics. The Precedent list moves to repository.md.
 15. Principles are named by their folder, and listed nowhere. The Decision and the metrics move to repository.md, and `docs/designs/` takes two lines.
