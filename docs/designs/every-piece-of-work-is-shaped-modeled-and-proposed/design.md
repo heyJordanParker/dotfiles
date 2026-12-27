@@ -4,14 +4,14 @@
 > also are we correctly moving through triage → shaping → modeling → proposals for ALL work? this should be an iron rule, not "sometimes" thing.
 > <cite>Jordan, 2026-12-27, on the 4-hour retro report</cite>
 
-"ALL work" is every thread of every project, and "iron rule" is no step skipped by an agent's reading of a condition.
+"ALL work" is every thread of every project. "Iron rule" means no agent skips a step by reading a condition.
 
 ## Related requests
 > I NEED TO APPROVE THE NEW PROCESS
 > <cite>Jordan, 2026-12-26</cite>
 
 ## Problem
-On 2026-12-26 Jordan sent back Dent's command bar and Forward in the browser app for how they look, each for the second time or more, with no shapes, Precedent, or Proposal before he saw them.
+On 2026-12-26 Jordan sent back Dent's command bar and Forward for how they look, each a second time or more, with no shape, Precedent, or Proposal before he saw them.
 
 ## Why
 Jordan decides once, on shaped and modeled work, before a builder spends hours on it.
@@ -20,33 +20,35 @@ Jordan decides once, on shaped and modeled work, before a builder spends hours o
 none
 
 ## Current state
-Six steps, with shaping and modeling inside Design, and Review and Proposal on a condition. The Board has seven stages.
+Six steps, with shaping and modeling inside Design, and Review and Proposal on a condition.
 
 ## Root cause
-Both prototypes reached him unreviewed, as the 4-hour retro's finding 3 shows. /shaping and /modeling were deleted in December.
-
 **Root cause:** the Pipeline has no step for shaping or modeling, runs Review and Proposal on a condition, and rulebook's move to build takes Jarvis's accept alone.
 **Proof:** the Pipeline's steps 2 to 4, /write-design's "no design and no review comes before the prototype", and `require-accepted-verdicts-on-board-builds`.
-**Also causes:** screens that ignore their Precedent.
-**Decided by:** the project manager, who owns the Pipeline. Jordan approves it.
+**Decided by:** the project manager, who owns the Pipeline.
 
 ## Solution
-Seven steps, none with a condition: Triage, Shaping, Modeling, Review, Proposal, Build, Check. Shaping and Modeling get back their Skills and stages. Every thread is named in a Proposal, and only his yes under it moves the thread to build.
+Seven steps, none with a condition: Triage, Shaping, Modeling, Review, Proposal, Build, Check.
 
-The Board finishes about 330 threads a day, the 7-day average of the flow numbers on 2026-12-27, so one Proposal per thread puts about 330 posts a day before him. Shape Up's small batch holds several small shaped projects in one bet, so an orchestrator names its small fixes in one small-batch Proposal, and brings larger work in one of its own.
+Shaping finds the cause with /root-cause-analysis and picks a shape with /shaping. Modeling writes that shape into design.md with /modeling and /write-design, so Review judges a file and rulebook's cause check reads it. Jarvis reviews every design, because the shaper never judges their own pitch, and decides only its own part. Only Jordan's yes under a Proposal that names a thread moves it to build.
+
+About 330 threads finish a day, by the flow numbers. So an orchestrator names its small fixes in one small-batch Proposal, which goes out once he answered the project's last one, and holds every small fix Jarvis accepted since. Larger work gets its own Proposal as soon as Jarvis accepts it. He is asked about a project's small fixes again only after he answers.
+
+A broken Critical Path goes back to the last release at once, a rollback its orchestrator decides today and no build, so it stays broken only as long as the rollback takes. Its fix then passes every step.
 
 ## Ways
-- A: seven steps with Skills and stages, every thread named in a Proposal, small ones in a small batch.
-- B: six steps, and /write-design says to shape and model, so a skipped step stays unseen.
-- C: a Proposal only when the design holds his decision, the condition that let both prototypes through.
+- A: seven steps, each with its Skill and stage.
+- B: six steps, and /write-design says to shape, so a skipped step stays unseen.
+- C: a Proposal on a condition, which let both prototypes through.
 
 ## User's perspective
-Jordan approves each piece of work before it is built, small fixes of a project together. Prototypes stay as fast as today.
+Jordan approves each piece of work before it is built. Prototypes stay as fast as today.
 
 ## UX
-1. The orchestrator triages at `stage=triage`, shapes with /shaping at `stage=shaping`, and models with /modeling at `stage=modeling`. A UX question goes to him as a prototype from its builder.
-2. At `stage=review`, Jarvis reviews a design with a part of his, and the orchestrator every other one, both with /review-design.
-3. Jordan gets the Proposal with /present, tagged `#proposal`, naming each thread, and his yes moves each to `stage=build`.
+1. At `stage=shaping`, the orchestrator finds the cause and shapes. A UX question goes to Jordan as a prototype from its builder.
+2. At `stage=modeling`, it writes design.md.
+3. At `stage=review`, Jarvis judges it with /review-design.
+4. Jordan gets the `#proposal` with /present, naming each thread, and his yes moves each to `stage=build`.
 
 ```diff
 - triage, backlog, todo, design, review, build, verify
@@ -61,38 +63,35 @@ UX.md: none.
 ```mermaid
 flowchart TB
   t["Triage"] --> s["Shaping"] --> m["Modeling"] --> r["Review"]
-  r --> pr["Proposal to Jordan"] -->|"his yes"| b["Build"] --> c["Check"]
+  r --> pr["Proposal"] -->|"his yes"| b["Build"] --> c["Check"]
 ```
 
 1. Precedent: Shape Up; its pitch and betting table are our Proposal and his yes.
-2. /shaping and /modeling copy Shape Up.
-3. Facts: a thread's step, once as its `stage`; his yes, once as his reply under the Proposal that names it.
-4. The Board takes one more stage value.
-5. One call per action: `cmod board label <thread> stage=<step>`.
+2. Facts: a thread's step, once as its `stage`; his yes, once as his reply under its Proposal.
+3. One call per action: `cmod board label <thread> stage=<step>`.
 
 Decisions: none added.
 
 ## Shared Prompts, `packages/claude`
 ### Capabilities
 ```diff title="packages/claude/CLAUDE.md"
-- 2. Design. 3. Review: Jarvis judges a design that changes ... 4. Proposal: ... when it holds something that is his to decide
-+ 2. Shaping. 3. Modeling. 4. Review: Jarvis judges a design with a part of his, the orchestrator every other one.
+- 2. Design. 3. Review: Jarvis judges a design that changes ... 4. Proposal: ... his to decide
++ 2. Shaping: the cause and a shape. 3. Modeling: design.md. 4. Review: Jarvis, every design.
 + 5. Proposal: every thread is named in one, and only his yes starts its build.
 - orchestrator: ... accepts any other design itself
-+ orchestrator: ... reviews every design that holds no part of Jarvis's
 ```
 ### Precedent
-Shape Up. Deviations: it pitches no small fix or bug, and ours pitches them in a small batch, for "ALL work". It breadboards inside shaping, and ours makes Modeling a step, as his "shaping → modeling" orders.
+Shape Up. Ours pitches small fixes in a small batch, for "ALL work". Modeling is a step, as "shaping → modeling" orders. The table meets when he answers, not once a cycle, because agent work takes minutes.
 ### API
 ```diff
-+ /shaping: boundaries, shapes, a fit check, and a prototype for a UX question
-+ /modeling: the chosen shape as Modules, with Capabilities, data, Public API, and Precedent
++ /shaping: the cause, boundaries, shapes, a fit check, and a prototype for a UX question
++ /modeling: the shape as Modules, Capabilities, data, Public API, and Precedent, in design.md
 - /write-design: a screen's prototype comes before its design
   /board: shaping and modeling replace design in the stages
-  /present: a Proposal names each thread it covers
+  /present: a Proposal names each thread, and a small batch holds those accepted since the last
 ```
 ### Depends on
-the Board, /present, /review-design
+the Board, /present, /review-design, /root-cause-analysis
 
 ## Rulebook, `packages/rulebook`
 ### Capabilities
@@ -147,19 +146,18 @@ unchanged
 the Board
 
 ## Related work
-Decisions: none
-Designs: proposal-comes-first, which stays.
-Other projects: parkerlabs' Kanban Meeting and flow numbers count `design` as started, and take the new values.
+Designs: proposal-comes-first stays. Parkerlabs' Kanban Meeting and flow numbers take the new stages.
 
 ## Overlaps
 none
 
 ## Verification
-/improve-instructions on the two prototypes and a bug fix shows each pass `shaping`, `modeling`, and a `#proposal` before `build`. Rulebook's tests refuse a build on Jarvis's accept alone.
+/improve-instructions on the two prototypes and a bug fix shows each pass `shaping`, `modeling`, and a `#proposal` before `build`. Rulebook's tests refuse a build on Jarvis's accept alone, and one with no cause.
 
 ## Done when
 Every thread that reaches `stage=build` after the change is named in a `#proposal` with Jordan's yes under it.
 
 ## Revisions
+- 3: Shaping finds the cause and Modeling writes design.md; Jarvis reviews every design; a batch goes out when he answered the last; a broken Critical Path rolls back.
 - 2: Jarvis's five gaps closed.
 - 1: the first revision.
