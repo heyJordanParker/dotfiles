@@ -83,19 +83,16 @@ echo "the finished commits, to production: $(r 'git push origin release-1.0.1:re
 g push -q origin release-1.0.1:refs/heads/production; g fetch -q
 echo "a rollback of production: $(r 'git push --force origin v1.0.0:production')"
 
-# Dent releases a commit of its development branch, and reverts unfinished work there.
+# Dent releases a commit of its development branch, and reverts unfinished work there. Its own deploy command asks.
 becomes dent
 new() { me tasks create dent "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
-echo "dnt deploy with no release thread: $(r 'dnt deploy')"
-echo "dnt deploy to staging: $(r 'dnt deploy --destination staging --commit HEAD')"
-echo "dnt deploy --check: $(r 'dnt deploy --check')"
-echo "dnt deploy --rollback: $(r 'dnt deploy --rollback 1.0.0')"
+echo "dnt deploy, whose own program asks: $(r 'dnt deploy')"
 release=$(new "Release"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n\n'"[loose](https://github.com/x/y/commit/$(g rev-parse main~1))"); me label $release stage=build >/dev/null
-echo "dnt deploy with an unfinished commit: $(r 'dnt deploy')"
+echo "its release with an unfinished commit: $(asks)"
 g revert --no-edit HEAD >/dev/null
-echo "dnt deploy once that commit is reverted: $(r 'dnt deploy')"
+echo "its release once that commit is reverted: $(asks)"
 g revert --no-edit HEAD >/dev/null
-echo "dnt deploy once it is back: $(r 'dnt deploy')"
+echo "its release once it is back: $(asks)"
 
 becomes constructor
 echo "constructor's deploy script with no release thread: $(r '.claude/loop/deploy.sh HEAD')"

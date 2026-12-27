@@ -14,12 +14,6 @@ const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string)
     const run = argv.map((word) => /^(?:-f)?land=(\d+)$/.exec(word)?.[1]).find((id) => id !== undefined)
     return (run && commitOfRun(folder, run)) || 'HEAD'
   },
-  dent: (argv, folder) => {
-    if (!starts(argv, 'dnt', 'deploy') || argv.some((word) => /^--(?:check|rollback|help)\b/.test(word))) return undefined
-    if (!['production', undefined].includes(optionOf(argv, '--destination'))) return undefined
-    const version = /'version'\s*=>\s*'([^']+)'/.exec(git(folder, 'show', 'HEAD:config/app.php') ?? '')?.[1]
-    return (version && git(folder, 'rev-parse', '--verify', '--quiet', `refs/tags/v${version}^{commit}`)) || 'HEAD'
-  },
   constructor: (argv) => {
     const words = withoutShell(argv)
     if (/(?:^|\/)\.claude\/loop\/deploy\.sh$/.test(words[0] ?? '')) return words[1]
