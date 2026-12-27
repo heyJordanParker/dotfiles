@@ -38,7 +38,7 @@ Six steps: Triage, Design, Review, Proposal, Build, Check. Shaping is steps 1 to
 
 ## Root cause
 **Root cause:** Jordan's 12-17 process was never written down as his decision. It stood in a page on his Desktop and a file in /tmp, and only in agents' Prompt text after that. So each later rewrite of the Prompts started from the Prompt text alone and changed it as agents' text:
-1. 12-17, the same day: the dotfiles agent wrote it as Singer's shaping, then a design document. Jarvis refused that as "copies two systems", and the second version made Shape Up's pitch the one document, folded Design into shaping, and deleted /modeling. Jarvis accepted it, and Jordan never saw the change.
+1. 12-17, the same day: the dotfiles agent wrote it as Singer's shaping, then a design document. Jarvis refused that as "copies two systems", and the second version made Shape Up's pitch the one document, folded Design into shaping, and deleted /modeling. Jarvis accepted it, and nobody asked Jordan whether his Design stage could go.
 2. 12-20: the Pipeline got Shaping and Design back as two steps, both at `stage=design`.
 3. 12-26: the setup Jarvis built for every agent made shaping steps 1 to 3 of /write-design, dropped Singer's R, X, and shapes, and deleted /shaping. The same day /prototype and /write-design put a screen's prototype before its design (the project manager's change).
 4. 12-27: the project manager's revisions 1 to 7 of this design rebuilt the Pipeline from single sentences of Jordan's, though it had designed the 12-17 process with him.
