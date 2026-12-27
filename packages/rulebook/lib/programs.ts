@@ -3,20 +3,21 @@ import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
+import { runningOnMacos } from './macos-programs.ts'
 
 const run = promisify(execFile)
 
 export type Program = { pid: number; command: string; session: string; family: number[] }
 
-type Running = { parent: number; started: string; command: string; environment: string }
+export type Running = { parent: number; started: string; command: string; environment: string }
 
 // A browser starts its crash handler without a parent, and the handler exits with the browser.
 const STAYS_UP = /^\/(Applications|System|usr\/(libexec|sbin))\/|\/\.local\/share\/cmod\/|^\S*\/hc |^(\S*\/)?(op daemon|keyboxd|gpg-agent)\b|^((?! -).)*\/chrome_crashpad_handler\b/
 
 export async function programsLeftRunning(): Promise<Program[]> {
-  const running = await runningPrograms()
+  const running = process.platform === 'darwin' ? runningOnMacos() : await runningOnLinux()
   const recorded = recordedSessions(running)
-  const orphans = [...running].filter(([, { parent, command }]) => parent === 1 && !command.startsWith('(') && !STAYS_UP.test(command))
+  const orphans = [...running].filter(([, { parent, command }]) => parent === 1 && command !== '' && !command.startsWith('(') && !STAYS_UP.test(command))
   return orphans.flatMap(([pid, { command, environment }]) => {
     const session = /(?:^| )CLAUDE_CODE_SESSION_ID=([\w-]+)/.exec(environment)?.[1] ?? recorded.get(pid)
     return session === undefined ? [] : [{ pid, command, session, family: familyOf(pid, running) }]
@@ -29,9 +30,8 @@ function familyOf(pid: number, running: ReadonlyMap<number, Running>): number[] 
   return family
 }
 
-// Every agent waits for this at the end of each turn, so it reads one list, once. `ps -p` takes 0.1 seconds for each number it is given.
 // ps prints the environment after the arguments, so the first `NAME=` ends the command.
-async function runningPrograms(): Promise<Map<number, Running>> {
+async function runningOnLinux(): Promise<Map<number, Running>> {
   const programs = new Map<number, Running>()
   const table = await ps(['eww', '-U', String(process.getuid?.()), '-o', 'pid=,ppid=,lstart=,command='])
   for (const [, pid, parent, started = '', line = ''] of table.matchAll(/^\s*(\d+)\s+(\d+)\s+(\S+\s+\S+\s+\S+\s+\S+\s+\d{4})\s+(.*?)\s*$/gm)) {
