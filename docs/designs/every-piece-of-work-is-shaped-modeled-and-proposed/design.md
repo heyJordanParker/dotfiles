@@ -189,6 +189,6 @@ The Board proves the process on real work: each thread filed after the change sh
 The Pipeline, /board, /shaping, and /write-design say what the 12-17 Decision says, and every thread that reaches `stage=build` after the change passed `shape`, `design`, and Jarvis's review.
 
 ## Revisions
-- 9: system and UX work are two threads, Jarvis filters an unrequested Capability, the cause names Jordan's yes of 12-26, and each difference from 12-17 names its source.
-- 8: the 12-17 process whole, as his Decision.
+- 10: system and UX work are two threads, Jarvis filters an unrequested Capability, the cause names Jordan's yes of 12-26, and each difference from 12-17 names its source.
+- 8 and 9: the 12-17 process whole, as his Decision.
 - 1 to 7: Pipelines rebuilt from single sentences of his.
