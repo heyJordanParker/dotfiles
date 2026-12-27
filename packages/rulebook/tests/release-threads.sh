@@ -94,7 +94,7 @@ echo "constructor's deploy script with no release thread: $(r '.claude/loop/depl
 echo "constructor's kamal deploy with no release thread: $(r 'bin/kamal deploy')"
 echo "constructor's kamal logs: $(r 'bin/kamal app logs')"
 mv $REPO $ROOT/oneclaude; REPO=$ROOT/oneclaude
-echo "oneclaude's release script with no release thread: $(r 'dev/release.sh')"
+echo "oneclaude's publish with no release thread: $(r 'cmod publish .')"
 mv $REPO $ROOT/anyhost; REPO=$ROOT/anyhost
 echo "anyhost's publish with no release thread: $(r 'cmod publish')"
 echo "anyhost's development branch: $(r 'git push origin main')"

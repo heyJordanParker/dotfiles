@@ -22,7 +22,6 @@ const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string,
     const version = /'version'\s*=>\s*'([^']+)'/.exec(git(folder, 'show', 'HEAD:config/app.php') ?? '')?.[1]
     return (version && git(folder, 'rev-parse', '--verify', '--quiet', `refs/tags/v${version}^{commit}`)) || 'HEAD'
   },
-  oneclaude: (argv) => (/(?:^|\/)dev\/release\.sh$/.test(withoutShell(argv)[0] ?? '') ? 'HEAD' : undefined),
   constructor: (argv) => {
     const words = withoutShell(argv)
     if (/(?:^|\/)\.claude\/loop\/deploy\.sh$/.test(words[0] ?? '')) return words[1]
