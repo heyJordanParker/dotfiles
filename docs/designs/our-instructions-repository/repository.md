@@ -8,7 +8,11 @@
 
 **infinity runs it,** as its design every-agent-runs-from-our-files says: it joins the prompts with their overrides, turns each file into what a harness loads, and decides which version agents start on. No file here follows one harness.
 
-**A version** is a tag, with its changes in `Changelog.md`.
+**A round** is `/improve-instructions`. It copies a session, in the harness that ran it, beside the variant's text, without what the session loaded, such as its instructions and Skill list. So the copy loads the variant, as for his vote of 25 December.
+
+**A principle** is a Skill named `principle-<name>`, whose description says the work it applies to, as pstack's do. `Agents.md` lists them as their entrypoint, and a Skill's step names the principle it needs. So an agent loads one when its work calls for it. Which work each names is written at the switch, and Jordan sees that list there.
+
+**A version** is a tag, with its changes in `Changelog.md`. Which version agents start on is infinity's.
 
 **An override** of ours stands in `projects/<project>/`. How it is written and joined is infinity's. It stands beside the text it changes, so one commit changes both. The case: `/write-test` went on 26 December, and Dent's Skill for tests still sends agents to it. What describes a project's code stays in the project, such as its own instructions file, its Module files, and its verify Skill, because it changes with the code on one branch.
 

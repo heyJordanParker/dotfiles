@@ -52,9 +52,9 @@ All of them stand in `instructions`, and infinity runs them.
 
 The rules, the hooks, and the scripts of our Skills stand here too.
 
-> disambiguate the different ideas and principles in every fucking reference (...) and test them separately
+> disambiguate the different ideas and principles in every fucking reference (...) and test them separately and mix and fucking match them.
 
-A round tries single ideas of four kinds, alone and together.
+A round runs once he unblocks it, and tries single ideas of four kinds alone and together. His pick and notes decide what comes next.
 
 > My mood gets bad when agents are f*cking retarded. That's a VERY valuable metric.
 
@@ -112,6 +112,7 @@ Error analysis, as Hamel Husain and Shreya Shankar teach it: one expert notes wh
 
 - **A. Rounds he reads:** he steers, and no session runs without him.
 - **B. Graders, as until today:** they scored his pick lower.
+- **C. Fixes without trying:** nothing shows which idea helped.
 
 A.
 
@@ -132,7 +133,7 @@ He waits about 10 minutes, on the subscription.
 
 **He says how something has to be, such as "don't call me 'him'":** it is committed that day, with no round.
 
-**A change is one idea, or his own words.** A line goes only after the Context engineer read the thread its commit names, and his words on its subject.
+**A change is one idea, or his own words.** The live text moves in whole. A change takes out a line only after the Context engineer read the thread its commit names, and his words on its subject.
 
 No `UX.md` changes.
 
@@ -140,7 +141,7 @@ No `UX.md` changes.
 
 ```text
 instructions/
-  Agents.md      what every agent reads
+  Agents.md
   Domain.md
   agents/        every agent, each project's orchestrator included
   roles/
@@ -156,11 +157,7 @@ instructions/
   Changelog.md   each version, and what changed in it
 ```
 
-[repository.md](repository.md) says what goes where. [ideas.md](ideas.md) holds each idea and what it showed.
-
-**A round** is `/improve-instructions`. It copies a session, in the harness that ran it, beside the variant's text, without what the session loaded, such as its instructions and Skill list. So the copy loads the variant, as for his vote of 25 December.
-
-**A version** is a tag, with its changes in `Changelog.md`. Which version agents start on is infinity's.
+[repository.md](repository.md) says what goes where, and how rounds, principles, and versions work. [ideas.md](ideas.md) holds each idea and what it showed.
 
 **Metrics.** They stand on one page, drawn again after each round:
 
@@ -291,7 +288,7 @@ infinity for every file a harness loads, the overrides, and the version agents s
 
 Decisions: [0015](../../architecture/decisions/0015-instructions-say-what-agents-would-not-do.md) keeps his words out of the instructions, so they stand in the fault's thread.
 Designs: it replaces [a-prompt-is-proven-by-its-output](../a-prompt-is-proven-by-its-output/design.md).
-Other projects: none. This plan changes nothing outside `instructions`.
+Other projects: none, as Done when says.
 
 ## Overlaps
 
@@ -310,12 +307,12 @@ infinity turns each file here into what a harness loads, the rules through ruleb
 
 ## Revisions
 
-14. Principles are Skills in `skills/principles/`.
+14. Principles are Skills in `skills/principles/`, loaded for the work each names. The tree stands one entry to a line. Rounds and versions move unchanged to repository.md.
 13. infinity turns every file into what a harness loads, and a round copies a session in its own harness.
 12. Harness agnostic: `Agents.md` in place of CLAUDE.md, files named as `Domain.md` is, and no word in capitals.
 11. The text moves in with the switch, in one step, and until then a pick is committed in dotfiles.
 10. The plan builds `instructions` alone, deletes nothing, and changes nothing outside it.
-9. A change is one idea, and a project keeps the Skills of its own code.
+9. A change is one idea, a project keeps the Skills of its own code, and Jarvis's and the project manager's Skills are the Context engineer's.
 8. No automated tests: a round he reads is the whole process. Every agent stands in `agents/`, and a version is released.
 7. His mood is a metric, and a round mixes kinds of ideas.
 6. Overrides are infinity's Capability, and this design only holds them.
