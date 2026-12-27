@@ -10,6 +10,7 @@ What has to hold:
 4. A rehearsal, a rollback, and a test install pass.
 5. A release Jordan types himself passes.
 6. It works on every computer that releases.
+7. A project can't stop asking unnoticed.
 
 ## Related requests
 > why the fuck are we adding bespoke checks & hacks?
@@ -45,7 +46,7 @@ The rulebook reads each typed command, compares it with four projects' commands,
 **Decided by:** dotfiles
 
 ## Solution
-The program that releases asks the check as its first step, with the commit it is about to ship. The check, `board-check`, knows the Board and Git, and no project. The copies go.
+The program that releases asks the check as its first step, with the commit it is about to ship. The check, `board-check`, knows the Board and Git, and no project. The copies go. The push check, which no project can change, refuses a thread that takes that step out.
 
 ## Ways
 A: the release asks. B: each project describes its commands in a file of its own. C: one Git hook for all repositories.
@@ -58,6 +59,7 @@ A: the release asks. B: each project describes its commands in a file of its own
 | 4. Rehearsals pass | yes | yes | no |
 | 5. Jordan's own passes | yes | yes | yes |
 | 6. Every computer | yes | yes | no |
+| 7. Can't stop unnoticed | with the push check | no | yes |
 
 - B, line 1: the description stands beside the program and goes stale the same way.
 - C, lines 1 and 3: `dnt deploy` and Herdr's install push nothing.
@@ -80,16 +82,27 @@ flowchart TB
   end
   subgraph after [After]
     p2["The project's release program: knows its commit"] -->|"NEW board-check release commit"| k2["Shared check: names no project"]
-    g2["git push, cmod publish"] --> r2["Rulebook"] --> k2
+    g2["git push, cmod publish, GitHub's merge call"] --> r2["Rulebook"] --> k2
     k2 --> b2["Board: the release thread"]
   end
 ```
-A project owns what its release is. The shared check owns whether a commit may ship. `git push` and `cmod publish` mean the same in every project, so the rulebook keeps judging those.
+A project owns what its release is. The shared check owns whether a commit may ship. `git push`, `cmod publish`, and GitHub's merge call mean the same in every project, so the rulebook judges those.
+
+### What a project can't remove
+- **The development branch takes only finished threads.** The push check judges that from outside the project. A release ships that branch, so also one that asks nothing ships accepted work.
+- **Nine of the 13 projects release with `git push` or `cmod publish`.** The rulebook judges those as today.
+- **PHP#, Dent, constructor, and cmod-herdr-ui release with a program of their own.** The push check refuses a thread that leaves fewer `board-check release` calls in the project than the development branch has. In a trial it refused a dropped line and a new script without one, and passed a renamed script and a new one that asks. It took 0.08 processor seconds on 50 commits of PHP#.
+- **Not covered:** an agent that runs the tool under the program by hand, such as `kamal deploy --skip-hooks`, with a commit the development branch doesn't hold. Today's check misses that too when a script runs it.
+
+### How PHP# lands
+PHP# can't fast-forward `master`. GitHub takes only a commit whose checks passed, the fastest of its last 11 passed runs took 21 minutes, and 20 threads merged on 12-26, so a rebased branch is behind again before it is checked. It keeps GitHub's merge call, which merges the checked branch. The builder types the call that `sharp/bin/land` prints, in place of `sharp/bin/merge`. The push check reads its branch and judges it as it judges a push. So `board-check` needs no call for landing.
+
+### The parts
 
 - `packages/bin/board-check` is new. It takes the project from the repository, prints what is missing, and exits 1, which ends a script. It judges only a command that carries the mark our Hook sets on agents' commands, so Jordan's own pass.
 - The release judgment moves from the rule to `lib/verdicts.ts`, and the rule and `board-check` both call it.
 - `DEPLOYS`, `RELEASES_FINISHED_WORK_ALONE`, and the lines that read `sharp/bin/merge` go. A project releases when it has a Board channel, and a `production` branch or a `v*` tag. That gives the 13 of today and `claude-roles`, and leaves out dotfiles.
-- A session started before the Hook shipped carries no mark. The build restarts those sessions first.
+- A session started before the Hook shipped carries no mark, and a reload doesn't give it one. Only the orchestrators of PHP#, Dent, constructor, and cmod-herdr-ui need it, because they run those programs. Each is restarted between two turns, when its thread for this change reaches it. Its project's copy stays in dotfiles until then. No builder is restarted, and no session Jordan opened.
 
 It refuses an agent whose release has no release thread, or ships an unfinished thread or an unnamed commit. That is today's refusal, and PHP#'s release of 12-26 is the case that slipped by.
 
@@ -97,7 +110,7 @@ It refuses an agent whose release has no release thread, or ships an unfinished 
 2. The rulebook keeps its Precedent.
 3. The facts are the commit, which the release program holds, and the finished threads, which the Board holds.
 4. Today's Architecture works around the first fact by guessing it from text.
-5. `release` and `land` are two actions with one shape.
+5. One action, `release`.
 
 A trial on five repositories took 0.1 to 1.5 seconds and 0.02 to 0.04 processor seconds for each release. Other commands lose a comparison and gain nothing.
 
@@ -151,7 +164,6 @@ Kamal's hooks for a release. GitHub's branch protection for a push, as today.
 ### API
 ```diff
 + board-check release <commit>
-+ board-check land <thread> <commit>
 ```
 ### Depends on
 cmod's Board, and Git
@@ -160,9 +172,9 @@ cmod's Board, and Git
 Decisions: none
 Designs: [only finished work reaches the development branch](/Users/jordan/dotfiles/docs/designs/only-finished-work-reaches-the-development-branch/design.md), whose push check stays. The design "an agent deletes its own temporary files" gives the mark.
 Other projects:
-- PHP#: `sharp/bin/release` asks once it knows the commit, and `sharp/bin/merge` before it merges. Its own rule refuses `gh workflow run release.yml` typed by hand.
+- PHP#: `sharp/bin/release` asks once it knows the commit. `sharp/bin/land` prints GitHub's merge call and still names the files that conflict, and `sharp/bin/merge` goes. Its own rule refuses `gh workflow run release.yml` typed by hand.
 - Dent: `dnt deploy` asks for production, after `--check` and `--rollback` have left.
-- constructor: `.kamal/hooks/pre-deploy` asks unless `KAMAL_COMMAND` is `rollback`. So does `.claude/loop/deploy.sh`, which boots without that hook.
+- constructor: `.kamal/hooks/pre-deploy` asks unless `KAMAL_COMMAND` is `rollback`. So does its deploy script, which boots without that hook. That script is in no commit today, so constructor commits it first.
 - cmod-herdr-ui: `setup/install.ts` asks unless `HERDR_APP_HOME` is under `/tmp`.
 
 Each copy leaves dotfiles once its project asks.
@@ -178,6 +190,9 @@ How a project releases was held by dotfiles and the project. The project owns it
 - `sharp/bin/release` on a run with an unfinished thread is refused.
 - `git grep -nE "php-sharp|dent|constructor|herdr" packages/rulebook/lib/releases.ts` finds nothing.
 - PHP# renames its release script in a copy, and the release is still refused.
+- A thread that drops the call from a release program is refused at its push to the development branch.
+- GitHub's merge call for a thread with no accepted proof is refused.
 
 ## Revisions
 - 1: the first.
+- 2: the push check notices a program that stops asking, `board-check land` is gone, and four orchestrators restart between turns.
