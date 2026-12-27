@@ -6,29 +6,18 @@ import { threadsAfter } from './references.ts'
 // The words with which a project's release program asks bin/board-check whether its commit may ship.
 const RELEASE_ASK = 'board-check release'
 
-// The commit each project's own deploy command puts in front of its users, or undefined for any other command. A
-// project's line goes once its own release program asks board-check.
-const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string) => string | undefined>> = {
-  'php-sharp': (argv, folder) => {
-    if (!starts(argv, 'gh', 'workflow', 'run', 'release.yml')) return undefined
-    const run = argv.map((word) => /^(?:-f)?land=(\d+)$/.exec(word)?.[1]).find((id) => id !== undefined)
-    return (run && commitOfRun(folder, run)) || 'HEAD'
-  },
-  constructor: (argv) => {
-    const words = withoutShell(argv)
-    if (/(?:^|\/)\.claude\/loop\/deploy\.sh$/.test(words[0] ?? '')) return words[1]
-    return /(?:^|\/)kamal$/.test(words[0] ?? '') && words[1] === 'deploy' ? (optionOf(words, '--version') ?? 'HEAD') : undefined
-  },
-}
-
 const VERSION_FILES = /(?:^|\/)(?:plugin\.json|marketplace\.json|package\.json|package-lock\.json|bun\.lock|Cargo\.toml|Cargo\.lock|CHANGELOG\.md)$/
 
 const THREAD_BRANCH = /^th_[a-z0-9]{12}$/
 
 type Commit = { readonly id: string; readonly writtenAt: string; readonly subject: string; readonly body: string }
 
+// The commit PHP#'s own deploy command puts in front of its users, or undefined for any other command. This goes once PHP#'s
+// release program asks board-check.
 export function deployedRelease(project: string, folder: string, argv: readonly string[]): string | undefined {
-  return DEPLOYS[project]?.(argv, folder)
+  if (project !== 'php-sharp' || !starts(argv, 'gh', 'workflow', 'run', 'release.yml')) return undefined
+  const run = argv.map((word) => /^(?:-f)?land=(\d+)$/.exec(word)?.[1]).find((id) => id !== undefined)
+  return (run && commitOfRun(folder, run)) || 'HEAD'
 }
 
 function withoutShell(argv: readonly string[]): readonly string[] {
@@ -37,11 +26,6 @@ function withoutShell(argv: readonly string[]): readonly string[] {
 
 function starts(argv: readonly string[], ...words: string[]): boolean {
   return words.every((word, index) => argv[index] === word)
-}
-
-function optionOf(argv: readonly string[], name: string): string | undefined {
-  const at = argv.findIndex((word) => word === name || word.startsWith(`${name}=`))
-  return at < 0 ? undefined : argv[at] === name ? argv[at + 1] : argv[at]?.slice(name.length + 1)
 }
 
 function commitOfRun(folder: string, run: string): string | undefined {

@@ -95,9 +95,8 @@ g revert --no-edit HEAD >/dev/null
 echo "its release once it is back: $(asks)"
 
 becomes constructor
-echo "constructor's deploy script with no release thread: $(r '.claude/loop/deploy.sh HEAD')"
-echo "constructor's kamal deploy with no release thread: $(r 'bin/kamal deploy')"
-echo "constructor's kamal logs: $(r 'bin/kamal app logs')"
+echo "constructor's deploy script, which asks itself: $(r '.claude/loop/deploy.sh HEAD')"
+echo "constructor's kamal deploy, whose hook asks: $(r 'bin/kamal deploy')"
 becomes oneclaude
 echo "oneclaude's publish with no release thread: $(r 'cmod publish .')"
 becomes anyhost
