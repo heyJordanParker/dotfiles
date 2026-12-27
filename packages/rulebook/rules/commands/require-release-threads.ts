@@ -1,6 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { projectChannel } from '../../lib/board.ts'
-import { deployedRelease, pushedRelease, releasingChannel } from '../../lib/releases.ts'
+import { pushedRelease, releasingChannel } from '../../lib/releases.ts'
 import { absolutePath } from '../../lib/shell.ts'
 import { releaseLack } from '../../lib/verdicts.ts'
 
@@ -15,11 +14,10 @@ export default defineRule({
         const cwd = absolutePath(command.folder, context.call?.cwd ?? context.root)
         const publishes = command.program === 'cmod' && command.args[0] === 'publish' && !command.args.some((arg) => arg === '--dry-run' || arg === '--help')
         const pushes = command.program === 'git' && command.args.includes('push')
-        const deployed = deployedRelease(projectChannel(cwd) ?? '', cwd, command.argv)
-        if (!publishes && !pushes && !deployed) return
+        if (!publishes && !pushes) return
         const path = publishes ? command.args.slice(1).find((arg) => !arg.startsWith('-')) : undefined
         const folder = path === undefined ? cwd : absolutePath(path, cwd)
-        const commit = publishes ? 'HEAD' : (deployed ?? pushedRelease(folder, command.args))
+        const commit = publishes ? 'HEAD' : pushedRelease(folder, command.args)
         const project = commit && (await releasingChannel(cwd))
         if (!commit || !project) return
         const lack = await releaseLack(project, folder, commit)

@@ -12,27 +12,6 @@ const THREAD_BRANCH = /^th_[a-z0-9]{12}$/
 
 type Commit = { readonly id: string; readonly writtenAt: string; readonly subject: string; readonly body: string }
 
-// The commit PHP#'s own deploy command puts in front of its users, or undefined for any other command. This goes once PHP#'s
-// release program asks board-check.
-export function deployedRelease(project: string, folder: string, argv: readonly string[]): string | undefined {
-  if (project !== 'php-sharp' || !starts(argv, 'gh', 'workflow', 'run', 'release.yml')) return undefined
-  const run = argv.map((word) => /^(?:-f)?land=(\d+)$/.exec(word)?.[1]).find((id) => id !== undefined)
-  return (run && commitOfRun(folder, run)) || 'HEAD'
-}
-
-function withoutShell(argv: readonly string[]): readonly string[] {
-  return /^(?:ba|z)?sh$/.test(argv[0] ?? '') ? argv.slice(1) : argv
-}
-
-function starts(argv: readonly string[], ...words: string[]): boolean {
-  return words.every((word, index) => argv[index] === word)
-}
-
-function commitOfRun(folder: string, run: string): string | undefined {
-  const view = Bun.spawnSync(['gh', 'run', 'view', run, '--json', 'headSha', '--jq', '.headSha'], { cwd: folder, stdout: 'pipe', stderr: 'ignore' })
-  return view.exitCode === 0 ? view.stdout.toString().trim() : undefined
-}
-
 // The project of a folder when it releases versions: it has a channel on the Board, and a production branch or a version's tag.
 export async function releasingChannel(folder: string): Promise<string | undefined> {
   const channel = projectChannel(folder)
@@ -81,19 +60,13 @@ export type Landing = {
 }
 
 // What a push or GitHub's merge call adds to the development branch, and the threads whose branches hold it. A branch that is
-// not named after a thread names none. PHP#'s merge script names its thread, and this clone may lack that thread's branch.
+// not named after a thread names none, and this clone may lack the branch GitHub merges.
 export function landing(folder: string, { program, args, argv }: Pick<Command, 'program' | 'args' | 'argv'>): Landing | undefined {
-  const [script = '', merged] = withoutShell(argv)
-  const isMergeScript = /(?:^|\/)sharp\/bin\/merge$/.test(script)
   const merge = mergeCall(argv)
-  if (!isMergeScript && merge === undefined && !(program === 'git' && args.includes('push'))) return undefined
+  if (merge === undefined && !(program === 'git' && args.includes('push'))) return undefined
   const upstream = git(folder, 'rev-parse', '--abbrev-ref', 'origin/HEAD')
   if (!upstream) return undefined
   const development = upstream.replace(/^origin\//, '')
-  if (isMergeScript) {
-    if (!merged?.startsWith('th_')) return undefined
-    return landsThread(folder, upstream, development, merged, git(folder, 'for-each-ref', '--sort=-committerdate', '--count=1', '--format=%(refname)', `refs/remotes/origin/land/${merged}-*`))
-  }
   if (merge !== undefined) {
     if (![development, undefined].includes(merge.base)) return undefined
     const branch = remoteBranch(folder, merge.head)
@@ -194,7 +167,7 @@ export function commitsSinceLastVersion(folder: string, commit: string): readonl
   return commits.filter(({ id }) => !undone.has(id))
 }
 
-// PHP# raises its version in the message of a commit that changes no file.
+// A commit that changes no file raises the version in its message.
 export function onlyRaisesTheVersion(folder: string, commit: Commit): boolean {
   return filesOf(folder, commit).every((file) => VERSION_FILES.test(file))
 }

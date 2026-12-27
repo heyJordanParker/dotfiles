@@ -97,6 +97,8 @@ echo "its release once it is back: $(asks)"
 becomes constructor
 echo "constructor's deploy script, which asks itself: $(r '.claude/loop/deploy.sh HEAD')"
 echo "constructor's kamal deploy, whose hook asks: $(r 'bin/kamal deploy')"
+becomes php-sharp
+echo "PHP#'s release workflow, whose own program asks: $(r 'gh workflow run release.yml --ref master -f run=1')"
 becomes oneclaude
 echo "oneclaude's publish with no release thread: $(r 'cmod publish .')"
 becomes anyhost

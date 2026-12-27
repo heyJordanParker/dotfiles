@@ -80,11 +80,8 @@ land=land/$row-0.1.1-$(g rev-parse --short=11 HEAD)
 echo "GitHub's merge call with no verdict: $(r "$(merge $land)")"
 echo "the same, by its commit: $(r "$(merge $(g rev-parse HEAD))")"
 echo "GitHub's merge call into another branch: $(r "$(merge $land staging)")"
-echo "PHP#'s merge with no verdict: $(r "sharp/bin/merge $row 'fix: a row'")"
-echo "the same, through bash: $(r "bash sharp/bin/merge $row 'fix: a row'")"
-orchestrator label $row verdict=accepted >/dev/null; echo "PHP#'s merge, accepted: $(r "sharp/bin/merge $row 'fix: a row'")"
+orchestrator label $row verdict=accepted >/dev/null
 echo "GitHub's merge call, accepted: $(r "$(merge $land)")"
-echo "merge's own help: $(r 'sharp/bin/merge --help')"
 g switch -q lane; g tag -d v1.0.0 >/dev/null; echo "a project that releases no versions: $(r 'git push origin lane:main')"; g tag v1.0.0
 mv $REPO $ROOT/unlisted; REPO=$ROOT/unlisted
 echo "a project with no channel on the Board: $(r 'git push origin lane:main')"
