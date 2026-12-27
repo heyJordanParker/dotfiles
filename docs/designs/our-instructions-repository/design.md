@@ -6,7 +6,7 @@ Jordan, 27 December 2026, on revision 15:
 
 > how does this solve the original problem we're solving which is VERSIONING our prompts & tracking which prompts were active when & how did they affect shit?
 
-Each change agents load is a version, and each session carries its tag. A change's effect shows in its round and in his corrections.
+Every change agents load is a version, tagged on each prompt load. A change's effect shows in its round and his corrections.
 
 On revision 13:
 
@@ -277,7 +277,7 @@ Error analysis with one expert, for rounds. The deviations stand under Architect
 
 ### Depends on
 
-infinity for every file a harness loads, the overrides, the version agents start on, and that version on each session, asked in a thread of its own. The harness that ran a session, for its copy. The Board for his posts.
+infinity for every file a harness loads, the overrides, the version agents start on, and the version on each prompt load, asked in a thread. The harness that ran a session, for its copy. The Board for his posts.
 
 ## Related work
 
@@ -302,6 +302,7 @@ infinity turns each file here into what a harness loads, the rules through ruleb
 
 ## Revisions
 
+19. Every prompt load carries a tag.
 18. A change's effect is read from its round and his corrections.
 17. Each change agents load is a version, infinity is asked for the tag on each session, and metrics are read over a week.
 16. Each session carries its version, and each version its metrics. The Precedent list moves to repository.md.
