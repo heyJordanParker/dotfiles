@@ -47,7 +47,7 @@ none
 
 ## Solution
 
-Each project that releases keeps one open release thread on the Board, as Jira keeps the next unreleased version. A builder names that release on its thread before it pushes, and the thread waits at the stage `release` of his 12-17 process. At the release the orchestrator verifies each thread, releases the batch by its project's own process, and completes each thread as out, then the release thread. Jordan tries each user-facing thread.
+Each project that releases keeps one open release thread on the Board, as Jira keeps the next unreleased version. A builder names that release on its thread before it pushes, and the thread stays open at `verify`, its proof accepted. The orchestrator releases the batch by its project's own process and validation, and once production holds the version, completes each thread as out, then the release thread. Jordan tries each user-facing thread.
 
 ## Ways
 
@@ -55,7 +55,7 @@ Each project that releases keeps one open release thread on the Board, as Jira k
 
 ## User's perspective
 
-He opens a project's channel and sees its open release with every thread it will ship, each at `release`, and each completed release with what went out. A thread reads completed only once its work is out. Each user-facing thread tags him to try it as it goes out. He gives up nothing.
+He opens a project's channel and sees its open release with every thread it will ship, each open at `verify`, and each completed release with what went out. A thread reads completed only once its work is out. Each user-facing thread tags him to try it as it goes out. He gives up nothing.
 
 ## UX
 
@@ -66,18 +66,18 @@ After the change he sees:
 ```text
 Release 0.25                    build      ships 4 threads, out when it completes
 Release 0.24                    completed  shipped 6 threads
-The checkout keeps its coupon   release    goes out with @Release 0.25
+The checkout keeps its coupon   verify     goes out with @Release 0.25
 ```
 
-He opens Release 0.25, and its first post lists the four threads, read from their label. Nothing in cmod's Board changes: labels, stages, and completion exist, and `release` is one more stage label. He approved none of this yet.
+He opens Release 0.25, and its first post lists the four threads, read from their label. Nothing in cmod's Board changes: labels, stages, and completion exist. /board keeps its eight stages. He approved none of this yet.
 
 ## Architecture
 
 ![Releases on the Board](artifact:ar_jaxb4dbpi4bd)
 
-- **A release thread** per version, in its project's channel. The project always has one open, at `build`: the next version. At `verify` its orchestrator freezes the batch, uses every change, checks every UX line, and writes the notes from the list. Its project's own release program runs `board-check release <commit>` and moves production. Completing the thread is the release, and the orchestrator opens the next one in the same step. Its last reply tags Jordan with each user-facing change to try.
+- **A release thread** per version, in its project's channel. The project always has one open, at `build`: the next version. At `verify` its orchestrator freezes the batch, runs its project's own release validation on the version as a whole, such as Dent's staging run, and writes the notes from the list. Each thread's change was used and its UX lines checked once already, at that thread's `verify`, before its merge. The release program runs `board-check release <commit>` and moves production. Completing the thread is the release, and the orchestrator opens the next one in the same step. Its last reply tags Jordan with each user-facing change to try.
 - **The label `release=<release thread>`** on each thread, as Jira's Fix version: set once by the builder, before its push. `cmod board read <channel> --label release=<id>` lists what a release ships, so `Ships:` goes.
-- **A thread** moves to `stage=release` at its push, with the post "Goes out with @<release>". At the release's `verify` the orchestrator uses each thread's change and checks its UX lines, as his 12-17 step "Verify and release: orchestrator" says. Once production holds the version, it completes each thread as "Out in <version>", tagging Jordan on each user-facing one to try, his step "Closed: Jordan tries a user-facing change", and then the release thread.
+- **A thread** stays open at `verify` after its push, its proof accepted, with the post "Goes out with @<release>". Once production holds the version, the orchestrator completes each thread as "Out in <version>", tagging Jordan on each user-facing one to try, his 12-17 step "Closed: Jordan tries a user-facing change", and then the release thread.
 - **Long work** is cut into threads that each finish whole, by the Rule of One, as his "master literally only gets complete work" asks. A finished part of a long piece of work is its own thread with its own `release` label, and the long work is the goal it serves. So a PHP# release ships the finished parts of the native build, and nothing waits for the whole.
 - **The flow numbers** count a completed release thread as a release, and every other completed thread as finished.
 
@@ -86,7 +86,7 @@ dotfiles has no production branch or version tag, so its push stays its release.
 **Checks**, in rulebook:
 - A push to the development branch is refused unless its thread names its channel's open release thread: threads read shipped at their push today, and `board-ship` was proposed to close them after.
 - A release is refused while a thread labeled with it is unfinished, or a commit since the last version names no labeled thread: today's refusal, read from the label in place of `Ships:`.
-- A thread at `release` is refused completion until production holds its release's version: a thread reads completed today while no User has its work.
+- A thread labeled with a release is refused completion until production holds that release's version: a thread reads completed today while no User has its work.
 
 **The five questions:**
 1. It copies Jira's versions on a Kanban board whole: Done at merge, Fix version on the item, Release a step of its own, and the board filtering on the version.
@@ -248,7 +248,7 @@ the Board, rulebook, each project's release program.
 ### Precedent
 unchanged
 ### API
-`require-accepted-proofs-behind-pushes` reads the thread's `release` label. `shipped()` in `lib/verdicts.ts` reads labeled threads in place of `Ships:`. `require-board-stages` takes `release` between `verify` and completion, and a completion of a thread at `release` reads its release's version on the production branch. Each with its tests.
+`require-accepted-proofs-behind-pushes` reads the thread's `release` label. `shipped()` in `lib/verdicts.ts` reads labeled threads in place of `Ships:`. A completion of a thread with a `release` label reads that release's version on the production branch. Each with its tests.
 ### Depends on
 the Board
 
@@ -270,9 +270,10 @@ none
 
 ## Done when
 
-Every project that releases holds one open release thread, each pushed thread waits at `release` naming it, and the next release verifies and completes its threads as it goes out, with no `Ships:` typed.
+Every project that releases holds one open release thread, each pushed thread waits open at `verify` naming it, and the next release completes its threads as it goes out, with no `Ships:` typed.
 
 ## Revisions
 
-3. A thread waits at `release` until its version is out, and is verified, completed, and tried as itself; a finished part of long work is its own thread. Revision 2 completed each thread at its push, and kept PHP#'s releases refused.
+4. A thread waits open at `verify` with its eight stages unchanged, and the release validates the version as a whole, so no change is checked twice; revision 3 added a stage and a second check.
+3. A thread waits until its version is out, and is completed and tried as itself; a finished part of long work is its own thread. Revision 2 completed each thread at its push, and kept PHP#'s releases refused.
 1. Shape A, Jira's versions, from his request and two fresh agents' shapes.
