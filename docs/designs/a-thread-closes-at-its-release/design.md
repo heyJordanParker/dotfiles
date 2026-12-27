@@ -38,7 +38,7 @@ Decided by: the dotfiles orchestrator, in `00b0d0e`.
 
 ## Solution
 
-A release counts a thread finished once it is at `verify` with an accepted proof and its commits are on the development branch. The orchestrator closes the release with `board-ship <release> <result>`, a new program beside `board-check`, which completes each thread under `Ships:` and then the release, as semantic-release's success step marks each issue a version ships. rulebook refuses a plain close of a release while a thread it ships is open, and names `board-ship`. `Ships:` stays our convention, read only by our programs, so cmod's Board changes nothing. Until the release, the thread waits with its orchestrator, unclaimed and with no due, and the builder's session ends. The temporary folder is read at the development push, where the builder's work ends.
+A release counts a thread finished once it is at `verify` with an accepted proof and its commits are on the development branch. The orchestrator closes the release with `board-ship <release> <result>`, a new program beside `board-check`, which completes each thread under `Ships:` and then the release, as semantic-release's success step marks each issue a version ships. Before it closes anything, `board-ship` hands each close to `rulebook hook PreToolUse` as the command an agent would type, so every close rule judges it, and it closes nothing when one is refused. `require-releases-behind-closes` lets a thread close once a release of its own channel, at `verify`, lists it under `Ships:`, so the threads close before their release. rulebook refuses a plain close of a release while a thread it ships is open, and names `board-ship`. `Ships:` stays our convention, read only by our programs, so cmod's Board changes nothing. Until the release, the thread waits with its orchestrator, unclaimed and with no due, and the builder's session ends. The temporary folder is read at the development push, where the builder's work ends.
 
 ## Ways
 
@@ -48,8 +48,6 @@ A release counts a thread finished once it is at `verify` with an accepted proof
 - D, cmod's Board closes what `Ships:` names: Jarvis refused it, because cmod is open source and our post's wording would become its public API.
 
 The rows: the close at the release in every project that releases, no shipped thread closed by hand, an owner and no due while a pushed thread waits, a proved and pushed thread counted finished, the folder read once at the push, and unchecked work refused.
-
-All 37 completed releases on the Board closed in their orchestrator's shell, so no release closes in the browser app today.
 
 ## User's perspective
 
@@ -72,6 +70,14 @@ $ board-ship @<release> "0.13.0 is out"
 completed 14 threads under Ships:, then @<release>
 ```
 
+A thread under `Ships:` whose folder still stands stops the whole release, and nothing closes:
+
+```text
+$ board-ship @<release> "0.13.0 is out"
+refused, nothing closed: @<thread>
+error  global/commands/require-deleted-folders-before-close
+```
+
 A plain close of that release is refused:
 
 ```text
@@ -89,19 +95,18 @@ flowchart TB
   push["git push to the development branch"] -->|accepted proof| proofs["require-accepted-proofs-behind-pushes"]
   push -->|no /tmp folder of a landing thread, changed| folders["require-deleted-folders-before-close"]
   close["tasks complete of a thread"] -->|pushed commits| pushed["require-pushed-before-complete"]
-  close -->|releasing project: a closed release lists it, new| behind["require-releases-behind-closes"]
+  close -->|releasing project: a release at verify in its channel lists it, new| behind["require-releases-behind-closes"]
   release["release to build, or publish"] -->|each shipped thread proved and pushed, changed| lack["lackOf in lib/verdicts.ts"]
   lack -->|unpushedOf, moved| releases["lib/releases.ts"]
-  ship["board-ship, new"] -->|completes each thread under Ships:, then the release| board["cmod Board"]
+  ship["board-ship, new"] -->|each close first, as a PreToolUse payload| hook["rulebook hook"]
+  hook -->|every close rule| close
+  ship -->|completes each thread under Ships:, then the release| board["cmod Board"]
   behind -->|refuses a plain close of a release with open Ships: threads| ship
 ```
 
 The fault: `lackOf` uses the close as the only mark of finished work, so the close cannot wait for the release.
 
-Checks that refuse an agent:
-- A builder in a releasing project closing a proved, pushed thread no closed release lists. Case: every PHP#, Dent, and constructor builder today.
-- A builder pushing while `/tmp/<thread>` of a landing thread exists. Case: the close no longer ends its work.
-- An orchestrator closing a release with `tasks complete` while a thread it ships is open. Case: every release, once shipped threads wait at verify.
+The checks that refuse an agent, each with its case, stand under Refusals in [breadboard.md](breadboard.md).
 
 The five questions:
 1. It copies semantic-release's success step: the release program marks each issue the version ships.
@@ -209,6 +214,8 @@ none
 
 - `board-ship` of that release in a test user's Board: each `Ships:` thread completed, then the release
 - a plain close of a release with an open `Ships:` thread: refused, naming `board-ship`
+- `board-ship` while one `Ships:` thread keeps `/tmp/<thread>` or an unpushed commit: refused, no thread closed
+- a close of a thread listed by a release of another channel, or by one not at verify: refused
 
 `build-verdicts.sh`, `release-verdicts.sh`, `claim-stages.sh`, and `rulebook check` keep 0 failed and 0 errors.
 
@@ -216,7 +223,7 @@ none
 
 - A release moves to build with pushed threads still open at verify: case 1.
 - A pushed thread waits with its orchestrator, with no due and no builder session: cases 3 and 4.
-- One `board-ship` closes the release and what it ships, and nothing closes them earlier: cases 3, 5, 9, and 10.
+- One `board-ship` closes the release and what it ships, and nothing closes them earlier: cases 3, 5, 9, and 10, and every close rule judges each of its closes: cases 11 and 12.
 - The folder is read at the push: case 6.
 
 ## Revisions
@@ -224,3 +231,4 @@ none
 1. The first design, from shape A.
 2. The Board closes what a release ships, so nobody closes it by hand and the browser app closes it too. A pushed thread waits with its orchestrator, unclaimed and with no due. "A project that releases" is defined.
 3. `board-ship` closes what a release ships, instead of cmod's Board, so `Ships:` stays our convention. The Ways became a list.
+4. `board-ship` hands each close to `rulebook hook` before it closes anything, and a thread may close once a release of its channel at `verify` lists it, so the close rules judge its closes and pass them in order.

@@ -43,3 +43,9 @@ Detail A of shape A in [shaping.md](shaping.md).
 - `rules/commands/require-deleted-folders-before-close.ts`: also refuses a development push through `landing()` while a landing thread's folder exists, and on a close skips a thread with an accepted proof and pushed commits.
 - `packages/bin/board-ship`: new, beside `board-check`. It reads the release's `shipped` list, completes each open thread with the result, then the release, and stops at the first refusal.
 - `tests/release-closes.sh`: new, with every case of Verification.
+
+## Refusals
+
+- A builder in a releasing project closing a proved, pushed thread no closed release lists. Case: every PHP#, Dent, and constructor builder today.
+- A builder pushing while `/tmp/<thread>` of a landing thread exists. Case: the close no longer ends its work.
+- An orchestrator closing a release with `tasks complete` while a thread it ships is open. Case: every release, once shipped threads wait at verify.
