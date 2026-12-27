@@ -15,7 +15,6 @@ r() { local said=$(cd $REPO && HOME=$known rulebook check --command="$1" 2>&1); 
 
 # cmod knows these two sessions and their roles, as it does on the computer they run on. A test has no real sessions, so a
 # server between the check and the Board answers for them.
-builder post cmod-web-ui hello >/dev/null; orchestrator post cmod-web-ui hello >/dev/null
 known=$ROOT/known; mkdir -p $known/.local/share/cmod; ln -s $HOME/.config $known/.config
 cat > $ROOT/known.ts <<'TS'
 const board = JSON.parse(await Bun.file(`${process.env.HOME}/.local/share/cmod/serve.json`).text())
@@ -29,8 +28,8 @@ const server = Bun.serve({ port: 0, fetch: async (request) => {
 await Bun.write(process.argv[3]!, JSON.stringify({ url: `ws://127.0.0.1:${server.port}/ui`, token: 'known' }))
 console.log(process.pid)
 TS
-actor() { cmod board read cmod-web-ui --json | jq -r --arg handle $1 'first(.. | objects | select(.author?.handle? == $handle) | .by.profile)'; }
-exec 3< <(bun $ROOT/known.ts "{\"$(actor 11111111)\":\"builder\",\"$(actor 22222222)\":\"orchestrator\"}" $known/.local/share/cmod/serve.json); read -u3 server
+agent() { $1 tasks create cmod-web-ui hello --json | jq -r '.task.task.by' | sed 's/^person+//'; }
+exec 3< <(bun $ROOT/known.ts "{\"$(agent builder)\":\"builder\",\"$(agent orchestrator)\":\"orchestrator\"}" $known/.local/share/cmod/serve.json); read -u3 server
 git init -q -b main $REPO; git init -q --bare $ROOT/origin.git; g remote add origin $ROOT/origin.git
 change start.ts; g push -q origin main; g remote set-head origin main
 
