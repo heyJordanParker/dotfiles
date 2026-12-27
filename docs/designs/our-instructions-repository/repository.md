@@ -4,7 +4,7 @@
 
 **What goes where:** what another company could use unchanged runs the setup, such as rulebook's engine. What is only ours stands here: every Prompt, the rules, the hooks, the settings, and the scripts of our Skills.
 
-**Every agent stands in `agents/`:** Jarvis, the project manager, the Context engineer, and each project's orchestrator. Today dent's stands in `dent/.agents/agents/`, and Jarvis's in `parkerlabs/.agents/agents/`. The first commit copies them, and leaves the sources as they are.
+**Every agent stands in `agents/`:** Jarvis, the project manager, the Context engineer, and each project's orchestrator. Today dent's stands in `dent/.agents/agents/`, and Jarvis's in `parkerlabs/.agents/agents/`. They move in with the switch, together with the rest of the text, once infinity can start agents on this repository.
 
 **infinity runs it,** as its design every-agent-runs-from-our-files says: it joins the prompts with their overrides, hands them to the harness, and decides which version agents start on.
 

@@ -113,13 +113,13 @@ Jordan refuses two proposals he can't follow.
 1. The Context engineer files both under the fault "you can't judge the proposal", and proposes a round: the fault, four ideas, 12 sessions.
 2. He unblocks it. Each proposal is written again six times from a copy of the session that wrote it: with today's text, with each of four ideas, one of each kind, and with all four. That is 12 sessions, and 4 readers for the tool.
 3. He gets one page, an artifact, with the six answers to each, unnamed and in random order. He picks, and writes what is wrong.
-4. His pick is released. His notes go into `ideas.md`, and the next round is proposed with them. Nothing runs until he unblocks it.
+4. His pick is committed where agents load the text. His notes go into `ideas.md`, and the next round is proposed with them. Nothing runs until he unblocks it.
 
 He waits about 10 minutes, with 4 sessions at once, on the subscription.
 
-**He says himself how something has to be, such as "don't call me 'him'":** the change is written and released the same day, with no round.
+**He says how something has to be, such as "don't call me 'him'":** it is committed that day, with no round.
 
-**A change is one idea, or his own words.** The first commit copies the live text whole. A change takes out a line only after the Context engineer read the thread its commit names, and his words on its subject.
+**A change is one idea, or his own words.** The live text moves in whole. A change takes out a line only after the Context engineer read the thread its commit names, and his words on its subject.
 
 No `UX.md` changes.
 
@@ -162,7 +162,7 @@ The Context engineer counts all three from the Board.
 4. The instructions get one repository.
 5. Changing an instruction has one way: a round, or his own words.
 
-**Data.** The first commit copies dotfiles' `claude`, `agents`, `codex`, and `rulebook` packages, and the agents and shared Skills of the projects and parkerlabs. Their sources stay as they are.
+**Data.** This plan makes the folders, CLAUDE.md, and the Context engineer's agent. The text comes in with the switch, a plan of its own once infinity can start agents on `instructions`. It moves dotfiles' packages and the agents and shared Skills of the projects and parkerlabs in one step, so each instruction has one place at any time. Until then, the live text and every pick stay in dotfiles.
 
 Decision, in `instructions`: "A change to the instructions is tried only in a round Jordan unblocks and reads. Graders were rejected, because they scored his pick lower."
 
@@ -253,7 +253,6 @@ Decision, in `instructions`: "A change to the instructions is tried only in a ro
 + - A person can pick which idea changes how agents work, from answers they read blind.
 + - A person can see whether agents got better since the last round.
 + - An agent can read why an instruction is there, in the thread its commit names.
-+ - A person can find all that agents are told in one repository.
 + - A person can see each version of the instructions, and what changed in it.
 ```
 
@@ -286,18 +285,18 @@ infinity's `agents` owns overrides and which version agents start on. Without it
 
 ## Verification
 
-- A session of each agent started on `instructions` loads the same text as one started today, by its checksum.
 - A copied session whose variant changes one line of CLAUDE.md shows that line in what it loaded, and not the old one.
 - The first round he unblocks is the case under UX.
 
 ## Done when
 
-- `instructions` holds every agent, every shared Skill, rule, hook, and setting, and a project keeps what describes its own code, such as its verify Skill.
+- `instructions` stands with its folders, CLAUDE.md, and the Context engineer's agent.
 - Nothing outside `instructions` changed, and no program runs a session he doesn't read.
 - One round ran, and he picked.
 
 ## Revisions
 
+11. The text moves in with the switch, in one step, and until then a pick is committed in dotfiles.
 10. The plan builds `instructions` alone, deletes nothing, and changes nothing outside it.
 9. A change is one idea, a project keeps the Skills of its own code, and Jarvis's and the project manager's Skills are the Context engineer's.
 8. No automated tests: a round he reads is the whole process. Every agent stands in `agents/`, and a version is released.
