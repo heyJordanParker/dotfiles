@@ -1,6 +1,6 @@
 ---
 name: ai-slop-lint
-description: Self-check drafted prose, READMEs, posts, emails, or docs with ai-slop-lint before handing them to the user, preserving all facts and stopping after at most two revision passes.
+description: Self-check drafted prose, READMEs, posts, emails, or docs with ai-slop-lint before handing them to the user, preserving all facts.
 ---
 
 # Self-check prose with `ai-slop-lint`
@@ -21,4 +21,4 @@ Use this loop when drafting user-facing prose (READMEs, blog posts, launch copy,
    ai-slop-lint check revised.md --against draft.md --profile agent --json
    ```
    Restore any `dropped_anchors` (numbers, inline code, URLs, flags, or negations) that were accidentally lost.
-5. **Stop after at most two passes.** Never chase a zero-advisory report if further edits flatten meaning or voice.
+5. **Stop once the draft says what its reader needs.** Never chase a zero-advisory report if further edits flatten meaning or voice.
