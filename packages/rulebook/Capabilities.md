@@ -41,3 +41,4 @@
 - An agent can have a Board post refused when it draws with box characters, and read which drawing the browser app shows.
 - An agent can have a design or a build refused when nobody found the cause of its Problem.
 - An agent can write a thread, a person, or a time in any form the Board draws, and have every check read it as the Board does.
+- An agent can have a commit refused when it changes the Pipeline without a post where Jordan said yes.
