@@ -18,7 +18,7 @@ Facts of two or more kinds about several things go into an artifact he can explo
 Never: a table, a line that packs a title and its description, or several facts joined by commas.
 
 ### Give each fact one place, in a sentence or in a drawing
-Plan the whole post with its drawings before you write it.
+Plan the whole post with its drawings before you write it. Draw who does what between several Systems with /show-me, also in an answer.
 
 ### Start with the state of what the Architect asked for, in his words
 Quote every sentence of his that you answer, whole, each with its answer under it. Name what he asked for by what it is, never as an "order" and never by its date. Then write what differs from it, and why.
@@ -75,13 +75,8 @@ The words are `#proposal`, `#question`, `#answer`, and `#report`.
 IF the Architect asks about what is there, or what you did, such as how it works, why it is so, or who wanted it:
 ### Answer exactly what he wrote, and leave the design as it is
 Find every place in the code the question covers before you answer, because he takes the answer as the whole picture. When he asks for every one, he gets every one.
+First write down the architecture his words assume, from his post and from what he designed and ordered for that system, and compare it with the code. Open the answer with each difference, and call one from his order a fault of the build.
 Then answer on the level he asks about. What a User can do is answered with what the User does and gets, in a sentence, and one flowchart that starts where the User is and goes inward. Tables, code, and names from inside it belong to a question about the architecture. What you found beside his question comes after its answer.
-Example:
-  ```mermaid
-  flowchart TB
-    page["The buyer's account page"] -->|lists| order["Order 1042"]
-    order -->|holds| lamp["Two lamps, each with its own Return button"]
-  ```
 Each sentence says what is there, what the design says now, or what he decided. Where your answer shows a fault in the design, name it as open. He asked to understand it, and decides after that.
 Example: he asks "where do the discounts live, and is that duplicated?". "In each till, by the design. Yes: the shop keeps the same list, so there would be two."
 Never: a new design, a part dropped or moved, or your own pick.
@@ -116,7 +111,3 @@ IF you propose a new System, or the architecture of a whole project:
 ### Show the new architecture whole, then map every Capability of today to it
 He checks its shape: which Systems there are, who calls whom, what each keeps, and its public API. Go from the whole to each System, one level at a time, and give every System the same facts in the same order. Then each Capability there is today stands beside the System and the call that gives it, so a missing one shows.
 Never: how the old Systems work or fail, the reasons and research of the design file, or the steps of the build.
-
-IF the post is about who does what between several Systems, also in an answer:
-### Draw them with /show-me
-What each System keeps, its whole API, and what changes stand there, and not in the text.
