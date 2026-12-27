@@ -12,7 +12,7 @@
 
 **A principle** is a Skill in `skills/principles/<name>/`, named by its folder, such as `one-way`, as Jordan asked on 26 December: "those should just be nestable". It loads as any Skill does, and no file lists it.
 
-**A version** is a tag, with its changes in `Changelog.md`. Which version agents start on is infinity's, and infinity writes that tag onto each session it starts, as Langfuse ties each trace to the prompt version it ran. So the Context engineer counts the three metrics for each version, from the posts of its sessions, beside the version before it. Until the switch, agents run on dotfiles, and no session carries a version.
+**A version** is each change agents load, a round's pick and his own order alike, as Langfuse makes every saved prompt a version. It is a tag, with its changes in `Changelog.md`. infinity picks the version agents start on, and writes its tag onto each session it starts, as Langfuse ties each trace to its prompt version. The Context engineer counts the three metrics per version from its sessions' posts, each with how many of Jordan's messages it rests on. One day swings by chance, so a change is read once a week of sessions stands behind it. Until the switch, agents run on dotfiles, and no session carries a version.
 
 **An override** of ours stands in `projects/<project>/`. How it is written and joined is infinity's. It stands beside the text it changes, so one commit changes both. The case: `/write-test` went on 26 December, and Dent's Skill for tests still sends agents to it. What describes a project's code stays in the project, such as its own instructions file, its Module files, and its verify Skill, because it changes with the code on one branch.
 

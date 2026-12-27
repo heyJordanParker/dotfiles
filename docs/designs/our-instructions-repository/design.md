@@ -6,7 +6,7 @@ Jordan, 27 December 2026, on revision 15:
 
 > how does this solve the original problem we're solving which is VERSIONING our prompts & tracking which prompts were active when & how did they affect shit?
 
-Each session carries its version, and each version gets the three metrics beside the one before.
+Each change agents load is a version, and each session carries its tag. A version's metrics are read over a week.
 
 On revision 13:
 
@@ -277,7 +277,7 @@ Error analysis with one expert, for rounds. The deviations stand under Architect
 
 ### Depends on
 
-infinity for every file a harness loads, the overrides, the version agents start on, and that version on each session. The harness that ran a session, for its copy. The Board for his posts.
+infinity for every file a harness loads, the overrides, the version agents start on, and that version on each session, asked in a thread of its own. The harness that ran a session, for its copy. The Board for his posts.
 
 ## Related work
 
@@ -302,6 +302,7 @@ infinity turns each file here into what a harness loads, the rules through ruleb
 
 ## Revisions
 
+17. Each change agents load is a version, infinity is asked for the tag on each session, and metrics are read over a week.
 16. Each session carries its version, and each version its metrics. The Precedent list moves to repository.md.
 15. Principles are named by their folder, and listed nowhere. The Decision and the metrics move to repository.md, and `docs/designs/` takes two lines.
 14. Principles are Skills in `skills/principles/`, loaded for the work each names. The tree stands one entry to a line. Rounds and versions move unchanged to repository.md.
