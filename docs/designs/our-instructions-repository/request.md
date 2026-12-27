@@ -24,7 +24,7 @@ Every block has its place in the tree, in infinity's format. A version is a comm
 
 > how does this solve the original problem we're solving which is VERSIONING our prompts & tracking which prompts were active when & how did they affect shit? (27 December)
 
-Versions are commits; `infinity prompts read` gives what a session held at a moment; `infinity telemetry prompts` gives the numbers before and after a version, counted in sessions that held the changed file.
+Versions are commits; `infinity prompts read` gives what a session held at a moment, a plugin's text with its version included; `infinity telemetry prompts` gives the numbers before and after a version, counted in sessions that held the changed file.
 
 ## The process
 
@@ -55,6 +55,10 @@ Each idea runs alone beside today's text, winners are mixed next time, and only 
 > To test in split tests. Without RULEBOOK obviously. AFTER THAT it can graduate to rulebook (26 December)
 
 A tool is tried as a hook on a draft, and moves to `rulebook/` after his pick.
+
+> I need a coherent fucking proposal. (...) I don't know exactly how the process works. When are you going to run this? Who is going to run this? How much is going to happen? And what the fuck is this going to do? We spent a billion fucking tokens on this with very little fucking show for what are we fucking tracking to make sure that we are actually making progress. (26 December)
+
+The Context engineer runs an experiment when he unblocks it, through infinity. Its proposal names the sessions first: one for each post and each text, such as 12 for two cases and one approved post on four texts, on the subscription. Progress is the numbers per version.
 
 > What are our f*cking METRICS? swearing can't be the ONLY f*cking metric we use for fucks sake. HOW do we track them? (26 December)
 

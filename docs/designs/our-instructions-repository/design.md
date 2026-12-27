@@ -87,12 +87,12 @@ instructions/
 
 **A version** is one commit on `master`, one change each, numbered by its place: `v143`. Its message names his post, and the experiment if one ran. A draft is a branch. `master` is what agents run, as Langfuse's `production` label is.
 
-**infinity** keeps `~/.agents` on each device as a clone at `master` that nobody edits, records each prompt it hands over, and runs the experiments' sessions. The Context engineer asks infinity for each call below.
+**infinity** keeps `~/.agents` on each device as a clone at `master` that nobody edits, and runs the experiments' sessions. It records each text a session holds, with its source: an `instructions` version, a project's commit, or a plugin's version, such as cmod 38.0.3. So a fault a cmod release brings back counts against that release. The Context engineer asks infinity for each call below.
 
 **The Board** holds one thread per fault in the `instructions` channel. Its cases, the posts he corrected for that fault, are the experiment's situations, as a Langfuse dataset's items come from failed traces.
 
 **An experiment**, by `/improve-instructions`:
-1. The Context engineer proposes it in the fault's thread: the cases, one post he approved, to show what an idea breaks, and today's text beside each idea alone. Mixes of ideas that won alone come next time.
+1. The Context engineer proposes it in the fault's thread: the cases, one post he approved, to show what an idea breaks, and today's text beside each idea alone. Mixes of ideas that won alone come next time. The proposal says how much runs: one forked session for each post and each text. Two cases and one approved post on today's text and three ideas are 12 sessions, on the subscription, so nothing is billed. Nothing more runs.
 2. He unblocks it, once. The drafts are committed after his notes, and each case's session is forked at the message before the post, on each draft, read-only.
 3. He gets one page: each case with its answers, unnamed and shuffled. He picks, and writes notes, as in a Langfuse annotation queue.
 4. The Context engineer releases his pick, by his post. His notes shape the next proposal.
@@ -156,6 +156,7 @@ None runs until he approves this process.
 
 ## Revisions
 
+22. An experiment's proposal says how many sessions it runs, and each record names a plugin's version too.
 21. Designed again from his words, shaped against two fresh ways: agents run only released versions, a version reverts one change, and rulebook guards who changes what.
 20. The real downside of versions.
 1 to 19. In git history.
