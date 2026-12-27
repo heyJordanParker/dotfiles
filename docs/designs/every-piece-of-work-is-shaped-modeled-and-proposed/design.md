@@ -43,7 +43,7 @@ Six steps: Triage, Design, Review, Proposal, Build, Check. Shaping is steps 1 to
 3. 12-26: the context engineer's setup for every agent made shaping steps 1 to 3 of /write-design, dropped Singer's R, X, and shapes, and deleted /shaping. Its Proposal showed Jordan this in one line: "Shaping becomes part of the design. ... So `/shaping` goes, which you called outdated in October." It never said that his 12-17 shape stage, Singer's steps, and the seats went too. His "GET IT F*CKING LIVE" covered the setup he picked, so losing his process was the context engineer's call, shown as that line. The same day /prototype and /write-design put a screen's prototype before its design (the project manager's change).
 4. 12-27: the project manager's revisions 1 to 7 of this design rebuilt the Pipeline from single sentences of Jordan's, though it had designed the 12-17 process with him.
 
-**Proof:** the dotfiles commits "work runs as shape up, from shaping to release, with one plan" (12-17) and "every agent works by the setup you picked" (12-26), Jarvis's verdict "NOT ACCEPTED, round 1" on the dotfiles thread of 12-17, the setup Proposal and Jordan's answer to it on the setup thread of 12-26, and no Decision in `docs/architecture/decisions/` of dotfiles on the Pipeline.
+**Proof:** the dotfiles commits of 12-17 and 12-26, Jarvis's "NOT ACCEPTED, round 1" of 12-17, the setup Proposal with Jordan's answer, and no Decision of dotfiles on the Pipeline.
 **Decided by:** the project manager, who owns the Pipeline and let it change without Jordan's yes.
 
 ## Solution
@@ -55,14 +55,14 @@ The 12-17 process comes back whole, as Jordan's Decision in dotfiles, and the Pi
 - C: today's six steps. No at "shaping essence" and at "stage 3 is Design".
 
 ## User's perspective
-Jordan picks a meaningful UX change from a prototype in a UX thread of its own, while the system work under it is built. A Capability he did not request reaches him once Jarvis found it meaningful. Everything else runs without him. He gives up nothing.
+Jordan picks a meaningful UX change from a prototype in a UX thread of its own, while the system work under it is built. A Capability he did not request reaches him once Jarvis found it meaningful. A whole system's new architecture and a new spend reach him as a Proposal before their build, as today. Everything else runs without him. He gives up nothing.
 
 ## UX
 1. At `stage=triage`, the orchestrator decides whether the work should exist, and closes the rest with a reason.
 2. At `stage=shape`, the orchestrator runs /shaping alone: Singer's frame, R, shapes, fit check, and spikes, with agents in the person's seats.
 3. At `stage=design`, the architect, or the orchestrator where there is none, runs /write-design: design.md, its breadboard, schema, UX, and Architecture, Slices only for huge work. A meaningful UX change splits off as a UX thread with a prototype on a throwaway copy of the code, several fitting options, and controls. The system thread holds the rest, the whole frontend included.
-4. At `stage=review`, Jarvis judges every design against its R. A Capability change Jordan did not ask for is its own thread: Jarvis checks it is meaningful for the project, Jordan gets it with how it improves Users' lives or the Architecture, and Jarvis records his decision in the Module's Capabilities.md.
-5. At `stage=build`, a builder builds the system thread once Jarvis accepted it, and the UX thread last, once Jordan picked its prototype.
+4. At `stage=review`, Jarvis judges every design against its R. A Capability change Jordan did not ask for is its own thread: Jarvis checks it is meaningful for the project, Jordan gets it with how it improves Users' lives or the Architecture, and Jarvis records his decision in the Module's Capabilities.md. A whole system's new architecture or a new spend goes to Jordan with /present.
+5. At `stage=build`, a builder builds the system thread once Jarvis accepted it, and Jordan said yes to any such Proposal, and the UX thread last, once he picked its prototype.
 6. At `stage=verify`, the orchestrator checks the proof, uses the work, and checks every UX line. The thread closes at its release, and Jordan tries a user-facing change.
 
 ```diff
@@ -85,6 +85,8 @@ flowchart TB
   s --> d["Design: architect, /write-design"]
   d --> r["Review: Jarvis, every design"]
   r -->|"system thread"| b["Build: builder, system first"]
+  r -->|"new architecture or spend"| j3["Jordan says yes to the Proposal"]
+  j3 --> b
   r -->|"UX thread"| j["Jordan picks the prototype"]
   r -->|"Capability he did not ask for, found meaningful"| j2["Jordan decides, Jarvis records it"]
   j --> u["Build: builder, UX last"]
@@ -104,11 +106,11 @@ Decisions: one added in dotfiles, that work runs Jordan's 12-17 process: the sta
 ### Capabilities
 ```diff title="packages/claude/CLAUDE.md"
 - 1. Triage. 2. Design. 3. Review: Jarvis judges a design that changes ... The orchestrator accepts any other design itself.
-- 4. Proposal: ... when it holds something that is his to decide ...
 + 1. Triage: should it exist? 2. Shape: /shaping, Singer's steps, agents in the person's seats.
 + 3. Design: /write-design, design.md, Slices only for huge work; a meaningful UX change is its own UX thread.
 + 4. Review: Jarvis, every design, and a filter on a Capability Jordan did not ask for; he decides it.
-+ 5. Build: the system thread once Jarvis accepts, the UX thread last, once Jordan picks. 6. Check and release.
++ 5. Proposal: a whole system's new architecture or a new spend, to Jordan, as step 4 says today.
++ 6. Build: the system thread once Jarvis accepts, the UX thread last, once Jordan picks. 7. Check.
 ```
 ### Precedent
 Shape Up, as Singer's shaping-skills run it, with the seats of the 12-17 table: the orchestrator frames, writes R with a source for each, and picks by the fit check; one fresh agent sketches each shape; a spike agent takes each unknown; Jarvis names a missing R where the person said "feels wrong".
@@ -136,7 +138,7 @@ the Board, /prototype, /review-design, /root-cause-analysis
   - An agent can have a Board command refused, with the right command, when it breaks the flow /board gives.
   - An agent can have a Board reply refused, with the posts it can belong under, when it puts agents' talk in a main reply.
 - - An orchestrator can move a fix it owns to build itself, and a design it handed to review, or a part of one, once Jarvis accepted it or Jordan approved it.
-+ - An orchestrator can move a system thread to build once Jarvis accepted its design, and a UX thread once Jordan picked its prototype.
++ - An orchestrator can move a system thread to build once Jarvis accepted its design and, for a new architecture or spend, Jordan said yes; a UX thread once he picked its prototype.
 + - An agent can have a move to design refused when its thread never passed shape.
   - An agent can have a push to the development branch refused unless it comes from a thread's branch whose orchestrator accepted the proof after its last commit.
   - A reviewer can send work back to build when its Proof falls short.
@@ -172,7 +174,7 @@ the Board, /prototype, /review-design, /root-cause-analysis
 ### Precedent
 unchanged
 ### API
-`require-accepted-verdicts-on-board-builds` takes Jarvis's accept for a system thread, and Jordan's answer for a UX thread or a Capability he did not ask for. `require-board-stages` and `require-stages-and-dues-on-claims` take the eight stages, with `shape` among the started ones, and a move to design is refused when the thread never held `stage=shape`. Each with its tests.
+`require-accepted-verdicts-on-board-builds` takes Jarvis's accept for a system thread, and Jordan's answer for a UX thread, an unrequested Capability, a new architecture, or a spend. `require-board-stages` and `require-stages-and-dues-on-claims` take the eight stages, with `shape` among the started ones, and a move to design is refused when the thread never held `stage=shape`. Each with its tests.
 ### Depends on
 the Board
 
@@ -183,12 +185,12 @@ Designs: proposal-comes-first stays. Parkerlabs' Kanban Meeting and flow numbers
 none
 
 ## Verification
-The Board proves the process on real work: each thread filed after the change shows `shape`, then `design`, then Jarvis's verdict, before `build`, no system thread waits on Jordan, and his answer stands only under a UX thread or a Capability Jarvis found meaningful. Rulebook's tests refuse a move to design that skipped shape, a build with no accept from Jarvis, and one with no cause. The Decision file quotes the 12-17 tables, and /shaping holds every step of Singer's shaping-skills.
+The Board proves the process on real work: each thread filed after the change shows `shape`, then `design`, then Jarvis's verdict, before `build`, and Jordan's answer stands only under a UX thread, a Capability Jarvis found meaningful, or a new architecture or spend. Rulebook's tests refuse a move to design that skipped shape, a build with no accept from Jarvis, and one with no cause. The Decision file quotes the 12-17 tables, and /shaping holds every step of Singer's shaping-skills.
 
 ## Done when
 The Pipeline, /board, /shaping, and /write-design say what the 12-17 Decision says, and every thread that reaches `stage=build` after the change passed `shape`, `design`, and Jarvis's review.
 
 ## Revisions
-- 10: system and UX work are two threads, Jarvis filters an unrequested Capability, the cause names Jordan's yes of 12-26, and each difference from 12-17 names its source.
-- 8 and 9: the 12-17 process whole, as his Decision.
-- 1 to 7: Pipelines rebuilt from single sentences of his.
+- 12: a new architecture and a new spend still reach Jordan before their build.
+- 10: system and UX threads, Jarvis's Capability filter, and a source per difference.
+- 8: the 12-17 process whole. 1 to 7: Pipelines built from single sentences of his.
