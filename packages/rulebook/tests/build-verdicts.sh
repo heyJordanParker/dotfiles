@@ -20,7 +20,8 @@ split() { $2 tasks create $name "A part"$'\n\n'"Part of: #$1" --for 11111111-111
 b() { r "cmod board label $1 stage=build"; }
 approved=$(parent answered)
 part=$(split $approved me)
-bare() { me tasks create $name "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
+# Jarvis accepted each of these, so only its cause decides.
+bare() { local id=$(me tasks create $name "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id); me label $id stage=review >/dev/null; other label $id verdict=accepted >/dev/null; echo $id; }
 none=$(bare 'A test fails')
 echo "a thread with no cause: $(b $none)"
 echo "a cause that ends at the code: $(b $(bare $'A test fails\n\n## Cause\nThe port is taken.\nWith it back: it fails.'))"
@@ -35,6 +36,8 @@ echo "a thread with no cause that was at build before: $(b $before)"
 echo "a part of a thread with no cause: $(b $(split $none me))"
 fix=$(new 'A test fails on a busy Mac'); me label $fix stage=design >/dev/null
 echo "a fix its orchestrator owns, never handed to review: $(b $fix)"
+jordan_replies $fix 'Yes, build it.'
+echo "the same fix once Jordan answered it: $(b $fix)"
 ux=$(new 'A button moves'); me label $ux stage=review >/dev/null
 echo "a UX change at review with no verdict: $(b $ux)"
 me label $ux stage=design >/dev/null

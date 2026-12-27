@@ -4,13 +4,13 @@ import { readThread } from '../../lib/board.ts'
 const UNSTARTED = new Set(['triage', 'backlog', 'todo'])
 
 export default defineRule({
-  description: 'Claim a Board thread only at a started stage, design, review, build, or verify, and with a due.',
+  description: 'Claim a Board thread only at a started stage, shape, design, review, build, or verify, and with a due.',
   message: '{{ lack }}',
-  fix: 'cmod board label <thread id> stage=<design|build> due=<when it is verified, as YYYY-MM-DDTHH:MMZ> && cmod board tasks claim <thread id>',
+  fix: 'cmod board label <thread id> stage=<shape|build> due=<when it is verified, as YYYY-MM-DDTHH:MMZ> && cmod board tasks claim <thread id>',
   files: ['@command'],
   create(context) {
     const line = context.sourceCode.text
-    const setsStage = /\bstage=(?:design|review|build|verify)\b/.test(line)
+    const setsStage = /\bstage=(?:shape|design|review|build|verify)\b/.test(line)
     const setsDue = /\bdue=\S/.test(line)
     return {
       async Command(command) {

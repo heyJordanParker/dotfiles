@@ -16,14 +16,14 @@ export function buildable(read: Read): boolean {
   return reviewed || answered(read)
 }
 
-// Its orchestrator accepts a design it never handed to review. A part names its design's thread on a "Part of:" line of its first post,
-// and waits while that design waits for its own verdict or went back to design.
-export async function acceptedByOwner(read: Read): Promise<boolean> {
+// A part names its design's thread on a "Part of:" line of its first post, and is built on that design's accept,
+// while that design is not back at shape or design.
+export async function partOfAccepted(read: Read): Promise<boolean> {
   if (handoverOf(read) !== undefined) return false
   const id = threadsAfter(/^Part of:\s*/gm, recordOf(read)?.text ?? '')[0]
   const parent = id === undefined ? undefined : await readOf(id)
-  if (parent === undefined || handoverOf(parent) === undefined) return true
-  return parent.message?.labels?.stage !== 'design' && buildable(parent)
+  if (parent === undefined) return false
+  return !['shape', 'design'].includes(parent.message?.labels?.stage ?? '') && buildable(parent)
 }
 
 // When the orchestrator accepted a thread's proof, or undefined while nobody did. A thread keeps an older verdict on its design,
@@ -57,8 +57,8 @@ async function lackOf(id: string): Promise<string | undefined> {
 async function approvedToShip(read: Read | undefined): Promise<boolean> {
   if (read === undefined || rejected(read)) return false
   const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
-  const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('design'), steps.lastIndexOf('review'))
-  return built || buildable(read) || acceptedByOwner(read)
+  const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('shape'), steps.lastIndexOf('design'), steps.lastIndexOf('review'))
+  return built || buildable(read) || partOfAccepted(read)
 }
 
 // Jordan has the last word, so his answer after a rejection lifts it.
@@ -75,12 +75,14 @@ function handoverOf(read: Read): Change | undefined {
   return (read.labelChanges ?? []).filter((change) => change.label === 'stage' && change.value === 'review').at(-1)
 }
 
+// The first post Jordan wrote asks for the work, so only a reply of his answers a design that never went to review.
 function answered(read: Read): boolean {
-  return answeredSince(read, handoverOf(read)?.at ?? '')
+  const handover = handoverOf(read)
+  return answeredSince(read, handover?.at ?? '', handover !== undefined)
 }
 
-function answeredSince(read: Read, at: string): boolean {
-  return [read.message as Post, ...(read.replies ?? [])].some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > at)
+function answeredSince(read: Read, at: string, first = true): boolean {
+  return [...(first ? [read.message as Post] : []), ...(read.replies ?? [])].some((post) => post.author?.kind === 'person' && post.by?.actor === 'person' && (post.createdAt ?? '') > at)
 }
 
 // Each thread a release ships that can't ship yet, with what it lacks.
