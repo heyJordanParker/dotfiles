@@ -2,15 +2,13 @@ import type { Command } from '@cmodjs/rulebook'
 import { hasChannel, projectChannel } from './board.ts'
 import { git } from './git.ts'
 import { threadsAfter } from './references.ts'
-import { isInTmp } from './shell.ts'
 
 // The words with which a project's release program asks bin/board-check whether its commit may ship.
 const RELEASE_ASK = 'board-check release'
 
 // The commit each project's own deploy command puts in front of its users, or undefined for any other command. A
 // project's line goes once its own release program asks board-check.
-const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string, line: string) => string | undefined>> = {
-  'cmod-herdr-ui': (argv, _folder, line) => (starts(argv, 'bun', 'setup/install.ts') && installsIntoJordansHerdr(line) ? 'HEAD' : undefined),
+const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string) => string | undefined>> = {
   'php-sharp': (argv, folder) => {
     if (!starts(argv, 'gh', 'workflow', 'run', 'release.yml')) return undefined
     const run = argv.map((word) => /^(?:-f)?land=(\d+)$/.exec(word)?.[1]).find((id) => id !== undefined)
@@ -35,14 +33,8 @@ const THREAD_BRANCH = /^th_[a-z0-9]{12}$/
 
 type Commit = { readonly id: string; readonly writtenAt: string; readonly subject: string; readonly body: string }
 
-export function deployedRelease(project: string, folder: string, argv: readonly string[], line: string): string | undefined {
-  return DEPLOYS[project]?.(argv, folder, line)
-}
-
-// A test Herdr keeps its home under /tmp, and HERDR_APP_HOME right before the install names it.
-function installsIntoJordansHerdr(line: string): boolean {
-  const installs = [...line.matchAll(/(?:\bHERDR_APP_HOME=(\S+)\s+)?\bbun\s+setup\/install\.ts\b/g)]
-  return installs.length === 0 || installs.some(([, home]) => home === undefined || !isInTmp(home))
+export function deployedRelease(project: string, folder: string, argv: readonly string[]): string | undefined {
+  return DEPLOYS[project]?.(argv, folder)
 }
 
 function withoutShell(argv: readonly string[]): readonly string[] {
