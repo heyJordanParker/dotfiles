@@ -72,7 +72,7 @@ IF it proposes a new System, or the architecture of a whole project:
   ## Every Capability of today, and where it is then
   <a list under each System, never a table: the Capability, and the call that gives it>
 
-Users do today what these Systems will do in more than the project they replace, such as in its screens. So search every project for its `Capabilities.md` files, a project has one for each Module, and read each one that holds any of it whole. Give each line that concerns these Systems a place, and lines that one call gives may stand together. A line with no place sends the design back to /write-design, unless what gives it today stays. The list ends with this sentence:
+Users do today what these Systems will do in more than the project they replace, such as in its screens. So search every project for its `Capabilities.md` files, a project has one for each Module, and read each one that holds any of it whole. Give each line that concerns these Systems a place, and lines that one call gives may stand together. A line with no place sends the work back to /shaping, unless what gives it today stays. The list ends with this sentence:
 
   <N> of the <M> Capabilities in <each file, by its project and Module> have a place here. The others stay where they are: <each one, and the project that goes on giving it>.
 
@@ -90,5 +90,5 @@ Hand over those and nothing else: no fact, no reason, and no word about what can
 Save the draft in `/tmp/drafts/`. Reword a stock phrase, and keep a sentence that only states a fact.
 
 IF it comes back with "Not solved":
-### Go back to step 3 of /write-design, find the way that keeps it, and write the post again
+### Go back to step 5 of /shaping, find the shape that keeps it, and write the post again
 Never: the same way, with its cost told earlier or better.

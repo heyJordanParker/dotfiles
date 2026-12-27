@@ -14,7 +14,7 @@ Example: "Which of these menus is quickest?" is the Architect's to answer. "Can 
 Never: any of it pushed to the development branch.
 
 IF the question is the Architect's:
-### Put it into the running app, with the app's own controls and real data, drawn with /design
+### Put it into the running app, from a throwaway copy of its code, with the app's own controls and real data, drawn with /design
 Ideas that differ in kind are variations he switches between, and yours stand among them. Each open choice inside one gets a control, named by what he sees change, such as what a press does, what opens, and what stays. Colors, sizes, and spacing offer only the values of the app's theme. He sees your recommendation first. A button copies the settings, so he can paste them.
 
 ### Serve it on the computer's Tailscale address

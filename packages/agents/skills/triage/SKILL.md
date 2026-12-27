@@ -18,7 +18,7 @@ Look first whether a thread holds it already, and add his new words there. Fill 
   <the Problem, in one line a stranger understands>
 
   Source: <the Architect's whole message as a quote, or who hit the fault and the run that shows it>
-  Problem: <who tries to do what, what stops them, how often, and what it costs>
+  Problem: <who tries to do what, what stops them, how often, until when, and what it costs>
   Module: <the folder that owns it>
   Capability: <the line of its Capabilities.md it adds, changes, or lost>
   User: <the one who gets it>
@@ -84,22 +84,22 @@ IF it needs a Capability he didn't ask for:
 
 IF the owner of a started thread is gone, as `cmod sessions list` shows:
 ### Take that thread first
-Read all of it, and find out with step 1 of /write-design what still holds. Then go on from its last finished step, or cancel it.
+Read all of it, and find out with step 1 of /shaping what still holds. Then go on from its last finished step, or cancel it.
 
 ### Take the first thread that can start, in this order
 1. The highest level.
 2. Within a level, what the Architect asked for, in his order, before what an agent found.
 3. Between equals, what serves a Goal, then what holds up the most other threads, then the oldest.
 
-### See that it is still needed, with step 1 of /write-design
+### See that it is still needed, with step 1 of /shaping
 Work that is done, replaced, or whose Problem is gone is canceled with the reason. What the Architect asked for closes only when it is done, or by his word.
 
 IF a builder is free:
-### Move the next thread to `todo` at once, and run /write-design
+### Move the next thread to `todo` at once, and run /shaping
 Hand the accepted design over with /orchestrate.
-A small one, such as a bug, goes to the builder together with other small ones that can start now, those of the same Module first. Each keeps its own thread and design, and an `urgent` one never waits for the rest.
+A small one, such as a bug, goes to the builder together with other small ones that can start now, those of the same Module first. Each keeps its own thread, shape, and design, and an `urgent` one never waits for the rest.
 Never: an idle builder beside a full backlog.
 
 IF a design rests on something false:
-### Take the whole design back to `design`, and run /write-design from its first step
+### Take the whole work back to `shape`, and run /shaping from its first step
 Clear its verdict, and hold what builds on it. Changing only the lines around the false one keeps the wrong idea.

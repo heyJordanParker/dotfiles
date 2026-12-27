@@ -60,7 +60,7 @@ Mention him in the thread with what changed, and block it on him. Correct what h
 
 ## 5. Bring each new cause to the Architect
 
-File each new cause with /triage, and take it through /write-design and Jarvis's /review-design. Then the Architect gets one proposal for it, with /present, and approves each one himself, also one you could accept otherwise. Nothing on the list is built before that. He hears nothing on a day with nothing new.
+File each new cause with /triage, and take it through /shaping, /write-design, and Jarvis's /review-design. Then the Architect gets one proposal for it, with /present, and approves each one himself, also one you could accept otherwise. Nothing on the list is built before that. He hears nothing on a day with nothing new.
 
 IF he already ordered or approved a change:
 ### Finish it in its own thread, without a new yes
