@@ -32,3 +32,14 @@ Detail A of shape A in [shaping.md](shaping.md).
 | S1 | P2 | Board | stage, verdict, task state, `Ships:` |
 | S2 | P1 | `/tmp/<thread>` | the thread's temporary folder |
 | S3 | P1 | git | the thread's commits and `origin/HEAD` |
+
+## Files
+
+- `lib/verdicts.ts`: `lackOf(id, folder)` counts a thread finished when completed, or holding `proofAcceptedAt` with `unpushedOf(id, folder)` empty. `unfinishedOf(ships, folder)` passes the folder.
+- `lib/releases.ts`: takes `unpushedOf` from `require-pushed-before-complete.ts`.
+- `lib/board.ts`: `threadsAt` reads every page through `cursor` while `older` holds threads, since shipped threads now wait at `verify`.
+- `rules/commands/require-accepted-verdicts-on-board-builds.ts`: passes the call's folder to `unfinishedOf`.
+- `rules/commands/require-releases-behind-closes.ts`: new, where `releasingChannel(folder)` is set. It refuses a `tasks complete` of a thread with an accepted proof and pushed commits that no completed release lists, found through `threadsAt` and `shipped`, and prints the handover. It refuses a `tasks complete` of a release while a thread it ships is open, and prints the `board-ship` call.
+- `rules/commands/require-deleted-folders-before-close.ts`: also refuses a development push through `landing()` while a landing thread's folder exists, and on a close skips a thread with an accepted proof and pushed commits.
+- `packages/bin/board-ship`: new, beside `board-check`. It reads the release's `shipped` list, completes each open thread with the result, then the release, and stops at the first refusal.
+- `tests/release-closes.sh`: new, with every case of Verification.
