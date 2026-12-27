@@ -110,6 +110,13 @@ type = "command"
 command = "rulebook hook PreToolUse --harness codex"
 timeout = 60
 
+[[hooks.PreToolUse]]
+matcher = "Bash"
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = "python3 ~/.agents/hooks/mark_agent_commands.py"
+timeout = 5
+
 [[hooks.SessionStart]]
 [[hooks.SessionStart.hooks]]
 type = "command"

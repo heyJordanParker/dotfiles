@@ -48,13 +48,39 @@ is_build_output() {
   return 1
 }
 
+# The Hook mark_agent_commands writes the session's id in front of each command an agent runs. A command a person types with `!` has no mark, or that of the session its own was started from.
+runs_for_an_agent() {
+  [[ -n ${AGENT_COMMAND-} && -z ${ZSH_SCRIPT-} && ! -o interactive ]] && [[ $AGENT_COMMAND == "${CLAUDE_CODE_SESSION_ID-}" || $AGENT_COMMAND == "${CODEX_THREAD_ID-}" ]]
+}
+
+# The folders an agent may clean, beside the temporary ones. A link that is deleted itself counts where it stands.
+may_be_cleaned() {
+  local target=${${1:P}:a} folder
+  local folders=(${${:-$HOME/.zshenv}:P:h:h:h} $PROJECTS_FOLDER $REFERENCES_FOLDER $HOME/{Downloads,Desktop,conductor,.claude,.local/state/rulebook/sessions})
+  [[ -L $1 ]] && target=${1:h:P}/${1:t}
+  [[ $target == (/private|)/(tmp|var/tmp|var/folders/*/*/T)(|/*) ]] && return 0
+  for folder in $folders; do
+    [[ $target/ == ${folder:P}/* ]] && return 0
+  done
+  local listed=${(j:, :)folders}
+  print -ru2 -- "rm: $target is outside the folders an agent may clean, so nothing was deleted. Those are /tmp, /var/tmp, the Mac's temporary folder of each user, ${listed//$HOME/~}."
+  return 1
+}
+
 # Safe delete - moves to Trash, except what an agent or a script deletes in a temporary folder or from a build's output
 rm() {
-  local arg failed=0 options=() freed=() kept=()
+  local arg failed=0 options=() targets=() freed=() kept=()
   for arg in "$@"; do
     if [[ $arg == -- ]]; then continue
     elif [[ $arg =~ ^-[rRfidv]+$ ]]; then options+=("$arg")
-    elif [[ ! -o interactive && ${arg:A} == (/private|)/(tmp|var/tmp|var/folders)/* ]]; then freed+=("$arg")
+    else targets+=("$arg")
+    fi
+  done
+  if runs_for_an_agent; then
+    for arg in $targets; do may_be_cleaned "$arg" || return 1; done
+  fi
+  for arg in $targets; do
+    if [[ ! -o interactive && ${arg:A} == (/private|)/(tmp|var/tmp|var/folders)/* ]]; then freed+=("$arg")
     elif [[ ! -o interactive ]] && is_build_output "$arg"; then freed+=("$arg")
     else kept+=("$arg")
     fi

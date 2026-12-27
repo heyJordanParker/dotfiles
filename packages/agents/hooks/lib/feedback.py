@@ -16,9 +16,9 @@ Three channels:
   tool and re-fires, so the agent is forced to act. For genuine hard stops only.
 - context(name, event_name, body): injected context as additionalContext.
 - updated_input(event_name, tool_input): replaces the tool call's own input, for
-  a fact the hook holds and the tool cannot reach. It carries no
-  `permissionDecision`, so it grants nothing another gate would refuse; verified
-  live on Bash that the replacement is what runs.
+  a fact the hook holds and the tool cannot reach. It says
+  `permissionDecision: allow`, because codex drops a rewrite without it. A
+  refusal by another gate still wins in both harnesses.
 """
 
 import json
@@ -97,6 +97,7 @@ def updated_input(event_name, tool_input):
     sys.stdout.write(json.dumps(
         {"hookSpecificOutput": {
             "hookEventName": event_name,
+            "permissionDecision": "allow",
             "updatedInput": tool_input,
         }},
         separators=(",", ":"), ensure_ascii=False,

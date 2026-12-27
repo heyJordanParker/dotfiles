@@ -139,6 +139,16 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.agents/hooks/mark_agent_commands.py",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionEnd": [
