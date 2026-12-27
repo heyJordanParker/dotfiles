@@ -48,6 +48,8 @@ const NUMBERS: ReadonlySet<string> = new Set(['number', 'integer', 'float'])
 
 const STRINGS: ReadonlySet<string> = new Set(['string_fragment', 'string_content'])
 
+const LOOP_KINDS: ReadonlySet<string> = new Set(['while_statement', 'do_statement', 'for_statement', 'for_in_statement'])
+
 const LOOPS = /(?:^|[;&|({\n]|\b(?:do|then|else)\b)\s*(?:while|until)\s+([\s\S]*?)(?:;|\n)\s*do\b[\s\S]*?\bdone\b/g
 
 const READS = /^(?:!\s*)?(?:\w+=(?:\$?'[^']*'|"[^"]*"|\S*)\s+)*read\b/
@@ -80,7 +82,7 @@ export default defineRule({
       context.report({ node })
     }
     const check = (call: SgNode): void => {
-      if (isWait(call)) report(call)
+      if (isWait(call) && !answersLate(call)) report(call)
     }
     return {
       call_expression: check,
@@ -114,6 +116,15 @@ function isWait(call: SgNode): boolean {
   const scope = call.field('scope')
   if (scope !== null && nameOf(scope) === 'Sleep') return true
   return SPAWNS.has(name) && args !== null && firstString(args)?.trim().split(' ')[0] === 'sleep'
+}
+
+// A test server that answers late stands in for a slow site, so its delay is what the test checks.
+function answersLate(call: SgNode): boolean {
+  if (!CLOCKS.has(nameOf(call.field('function') ?? call))) return false
+  const ancestors = call.ancestors()
+  const loop = ancestors.findIndex((node) => LOOP_KINDS.has(String(node.kind())))
+  const handler = ancestors.findIndex((node) => (node.field('key') ?? node.field('name'))?.text() === 'fetch' && node.parent()?.parent()?.parent()?.field('function')?.text() === 'Bun.serve')
+  return handler !== -1 && (loop === -1 || loop > handler)
 }
 
 function nameOf(node: SgNode): string {
