@@ -5,7 +5,7 @@ description: |
 roles: [orchestrator, architect]
 color: yellow
 icon: folder
-model: opus
+model: claude-opus-5-5
 effort: medium
 recall: project
 history: linear

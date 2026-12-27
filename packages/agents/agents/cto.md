@@ -7,6 +7,6 @@ description: |
   bug, or `tester` to prove a feature.
 color: orange
 icon: crown
-model: opus
+model: claude-opus-5-5
 effort: high
 ---

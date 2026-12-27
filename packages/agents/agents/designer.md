@@ -4,7 +4,7 @@ description: Use for frontend implementation, such as building UI components, wr
 roles: [builder]
 color: magenta
 icon: paintbrush
-model: opus
+model: claude-opus-5-5
 effort: high
 ---
 

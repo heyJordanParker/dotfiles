@@ -6,7 +6,7 @@ description: |
 roles: [builder]
 color: green
 icon: wrench
-model: opus
+model: sonnet
 effort: high
 ---
 

@@ -6,7 +6,7 @@ description: |
   stack traces, and unexpected state. Investigates and reports, and never writes code.
 color: magenta
 icon: bug
-model: opus
+model: claude-opus-5-5
 effort: high
 tools: Read, Grep, Glob, Bash
 readonly: true
