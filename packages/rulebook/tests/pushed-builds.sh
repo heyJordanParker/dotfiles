@@ -31,7 +31,7 @@ TS
 agent() { $1 tasks create cmod-web-ui hello --json | jq -r '.task.task.by' | sed 's/^person+//'; }
 exec 3< <(bun $ROOT/known.ts "{\"$(agent builder)\":\"builder\",\"$(agent orchestrator)\":\"orchestrator\"}" $known/.local/share/cmod/serve.json); read -u3 server
 git init -q -b main $REPO; git init -q --bare $ROOT/origin.git; g remote add origin $ROOT/origin.git
-change start.ts; g push -q origin main; g remote set-head origin main
+change start.ts; g tag v1.0.0; g push -q origin main; g remote set-head origin main
 
 echo "a push with nothing new: $(r 'git push origin main')"
 change loose.ts; echo "a commit made on the development branch: $(r 'git push origin HEAD:main')"
@@ -64,13 +64,29 @@ orchestrator label $one verdict=accepted >/dev/null; echo "two small threads, bo
 old=$(new 'A design accepted'); orchestrator label $old stage=review verdict=accepted >/dev/null; branch $old; change old.ts $later; builder label $old stage=verify >/dev/null
 echo "only its design accepted, before the build: $(r "git push origin $old:main")"
 
+# A project that releases with a program of its own asks board-check there, and no thread takes that out.
+calls() { mkdir -p $REPO/bin; print -l "$2" "ship it" > $REPO/bin/$1; g add -A; g commit -qm "chore: $1" --date=2026-01-01T00:00:00Z; }
+ready() { builder label $1 stage=verify >/dev/null; orchestrator label $1 verdict=accepted >/dev/null; r "git push origin $1:main"; }
+g switch -q main; calls release 'board-check release HEAD'; g push -q origin main
+gone=$(new 'A release that asks nothing'); branch $gone; calls release 'echo'; echo "a release program that stops asking: $(ready $gone)"
+quiet=$(new 'A new release program'); branch $quiet; g rm -q bin/release; calls ship 'echo'; echo "a new one in its place that doesn't ask: $(ready $quiet)"
+named=$(new 'A renamed release program'); branch $named; mkdir -p $REPO/tools; g mv bin/release tools/ship; g commit -qm 'chore: rename' --date=2026-01-01T00:00:00Z; echo "one that is renamed: $(ready $named)"
+g switch -q main
+
 mv $REPO $ROOT/php-sharp; REPO=$ROOT/php-sharp
 row=$(new 'A faster row'); branch $row; change row.rs; g push -q origin HEAD:refs/heads/land/$row-0.1.1-$(g rev-parse --short=11 HEAD); builder label $row stage=verify >/dev/null
+merge() { echo "gh api --method POST 'repos/{owner}/{repo}/merges' -f base=${2:-main} -f head=$1 -f commit_message='fix: a row'"; }
+land=land/$row-0.1.1-$(g rev-parse --short=11 HEAD)
+echo "GitHub's merge call with no verdict: $(r "$(merge $land)")"
+echo "the same, by its commit: $(r "$(merge $(g rev-parse HEAD))")"
+echo "GitHub's merge call into another branch: $(r "$(merge $land staging)")"
 echo "PHP#'s merge with no verdict: $(r "sharp/bin/merge $row 'fix: a row'")"
 echo "the same, through bash: $(r "bash sharp/bin/merge $row 'fix: a row'")"
 orchestrator label $row verdict=accepted >/dev/null; echo "PHP#'s merge, accepted: $(r "sharp/bin/merge $row 'fix: a row'")"
+echo "GitHub's merge call, accepted: $(r "$(merge $land)")"
 echo "merge's own help: $(r 'sharp/bin/merge --help')"
+g switch -q lane; g tag -d v1.0.0 >/dev/null; echo "a project that releases no versions: $(r 'git push origin lane:main')"; g tag v1.0.0
 mv $REPO $ROOT/unlisted; REPO=$ROOT/unlisted
-g switch -q lane; echo "a project the check is not on for: $(r 'git push origin lane:main')"
+echo "a project with no channel on the Board: $(r 'git push origin lane:main')"
 kill $server
 rm -rf $ROOT

@@ -20,9 +20,8 @@ export default defineRule({
         const change = earlier.find((step) => CHANGES_WHAT_IS_SENT.has(step))
         if (command.program === 'git') earlier.push(gitStep(command.args))
         const folder = absolutePath(command.folder, context.call?.cwd ?? context.root)
-        if (releasingChannel(folder) === undefined) return
         const landed = landing(folder, command)
-        if (landed === undefined) return
+        if (landed === undefined || (await releasingChannel(folder)) === undefined) return
         const lack = change === undefined ? await lackOf(landed) : `git ${change} earlier in this command changes what this push sends to ${landed.development}.`
         if (lack !== undefined) context.report({ node: command, data: { lack, development: landed.development } })
       },
@@ -30,7 +29,7 @@ export default defineRule({
   },
 })
 
-async function lackOf({ development, sendsNothing, threads }: Landing): Promise<string | undefined> {
+async function lackOf({ development, sendsNothing, stopsAsking, threads }: Landing): Promise<string | undefined> {
   if (sendsNothing) return undefined
   if (threads.length === 0) return `This sends commits to ${development} from a branch that is not named after a thread, such as th_abc123.`
   for (const { thread, commits } of threads) {
@@ -39,6 +38,7 @@ async function lackOf({ development, sendsNothing, threads }: Landing): Promise<
     const later = commits.filter(({ writtenAt }) => Date.parse(writtenAt) > Date.parse(acceptedAt))
     if (later.length > 0) return `@${thread} has commits written after its proof was accepted, which need /check-proof too: ${later.map(({ subject }) => `"${subject}"`).join(', ')}.`
   }
+  if (stopsAsking.length > 0) return `This takes board-check release out of ${stopsAsking.join(', ')}, so a release there would ship unasked. The program that releases asks it with its commit as its first step.`
   return undefined
 }
 

@@ -40,6 +40,12 @@ function worktreeRepository(dir: string): string | undefined {
   return match?.[1]
 }
 
+// Whether the Board has a project's channel. While the Board doesn't answer, every project counts as one of ours.
+export async function hasChannel(channel: string): Promise<boolean> {
+  const listed = await askCmod<{ readonly channels?: readonly { readonly path?: string }[] }>('Board.channels', RULEBOOK)
+  return listed?.channels === undefined || listed.channels.some(({ path }) => path === channel)
+}
+
 // The agent of a direct message, which is the channel `dm/<agent id>`. The person is its other member.
 export function directAgent(channel: string): string | undefined {
   return /^dm\/(ag_[0-9a-z]+)$/.exec(channel)?.[1]

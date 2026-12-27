@@ -1,0 +1,30 @@
+#!/usr/bin/env bun
+// board-check release <commit>: a project's release program runs it as its first step, with the commit it is about to ship.
+// It ends with 1, and says what is missing, unless a release thread on the Board lists every finished thread the commit
+// ships. The Hook mark_agent_commands.py marks what an agent runs, and a release a person types passes.
+
+import { projectChannel } from '../rulebook/lib/board.ts'
+import { git } from '../rulebook/lib/git.ts'
+import { releaseLack } from '../rulebook/lib/verdicts.ts'
+
+const [action, commit, ...more] = process.argv.slice(2)
+if (action !== 'release' || !commit || more.length > 0) {
+  console.error('usage: board-check release <commit>')
+  process.exit(2)
+}
+
+const { AGENT_COMMAND: agent, CLAUDE_CODE_SESSION_ID: claude, CODEX_THREAD_ID: codex } = process.env
+if (!agent || (agent !== claude && agent !== codex)) process.exit(0)
+
+const folder = process.cwd()
+const project = projectChannel(folder)
+const lack = project === undefined ? `${folder} is in no repository.` : await lackOf(project)
+if (lack !== undefined) {
+  console.error(`This releases a version of ${project}. ${lack}\nA release ships from a thread at build or verify whose first post lists each finished thread under Ships:.`)
+  process.exit(1)
+}
+
+async function lackOf(project: string): Promise<string | undefined> {
+  if (git(folder, 'rev-parse', '--verify', '--quiet', `${commit}^{commit}`) === undefined) return `This clone has no commit ${commit}.`
+  return releaseLack(project, folder, commit!)
+}

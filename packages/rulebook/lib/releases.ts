@@ -1,14 +1,14 @@
 import type { Command } from '@cmodjs/rulebook'
-import { projectChannel } from './board.ts'
+import { hasChannel, projectChannel } from './board.ts'
 import { git } from './git.ts'
 import { threadsAfter } from './references.ts'
 import { isInTmp } from './shell.ts'
 
-// The projects that can release a finished fix while other work on their development branch is still open. A project
-// joins once its release does that.
-const RELEASES_FINISHED_WORK_ALONE: ReadonlySet<string> = new Set(['cmod-web-ui', 'totalrecall', 'cmod-herdr-ui', 'copium', 'php-sharp', 'dent', 'constructor', 'oneclaude', 'rulebook', 'cmod-claude-code', 'anyhost', 'cmod', 'claude-inbox'])
+// The words with which a project's release program asks bin/board-check whether its commit may ship.
+const RELEASE_ASK = 'board-check release'
 
-// The commit each project's own deploy command puts in front of its users, or undefined for any other command.
+// The commit each project's own deploy command puts in front of its users, or undefined for any other command. A
+// project's line goes once its own release program asks board-check.
 const DEPLOYS: Readonly<Record<string, (argv: readonly string[], folder: string, line: string) => string | undefined>> = {
   'cmod-herdr-ui': (argv, _folder, line) => (starts(argv, 'bun', 'setup/install.ts') && installsIntoJordansHerdr(line) ? 'HEAD' : undefined),
   'php-sharp': (argv, folder) => {
@@ -63,9 +63,14 @@ function commitOfRun(folder: string, run: string): string | undefined {
   return view.exitCode === 0 ? view.stdout.toString().trim() : undefined
 }
 
-export function releasingChannel(folder: string): string | undefined {
+// The project of a folder when it releases versions: it has a channel on the Board, and a production branch or a version's tag.
+export async function releasingChannel(folder: string): Promise<string | undefined> {
   const channel = projectChannel(folder)
-  return channel !== undefined && RELEASES_FINISHED_WORK_ALONE.has(channel) ? channel : undefined
+  return channel !== undefined && lastVersion(folder) && (await hasChannel(channel)) ? channel : undefined
+}
+
+function lastVersion(folder: string): string | undefined {
+  return git(folder, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/production') || git(folder, 'tag', '--list', 'v*', '--sort=-v:refname')?.split('\n')[0]
 }
 
 // Whether a push reaches only the branch checked out here, and that branch is a thread's own.
@@ -101,27 +106,69 @@ export function pushedRelease(folder: string, args: readonly string[]): string |
 export type Landing = {
   readonly development: string
   readonly sendsNothing: boolean
+  readonly stopsAsking: readonly string[]
   readonly threads: readonly { readonly thread: string; readonly commits: readonly Commit[] }[]
 }
 
-// What a command adds to the development branch, and the threads whose branches hold it. A push from a branch that is not
-// named after a thread names none. PHP#'s merge script names its thread, and this clone may lack that thread's branch.
+// What a push or GitHub's merge call adds to the development branch, and the threads whose branches hold it. A branch that is
+// not named after a thread names none. PHP#'s merge script names its thread, and this clone may lack that thread's branch.
 export function landing(folder: string, { program, args, argv }: Pick<Command, 'program' | 'args' | 'argv'>): Landing | undefined {
+  const [script = '', merged] = withoutShell(argv)
+  const isMergeScript = /(?:^|\/)sharp\/bin\/merge$/.test(script)
+  const merge = mergeCall(argv)
+  if (!isMergeScript && merge === undefined && !(program === 'git' && args.includes('push'))) return undefined
   const upstream = git(folder, 'rev-parse', '--abbrev-ref', 'origin/HEAD')
   if (!upstream) return undefined
   const development = upstream.replace(/^origin\//, '')
-  const [script = '', merged] = withoutShell(argv)
-  if (/(?:^|\/)sharp\/bin\/merge$/.test(script)) {
+  if (isMergeScript) {
     if (!merged?.startsWith('th_')) return undefined
-    const branch = git(folder, 'for-each-ref', '--sort=-committerdate', '--count=1', '--format=%(refname)', `refs/remotes/origin/land/${merged}-*`)
-    return { development, sendsNothing: false, threads: [{ thread: merged, commits: branch ? commitsIn(folder, `${upstream}..${branch}`) : [] }] }
+    return landsThread(folder, upstream, development, merged, git(folder, 'for-each-ref', '--sort=-committerdate', '--count=1', '--format=%(refname)', `refs/remotes/origin/land/${merged}-*`))
   }
-  if (program !== 'git' || !args.includes('push')) return undefined
+  if (merge !== undefined) {
+    if (![development, undefined].includes(merge.base)) return undefined
+    const branch = remoteBranch(folder, merge.head)
+    const thread = /th_[a-z0-9]{12}/.exec(branch)?.[0]
+    if (thread === undefined) return { development, sendsNothing: false, stopsAsking: [], threads: [] }
+    return landsThread(folder, upstream, development, thread, git(folder, 'rev-parse', '--verify', '--quiet', `refs/remotes/origin/${branch}`))
+  }
   const sent = pushes(folder, args).find(({ branch }) => branch === development)
   if (sent === undefined) return undefined
   const tip = git(folder, 'rev-parse', '--verify', '--quiet', `${sent.from}^{commit}`)
-  if (tip === undefined) return { development, sendsNothing: false, threads: [] }
-  return { development, sendsNothing: git(folder, 'rev-list', '--count', `${upstream}..${tip}`) === '0', threads: threadsEndingAt(folder, upstream, tip) }
+  if (tip === undefined) return { development, sendsNothing: false, stopsAsking: [], threads: [] }
+  return { development, sendsNothing: git(folder, 'rev-list', '--count', `${upstream}..${tip}`) === '0', stopsAsking: stopsAsking(folder, upstream, tip), threads: threadsEndingAt(folder, upstream, tip) }
+}
+
+function landsThread(folder: string, upstream: string, development: string, thread: string, tip: string | undefined): Landing {
+  return { development, sendsNothing: false, stopsAsking: tip ? stopsAsking(folder, upstream, tip) : [], threads: [{ thread, commits: tip ? commitsIn(folder, `${upstream}..${tip}`) : [] }] }
+}
+
+// What GitHub's merge call, `gh api repos/<owner>/<repository>/merges`, merges into which branch. A field that stands in a
+// file is undefined.
+function mergeCall(argv: readonly string[]): { readonly base?: string; readonly head?: string } | undefined {
+  const call = argv.slice(argv.indexOf('gh'))
+  if (call[0] !== 'gh' || call[1] !== 'api' || !call.some((word) => /^\/?repos\/[^/]+\/[^/]+\/merges$/.test(word))) return undefined
+  const field = (name: string) => call.map((word) => new RegExp(`^(?:-[fF]|--(?:raw-)?field=)?${name}=(.*)$`, 's').exec(word)?.[1]).find((value) => value !== undefined)
+  return { base: field('base'), head: field('head') }
+}
+
+// GitHub takes a branch or a commit as what it merges.
+function remoteBranch(folder: string, head = ''): string {
+  if (!/^[0-9a-f]{40}$/.test(head)) return head.replace(/^refs\/heads\//, '')
+  const holding = git(folder, 'for-each-ref', `--points-at=${head}`, '--format=%(refname:lstrip=3)', 'refs/remotes/origin') ?? ''
+  return holding.split('\n').find((name) => /th_[a-z0-9]{12}/.test(name)) ?? ''
+}
+
+// The files a landing takes the release's question out of, when it leaves the project fewer of them. A renamed program still
+// asks, and prose that names the command asks nothing.
+function stopsAsking(folder: string, upstream: string, tip: string): readonly string[] {
+  const start = git(folder, 'merge-base', upstream, tip)
+  const changed = start && git(folder, 'diff', '--no-renames', '--name-only', `-S${RELEASE_ASK}`, start, tip, '--', '.', ':(exclude)*.md')
+  if (!changed) return []
+  const files = changed.split('\n')
+  const asks = (commit: string) => files.map((file) => (git(folder, 'show', `${commit}:${file}`) ?? '').split(RELEASE_ASK).length - 1)
+  const [before, after] = [asks(start), asks(tip)]
+  const total = (counts: readonly number[]) => counts.reduce((sum, count) => sum + count, 0)
+  return total(after) < total(before) ? files.filter((_, index) => (after[index] ?? 0) < (before[index] ?? 0)) : []
 }
 
 // Small threads built one on the other reach the tip together, and each commit belongs to the first branch that holds it.
@@ -165,7 +212,7 @@ function versionAt(folder: string, commit: string): string | undefined {
 // The commits a version adds to the last one, without those the last one already holds as a cherry-pick, and
 // without a commit and its revert when the version holds both.
 export function commitsSinceLastVersion(folder: string, commit: string): readonly Commit[] {
-  const last = git(folder, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/production') || git(folder, 'tag', '--list', 'v*', '--sort=-v:refname')?.split('\n')[0]
+  const last = lastVersion(folder)
   if (!last) return []
   const commits = commitsIn(folder, `${last}...${commit}`, '--cherry-pick', '--right-only')
   const undone = new Set<string>()
