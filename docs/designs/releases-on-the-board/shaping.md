@@ -66,3 +66,5 @@ Notes:
 - A's flag on how a thread shows its release: the Board draws a chip with the thread's title only (`core/src/references.ts` in cmod), and a label's value as text. So Jordan reads what is out from the release threads, each listing its threads, and a thread names its release in its completion post. That gives R0 without a change to cmod, which waits for its rewrite.
 
 A is picked.
+
+Revision 3 of the design keeps A, with each thread waiting at `release` until its version is out, from Jarvis's review: a thread completed at its push still read done while no User had it.
