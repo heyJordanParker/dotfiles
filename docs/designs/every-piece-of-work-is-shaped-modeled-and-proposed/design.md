@@ -184,9 +184,8 @@ The Board proves the Pipeline on real work, with no eval: each thread filed afte
 Every thread that reaches `stage=build` after the change passed `shaping` and `design`, and is named in a `#proposal` of its shape and one of its design, each with Jordan's yes under it.
 
 ## Revisions
-- 5: Jordan approves the shape before it is designed, by his words of 10-18. The stage list stands on his own words alone. The steps move unchanged with the shared Prompts.
 - 6: the proof is the Board's record of real threads and Rulebook's tests, since Jordan refused evals of instructions.
-- 5: Jordan approves each shape and each design; the steps move with the shared Prompts.
+- 5: Jordan approves the shape before it is designed, by his words of 10-18. The stage list stands on his own words alone. The steps move unchanged with the shared Prompts.
 - 4: Jordan's stage list of 12-17 comes back. Shaping and Design are two steps, and Design holds the modeling.
 - 3: Shaping finds the cause and Modeling writes design.md; Jarvis reviews every design; a batch goes out when he answered the last; a broken Critical Path rolls back.
 - 2: Jarvis's five gaps closed.
