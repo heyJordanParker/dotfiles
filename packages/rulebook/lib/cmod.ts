@@ -15,3 +15,12 @@ export async function askCmod<Answer>(method: string, ...params: unknown[]): Pro
     return undefined
   }
 }
+
+const listed = new WeakMap<object, Promise<unknown>>()
+
+// cmod takes 0.1 seconds for each request and answers them one by one, so every rule that judges one turn's end shares one list.
+export function runningSessions<Session>(turn: object): Promise<Session[] | undefined> {
+  const known = listed.get(turn) ?? askCmod('Sessions.sessions', { running: true })
+  listed.set(turn, known)
+  return known as Promise<Session[] | undefined>
+}

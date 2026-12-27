@@ -15,14 +15,15 @@ TS
 cat > stub.ts <<'TS'
 const project = '/work/shop'
 const end = (reason: string) => ({ project, isRunning: false, end: { reason } })
-const sessions: Record<string, unknown> = {
+const sessions: Record<string, { isRunning: boolean }> = {
   mine: { project, isRunning: true, process: { jobs: [] } },
   busy: { project, isRunning: true, process: { jobs: [{ type: 'subagent', status: 'running' }] } },
   running: { project, isRunning: true, process: { jobs: [] } },
   ended: end('end'), released: end('release'), idle: end('idle'), quit: end('quit'), lost: end('lost'),
   elsewhere: { project: '/work/other', isRunning: false, end: { reason: 'end' } },
 }
-const server = Bun.serve({ port: 0, fetch: async (request) => Response.json({ result: sessions[((await request.json()) as { params: string[] }).params[0]!] ?? null }) })
+const answer = (method: string, id: string) => (method === 'cmod/Sessions.sessions' ? Object.entries(sessions).map(([id, session]) => ({ id, ...session })).filter(({ isRunning }) => isRunning) : (sessions[id] ?? null))
+const server = Bun.serve({ port: 0, fetch: async (request) => { const { method, params } = (await request.json()) as { method: string; params: string[] }; return Response.json({ result: answer(method, params[0]!) }) } })
 await Bun.write('.local/share/cmod/serve.json', JSON.stringify({ url: `ws://127.0.0.1:${server.port}/ui`, token: 'stub' }))
 console.log(process.pid)
 TS

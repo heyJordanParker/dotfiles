@@ -1,8 +1,9 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { askCmod } from '../lib/cmod.ts'
+import { askCmod, runningSessions } from '../lib/cmod.ts'
 import { programsLeftRunning } from '../lib/programs.ts'
 
 type Session = {
+  id: string
   project?: string
   repository?: string
   isRunning?: boolean
@@ -20,9 +21,10 @@ export default defineRule({
     if (!session) return {}
     const left = await programsLeftRunning()
     if (left.length === 0) return {}
-    // Each request takes up to a second, and every agent waits for this, so they are sent together.
-    const others = [...new Set(left.map((program) => program.session))].filter((other) => other !== session)
-    const [mine, ...owners] = await Promise.all([session, ...others].map(sessionNamed))
+    const running = (await runningSessions<Session>(call)) ?? []
+    const mine = running.find(({ id }) => id === session) ?? (await sessionNamed(session))
+    const others = [...new Set(left.map((program) => program.session))].filter((other) => other !== session && !running.some(({ id }) => id === other))
+    const owners = await Promise.all(others.map(sessionNamed))
     const subagentWorks = mine?.process?.jobs?.some(({ type, status }) => type === 'subagent' && status === 'running') === true
     const named = new Set(subagentWorks ? [] : [session])
     others.forEach((other, place) => {

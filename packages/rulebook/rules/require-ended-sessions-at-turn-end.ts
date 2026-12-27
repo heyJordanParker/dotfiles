@@ -1,5 +1,5 @@
 import { defineRule } from '@cmodjs/rulebook'
-import { askCmod } from '../lib/cmod.ts'
+import { runningSessions } from '../lib/cmod.ts'
 
 type Listed = {
   id: string
@@ -22,7 +22,7 @@ export default defineRule({
   async create({ call, sourceCode, report }) {
     const session = call?.session
     if (!session) return {}
-    const listed = (await askCmod<Listed[]>('Sessions.sessions', { running: true })) ?? []
+    const listed = (await runningSessions<Listed>(call)) ?? []
     const finished = listed.filter(
       (child) =>
         child.parent === session &&
