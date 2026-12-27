@@ -2,7 +2,15 @@
 
 ## Request
 
-Jordan, 27 December 2026, on revision 11:
+Jordan, 27 December 2026, on revision 13:
+
+> principles are not a core root concept
+>
+> principles are a subfolder in skills
+
+Each principle is a Skill in `skills/principles/`, as he asked on 4 December.
+
+On revision 11:
 
 > This is a harness agnostic setup. It can't have Claude.md files
 >
@@ -44,9 +52,9 @@ All of them stand in `instructions`, and infinity runs them.
 
 The rules, the hooks, and the scripts of our Skills stand here too.
 
-> disambiguate the different ideas and principles in every fucking reference (...) and test them separately and mix and fucking match them.
+> disambiguate the different ideas and principles in every fucking reference (...) and test them separately
 
-A round runs once he unblocks it, and tries single ideas of four kinds alone and together. His pick and notes decide what comes next.
+A round tries single ideas of four kinds, alone and together.
 
 > My mood gets bad when agents are f*cking retarded. That's a VERY valuable metric.
 
@@ -104,7 +112,6 @@ Error analysis, as Hamel Husain and Shreya Shankar teach it: one expert notes wh
 
 - **A. Rounds he reads:** he steers, and no session runs without him.
 - **B. Graders, as until today:** they scored his pick lower.
-- **C. Fixes without trying:** nothing shows which idea helped.
 
 A.
 
@@ -125,7 +132,7 @@ He waits about 10 minutes, on the subscription.
 
 **He says how something has to be, such as "don't call me 'him'":** it is committed that day, with no round.
 
-**A change is one idea, or his own words.** The live text moves in whole. A change takes out a line only after the Context engineer read the thread its commit names, and his words on its subject.
+**A change is one idea, or his own words.** A line goes only after the Context engineer read the thread its commit names, and his words on its subject.
 
 No `UX.md` changes.
 
@@ -133,12 +140,13 @@ No `UX.md` changes.
 
 ```text
 instructions/
-  Agents.md, Domain.md
-  principles/
-  rules/
+  Agents.md      what every agent reads
+  Domain.md
+  agents/        every agent, each project's orchestrator included
   roles/
-  agents/        every agent: Jarvis, the project manager, me, and each project's orchestrator
+  rules/
   skills/        <skill>/Skill.md, with its scripts
+    principles/  each principle, as a Skill
   decisions/     how we work, as Jordan decided it
   docs/designs/  one design for each change to them
   projects/      <project>/: what one project changes in them
@@ -302,11 +310,12 @@ infinity turns each file here into what a harness loads, the rules through ruleb
 
 ## Revisions
 
+14. Principles are Skills in `skills/principles/`.
 13. infinity turns every file into what a harness loads, and a round copies a session in its own harness.
 12. Harness agnostic: `Agents.md` in place of CLAUDE.md, files named as `Domain.md` is, and no word in capitals.
 11. The text moves in with the switch, in one step, and until then a pick is committed in dotfiles.
 10. The plan builds `instructions` alone, deletes nothing, and changes nothing outside it.
-9. A change is one idea, a project keeps the Skills of its own code, and Jarvis's and the project manager's Skills are the Context engineer's.
+9. A change is one idea, and a project keeps the Skills of its own code.
 8. No automated tests: a round he reads is the whole process. Every agent stands in `agents/`, and a version is released.
 7. His mood is a metric, and a round mixes kinds of ideas.
 6. Overrides are infinity's Capability, and this design only holds them.
