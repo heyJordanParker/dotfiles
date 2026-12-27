@@ -28,7 +28,11 @@ Example: a button that clears a list, a mark on the row opened last, and the ord
 
 ### Design the work whole, because the Builder builds it whole
 The design says what stands once it ships. How the Builder orders and commits the work is the Builder's.
-Never: a step, a phase, a slice, a first version, or an order of the build.
+Never: a step, a phase, a first version, or an order of the build.
+
+IF the work is more than one build can hold:
+### Cut it into slices under `## Architecture`, as /write-design says
+Each slice is a version we can release.
 
 ### Give each UX change a gain for its User
 A change whose only reason is what a tool can't do stays out until a run shows that the UX the User has can't be kept with that tool.
@@ -64,7 +68,7 @@ Template:
   <what ends the Problem, in a few sentences, in the words of the request>
 
   ## Ways
-  <a table with a row for each thing he wants, in his words, and for each Capability Users have there today, and a column for each way, with yes or no. Under it, the run that shows each no>
+  <the fit check of shaping.md: a table with a row for each thing he wants, in his words, and for each Capability Users have there today, and a column for each way, `CURRENT` among them, with yes or no. Under it, the run that shows each no>
 
   ## User's perspective
   <what the change means for them: what they can do that they could not, what they no longer have to do, what stays, and what they give up, which is never something they typed or made. Steps to follow stand under UX>
@@ -81,6 +85,10 @@ Template:
   <the fault in today's Architecture, the rule that places each boundary, and why each system stands apart from its neighbor>
   <each check that will refuse an Agent something: who, what, and the case someone hit. One with no such case goes>
   <then how the Modules fit together: the answers to the five questions; the data and files the work adds, moves, or deletes; each Decision it adds or replaces, with its whole text>
+  ### Breadboard
+  <the affordance tables /write-design fills in, or none>
+  ### Slices   <- only for work more than one build can hold
+  <each slice, what it adds, and what its User sees and tries>
 
   ## <Module>, `<its folder>`   <- one section per Module the work changes. A Module of another project is named by that project's folder
   ### Capabilities

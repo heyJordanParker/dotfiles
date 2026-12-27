@@ -12,7 +12,7 @@ description: Track a piece of work as one thread on the Board, from the first re
 
 A thread carries five labels:
 
-- `stage`: `triage`, `backlog`, `todo`, `design`, `review`, `build`, or `verify`. A completed thread is done.
+- `stage`: `triage`, `backlog`, `todo`, `shape`, `design`, `review`, `build`, or `verify`. A completed thread is done.
 - `priority`: `urgent`, `high`, `medium`, or `low`, set by whoever files it, as /triage says. The Architect corrects it.
 - `due`: when the whole work is finished, as `2026-12-24T14:00Z`, set by its owner when work starts.
 - `verdict`: `accepted` or `rejected`, set by the reviewer.

@@ -13,6 +13,9 @@ Never: a claim accepted with nothing shown.
 
 ## 2. Use the work on the thread's branch once as the User, at the point you doubt, or where a fault would hurt most
 
+IF the design changes what a User sees or does:
+### Check every line of its UX on the work
+
 ## 3. Decide
 
 IF it is good:

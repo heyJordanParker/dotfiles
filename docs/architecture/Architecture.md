@@ -28,7 +28,7 @@ Skills depend on Rules freely. A Skill names a Rule, builds on it, and is writte
 ## Artifacts outside CLAUDE.md and SKILL.md
 
 1. **Decisions**: `docs/architecture/decisions/000N-<the-decision>.md`: the situation, the choice, and why, in one to three sentences, plus measured scores when an experiment produced them. Its Owner, as the global CLAUDE.md names under "Who decides", writes it with /decisions in the turn it is decided, every design reads the ones it touches first, and a newer Decision replaces an older one, which is deleted.
-2. **Designs**: `docs/designs/<name>/design.md`, Google's design doc for one piece of work, beside its `prototype/`. Git versions the file, and its Revisions section says what each version changed.
+2. **Designs**: `docs/designs/<name>/design.md`, Google's design doc for one piece of work, beside its `prototype/` and the frame, shaping, and spike documents /shaping writes. Git versions the file, and its Revisions section says what each version changed.
 3. **Evidence**: `docs/agents/<YYYYMMDD>-<task-slug>/`: one directory per Evidence record, report.md plus screenshots beside it. It is scoped to the Task, not to a design. An Agent producing Evidence off a Proposal or a bare Prompt writes to the same place with the same shape. When a design or Skill step demands Evidence, it names the expected directory.
 4. **Session state**: sessions root, `<id>/state.json`, Subagents nested.
 5. **Module files**: each Module's root folder holds four small files, and the Module's root CLAUDE.md imports each with `@Module.md`, `@Capabilities.md`, `@UX.md`, and `@Precedent.md`, so they load with the folder. Every step of the Pipeline starts from them. /module-files writes them and keeps them current. `Module.md` lists the Module's Public API and the Modules it depends on, one direction only. `Capabilities.md` lists what the Module lets its Users do, one Capability per line. `UX.md` lists each interaction its Users have with it, one section per interaction, grouped by place. `Precedent.md` (/precedent) names the one Precedent the Module copies, with each deviation and the Capability it serves. No file outside a Module records any of the four.
@@ -50,7 +50,7 @@ An Agent rarely opens a Skill that the Prompt in front of it only names. So a st
 | Process | Skill / Command / Reference, named by every step that needs it |
 | WHY | folder's CLAUDE.md, loading its references |
 | Public API and dependencies, Precedent | `Module.md` and `Precedent.md` in the Module's root folder, imported by its root CLAUDE.md |
-| The Pipeline: the six steps every piece of work runs, each step's owner and Skill | the global CLAUDE.md, because no single Agent runs the whole Pipeline as one Process |
+| The Pipeline: the seven steps every piece of work runs, each step's owner and Skill | the global CLAUDE.md, because no single Agent runs the whole Pipeline as one Process |
 | Capabilities, domain language, UX | `Capabilities.md`, `Domain.md`, and `UX.md` in the repository root and each Module's root folder, imported by the CLAUDE.md beside each |
 | Decision | docs/architecture/decisions/, in the shape /decisions gives |
 | Designs | docs/designs/<name>/ |

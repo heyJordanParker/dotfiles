@@ -33,6 +33,7 @@ Invoked as `/talents:<name>`:
 - **orchestrate**: run work through subagents: the agent decides every change, dispatches subagents through task.md, and judges what returns
 - **precedent**: copy a whole system from one established, modern system instead of designing it
 - **present**: present proposals and findings so the reader can act on them
+- **shaping**: shape a piece of work before it is designed, with requirements, competing shapes, and a fit check
 - **prove**: prove work is done by running it the way the User does, and write the Evidence
 - **rank**: score a set of options and order them
 - **references**: read another project's source code from a local copy, ours or a third party's

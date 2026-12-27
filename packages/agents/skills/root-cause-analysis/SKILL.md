@@ -71,4 +71,4 @@ Template:
 ### Change the decision, and add nothing beside it that makes up for it
 When its Owner is somebody else, ask them for the change as /board says.
 
-Next: /write-design, for the change to the decision.
+Next: /shaping, for the change to the decision.
