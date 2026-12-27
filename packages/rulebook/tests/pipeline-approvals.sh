@@ -3,7 +3,7 @@
 source "${0:A:h}/run-folder.zsh"
 rule=${0:A:h}/../rules/commands/require-approval-on-pipeline-commits.ts
 jordan=th_ez2nrxsdl35u-908epj agent=th_ez2nrxsdl35u-9061pj
-cd $TMPDIR && git init -q -b main . && mkdir -p rules packages/claude packages/agents/skills/board packages/agents/skills/tdd
+cd $(mktemp -d) && git init -q -b main . && mkdir -p rules packages/claude packages/agents/skills/board packages/agents/skills/tdd
 sed "s|'../../lib/|'${rule:h:h:h}/lib/|" $rule > rules/pipeline.ts
 echo "import { defineConfig } from '@cmodjs/rulebook'
 export default defineConfig({ plugins: { tried: './rules' }, rules: { 'tried/pipeline': 'error' } })" > rulebook.config.ts

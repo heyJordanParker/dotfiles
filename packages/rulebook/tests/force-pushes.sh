@@ -2,7 +2,7 @@
 # A builder force pushes only its own thread's branch, and every push without force passes, #th_orpjtoj6bqbh. A check outside a session holds no role, so the rule is tried here without its roles line.
 source "${0:A:h}/run-folder.zsh"
 rule=${0:A:h}/../rules/commands/block-force-pushes-by-builders.ts
-cd $TMPDIR && git init -q -b main . && git -c user.name=t -c user.email=t@t commit -q --allow-empty -m start && mkdir rules
+cd $(mktemp -d) && git init -q -b main . && git -c user.name=t -c user.email=t@t commit -q --allow-empty -m start && mkdir rules
 grep -q "roles: \['builder'\]" $rule && grep -v 'roles:' $rule | sed "s|'../../lib/|'${rule:h:h:h}/lib/|" > rules/forced.ts
 echo "import { defineConfig } from '@cmodjs/rulebook'
 export default defineConfig({ plugins: { tried: './rules' }, rules: { 'tried/forced': 'error' } })" > rulebook.config.ts
