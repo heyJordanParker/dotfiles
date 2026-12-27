@@ -7,10 +7,11 @@
 
 That process's step 6 says "The thread closes at its release". A thread closes when `cmod board tasks complete <thread>` runs. A release is a thread whose first post lists what it ships under `Ships:`. Today rulebook makes a thread close at its builder's push, and this design moves the close to the release, in every project that releases.
 
+A project releases when its folder has a Board channel and either an `origin/production` branch or a `v*` tag, as `releasingChannel` in `lib/releases.ts` reads it today. Dent, PHP#, constructor, copium, cmod, and oneclaude release. dotfiles has neither, because every computer runs its `master` within five minutes of a push, so its push is its release.
+
 ## Related requests
 
-> master literally only gets complete work
-> <cite>Jordan, on the development branch</cite>
+none
 
 ## Problem
 
@@ -37,44 +38,55 @@ Decided by: the dotfiles orchestrator, in `00b0d0e`.
 
 ## Solution
 
-A release counts a thread finished once it is at `verify` with an accepted proof and its commits are on the development branch. In a project that releases, rulebook refuses to close such a thread until a release that lists it closes, in that call or before, and refuses to close the release until every thread it lists closes with it, as GitHub closes an issue named by `Closes #12` when its pull request merges. The temporary folder is read at the development push, where the builder's work ends.
+A release counts a thread finished once it is at `verify` with an accepted proof and its commits are on the development branch. When a release closes, the Board closes each thread its `Ships:` names, as GitHub closes the issue a merged pull request names after `Closes`. The Board does it, so nobody types those closes, and the browser app closes them too. Until then the thread waits with its orchestrator, unclaimed and with no due, and the builder's session ends. The temporary folder is read at the development push, where the builder's work ends.
+
+cmod owns the Board, so its orchestrator builds that closing in a thread of its own.
 
 ## Ways
 
-| What he wants, or Users have | CURRENT | A: Ships closes | B: a Hook | C: threads may close first |
+| What he wants, or Users have | CURRENT | A: the Board closes | B: a Hook | C: threads may close first |
 |---|---|---|---|---|
-| "The thread closes at its release", in every project | no | yes | no | no |
+| "The thread closes at its release", in every project that releases | no | yes | no | no |
+| Nobody closes a shipped thread by hand | yes | yes | yes | no |
+| A release closed in the browser app closes what it ships | no | yes | no | no |
+| A pushed thread has an owner and no due while it waits | no | yes | no | no |
 | A proved, pushed thread at `verify` counts as finished | no | yes | yes | yes |
-| Closing the release closes each thread under `Ships:` | no | yes | no | yes |
 | The temporary folder is read once, at the push | no | yes | yes | yes |
 | A release that ships unchecked work is refused | yes | yes | yes | yes |
-| A thread no release ships still closes | yes | yes | yes | yes |
 
-- CURRENT: `lackOf` refuses a shipped thread that is not completed.
-- B: a release closed in the browser app runs no Hook, and B tells shipped work by a tag or `production`, which not every project moves.
-- C: nothing refuses a thread's own close before its release.
+B is a Hook, which runs only in an agent's shell. C refuses no early close.
 
 ## User's perspective
 
-An orchestrator lists pushed threads under `Ships:`, and they close with the release in one call. A builder in a releasing project ends its work at the push. In dotfiles and every project that releases nothing, a thread closes at its push as today. Nobody gives anything up.
+A builder in a project that releases ends its work at the push. Its orchestrator closes the release in one call, and every thread it ships closes with it. In dotfiles, a thread closes at its push as today.
 
 ## UX
 
-A PHP# builder pushes and closes its thread, as today:
+A PHP# builder pushes, then hands the thread back instead of closing it:
+
+```text
+$ cmod board tasks release @<thread>
+$ cmod board label @<thread> --unset due
+$ cmod board tasks assign @<thread> <the orchestrator's profile>
+```
+
+A builder that closes it anyway is refused:
 
 ```text
 $ cmod board tasks complete @<thread> "Live on main"
 error  global/commands/require-releases-behind-closes
-This thread ships with a release, and closes when a release that lists it closes.
+This thread closes when the release that ships it closes. Hand it to your orchestrator:
+cmod board tasks release @<thread> && cmod board label @<thread> --unset due && ...
 ```
 
-Its orchestrator closes the release with what it ships:
+The orchestrator closes the release, and the Board closes what it ships:
 
 ```text
-$ cmod board tasks complete @<release> "0.13.0 is out" && cmod board tasks complete @<thread> "Shipped"
+$ cmod board tasks complete @<release> "0.13.0 is out"
+completed @<release>, and the 14 threads under Ships:
 ```
 
-A release closed alone is refused with that whole command printed. UX.md: none.
+UX.md: none.
 
 ## Architecture
 
@@ -82,33 +94,32 @@ A release closed alone is refused with that whole command printed. UX.md: none.
 flowchart TB
   push["git push to the development branch"] -->|accepted proof| proofs["require-accepted-proofs-behind-pushes"]
   push -->|no /tmp folder of a landing thread, changed| folders["require-deleted-folders-before-close"]
-  close["tasks complete"] -->|pushed commits| pushed["require-pushed-before-complete"]
-  close -->|a closing release, new| behind["require-releases-behind-closes"]
-  close -->|no /tmp folder, only for work never pushed| folders
+  close["tasks complete of a thread"] -->|pushed commits| pushed["require-pushed-before-complete"]
+  close -->|releasing project: a closed release lists it, new| behind["require-releases-behind-closes"]
   release["release to build, or publish"] -->|each shipped thread proved and pushed, changed| lack["lackOf in lib/verdicts.ts"]
   lack -->|unpushedOf, moved| releases["lib/releases.ts"]
+  done["the release completes, on the Board"] -->|closes each thread under Ships:, in cmod| board["cmod Board"]
 ```
 
-The fault: `lackOf` uses the close as the only mark of finished work, so the close cannot wait for the release. `lib/verdicts.ts` decides what may ship, `lib/releases.ts` reads git, and each rule refuses one command.
+The fault: `lackOf` uses the close as the only mark of finished work, so the close cannot wait for the release.
 
 Checks that refuse an agent:
-- A builder in a releasing project, closing a thread with an accepted proof that no closed or closing release lists. Case: every builder of PHP#, Dent, constructor, and herdr closes at its push today.
-- An orchestrator, closing a release while a thread it lists stays open. Case: shape B left such threads open for good.
-- A builder, pushing to the development branch while `/tmp/<thread>` of a landing thread exists. Case: the close no longer ends the builder's work, so the folder check there no longer runs for it.
+- A builder in a releasing project closing a proved, pushed thread no closed release lists. Case: every PHP#, Dent, and constructor builder today.
+- A builder pushing while `/tmp/<thread>` of a landing thread exists. Case: the close no longer ends its work.
 
 The five questions:
-1. It copies GitHub's closing keywords: the release is the merge, `Ships:` the keyword. Nothing comes from a second system.
+1. It copies GitHub's closing keywords: the release is the merge, `Ships:` the keyword, and the server closes what it names.
 2. rulebook copies ESLint, one rule refusing one action, and each change is such a rule.
-3. A thread's stage and verdict live on the Board, its commits in git, a release's list in its first post, each once. "Finished" is worked out from verdict and commits, "shipped" from a closed release that lists it.
-4. Today's Architecture stores all three. Only `lackOf` reads the wrong one, so it changes.
-5. A caller closes a thread or a release with one call, `tasks complete`, and the rule decides what must close with it. `unpushedOf` gets one place for its two callers.
+3. Stage and verdict live on the Board, commits in git, the shipped list in the release's first post, each once.
+4. Today's Architecture stores all three. Only `lackOf` reads the wrong one, and the Board gains the one write it lacks.
+5. A release closes with one call from anywhere, and the Board closes what it ships.
 
 Files:
 - `lib/verdicts.ts`: `lackOf(id, folder)` counts a thread finished when completed, or holding `proofAcceptedAt` with `unpushedOf(id, folder)` empty. `unfinishedOf(ships, folder)` passes the folder.
 - `lib/releases.ts`: takes `unpushedOf` from `require-pushed-before-complete.ts`.
 - `lib/board.ts`: `threadsAt` reads every page through `cursor` while `older` holds threads, since shipped threads now wait at `verify`.
 - `rules/commands/require-accepted-verdicts-on-board-builds.ts`: passes the call's folder to `unfinishedOf`.
-- `rules/commands/require-releases-behind-closes.ts`: new, where `releasingChannel(folder)` is set. It reads every `tasks complete` of the call, finds releases at build or verify through `threadsAt` and `shipped`, and refuses as above.
+- `rules/commands/require-releases-behind-closes.ts`: new, where `releasingChannel(folder)` is set. It refuses a `tasks complete` of a thread with an accepted proof and pushed commits that no completed release lists, found through `threadsAt` and `shipped`, and prints the handover.
 - `rules/commands/require-deleted-folders-before-close.ts`: also refuses a development push through `landing()` while a landing thread's folder exists, and on a close skips a thread with an accepted proof and pushed commits.
 - `tests/release-closes.sh`: new, with every case of Verification.
 
@@ -161,7 +172,6 @@ The affordance tables stand in [breadboard.md](breadboard.md).
  - A person can trust that a late thread on the Board is late because of its Owner.
 -- An agent can close a thread once that thread's work is on the development branch.
 +- An agent can close a thread once its work is on the development branch, and in a project that releases, once a release that ships it closes.
-+- An orchestrator can close a release only with every thread it ships, and read the command that does it.
 -- An agent can read which temporary folder its thread left on the disk when it closes the thread.
 +- An agent can read which temporary folder its thread left on the disk when it pushes the thread, or closes work never pushed.
  - An agent can close a post once its work is finished, with no stage on it.
@@ -182,14 +192,14 @@ none: the package has no Module.md, and its rules are listed under Files.
 
 ### Depends on
 
-- cmod Board, through `Board.thread` and `Board.threads`
+- cmod Board, through `Board.thread` and `Board.threads`, and its closing of the threads a completed release lists under `Ships:`
 - git
 
 ## Related work
 
 Decisions: none.
 Designs: `docs/designs/a-release-asks-its-check-itself/design.md`, whose `board-check release` runs `releaseLack` and so counts proved, pushed threads too.
-Other projects: none. The context engineer changes `/build`, `/check-proof`, `/board`, and the Pipeline once this is on master.
+Other projects: cmod's orchestrator builds the Board's closing of what a completed release lists under `Ships:`, in a thread of its own. The context engineer changes `/build`, `/check-proof`, `/board`, and the Pipeline once this is on master, with the builder's handover at the push.
 
 ## Overlaps
 
@@ -200,21 +210,25 @@ none
 `zsh packages/rulebook/tests/release-closes.sh`, in a releasing test repository, prints 0 failed and:
 - a release whose shipped thread is at verify, accepted, and pushed moves to build: passed
 - the same with its commit unpushed: refused
-- the builder's close of the pushed thread: refused
-- the release closed alone: refused, printing the command
-- the release closed with each listed thread in one call: passed
+- the builder's close of the pushed thread: refused, printing the handover
+- the handover, then a turn end of the builder's starter: passed, the builder ended
+- the same thread's close once its release completed: passed
 - a development push while `/tmp/<thread>` exists: refused
 - a canceled task with `/tmp/<thread>`: refused
 - a close in a project with no release: passed
+
+With cmod's closing built, completing the release in a test user's Board leaves each `Ships:` thread completed, from `cmod board tasks complete` and from the browser app.
 
 `build-verdicts.sh`, `release-verdicts.sh`, `claim-stages.sh`, and `rulebook check` keep 0 failed and 0 errors.
 
 ## Done when
 
 - A release moves to build with pushed threads still open at verify: case 1.
-- Closing the release closes what it ships, and nothing closes that earlier: cases 3 to 5.
+- A pushed thread waits with its orchestrator, with no due and no builder session: cases 3 and 4.
+- Closing the release closes what it ships, and nothing closes that earlier: cases 3 and 5, and the Board check.
 - The folder is read at the push: case 6.
 
 ## Revisions
 
 1. The first design, from shape A.
+2. The Board closes what a release ships, so nobody closes it by hand and the browser app closes it too. A pushed thread waits with its orchestrator, unclaimed and with no due. "A project that releases" is defined.
