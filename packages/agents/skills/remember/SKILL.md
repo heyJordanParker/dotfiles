@@ -20,7 +20,6 @@ IF a program can catch the mistake:
 It is code, a type, a test, or a rule in the project's checks, and it holds every time.
 
 IF it is about how agents think or write:
-### File it for the context engineer with /triage, and change no instruction yourself
-Quote his words and the post they were about. When a thread in `instructions` holds the same fault, add them there instead.
+### Answer him under his post, and change nothing he did not order
 
 ## 3. Do the rest of your own work by it from this turn on
