@@ -168,7 +168,7 @@ instructions/
 
 [repository.md](repository.md) says what goes where, how rounds, principles, and versions work, the metrics, and the Precedents. [ideas.md](ideas.md) holds each idea and what it showed.
 
-**Data.** This plan makes the folders, `Agents.md`, and the Context engineer's agent. The switch, a plan of its own once infinity can start agents on `instructions`, moves dotfiles' packages and the projects' and parkerlabs' agents and shared Skills in one step, so each instruction has one place. Until then, the text and every pick stay in dotfiles.
+**Data.** This plan makes the folders, `Agents.md`, and the Context engineer's agent. The switch, a plan of its own once infinity can start agents on `instructions`, moves dotfiles' packages and the projects' and parkerlabs' agents and shared Skills in one step, so each instruction has one place.
 
 ## Shared instructions, `packages/agents`, copied into `instructions`
 
@@ -302,6 +302,7 @@ infinity turns each file here into what a harness loads, the rules through ruleb
 
 ## Revisions
 
+20. The real downside of versions.
 19. Every prompt load carries a tag.
 18. A change's effect is read from its round and his corrections.
 17. Each change agents load is a version, infinity is asked for the tag on each session, and metrics are read over a week.
