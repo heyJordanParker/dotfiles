@@ -52,10 +52,10 @@ Every version Jordan reads is finished work, and every agent starts from work th
 none
 
 ## Current state
-A builder pushes each tested commit to the development branch, the orchestrator checks the proof later, and a release cherry-picks the finished threads.
+A builder pushes each tested commit to the development branch, the orchestrator checks the proof later, and a release cherry-picks the finished threads. The push check finds a commit's thread by the `Part of` line in its message, so a commit with no such line passes. /check-proof leaves no record a check can read.
 
 ## Solution
-A thread is built to the end on its worktree's branch. Once /check-proof accepts it, its builder rebases the branch on the development branch, fast-forwards the development branch, and takes the next thread. A release ships the development branch whole.
+A thread is built to the end on a branch named after the thread. /check-proof ends with a label, `verdict=accepted`, which the Board keeps with its author and time. Then the builder rebases the branch on the development branch, fast-forwards the development branch, and takes the next thread. The push check refuses every other push to the development branch, and reads no message, post, or reply to decide. A release ships the development branch whole.
 
 ## Ways
 - GitHub Flow with rebase and fast-forward: yes at lines 1 to 9.
@@ -83,8 +83,15 @@ flowchart LR
 - The orchestrator checks the proof on the branch, and builds nothing in the root folder.
 - A release tags the development branch, and `Ships:` lists every thread in it.
 
-Checks, each for the 591 PHP# commits:
-- The push check refuses a commit of a thread whose proof nobody accepted.
+The push check runs on every `git push` an agent makes, and decides from four facts:
+1. The pushed ref is the development branch. A push of any other ref passes.
+2. The pushed commit is the tip of a local branch named after a thread, such as `th_abc123`. A push from any other branch is refused, so a commit that belongs to no thread never reaches the development branch.
+3. That thread holds `stage=verify` and `verdict=accepted`, and the orchestrator set the verdict, never the builder. The Board records who set each label.
+4. Every commit the push adds was written before that verdict. A rebase keeps those times, so a rebase passes, and new work after the accept is refused until /check-proof accepts again.
+
+Jordan's own pushes pass, because the check runs on agents' calls.
+
+Other checks:
 - The force-push rule lets a builder force push its own thread branch, which a rebase needs.
 - The release check drops its open-thread clause.
 
@@ -111,6 +118,11 @@ Each orchestrator finishes or reverts the open threads' commits on its developme
 + ## 6. Commit with /commit on your worktree's branch, and push that branch if you want
 + ## 8. Once /check-proof accepts, rebase, fast-forward the development branch, and take the next thread
 ```
+```diff title="packages/claude/skills/check-proof/SKILL.md"
++ ## Record the verdict as a label
++ Accept with `cmod board label <thread> verdict=accepted`, or send it back with `verdict=rejected`
++ and the misses in a reply. The push check reads only this label.
+```
 ### Precedent
 GitHub Flow with "Rebase and merge". Deviation: no pull requests, so the review is /check-proof.
 ### API
@@ -134,7 +146,7 @@ the rulebook
   - An agent can have a Board reply refused, with the posts it can belong under, when it puts agents' talk in a main reply.
   - An orchestrator can move a fix it owns to build itself, and a design it handed to review, or a part of one, once Jarvis accepted it or Jordan approved it.
 - - An agent can have a push to the development branch refused when it builds a design nobody accepted.
-+ - An agent can have a push to the development branch refused when it adds a commit of a thread whose proof nobody accepted.
++ - An agent can have a push to the development branch refused unless it comes from a thread's branch whose orchestrator accepted the proof after its last commit.
   - A reviewer can send work back to build when its Proof falls short.
   - An orchestrator can move a release to build once every thread it ships is approved and finished.
 - - An orchestrator can release the finished part of a thread that is still open, once the release's first post names that thread.
@@ -181,7 +193,7 @@ Other projects: each orchestrator changes its own release steps. PHP# moves its 
 none
 
 ## Verification
-- `packages/rulebook/tests/pushed-builds.sh` refuses a commit of an unaccepted thread, and passes it once accepted.
+- `packages/rulebook/tests/pushed-builds.sh` refuses a push from a branch that names no thread, a thread at verify with no verdict, a verdict the builder set, and a commit written after the accept. It passes the accepted thread's branch, also after a rebase.
 - /improve-instructions reruns a builder: it never pushes the development branch before the accept.
 - `git log <last version>..<development branch>` names no open thread, in each project.
 
@@ -190,4 +202,5 @@ none
 - Each project's next release is its development branch tagged.
 
 ## Revisions
+- 2: the push check decides from the branch name, the Board's verdict label with its author, and commit times, and reads no commit message. /check-proof records its verdict as that label. Refused in 1: a commit with no `Part of` line passed, and /check-proof left no record.
 - 1: first version.
