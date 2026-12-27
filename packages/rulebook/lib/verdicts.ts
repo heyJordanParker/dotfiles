@@ -2,6 +2,7 @@
 
 import { readOf, recordOf } from './board.ts'
 import type { Change, Post, Read } from './board.ts'
+import { askCmod } from './cmod.ts'
 import { threadsAfter, threadsIn } from './references.ts'
 
 export function buildable(read: Read): boolean {
@@ -24,12 +25,18 @@ export async function acceptedByOwner(read: Read): Promise<boolean> {
   return parent.message?.labels?.stage !== 'design' && buildable(parent)
 }
 
-const BEFORE_BUILD: ReadonlySet<string> = new Set(['triage', 'backlog', 'todo', 'design', 'review'])
+// When the orchestrator accepted a thread's proof, or undefined while nobody did. A thread keeps an older verdict on its design,
+// so every commit that verdict never saw is newer than it.
+export async function proofAcceptedAt(read: Read | undefined): Promise<string | undefined> {
+  const verdict = read && verdictOf(read)
+  if (read?.message?.labels?.stage !== 'verify' || verdict?.value !== 'accepted') return undefined
+  return (await isBuilder(verdict.by?.actor)) ? undefined : verdict.at
+}
 
-// Whether a thread's design still waits to be accepted, so nothing it builds is pushed yet.
-export function waitsForBuild(read: Read): boolean {
-  const { labels, task } = read.message ?? {}
-  return task?.state !== 'completed' && BEFORE_BUILD.has(labels?.stage ?? '') && !buildable(read)
+// A builder pushes from the computer it runs on, so a session this computer's cmod doesn't know is never the builder.
+async function isBuilder(actor = ''): Promise<boolean> {
+  const session = await askCmod<{ readonly roles?: readonly { readonly name?: string }[] }>('Sessions.session', actor.replace(/^person\+/, ''))
+  return session !== undefined && !(session.roles ?? []).some(({ name }) => name === 'orchestrator')
 }
 
 // The threads on the first post's "Ships:" line, or in the list under it.

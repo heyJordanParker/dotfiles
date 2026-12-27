@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build one accepted design, prove it, and push it. Use when a thread at stage=build is assigned to you.
+description: Build one accepted design on its thread's branch, prove it, and bring it to the development branch once it is accepted. Use when a thread at stage=build is assigned to you.
 ---
 
 # Build
@@ -8,10 +8,11 @@ description: Build one accepted design, prove it, and push it. Use when a thread
 The accepted design says what the User gets. How the code does it is yours.
 
 IF you got several small threads at once:
-### Build them one after another, and run the whole suite and the push once for all
-Each is tested and committed on its own before the next starts. An `urgent` one goes first and is pushed first. When the suite fails, take the commit of the thread that breaks it out, push the others, and finish that one alone. Each thread gets its own proof.
+### Build them one after another, and run the whole suite once for all
+Each has its own branch, started from the branch before it, and is tested and committed before the next starts. An `urgent` one goes first and is handed over first. When the suite fails, take the branch of the thread that breaks it out, and finish that one alone. Each thread gets its own proof. Once all are accepted, `git rebase --update-refs` moves every branch, and one push of the last brings them all.
 
-## 1. Read the design, the thread, and the Module files, and claim the thread
+## 1. Read the design, the thread, and the Module files, claim the thread, and start its branch
+`git fetch origin && git switch -c <thread id> origin/<development branch>`, in your own worktree.
 
 IF something in the design can't be built, or would cost the User something it doesn't name:
 ### Post that to the orchestrator, and take your next thread
@@ -34,7 +35,7 @@ That is the old path, its data, its tests, and its words in the docs.
 ## 5. Prove it with /prove, after your last change, the way the User uses it
 The whole test suite passes, and is no slower than before.
 
-## 6. Commit with /commit, and push to the development branch without waiting for anyone
+## 6. Commit with /commit on the thread's branch, and push that branch
 The commit takes the `(not built)` mark off each line it makes true.
 
 ## 7. Hand it over in the thread
@@ -45,4 +46,8 @@ IF something slowed you down, such as a flaky test, a broken script, or a wrong 
 Pick the worst two at most, and give each its own reply that tags nobody. Say in a few plain sentences what happened and what it cost you. Fix neither now. When he orders a fix under one, mention your orchestrator there, who files it with /triage.
 Example: "The export test failed twice by chance. I ran the whole suite three times, 270 processor seconds of work, before I could push."
 
-### Assign the thread to the orchestrator, and take the next one
+### Label the thread `stage=verify`, assign it to the orchestrator, and take the next one
+
+## 8. Once /check-proof accepts it, bring it to the development branch
+Run `git fetch origin && git rebase origin/<development branch>` on its branch, then the whole suite, then `git push origin <thread id>:<development branch>` as a command of its own. When that push is refused because the development branch moved, rebase again. Then complete the thread.
+Never: a commit after the accept, which sends the thread through /check-proof again.

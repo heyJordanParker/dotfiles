@@ -8,7 +8,7 @@ const words = (args: readonly string[]) => args.map((word) => word.replace(/^#/,
 export default defineRule({
   description: 'Complete a thread only after its commits are on the development branch.',
   message: 'A commit of this thread is in this checkout and not on the development branch yet: {{ commits }}.',
-  fix: "git pull --rebase && git push, then complete the thread. When another thread's commits wait in this folder, push only this thread's, with git cherry-pick in a worktree of its own.",
+  fix: "Bring the thread's branch to the development branch once /check-proof accepted it, as /build says, then complete the thread.",
   files: ['@command'],
   create(context) {
     return {

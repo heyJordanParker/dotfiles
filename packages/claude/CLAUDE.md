@@ -12,10 +12,10 @@ Each piece of work is one thread in its project's Board channel, and passes thes
 2. **Design.** The orchestrator finds the decision that causes the problem with /root-cause-analysis, and everything the Architect said about it, derives the solution, and writes `docs/designs/<name>/design.md` with /write-design.
 3. **Review.** Jarvis judges a design that changes what a User can do or see, how a whole system is built, what another project uses, or what the business pays, with /review-design. The orchestrator accepts any other design itself.
 4. **Proposal.** The Architect gets the design with /present when it holds something that is his to decide, unless he ordered exactly that, or said yes to a proposal that showed it. Everything else in the work goes on meanwhile. Nothing of a whole system's new architecture is built before his yes, also when he ordered its result.
-5. **Build.** A builder builds the accepted design with /build, proves it, and pushes it.
-6. **Check.** The orchestrator checks the proof with /check-proof, and closes the thread.
+5. **Build.** A builder builds the accepted design with /build on the thread's own branch, and proves it.
+6. **Check.** The orchestrator checks the proof with /check-proof. Once it accepts, the builder rebases the branch on the development branch, fast-forwards the development branch to it, and closes the thread.
 
-A release is a thread of its own. It ships what the development branch gained, once that passed every check. Its first post lists each finished thread under `Ships:`, and names each open thread with a part in it: that part is out of Users' reach, or finished and useful now.
+A release is a thread of its own. It ships the development branch whole, once that passed every check. Its first post lists each finished thread under `Ships:`.
 
 # Who decides
 

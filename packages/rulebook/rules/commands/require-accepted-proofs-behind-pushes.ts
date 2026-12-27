@@ -1,0 +1,47 @@
+import { defineRule } from '@cmodjs/rulebook'
+import { readOf } from '../../lib/board.ts'
+import { landing, releasingChannel } from '../../lib/releases.ts'
+import type { Landing } from '../../lib/releases.ts'
+import { absolutePath } from '../../lib/shell.ts'
+import { proofAcceptedAt } from '../../lib/verdicts.ts'
+
+// Each of these changes what a push later in the same command sends, after the push was judged.
+const CHANGES_WHAT_IS_SENT: ReadonlySet<string> = new Set(['commit', 'merge', 'cherry-pick', 'revert', 'am', 'reset', 'switch', 'checkout'])
+
+export default defineRule({
+  description: "Push to the development branch only a thread's own branch, once its orchestrator accepted the proof after its last commit.",
+  message: '{{ lack }}',
+  fix: 'Work on a branch named after the thread, push that branch, and hand the thread to your orchestrator as /build says. Once /check-proof accepts it, run git fetch origin && git rebase origin/{{ development }}, then the whole suite, then git push origin <thread id>:{{ development }} as a command of its own.',
+  files: ['@command'],
+  create(context) {
+    const earlier: string[] = []
+    return {
+      async Command(command) {
+        const change = earlier.find((step) => CHANGES_WHAT_IS_SENT.has(step))
+        if (command.program === 'git') earlier.push(gitStep(command.args))
+        const folder = absolutePath(command.folder, context.call?.cwd ?? context.root)
+        if (releasingChannel(folder) === undefined) return
+        const landed = landing(folder, command)
+        if (landed === undefined) return
+        const lack = change === undefined ? await lackOf(landed) : `git ${change} earlier in this command changes what this push sends to ${landed.development}.`
+        if (lack !== undefined) context.report({ node: command, data: { lack, development: landed.development } })
+      },
+    }
+  },
+})
+
+async function lackOf({ development, sendsNothing, threads }: Landing): Promise<string | undefined> {
+  if (sendsNothing) return undefined
+  if (threads.length === 0) return `This sends commits to ${development} from a branch that is not named after a thread, such as th_abc123.`
+  for (const { thread, commits } of threads) {
+    const acceptedAt = await proofAcceptedAt(await readOf(thread))
+    if (acceptedAt === undefined) return `@${thread} has no accepted proof. Its orchestrator sets verdict=accepted on it at stage=verify, once /check-proof holds.`
+    const later = commits.filter(({ writtenAt }) => Date.parse(writtenAt) > Date.parse(acceptedAt))
+    if (later.length > 0) return `@${thread} has commits written after its proof was accepted, which need /check-proof too: ${later.map(({ subject }) => `"${subject}"`).join(', ')}.`
+  }
+  return undefined
+}
+
+function gitStep(args: readonly string[]): string {
+  return args.find((word, index) => !word.startsWith('-') && !['-C', '-c'].includes(args[index - 1] ?? '')) ?? ''
+}
