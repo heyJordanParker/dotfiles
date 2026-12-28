@@ -99,7 +99,7 @@ Never: a list of Capabilities you gathered yourself.
 A case that happens rarely, or matters for a week, earns the smallest shape that covers it. A shape bigger than R0's answers carry fails the fit check.
 Example: a picture that is needed twice a year is kept small and deleted on a schedule, and gets no new storage system.
 
-IF a shape passes every R but still feels wrong, to you or to Jarvis at review:
+IF a shape passes every R but still feels wrong, to you or to the Architect at review:
 ### Name the missing R and run the fit check again
 
 IF no shape has ✅ at every R:

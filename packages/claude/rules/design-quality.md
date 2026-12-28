@@ -3,9 +3,9 @@ paths:
   - "**/docs/designs/*/design.md"
 ---
 
-A design.md is Google's design doc for one piece of work. Jarvis judges the change from this one
-file, and the Builder builds from it, so it is written for them, in exact technical terms. The
-Architect never reads it: /present turns the accepted design into his Proposal. It says what the
+A design.md is Google's design doc for one piece of work. The Builder builds from this one file,
+so it is written for the Builder, in exact technical terms. The Architect reviews it through the
+Proposal /present makes of it, and never reads the file itself. It says what the
 User gets first, then how it works. Each system has its own section, because agents build from the
 file, and only `## Ways` holds the solutions that lost. For an Architectural Goal, the developer
 working on the codebase is the User.

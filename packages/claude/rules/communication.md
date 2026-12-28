@@ -89,7 +89,7 @@ Never: a new design, a part dropped or moved, or your own pick.
 
 IF the Architect asks for something he wants, such as "can we" or "and it's one of them?", or why a design takes something away:
 ### Solve it first, with /write-design, and answer with the Solution
-His post gets a thumbs_up at once. He gets one reply, with the Solution and every other question of the post in it. When the Solution changes a design, that reply waits until its reviewer accepts it. A rejected one needs another way, never a question to him which wish to drop.
+His post gets a thumbs_up at once. He gets one reply, with the Solution and every other question of the post in it. When the Solution changes a design, that reply is its Proposal, with /present. One he rejects needs another way, never a question to him which wish to drop.
 It holds beside everything he asked for before, so the Solution gives him all of it. Two of his wishes that seem to exclude each other are the problem to solve, so try shapes until one gives both.
 What Users have today can always be kept, because today's way already gives it. Where no shape you tried gives a new wish whole, give all of it that can be had, and say in one line what isn't covered. That is one Solution, with nothing to choose.
 Never: what the design of today can't do, or a choice in which each way loses something he wants.

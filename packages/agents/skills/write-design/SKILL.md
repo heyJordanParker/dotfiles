@@ -51,12 +51,8 @@ Then ask what the Architect would say to it, from what he said to the ones befor
 
 ## 6. Get it reviewed
 
-### Hand every design over with /board, for /review-design
-Jarvis judges it against its R. Then work in everything his verdict names, also the remarks on a design he accepted. It goes on without another review.
+### Bring every design to the Architect as a Proposal with /present
+He reviews each design himself, and nothing of it is built before his yes. Move the thread to `review` with /board, then work in everything his answer names.
 
-IF it is accepted, and something in it is the Architect's to decide:
-### Bring it to him as a Proposal with /present
-A new place he would have to look in is his to decide.
-
-IF it is accepted, and nothing in it is his:
+IF he accepts it:
 ### Hand it to a builder
