@@ -33,10 +33,11 @@ export async function proofAcceptedAt(read: Read | undefined): Promise<string | 
   return (await isBuilder(verdict.by?.actor)) ? undefined : verdict.at
 }
 
-// A builder pushes from the computer it runs on, so a session this computer's cmod doesn't know is never the builder.
+// A builder holds the builder role, and pushes from the computer it runs on, so a session this computer's cmod doesn't know
+// is never the builder. Whoever else owns the thread, such as an orchestrator or the context engineer, accepts its proof.
 async function isBuilder(actor = ''): Promise<boolean> {
   const session = await askCmod<{ readonly roles?: readonly { readonly name?: string }[] }>('Sessions.session', actor.replace(/^person\+/, ''))
-  return session !== undefined && !(session.roles ?? []).some(({ name }) => name === 'orchestrator')
+  return (session?.roles ?? []).some(({ name }) => name === 'builder')
 }
 
 // The threads on the first post's "Ships:" line, or in the list under it.
