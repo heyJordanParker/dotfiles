@@ -17,6 +17,9 @@ echo "a thread named by a variable: $(r '$id')"
 change mine.ts $MINE; echo "its own commit unpushed: $(r $MINE)"
 echo "its own commit unpushed, written with #: $(r "'#$MINE'")"
 own=$(g rev-parse HEAD)
+g switch -q -c $OTHER; change branch.ts; echo "an unpushed commit on the thread's own branch: $(r $OTHER)"
+echo "a thread named by a variable, on its own branch: $(r '$id')"
+g switch -q main
 git clone -q $ROOT/origin.git $ROOT/copy; git -C $ROOT/copy fetch -q $REPO main
 git -C $ROOT/copy -c user.name=t -c user.email=t@t cherry-pick -x $own >/dev/null; git -C $ROOT/copy push -q origin main; g fetch -q
 echo "its own commit pushed as a copy: $(r $MINE)"

@@ -23,10 +23,15 @@ export default defineRule({
   },
 })
 
-// Agents share a folder, so another thread's commit in it holds nothing up. `--cherry-pick` leaves out a commit that was pushed as a copy.
+// A thread's commits are those on its own branch and those that name it with `Part of`. Agents share a folder, so a commit that names no thread on another branch is somebody else's. `--cherry-pick` leaves out a commit that was pushed as a copy.
 function unpushedOf(thread: string, folder: string): readonly string[] {
   if (git(folder, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/HEAD') === undefined) return []
-  const commits = commitsIn(folder, 'refs/remotes/origin/HEAD...HEAD', '--cherry-pick', '--right-only')
-  const isNamed = /^th_[a-z0-9]+$/.test(thread) && commits.some(({ body }) => threadsOf(body).length > 0)
-  return commits.filter(({ body }) => !isNamed || threadsOf(body).includes(thread)).map(({ subject }) => `"${subject}"`)
+  const id = isThread(thread) ? thread : git(folder, 'branch', '--show-current')?.trim() ?? ''
+  if (!isThread(id)) return []
+  const named = commitsIn(folder, 'refs/remotes/origin/HEAD...HEAD', '--cherry-pick', '--right-only').filter(({ body }) => threadsOf(body).includes(id))
+  const branch = git(folder, 'rev-parse', '--verify', '--quiet', `refs/heads/${id}`) === undefined ? [] : commitsIn(folder, `refs/remotes/origin/HEAD...refs/heads/${id}`, '--cherry-pick', '--right-only')
+  const subjects = new Map([...named, ...branch].map(({ id: commit, subject }) => [commit, `"${subject}"`]))
+  return [...subjects.values()]
 }
+
+const isThread = (word: string) => /^th_[a-z0-9]+$/.test(word)
