@@ -4,12 +4,12 @@ import { WITHOUT_ITS_SKILL, hasCause } from '../../lib/causes.ts'
 import { buildable, partOfAccepted, rejected, shipped, unfinishedOf } from '../../lib/verdicts.ts'
 
 const UNAPPROVED = {
-  problem: 'A build runs from a design Jarvis accepted, or one Jordan answered, as the Pipeline says. This thread, or the one it is a part of, has neither, or it is a release with unfinished threads.',
-  next: 'Hand the design to review with stage=review, and move it to build once Jarvis labels verdict=accepted or Jordan answers it. For a release, list every thread it ships under `Ships:` in the first post, and it moves once each of those is approved and complete.',
+  problem: 'A build runs only from a design Jordan reviewed, as the Pipeline says. This thread, or the one it is a part of, has no review of his, or it is a release with unfinished threads.',
+  next: 'Hand the design to Jordan with stage=review and a reply that tags him, and move it to build once he labels verdict=accepted or answers it. For a release, list every thread it ships under `Ships:` in the first post, and it moves once each of those is approved and complete.',
 }
 
 export default defineRule({
-  description: 'Move a thread, or a part of one, to build only once Jarvis accepted its design or Jordan answered it, and once /root-cause-analysis was run for it, and a release once every thread it ships is approved and complete.',
+  description: 'Move a thread, or a part of one, to build only once Jordan reviewed its design, and once /root-cause-analysis was run for it, and a release once every thread it ships is approved and complete.',
   message: '{{ problem }}',
   fix: '{{ next }}',
   files: ['@command'],

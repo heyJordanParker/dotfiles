@@ -9,7 +9,7 @@ parent() { local id=$(new 'A Proposal'); [[ $1 == answered ]] && jordan_replies 
 split() { $2 tasks create $name "A part"$'\n\n'"Part of: #$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 b() { r "cmod board label $1 stage=build"; }
 finish() { me tasks claim $1 >/dev/null; me tasks complete $1 'done' >/dev/null; }
-accepted() { local id=$(new "$1"); me label $id stage=review >/dev/null; other label $id verdict=accepted >/dev/null; echo $id; }
+accepted() { local id=$(new "$1"); me label $id stage=review >/dev/null; jordan_replies $id 'Yes.'; echo $id; }
 release() { new "Release x 1.0.0"$'\n\n'"$1"; }
 named() { (cd /tmp && rulebook check --command="cmod board label $1 stage=build" 2>&1) | tr -s '[:space:]' ' '; }
 fixed=$(accepted 'A fix'); me label $fixed stage=build >/dev/null; me label $fixed stage=verify >/dev/null; finish $fixed

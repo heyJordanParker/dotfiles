@@ -6,14 +6,13 @@ import { askCmod } from './cmod.ts'
 import { threadsAfter, threadsIn } from './references.ts'
 import { commitsSinceLastVersion, onlyRaisesTheVersion } from './releases.ts'
 
+// Jordan reviews every design himself, so only his verdict or a reply of his after the last handover to review lets it build.
+// His first post asks for the work, and never reviews it.
 export function buildable(read: Read): boolean {
+  const handedAt = handoverOf(read)?.at ?? ''
   const verdict = verdictOf(read)
-  const handover = handoverOf(read)
-  const handedAt = handover?.at ?? ''
-  const reviewer = verdict?.by?.actor
-  const working = [read.message?.task?.for, handover?.by?.actor]
-  const reviewed = verdict?.value === 'accepted' && (verdict.at ?? '') > handedAt && !working.includes(reviewer)
-  return reviewed || answered(read)
+  const accepted = verdict?.value === 'accepted' && verdict.by?.actor === 'person' && (verdict.at ?? '') > handedAt
+  return accepted || answeredSince(read, handedAt, false)
 }
 
 // A part names its design's thread on a "Part of:" line of its first post, and is built on that design's accept,
@@ -73,12 +72,6 @@ function verdictOf(read: Read): Change | undefined {
 
 function handoverOf(read: Read): Change | undefined {
   return (read.labelChanges ?? []).filter((change) => change.label === 'stage' && change.value === 'review').at(-1)
-}
-
-// The first post Jordan wrote asks for the work, so only a reply of his answers a design that never went to review.
-function answered(read: Read): boolean {
-  const handover = handoverOf(read)
-  return answeredSince(read, handover?.at ?? '', handover !== undefined)
 }
 
 function answeredSince(read: Read, at: string, first = true): boolean {

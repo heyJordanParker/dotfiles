@@ -1,5 +1,6 @@
 #!/bin/zsh
-# A thread that went to Jarvis's review moves to build only once Jarvis accepted its latest design, or Jordan answered it. One that never went is its orchestrator's own, #th_tuxluc5eb27w.
+# A thread moves to build only once Jordan reviewed its latest design: his reply after its last handover to review, or his own verdict.
+# An agent's verdict, Jarvis's included, counts for nothing, #th_akrie4ovw6xd.
 r() { (cd /tmp && rulebook check --command="$1" 2>&1) | grep -q require-accepted-verdicts-on-board-builds && echo refused || echo passed; }
 for thread in th_byokqh67xmol th_7qgfmba4nj4q th_tjel3u2ojqvt th_ea3v5vzsmhd2 th_wiwu4i4e445m th_jcln227zw3fc; do
   echo "stage=build on $thread: $(r "cmod board label $thread stage=build && cmod board tasks claim $thread --lease 1h")"
@@ -7,7 +8,7 @@ done
 echo "a task filed at build: $(r 'cmod board tasks create dotfiles "x" --label stage=build')"
 echo "stage=verify on th_byokqh67xmol: $(r 'cmod board label th_byokqh67xmol stage=verify')"
 echo "unblock and stage=build on th_ea3v5vzsmhd2: $(r 'cmod board tasks unblock th_ea3v5vzsmhd2 && cmod board label th_ea3v5vzsmhd2 stage=build && cmod board tasks claim th_ea3v5vzsmhd2 --lease 1h')"
-echo "stage=build on th_rgrf4ulygkhi, which Jarvis filed and accepted: $(r 'cmod board label th_rgrf4ulygkhi stage=build')"
+echo "stage=build on th_rgrf4ulygkhi, which Jarvis filed and accepted before Jordan took the review: $(r 'cmod board label th_rgrf4ulygkhi stage=build')"
 
 # A task split from a thread Jordan approved, on a Board of its own.
 source "${0:A:h}/own-board.zsh"; name=splitcheck
@@ -20,8 +21,10 @@ split() { $2 tasks create $name "A part"$'\n\n'"Part of: #$1" --for 11111111-111
 b() { r "cmod board label $1 stage=build"; }
 approved=$(parent answered)
 part=$(split $approved me)
-# Jarvis accepted each of these, so only its cause decides.
-bare() { local id=$(me tasks create $name "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id); me label $id stage=review >/dev/null; other label $id verdict=accepted >/dev/null; echo $id; }
+# Jordan reviewed each of these, so only its cause decides.
+bare() { local id=$(me tasks create $name "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id); me label $id stage=review >/dev/null; jordan_replies $id 'Yes.'; echo $id; }
+jarvis=$(me tasks create $name "A design$cause" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id); me label $jarvis stage=review >/dev/null; other label $jarvis verdict=accepted >/dev/null
+echo "a design Jarvis accepted and Jordan never reviewed: $(b $jarvis)"
 none=$(bare 'A test fails')
 echo "a thread with no cause: $(b $none)"
 echo "a cause that ends at the code: $(b $(bare $'A test fails\n\n## Cause\nThe port is taken.\nWith it back: it fails.'))"
@@ -49,8 +52,8 @@ echo "a part of a thread still at design, which never went to review: $(b $(spli
 me label $part stage=review >/dev/null; other label $part verdict=rejected >/dev/null
 echo "a split task whose own design was rejected: $(b $part)"
 
-# A part of a design Jarvis accepted, while its parent still waits on Jordan for something else, #th_ny5prtnxpv6h.
-judged() { local id=$(new 'A design'); me label $id stage=review >/dev/null; ${2:-other} label $id verdict=$1 >/dev/null; echo $id; }
+# A part of a design Jordan reviewed, while its parent still waits on Jordan for something else, #th_ny5prtnxpv6h.
+judged() { local id=$(new 'A design'); me label $id stage=review >/dev/null; if [[ $1 == accepted && -z $2 ]]; then jordan_replies $id 'Yes.'; else ${2:-other} label $id verdict=$1 >/dev/null; fi; echo $id; }
 sound=$(judged accepted)
 echo "a part of an accepted design: $(b $(split $sound me))"
 echo "a task its builder filed as a part of the accepted design: $(b $(split $sound other))"
@@ -66,7 +69,7 @@ echo "a part of an accepted design that went back to design: $(b $(split $return
 # The reviewer of another agent's design sends its work back, #th_al4ahwktt4zf.
 owner=11111111-1111-4111-8111-111111111111; reviewer=22222222-2222-4222-8222-222222222222; third=33333333-3333-4333-8333-333333333333
 as() { (cd /tmp && jq -nc --arg s $1 --arg c "cmod board label $2 stage=build" '{hook_event_name:"PreToolUse",session_id:$s,tool_name:"Bash",tool_input:{command:$c},cwd:"/tmp"}' | CLAUDE_CODE_SESSION_ID=$1 rulebook hook PreToolUse 2>&1) | grep -q require-accepted-verdicts-on-board-builds && echo refused || echo passed; }
-checked=$(new 'A design another agent accepted'); me label $checked stage=review >/dev/null; other label $checked verdict=accepted >/dev/null; me label $checked stage=build >/dev/null; me label $checked stage=verify >/dev/null
+checked=$(new 'A design Jordan reviewed'); me label $checked stage=review >/dev/null; jordan_replies $checked 'Yes.'; me label $checked stage=build >/dev/null; me label $checked stage=verify >/dev/null
 me reply $checked "@[person+$reviewer] The Proof is up." >/dev/null;
 echo "its reviewer sends it from verify back to build: $(as $reviewer $checked)"
 echo "its owner sends it back: $(as $owner $checked)"
