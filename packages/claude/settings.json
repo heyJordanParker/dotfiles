@@ -7,6 +7,7 @@
   "cleanupPeriodDays": 100000000,
   "skillListingBudgetFraction": 0.02,
   "env": {
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
     "CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING": "1",
     "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "272000",
     "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2",
