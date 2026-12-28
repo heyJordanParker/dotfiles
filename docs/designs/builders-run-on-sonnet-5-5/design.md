@@ -36,7 +36,17 @@ Every builder runs on Sonnet 5.6 because the one place that says what `sonnet` m
 
 ## Solution
 
-`ANTHROPIC_DEFAULT_SONNET_MODEL` names `claude-sonnet-5-5`. Every builder, and everything else that asks for `sonnet`, runs on Sonnet 5.5 from its next start.
+`ANTHROPIC_DEFAULT_SONNET_MODEL` names `claude-sonnet-5-5`. Every agent that asks for `sonnet` runs on Sonnet 5.5 from its next start. These are all of them, from a search of dotfiles and every project's `.agents` and `.claude` folders:
+
+- Builders: `engineer` (`packages/agents/agents/engineer.md`), `php-sharp-builder`, `infinity-builder`, and Dent's builders, which its orchestrator starts with `--agent-type engineer --model sonnet`.
+- `explorer` (`packages/agents/agents/explorer.md`): read-only code search, used as a Subagent.
+- `tester` (`packages/agents/agents/tester.md`): proves features by running them.
+- `researcher` of the copywriter profile (`packages/claude/profiles/copywriter/agents/researcher.md`).
+- The rulebook rule `require-true-facts` (`packages/rulebook/rules/require-true-facts.md`), which runs by hand.
+
+No Skill, Subagent call, or Workflow names `sonnet` or a Sonnet version. The cmod, constructor, and infinity orchestrator files say their builders are Sonnet sessions, which stays true.
+
+None of these relied on 5.6: no file names `claude-sonnet-5-6`, and `packages/agents/skills/cc/references/writing-agents.md` tells every agent file to name the category, never a version.
 
 ## Ways
 
@@ -59,7 +69,7 @@ None. No screen changes.
 
 ## Architecture
 
-Before: three builder files name `sonnet`, and `settings.json` maps `sonnet` to `claude-sonnet-5-6`. After: the same files, and `settings.json` maps `sonnet` to `claude-sonnet-5-5`. `tools-autoupdate` brings the line to every computer. A running builder keeps its model until its orchestrator restarts it, so each orchestrator restarts its builders, as the project manager's request says. No check, file, or Decision is added.
+Before: the agents and the rule listed under Solution name `sonnet`, and `settings.json` maps `sonnet` to `claude-sonnet-5-6`. After: the same files, and `settings.json` maps `sonnet` to `claude-sonnet-5-5`. `tools-autoupdate` brings the line to every computer. A running builder keeps its model until its orchestrator restarts it, so each orchestrator restarts its builders, as the project manager's request says. No check, file, or Decision is added.
 
 ### Breadboard
 
@@ -104,4 +114,5 @@ None.
 
 ## Revisions
 
+- 2: Solution lists every agent that asks for `sonnet`. Refused in 1: it named only the builders.
 - 1: first revision.
