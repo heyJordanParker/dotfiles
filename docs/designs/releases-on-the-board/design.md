@@ -80,9 +80,9 @@ He opens Dent's channel on the Board. Today he sees Dent's threads, each closed 
 After the change he sees:
 
 ```text
-Release 3.14                       build      4 of 6 threads closed
-The checkout keeps its coupon      build      release=Release 3.14
-Release 3.13                       completed  out, shipped 5 threads
+Release 3.14                       build      release=Release 3.14 on 6 threads
+The checkout keeps its coupon      completed  release=Release 3.14
+Coupons show on the receipt        build      release=Release 3.14
 ```
 
 He opens Release 3.14, and `cmod board read dent --label release=<it>` lists its six threads with their stages. Nothing in cmod's Board changes: labels and their reads exist. He approved none of this yet.
