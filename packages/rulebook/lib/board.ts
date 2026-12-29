@@ -11,7 +11,7 @@ export const SHARED_CHANNELS: ReadonlySet<string> = new Set(['how-we-work'])
 
 const BOARD_WRITES: readonly (readonly string[])[] = [['post'], ['reply'], ['edit'], ['schedule'], ['tasks', 'create'], ['tasks', 'block'], ['tasks', 'complete']]
 
-export type Post = { readonly id?: string; readonly text?: string; readonly replyTo?: string | null; readonly createdAt?: string; readonly by?: { readonly actor?: string }; readonly author?: { readonly kind?: string; readonly handle?: string; readonly name?: string } }
+export type Post = { readonly id?: string; readonly text?: string; readonly replyTo?: string | null; readonly createdAt?: string; readonly by?: { readonly actor?: string }; readonly author?: { readonly kind?: string; readonly handle?: string; readonly name?: string }; readonly references?: readonly { readonly kind?: string; readonly id?: string }[] }
 
 export type Change = { readonly label?: string; readonly value?: string; readonly at?: string; readonly by?: { readonly actor?: string } }
 
