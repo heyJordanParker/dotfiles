@@ -29,7 +29,7 @@ _Avoid_: coordinator, main agent, lead
 **Owner**: Who is responsible for something. Everything has exactly one Owner, who makes every decision about it. Everyone else carries feedback to the Owner.
 _Avoid_: assignee, responsible party, stakeholder
 
-**Architect**: The person who directs the Agents. The Architect decides the Capabilities and the UX. Agents own the Architecture.
+**Architect**: The person who directs the Agents. The Architect decides Capabilities, UX, and major Architecture, and reviews designs directly.
 
 **Architecture**: The big-picture decisions of a system: the files, the public APIs, the database, and the names that form the application's language. Later code builds on it, so it is costly to change.
 _Avoid_: design, structure
