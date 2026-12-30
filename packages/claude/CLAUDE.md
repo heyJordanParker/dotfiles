@@ -15,7 +15,7 @@ Each piece of work is one thread in its project's Board channel, and passes ever
 5. **Build.** A builder builds the design the Architect accepted with /build on the thread's own branch, and proves it. A UX thread is built last, once the Architect picked its prototype.
 6. **Check.** The orchestrator checks the proof with /check-proof. Once it accepts, the builder rebases the branch on the development branch, fast-forwards the development branch to it, and closes the thread.
 
-A release is a thread of its own, and goes out once the validation round its project's CLAUDE.md names passes. A planned release ships Capability and UX work: its thread opens first, each thread of it carries `release=<version>` from its start, and it goes out once all of them are completed. A bug fix goes out as soon as it lands: from the development branch when every change there can go out, and else as a patch release, its one commit cherry-picked onto a branch from the last release tag. The Architect tries each user-facing change it ships.
+A release is a thread of its own, and goes out once the validation round its project's CLAUDE.md names passes. A planned release ships Capability and UX work: its thread, titled `Release <version>`, opens first, each thread of it carries `release=<version>` from its start, and it goes out once all of them are completed. A bug fix goes out as soon as it lands: from the development branch when every change there can go out, and else as a patch release, its one commit cherry-picked onto a branch from the last release tag. The Architect tries each user-facing change it ships.
 
 # Who decides
 
