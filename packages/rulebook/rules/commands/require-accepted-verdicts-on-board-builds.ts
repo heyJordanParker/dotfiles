@@ -5,11 +5,11 @@ import { buildable, isRelease, rejected, releaseMembers, unfinishedOf } from '..
 
 const UNAPPROVED = {
   problem: 'A build runs only from a design Jordan reviewed, as the Pipeline says. This thread has no review of his, or it is a release with unfinished threads.',
-  next: 'Hand the design to Jordan with stage=review and a reply that tags him, and move it to build once he labels verdict=accepted or answers it. A release titled `Release <version>` moves once every thread labeled `release=<version>` is approved and complete.',
+  next: 'Hand the design to Jordan with stage=review and a reply that tags him, and move it to build once he labels verdict=accepted or answers it. A release titled `Release <version>` moves once every thread labeled `release=<version>` is complete.',
 }
 
 export default defineRule({
-  description: 'Move a thread to build only once Jordan reviewed its design, and once /root-cause-analysis was run for it, and a release once every thread labeled with it is approved and complete.',
+  description: 'Move a thread to build only once Jordan reviewed its design, and once /root-cause-analysis was run for it, and a release once every thread labeled with it is complete.',
   message: '{{ problem }}',
   fix: '{{ next }}',
   files: ['@command'],

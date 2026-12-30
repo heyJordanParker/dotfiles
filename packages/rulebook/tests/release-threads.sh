@@ -46,7 +46,7 @@ echo "the same, once that commit is reverted: $(r 'cmod publish')"
 
 change unfinished "Part of #$open"
 echo "main with an unfinished commit: $(r 'cmod publish')"
-[[ $(said 'cmod publish') == *"@$open, which was never approved"* ]] && echo "its refusal names the unfinished thread: yes" || echo "its refusal names the unfinished thread: no"
+[[ $(said 'cmod publish') == *"@$open, which is not complete"* ]] && echo "its refusal names the unfinished thread: yes" || echo "its refusal names the unfinished thread: no"
 echo "the same, asked by a release program: $(asks)"
 echo "the commit before it, asked by a release program: $(asks HEAD~1)"
 
@@ -57,14 +57,14 @@ release=$(new "Release 1.0.2"); me label $release stage=build >/dev/null
 g switch -qc planned main~1; change feature "Part of @$feature"
 said=$(said 'cmod publish')
 echo "a version that holds a thread of the release, while another is open: $(r 'cmod publish')"
-[[ $said == *"@$rest, which was never approved"* && $said == *"@$release whole"* ]] && echo "its refusal names the open thread and the release: yes" || echo "its refusal names the open thread and the release: no"
+[[ $said == *"@$rest, which is not complete"* && $said == *"@$release whole"* ]] && echo "its refusal names the open thread and the release: yes" || echo "its refusal names the open thread and the release: no"
 g switch -qc release-1.0.1 v1.0.0; g cherry-pick main~4 >/dev/null
 echo "a bugfix cherry-picked onto the last version, while the release waits: $(r 'cmod publish')"
 echo "the same, as a push of its release branch: $(r 'git push origin release-1.0.1')"
 [[ -e $REPO/feature.txt || -e $REPO/unfinished.txt ]] && echo "the patch holds the release's work: yes" || echo "the patch holds the release's work: no"
 me tasks claim $rest >/dev/null; me tasks complete $rest 'done' >/dev/null
 g switch -q planned
-echo "the release once its open thread is complete but was never approved: $(r 'cmod publish')"
+echo "the release once its open thread is complete: $(r 'cmod publish')"
 done=$(planned $(finished 'A third feature')); me tasks cancel $rest >/dev/null 2>&1; me label $rest --unset release >/dev/null
 echo "the release once every thread labeled with it is finished: $(r 'cmod publish')"
 g switch -q main; g tag v1.0.1 release-1.0.1

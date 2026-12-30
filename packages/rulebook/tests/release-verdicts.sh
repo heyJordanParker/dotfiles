@@ -1,5 +1,5 @@
 #!/bin/zsh
-# A release moves to build once every thread labeled with its version is approved and complete, on a Board of its own, #th_j4vpg4fdrkxi.
+# A release moves to build once every thread labeled with its version is complete, on a Board of its own, #th_j4vpg4fdrkxi.
 r() { (cd /tmp && rulebook check --command="$1" 2>&1) | grep -q require-accepted-verdicts-on-board-builds && echo refused || echo passed; }
 source "${0:A:h}/own-board.zsh"; name=shipcheck
 me() { CLAUDE_CODE_SESSION_ID=11111111-1111-4111-8111-111111111111 cmod board "$@"; }

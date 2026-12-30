@@ -46,19 +46,11 @@ export async function releaseMembers(read: Read): Promise<readonly string[]> {
   return members.flatMap((member) => (member.id === undefined || member.id === id ? [] : [member.id]))
 }
 
-// What keeps a thread out of a release, or undefined when it can ship.
+// What keeps a thread out of a release, or undefined when it can ship. Its build already waited for Jordan's review where it
+// had a design, and a bug fix needs none, so a completed thread ships.
 async function lackOf(id: string): Promise<string | undefined> {
   const read = await readOf(id)
-  if (!(await approvedToShip(read))) return 'was never approved'
   return read?.message?.task?.state === 'completed' ? undefined : 'is not complete'
-}
-
-// Its own move to build still shows the approval once its design's thread has moved on.
-async function approvedToShip(read: Read | undefined): Promise<boolean> {
-  if (read === undefined || rejected(read)) return false
-  const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
-  const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('shape'), steps.lastIndexOf('design'), steps.lastIndexOf('review'))
-  return built || buildable(read)
 }
 
 // Jordan has the last word, so his answer after a rejection lifts it.
