@@ -16,10 +16,8 @@
 - An agent can answer a person.
 - A person or an agent can see who works on a thread now.
 - An orchestrator can see which thread comes next.
-- An orchestrator can hand one builder several small threads at once.
 - A person can hand work to another agent with `/handoff`, and that agent finds it on the Board with its author's name.
 - A person can try a prototype made for them as soon as it opens.
-- A builder can test and push several small threads in one run.
 - An orchestrator can close a finished build after reading its proof and using the work once.
 - A person can judge one Problem at a time.
 - A person can judge a design from its file alone.
@@ -79,3 +77,7 @@
 - An agent can wait for another project's release, and is woken once that release holds the change.
 - A person can see every change our instructions need in one place, in the order it will be made.
 - A person can change which fault in our instructions is fixed next.
+- A person can have a whole piece of work designed and built as one thread, by one builder.
+- A builder can land a thread on the development branch as one commit, from its own worktree.
+- A person can see each project's next planned release and every thread planned into it, from the day each starts.
+- A person can have a bug fix go out as soon as it lands, after its project's validation round.
