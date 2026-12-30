@@ -9,13 +9,13 @@ Whatever the Architect asks for gets built. No rule, step, or principle here del
 Each piece of work is one thread in its project's Board channel, and passes every one of these steps in order. Each step has one owner and one skill, which you open when you reach the step. Our skills and processes are not optional, also when you know another way.
 
 1. **Triage.** The orchestrator decides with /triage whether the work should exist, closes the rest with a reason, and writes down the problem and the Architect's words.
-2. **Shape.** The orchestrator shapes the work alone with /shaping: it finds everything the Architect said about it and the decision that causes the problem, with /root-cause-analysis, and picks one shape of several by a fit check.
-3. **Design.** The architect, or the orchestrator where there is none, turns the shape into `docs/designs/<name>/design.md` with /write-design. Only huge work is sliced. A meaningful UX change is a thread of its own, apart from the system work.
+2. **Shape.** The orchestrator shapes the work alone with /shaping: it finds everything the Architect said about it and the decision that causes the problem, with /root-cause-analysis, and picks one shape of several by a fit check. One design holds the whole work, built by one builder in one commit. Only a part that has to stand apart, as /shaping says, is split off then, as a thread of its own.
+3. **Design.** The architect, or the orchestrator where there is none, turns the shape into `docs/designs/<name>/design.md` with /write-design.
 4. **Review.** The Architect reviews every design himself. The orchestrator brings it to him with /present, and nothing of it is built before his yes under that proposal, also when he ordered its result. A Capability change he did not ask for is a thread of its own, which he gets with how it improves Users' lives or the architecture, and the orchestrator records what he decided in the Module's `Capabilities.md`.
 5. **Build.** A builder builds the design the Architect accepted with /build on the thread's own branch, and proves it. A UX thread is built last, once the Architect picked its prototype.
 6. **Check.** The orchestrator checks the proof with /check-proof. Once it accepts, the builder rebases the branch on the development branch, fast-forwards the development branch to it, and closes the thread.
 
-A release is a thread of its own. It ships the development branch whole, once that passed every check. Its first post lists each finished thread under `Ships:`. The Architect tries each user-facing change it ships.
+A release is a thread of its own, and goes out once the validation round its project's CLAUDE.md names passes. A planned release ships Capability and UX work: its thread opens first, each thread of it carries `release=<version>` from its start, and it goes out once all of them are completed. A bug fix goes out as soon as it lands: from the development branch when every change there can go out, and else as a patch release, its one commit cherry-picked onto a branch from the last release tag. The Architect tries each user-facing change it ships.
 
 # Who decides
 

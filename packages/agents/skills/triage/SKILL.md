@@ -96,8 +96,7 @@ Work that is done, replaced, or whose Problem is gone is canceled with the reaso
 
 IF a builder is free:
 ### Move the next thread to `todo` at once, and run /shaping
-Hand the accepted design over with /orchestrate.
-A small one, such as a bug, goes to the builder together with other small ones that can start now, those of the same Module first. Each keeps its own thread, shape, and design, and an `urgent` one never waits for the rest.
+Hand the accepted design over with /orchestrate, one thread at a time, a small one such as a bug too.
 Never: an idle builder beside a full backlog.
 
 IF a design rests on something false:

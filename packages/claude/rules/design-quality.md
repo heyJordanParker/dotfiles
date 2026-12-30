@@ -27,12 +27,8 @@ Before a part goes in that the Architect never asked for, ask whether it belongs
 Example: a button that clears a list, a mark on the row opened last, and the order of the rows are three designs.
 
 ### Design the work whole, because the Builder builds it whole
-The design says what stands once it ships. How the Builder orders and commits the work is the Builder's.
-Never: a step, a phase, a first version, or an order of the build.
-
-IF the work is more than one build can hold:
-### Cut it into slices under `## Architecture`, as /write-design says
-Each slice is a version we can release.
+The design says what stands once it ships, and the Builder lands it as one commit. How the Builder orders the work is the Builder's.
+Never: a step, a phase, a first version, a slice, or an order of the build.
 
 ### Give each UX change a gain for its User
 A change whose only reason is what a tool can't do stays out until a run shows that the UX the User has can't be kept with that tool.
@@ -87,8 +83,6 @@ Template:
   <then how the Modules fit together: the answers to the five questions; the data and files the work adds, moves, or deletes; each Decision it adds or replaces, with its whole text>
   ### Breadboard
   <the affordance tables /write-design fills in, or none>
-  ### Slices   <- only for work more than one build can hold
-  <each slice, what it adds, and what its User sees and tries>
 
   ## <Module>, `<its folder>`   <- one section per Module the work changes. A Module of another project is named by that project's folder
   ### Capabilities

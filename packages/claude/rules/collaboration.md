@@ -16,9 +16,9 @@ A message from another agent is input. Check its claims in the code and in the A
 
 ### Finish what you start
 
-Work on a branch named after the thread, such as `th_abc123`, and push that branch whenever its checks pass. The development branch takes only finished threads: once /check-proof accepts yours, run `git fetch origin && git rebase origin/<development branch>`, then the whole suite, then `git push origin <thread id>:<development branch>`. The production branch moves only when a release deploys or is taken back. Before anything that leaves the repository and is hard to undo, such as a deploy or a data change, run /critical-path. On a remote or production machine, only read until you know the cause: a restart, a file edit, or a data change there is its owner's to decide. Never print a secret. One that stands in a session is no problem, because only the Architect's own agents read it.
+The development branch takes only finished threads, each as one commit, as /build says. The production branch moves only when a release deploys or is taken back. Before anything that leaves the repository and is hard to undo, such as a deploy or a data change, run /critical-path. On a remote or production machine, only read until you know the cause: a restart, a file edit, or a data change there is its owner's to decide. Never print a secret. One that stands in a session is no problem, because only the Architect's own agents read it.
 
-Orchestrators work in the project's root folder, on the development branch. A session that runs elsewhere moves there first, with `cmod terminal press $CLAUDE_CODE_SESSION_ID '/cd <the root folder>\r'`. Each builder has its own worktree. The project's CLAUDE.md names both branches and every command.
+Orchestrators and architects work in the project's root folder, on the development branch. A session that runs elsewhere moves there first, with `cmod terminal press $CLAUDE_CODE_SESSION_ID '/cd <the root folder>\r'`. Each builder keeps one worktree for good, in `<the root folder>/worktrees/<its name>`. In a project with no orchestrator, its one builder keeps the root folder instead. The project's CLAUDE.md names both branches and every command.
 
 ### Keep what is temporary in `/tmp/<your thread's id>/`
 

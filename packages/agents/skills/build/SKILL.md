@@ -7,12 +7,8 @@ description: Build one accepted design on its thread's branch, prove it, and bri
 
 The accepted design says what the User gets. How the code does it is yours.
 
-IF you got several small threads at once:
-### Build them one after another, and run the whole suite once for all
-Each has its own branch, started from the branch before it, and is tested and committed before the next starts. An `urgent` one goes first and is handed over first. When the suite fails, take the branch of the thread that breaks it out, and finish that one alone. Each thread gets its own proof. Once all are accepted, `git rebase --update-refs` moves every branch, and one push of the last brings them all.
-
 ## 1. Read the design, the thread, and the Module files, claim the thread, and start its branch
-`git fetch origin && git switch -c <thread id> origin/<development branch>`, in your own worktree.
+`git fetch origin && git switch -C <thread id> origin/<development branch>`, in your own worktree.
 
 IF something in the design can't be built, or would cost the User something it doesn't name:
 ### Post that to the orchestrator, and take your next thread
@@ -35,8 +31,8 @@ That is the old path, its data, its tests, and its words in the docs.
 ## 5. Prove it with /prove, after your last change, the way the User uses it
 The whole test suite passes, and is no slower than before.
 
-## 6. Commit with /commit on the thread's branch, and push that branch
-The commit takes the `(not built)` mark off each line it makes true.
+## 6. Commit once with /commit on the thread's branch, and push that branch
+The commit takes the `(not built)` mark off each line it makes true. A fix before the accept goes into the same commit with `git commit --amend`, and `git push --force-with-lease origin <thread id>` brings it there, so the thread stays one commit.
 
 ## 7. Hand it over in the thread
 Say what the User can do now, what shows it, and the commit.

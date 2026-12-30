@@ -10,13 +10,14 @@ description: Track a piece of work as one thread on the Board, from the first re
 - One thread is one piece of work, with everything said about it.
 - `cmod board --help` gives each command.
 
-A thread carries five labels:
+A thread carries six labels:
 
 - `stage`: `triage`, `backlog`, `todo`, `shape`, `design`, `review`, `build`, or `verify`. A completed thread is done.
 - `priority`: `urgent`, `high`, `medium`, or `low`, set by whoever files it, as /triage says. The Architect corrects it.
 - `due`: when the whole work is finished, as `2026-12-24T14:00Z`, set by its owner when work starts.
 - `verdict`: `accepted` or `rejected`, set by the reviewer.
 - `goal`: the thread of the Goal it serves.
+- `release`: the version of the planned release it goes out in, as `3.14.0`, set by its orchestrator when work starts. A bug fix carries none.
 
 ## Post where the reader is
 

@@ -22,17 +22,11 @@ Read its frame, `shaping.md`, and spikes. A design that needs another R, or anot
 ## 2. Breadboard the shape
 
 ### Write its affordance tables as [breadboard.md](references/breadboard.md) says, then its schema and its Architecture from them
+The design holds the whole work, and is built whole.
 
-IF the work is more than one build can hold:
-### Cut it into slices, as the last step of [breadboard.md](references/breadboard.md) says
-Every other design is built whole.
+## 3. Settle the UX by a prototype
 
-## 3. Give the UX its own thread
-
-IF what a User sees or does changes by more than a label, or something as basic:
-### Split the UX off as a thread of its own, filed with /triage
-This thread holds everything else, the whole frontend included, so that only what the Architect picks waits on him. The UX thread is built last, once he picked its prototype.
-
+IF this is the UX thread /shaping split off:
 ### Have its open question answered with /prototype, before you write its UX
 Give a builder the question, the shape, and the ways that could answer it. It shows them to the Architect itself, with several fitting options and controls, and changes them by his words. The design's UX is then what he picked, so only the shape comes before the prototype.
 

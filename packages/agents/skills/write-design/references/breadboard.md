@@ -34,14 +34,3 @@ A mechanism of a part is no affordance by itself: a row is something the User ac
 - Each thing the User came to do runs through the wiring from start to end.
 
 A check that fails points at a part the shape lacks, so it goes back to `shaping.md`.
-
-## 4. Slice only huge work
-
-IF the work is more than one build can hold:
-### Cut the breadboard into slices, each a version we can release
-Nine slices at most. Each cuts through every layer and ends in something its User can see and try. A layer alone, such as a schema, is no slice. Give each affordance to the first slice that needs it, and write what each slice shows. A wire into a later slice does nothing until that slice is built. The orchestrator orders them.
-
-Template:
-  ```markdown
-  | Slice | Parts | Affordances | What its User sees and tries |
-  ```

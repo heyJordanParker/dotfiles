@@ -120,12 +120,22 @@ Run a part on real records, or in the real program, also when you feel sure of i
 - Does each System encapsulate its own details, also those of one integration, harness, or caller?
 - Is there anything that no R asks for? Take it out, also a good one.
 
-## 9. Keep the documents current
+## 9. Split off only a part that has to stand apart
+
+### Keep the whole work in one thread
+One design holds it, built by one builder in one commit, also when it is ambitious.
+
+IF one part blocks other agents or has to come first, is critical while the rest is not, is reviewed differently, or needs a prototype while the rest is settled:
+### File that part as a thread of its own with /triage
+It takes its Rs and its part of the shape, and its own labels and task, and runs every step after this one in its own thread.
+A change to what a User sees or does by more than a label is such a part: the Architect picks it from a prototype at the end, while he reviews the rest by its design first. Its thread holds only what he picks, and is built last. The system work, the whole frontend included, stays here, so only his pick waits on him.
+
+## 10. Keep the documents current
 
 ### Update every document a change touches, in the same turn
 The frame, `shaping.md`, the spikes, and the design say the same. Show every R, every part and sub-part, and every alternative, and put 🟡 on each table cell that changed since the last commit.
 
-## 10. Hand the shape to /write-design
+## 11. Hand the shape to /write-design
 
 ### Commit the documents to the thread's branch, and label the thread `stage=design`
 `~/.claude/skills/write-design/scripts/commit-design.sh <thread id> docs/designs/<name>/shaping.md` commits every document in that folder, and prints a link for the thread.
