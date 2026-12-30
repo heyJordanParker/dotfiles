@@ -56,10 +56,13 @@ echo "after a rebase on newer work: $(r "git push origin $badge:main")"
 change late.ts $later; echo "with a commit written after the accept: $(r "git push origin $badge:main")"
 g commit -q --amend --no-edit --date=2026-01-01T00:00:00Z; orchestrator label $badge verdict=accepted >/dev/null; echo "accepted again: $(r "git push origin $badge:main")"
 
-one=$(new 'One'); two=$(new 'Two'); branch $one; change one.ts; g switch -qc $two; change two.ts
+one=$(new 'One'); two=$(new 'Two'); branch $two; echo x > $REPO/one.ts; g add -A; g commit -qm "fix: one" -m "Part of @$one" --date=2026-01-01T00:00:00Z; change two.ts
 builder label $one stage=verify >/dev/null; orchestrator label $two stage=verify verdict=accepted >/dev/null
-echo "two small threads, one not accepted: $(r "git push origin $two:main")"
-orchestrator label $one verdict=accepted >/dev/null; echo "two small threads, both accepted: $(r "git push origin $two:main")"
+echo "a branch that holds a commit of another thread, not accepted: $(r "git push origin $two:main")"
+orchestrator label $one verdict=accepted >/dev/null; echo "the same, once that thread is accepted: $(r "git push origin $two:main")"
+g switch -q main; echo x > $REPO/named.ts; g add -A; g commit -qm "fix: named" -m "Part of @$one" --date=2026-01-01T00:00:00Z
+echo "a commit on the development branch that names an accepted thread: $(r 'git push origin main')"
+g switch -q lane; g branch -qf main origin/main
 
 old=$(new 'A design accepted'); orchestrator label $old stage=review verdict=accepted >/dev/null; branch $old; change old.ts $later; builder label $old stage=verify >/dev/null
 echo "only its design accepted, before the build: $(r "git push origin $old:main")"

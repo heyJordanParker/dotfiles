@@ -1,5 +1,5 @@
 #!/bin/zsh
-# A version goes out only from a release thread at build that lists every finished thread it ships, #th_7wrxokhn4x22.
+# A version goes out only when each commit it adds names a finished thread, and a release at build only whole, #th_j4vpg4fdrkxi.
 source "${0:A:h}/run-folder.zsh"
 set -u
 BOARD_CHECK=${0:A:h:h:h}/bin/board-check
@@ -24,22 +24,13 @@ version 1.0.0; g tag v1.0.0; g remote add origin $ROOT/origin.git; g push -q ori
 one=$(finished 'A fix'); two=$(finished 'Another fix'); open=$(new 'A fix still being checked')
 change one "Part of #$one"; change two "Part of @$two"; version 1.0.1
 
-echo "cmod publish with no release thread: $(r 'cmod publish')"
-echo "a release program that asks, with no release thread: $(asks)"
+echo "cmod publish of commits that each name a finished thread: $(r 'cmod publish')"
+echo "the same, asked by a release program: $(asks)"
 echo "the same, typed by a person in an agent's session: $(session=other asks)"
 echo "a push to main that raises the version, which releases nothing: $(r 'git push origin main')"
-echo "a push of a release branch with no release thread: $(r 'git push origin HEAD:release-1.0.1')"
+echo "the same, as a push of a release branch: $(r 'git push origin HEAD:release-1.0.1')"
 echo "a push to land/x: $(r 'git push origin HEAD:land/x')"
 echo "a dry run: $(r 'cmod publish --dry-run')"
-
-release=$(new "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"); me label $release stage=build >/dev/null
-said=$(said 'cmod publish')
-echo "a list that leaves one commit's thread out: $(r 'cmod publish')"
-[[ $said == *'"fix: two"'* && $said != *'"fix: one"'* && $said != *'raise the version'* ]] && echo "its refusal names that commit only: yes" || echo "its refusal names that commit only: no"
-me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two" >/dev/null
-echo "a list that holds both commits' finished threads: $(r 'cmod publish')"
-echo "the same, as a push of its release branch: $(r 'git push origin HEAD:release-1.0.1')"
-echo "the same, asked by a release program: $(asks)"
 echo "a commit this clone lacks: $(asks 0123456789012345678901234567890123456789)"
 
 change bare; g commit -q --amend -m "fix: bare" -m "Refs $one"; g commit -q --allow-empty -m "release: 1.0.1"
@@ -47,26 +38,35 @@ echo "a commit that names its finished thread with no sign, and an empty version
 g switch -q --detach HEAD~2; g branch -qf main HEAD; g switch -q main
 
 change loose
+said=$(said 'cmod publish')
 echo "a commit that names no thread: $(r 'cmod publish')"
-me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n\n'"[loose](https://github.com/x/y/commit/$(g rev-parse HEAD))" >/dev/null
-echo "the same commit, linked in the first post: $(r 'cmod publish')"
+[[ $said == *'"fix: loose"'* && $said != *'"fix: one"'* ]] && echo "its refusal names that commit only: yes" || echo "its refusal names that commit only: no"
+g revert --no-edit HEAD >/dev/null
+echo "the same, once that commit is reverted: $(r 'cmod publish')"
 
 change unfinished "Part of #$open"
 echo "main with an unfinished commit: $(r 'cmod publish')"
+[[ $(said 'cmod publish') == *"@$open, which was never approved"* ]] && echo "its refusal names the unfinished thread: yes" || echo "its refusal names the unfinished thread: no"
 echo "the same, asked by a release program: $(asks)"
 echo "the commit before it, asked by a release program: $(asks HEAD~1)"
-body=$(me read $release --json | jq -r .message.text)
-me edit $release "$body"$'\n\n'"It waits for @$open-7n3xpj." >/dev/null
-echo "the same, with only a reply of its open thread named: $(r 'cmod publish')"
-me edit $release "$body"$'\n\n'"It also holds a part of @$open that no user can reach yet." >/dev/null
-echo "the same, with its open thread named in the first post: $(r 'cmod publish')"
-me edit $release "$body" >/dev/null
-g switch -qc release-1.0.1 v1.0.0; g cherry-pick main~4 main~3 main~2 >/dev/null
-echo "the finished commits, cherry-picked onto the last version: $(r 'cmod publish')"
+
+# A planned release goes out whole, once every thread labeled with it is finished. A bugfix goes out meanwhile from a patch branch.
+planned() { me label $1 release=1.0.2 >/dev/null; echo $1; }
+feature=$(planned $(finished 'A feature')); rest=$(planned $(new 'Another feature'))
+release=$(new "Release 1.0.2"); me label $release stage=build >/dev/null
+g switch -qc planned main~1; change feature "Part of @$feature"
+said=$(said 'cmod publish')
+echo "a version that holds a thread of the release, while another is open: $(r 'cmod publish')"
+[[ $said == *"@$rest, which was never approved"* && $said == *"@$release whole"* ]] && echo "its refusal names the open thread and the release: yes" || echo "its refusal names the open thread and the release: no"
+g switch -qc release-1.0.1 v1.0.0; g cherry-pick main~4 >/dev/null
+echo "a bugfix cherry-picked onto the last version, while the release waits: $(r 'cmod publish')"
 echo "the same, as a push of its release branch: $(r 'git push origin release-1.0.1')"
-[[ -e $REPO/unfinished.txt ]] && echo "the version holds the unfinished commit: yes" || echo "the version holds the unfinished commit: no"
-me edit $release "Release 1.0.1"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n'"- #$open" >/dev/null
-[[ $(said 'cmod publish') == *"@$open, which is not complete"* ]] && echo "a list with an unfinished thread is refused by its name: yes" || echo "a list with an unfinished thread is refused by its name: no"
+[[ -e $REPO/feature.txt || -e $REPO/unfinished.txt ]] && echo "the patch holds the release's work: yes" || echo "the patch holds the release's work: no"
+me tasks claim $rest >/dev/null; me tasks complete $rest 'done' >/dev/null
+g switch -q planned
+echo "the release once its open thread is complete but was never approved: $(r 'cmod publish')"
+done=$(planned $(finished 'A third feature')); me tasks cancel $rest >/dev/null 2>&1; me label $rest --unset release >/dev/null
+echo "the release once every thread labeled with it is finished: $(r 'cmod publish')"
 g switch -q main; g tag v1.0.1 release-1.0.1
 echo "a release branch whose version is already tagged: $(r 'git push origin release-1.0.1')"
 
@@ -75,9 +75,7 @@ becomes cmod-herdr-ui
 new() { me tasks create cmod-herdr-ui "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 g push -q origin v1.0.0:refs/heads/production; g fetch -q
 echo "a push to its development branch, whose version never changes and has no tag: $(g tag -d v1.0.1 >/dev/null; r 'git push origin main'; g tag v1.0.1 release-1.0.1)"
-echo "a push to production with no release thread: $(r 'git push origin HEAD:production')"
 echo "its install, whose own program asks: $(r 'bun setup/install.ts')"
-release=$(new "Release"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"); me label $release stage=build >/dev/null
 echo "main with an unfinished commit, to production: $(r 'git push origin main:production')"
 echo "the finished commits, to production: $(r 'git push origin release-1.0.1:refs/heads/production')"
 g push -q origin release-1.0.1:refs/heads/production; g fetch -q
@@ -87,7 +85,6 @@ echo "a rollback of production: $(r 'git push --force origin v1.0.0:production')
 becomes dent
 new() { me tasks create dent "$1" --for 11111111-1111-4111-8111-111111111111 --json | jq -r .task.id; }
 echo "dnt deploy, whose own program asks: $(r 'dnt deploy')"
-release=$(new "Release"$'\n\n'"Ships:"$'\n'"- #$one"$'\n'"- #$two"$'\n\n'"[loose](https://github.com/x/y/commit/$(g rev-parse main~1))"); me label $release stage=build >/dev/null
 echo "its release with an unfinished commit: $(asks)"
 g revert --no-edit HEAD >/dev/null
 echo "its release once that commit is reverted: $(asks)"
@@ -100,12 +97,12 @@ echo "constructor's kamal deploy, whose hook asks: $(r 'bin/kamal deploy')"
 becomes php-sharp
 echo "PHP#'s release workflow, whose own program asks: $(r 'gh workflow run release.yml --ref master -f run=1')"
 becomes oneclaude
-echo "oneclaude's publish with no release thread: $(r 'cmod publish .')"
+echo "oneclaude's publish of an unfinished commit: $(r 'cmod publish .')"
 becomes anyhost
-echo "anyhost's publish with no release thread: $(r 'cmod publish')"
+echo "anyhost's publish of an unfinished commit: $(r 'cmod publish')"
 echo "anyhost's development branch: $(r 'git push origin main')"
 becomes cmod
-echo "cmod's publish with no release thread: $(r 'cmod publish')"
+echo "cmod's publish of an unfinished commit: $(r 'cmod publish')"
 echo "cmod's development branch: $(r 'git push origin main')"
 mv $REPO $ROOT/unlisted; REPO=$ROOT/unlisted
 echo "a project with no channel on the Board: $(r 'cmod publish')"

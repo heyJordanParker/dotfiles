@@ -17,6 +17,7 @@ export type Change = { readonly label?: string; readonly value?: string; readonl
 
 export type Thread = Post & {
   readonly channel?: string
+  readonly title?: string
   readonly labels?: Readonly<Record<string, string>>
   readonly task?: { readonly state?: string; readonly for?: string | null; readonly claim?: { readonly actor?: string } | null } | null
 }
@@ -126,7 +127,11 @@ export function recordOf(read: Read | undefined): Post | undefined {
 }
 
 export async function threadsAt(channel: string, stage: string): Promise<readonly Thread[]> {
-  const page = await askCmod<{ readonly threads?: readonly { readonly message: Thread }[] }>('Board.threads', RULEBOOK, { channel, label: [`stage=${stage}`], limit: 50 })
+  return threadsLabeled(channel, `stage=${stage}`)
+}
+
+export async function threadsLabeled(channel: string, label: string): Promise<readonly Thread[]> {
+  const page = await askCmod<{ readonly threads?: readonly { readonly message: Thread }[] }>('Board.threads', RULEBOOK, { channel, label: [label], limit: 500 })
   return (page?.threads ?? []).map(({ message }) => message)
 }
 

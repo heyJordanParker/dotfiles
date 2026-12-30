@@ -11,3 +11,5 @@ echo "cmod lists its ready threads by stage: $(r /tmp 'for s in todo design buil
 echo "a label with a stage outside the seven: $(r /tmp 'cmod board label th_3qxf7gjqsszu stage=done' require-board-stages)"
 echo "an owner label: $(r /tmp 'cmod board label th_3qxf7gjqsszu owner=af4cf5be-c629-4eb3-87ce-995ba7497689' require-board-label-keys)"
 echo "an owner label unset: $(r /tmp 'cmod board label th_3qxf7gjqsszu --unset owner' require-board-label-keys)"
+echo "the release a thread goes out in: $(r /tmp 'cmod board label th_3qxf7gjqsszu release=3.14' require-board-label-keys)"
+echo "an empty release: $(r /tmp 'cmod board label th_3qxf7gjqsszu release=' require-board-label-keys)"

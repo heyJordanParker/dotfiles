@@ -1,9 +1,8 @@
 // Reads whether a Board thread may be built, and whether it may ship.
 
-import { readOf, recordOf, threadsAt } from './board.ts'
-import type { Change, Post, Read } from './board.ts'
+import { readOf, threadsAt, threadsLabeled } from './board.ts'
+import type { Change, Post, Read, Thread } from './board.ts'
 import { askCmod } from './cmod.ts'
-import { threadsAfter, threadsIn } from './references.ts'
 import { commitsSinceLastVersion, onlyRaisesTheVersion } from './releases.ts'
 
 // Jordan reviews every design himself, so only his verdict or a reply of his after the last handover to review lets it build.
@@ -13,16 +12,6 @@ export function buildable(read: Read): boolean {
   const verdict = verdictOf(read)
   const accepted = verdict?.value === 'accepted' && verdict.by?.actor === 'person' && (verdict.at ?? '') > handedAt
   return accepted || answeredSince(read, handedAt, false)
-}
-
-// A part names its design's thread on a "Part of:" line of its first post, and is built on that design's accept,
-// while that design is not back at shape or design.
-export async function partOfAccepted(read: Read): Promise<boolean> {
-  if (handoverOf(read) !== undefined) return false
-  const id = threadsAfter(/^Part of:\s*/gm, recordOf(read)?.text ?? '')[0]
-  const parent = id === undefined ? undefined : await readOf(id)
-  if (parent === undefined) return false
-  return !['shape', 'design'].includes(parent.message?.labels?.stage ?? '') && buildable(parent)
 }
 
 // When the orchestrator accepted a thread's proof, or undefined while nobody did. A thread keeps an older verdict on its design,
@@ -40,10 +29,21 @@ async function isBuilder(actor = ''): Promise<boolean> {
   return (session?.roles ?? []).some(({ name }) => name === 'builder')
 }
 
-// The threads on the first post's "Ships:" line, or in the list under it.
-export function shipped(read: Read): string[] {
-  const lists = [...(recordOf(read)?.text ?? '').matchAll(/^Ships:.*(?:\n+[ \t]*[-*] .*)*/gm)].map((match) => match[0]).join('\n')
-  return [...new Set(threadsIn(lists))]
+// A release thread's title names it as a release with its version, such as "Release 3.14".
+export function isRelease(thread: Thread | undefined): boolean {
+  return versionOf(thread) !== undefined
+}
+
+function versionOf(thread: Thread | undefined): string | undefined {
+  return /^\W*release\b.*?(\d+(?:\.\d+)+)/i.exec(thread?.title ?? thread?.text?.split('\n')[0] ?? '')?.[1]
+}
+
+// The threads that go out in a release: each thread of its channel labeled release=<its version> when it started.
+export async function releaseMembers(read: Read): Promise<readonly string[]> {
+  const { id, channel } = read.message ?? {}
+  if (channel === undefined) return []
+  const members = await threadsLabeled(channel, `release=${versionOf(read.message)}`)
+  return members.flatMap((member) => (member.id === undefined || member.id === id ? [] : [member.id]))
 }
 
 // What keeps a thread out of a release, or undefined when it can ship.
@@ -58,7 +58,7 @@ async function approvedToShip(read: Read | undefined): Promise<boolean> {
   if (read === undefined || rejected(read)) return false
   const steps = (read.labelChanges ?? []).filter((change) => change.label === 'stage').map((change) => change.value)
   const built = steps.lastIndexOf('build') > Math.max(steps.lastIndexOf('shape'), steps.lastIndexOf('design'), steps.lastIndexOf('review'))
-  return built || buildable(read) || partOfAccepted(read)
+  return built || buildable(read)
 }
 
 // Jordan has the last word, so his answer after a rejection lifts it.
@@ -85,21 +85,20 @@ export async function unfinishedOf(ships: readonly string[]): Promise<readonly (
   return lacks.flatMap(([id, lack]) => (lack === undefined ? [] : [[id, lack] as const]))
 }
 
-// Why a commit may not go out as a version of its project, or undefined when a release thread lists all it ships as finished.
+// Why a commit may not go out as a version of its project, or undefined when every commit it adds names a finished thread.
+// A bugfix goes out at once. A release thread at build or verify goes out whole, so a version that holds one of its threads
+// waits for all of them, and a patch cherry-picked onto the last version's tag holds none.
 export async function releaseLack(project: string, folder: string, commit: string): Promise<string | undefined> {
+  const added = commitsSinceLastVersion(folder, commit).filter((one) => !onlyRaisesTheVersion(folder, one))
+  const loose = added.filter(({ subject, body }) => threadIdsIn(`${subject}\n${body}`).length === 0)
+  if (loose.length > 0) return `It holds commits that name no thread: ${loose.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
+  const named = [...new Set(added.flatMap(({ subject, body }) => threadIdsIn(`${subject}\n${body}`)))]
   const release = await releaseThread(project)
-  if (release === undefined) return 'No open thread at build or verify lists what it ships under `Ships:`.'
-  const ships = shipped(release)
-  const unfinished = await unfinishedOf(ships)
-  if (unfinished.length > 0) return `Its thread lists ${unfinished.map(([id, lack]) => `@${id}, which ${lack}`).join(', and ')}.`
-  const text = release.message?.text ?? ''
-  const named = new Set(ships)
-  const left = commitsSinceLastVersion(folder, commit).filter((added) => {
-    const { id, subject, body } = added
-    const isNamed = threadIdsIn(`${subject}\n${body}`).some((thread) => named.has(thread))
-    return !isNamed && !text.includes(id.slice(0, 7)) && !onlyRaisesTheVersion(folder, added)
-  })
-  return left.length === 0 ? undefined : `It holds commits that its thread @${release.message?.id} leaves out: ${left.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
+  const members = release === undefined ? [] : await releaseMembers(release)
+  const whole = members.some((member) => named.includes(member)) ? members : []
+  const unfinished = await unfinishedOf([...new Set([...named, ...whole])])
+  if (unfinished.length === 0) return undefined
+  return `It holds ${unfinished.map(([id, lack]) => `@${id}, which ${lack}`).join(', and ')}${whole.length > 0 ? `, and goes out as @${release?.message?.id} whole` : ''}.`
 }
 
 // A reply's id names a post, never its thread.
@@ -110,7 +109,6 @@ function threadIdsIn(text: string): readonly string[] {
 async function releaseThread(project: string): Promise<Read | undefined> {
   // The commit that raises the version reaches the development branch as its own thread's, which is at verify by then.
   const open = await Promise.all(['build', 'verify'].map((stage) => threadsAt(project, stage)))
-  const releases = open.flat().filter(({ text }) => /^Ships:/m.test(text ?? ''))
-  const reads = await Promise.all(releases.map(({ id = '' }) => readOf(id)))
-  return reads.find((read) => read?.message?.task?.state !== undefined && !['completed', 'canceled'].includes(read.message.task.state) && shipped(read).length > 0)
+  const release = open.flat().find((thread) => isRelease(thread) && !['completed', 'canceled'].includes(thread.task?.state ?? 'completed'))
+  return release?.id === undefined ? undefined : readOf(release.id)
 }

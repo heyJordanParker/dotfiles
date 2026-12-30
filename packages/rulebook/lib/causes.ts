@@ -1,9 +1,8 @@
 // Reads whether a text holds the cause of its Problem, as /root-cause-analysis writes it.
 
-import { postedArgs, readOf, recordOf } from './board.ts'
+import { postedArgs, recordOf } from './board.ts'
 import type { Read } from './board.ts'
 import { unquoted } from './prose.ts'
-import { threadsAfter } from './references.ts'
 
 // It never says what is missing. 10 of 10 agents opened the Skill after these words, and 2 of 11 after a refusal that listed what to add.
 export const WITHOUT_ITS_SKILL = {
@@ -28,21 +27,12 @@ export function showsCause(text: string): boolean {
 
 type Command = { readonly program: string; readonly args: readonly string[] }
 
-// A release ships work that was judged before. Its title alone tells one whose `Ships:` list is still missing.
-function isRelease(text: string): boolean {
-  return /^Ships:/m.test(text) || /^\W*release\b.*\d+\.\d+/i.test(text.split('\n')[0] ?? '')
-}
-
-// A thread that was at build before stays as it is, a part has the cause of its design's thread, and a cause the same command writes counts.
+// A thread that was at build before stays as it is, and a cause the same command writes counts.
 export async function hasCause(read: Read, commands: readonly Command[], line: string): Promise<boolean> {
-  if (isRelease(recordOf(read)?.text ?? '') || stands(read)) return true
+  if (stands(read)) return true
   const id = recordOf(read)?.id
   const edits = commands.filter(({ program, args }) => program === 'cmod' && args[0] === 'board' && args.includes('edit') && args.some((arg) => arg.replace(/^#/, '') === id))
-  if (edits.some((edit) => postedArgs(edit, line).some((text) => text.includes('$') || showsCause(text)))) return true
-  const design = threadsAfter(/^Part of:\s*/gm, recordOf(read)?.text ?? '')[0]
-  if (design === undefined) return false
-  const parent = await readOf(design)
-  return parent?.message === undefined || stands(parent)
+  return edits.some((edit) => postedArgs(edit, line).some((text) => text.includes('$') || showsCause(text)))
 }
 
 function stands(read: Read): boolean {

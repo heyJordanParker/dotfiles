@@ -78,7 +78,7 @@ export function landing(folder: string, { program, args, argv }: Pick<Command, '
   if (sent === undefined) return undefined
   const tip = git(folder, 'rev-parse', '--verify', '--quiet', `${sent.from}^{commit}`)
   if (tip === undefined) return { development, sendsNothing: false, stopsAsking: [], threads: [] }
-  return { development, sendsNothing: git(folder, 'rev-list', '--count', `${upstream}..${tip}`) === '0', stopsAsking: stopsAsking(folder, upstream, tip), threads: threadsEndingAt(folder, upstream, tip) }
+  return { development, sendsNothing: git(folder, 'rev-list', '--count', `${upstream}..${tip}`) === '0', stopsAsking: stopsAsking(folder, upstream, tip), threads: threadsSent(folder, upstream, sent.from, tip) }
 }
 
 function landsThread(folder: string, upstream: string, development: string, thread: string, tip: string | undefined): Landing {
@@ -114,20 +114,17 @@ function stopsAsking(folder: string, upstream: string, tip: string): readonly st
   return total(after) < total(before) ? files.filter((_, index) => (after[index] ?? 0) < (before[index] ?? 0)) : []
 }
 
-// Small threads built one on the other reach the tip together, and each commit belongs to the first branch that holds it.
-function threadsEndingAt(folder: string, upstream: string, tip: string): Landing['threads'] {
-  const heads = git(folder, 'for-each-ref', '--format=%(refname:short) %(objectname)', `--merged=${tip}`, `--no-merged=${upstream}`, 'refs/heads/th_*')
-  const branches = (heads ?? '').split('\n').map((line) => line.split(' ')).filter(([name = '']) => THREAD_BRANCH.test(name))
-  if (!branches.some(([, head]) => head === tip)) return []
-  const held = new Set<string>()
-  return branches
-    .map(([thread = '', head]) => ({ thread, commits: commitsIn(folder, `${upstream}..${head}`) }))
-    .sort((one, other) => one.commits.length - other.commits.length)
-    .map(({ thread, commits }) => {
-      const own = commits.filter(({ id }) => !held.has(id))
-      own.forEach(({ id }) => held.add(id))
-      return { thread, commits: own }
-    })
+// The thread whose branch a push sends, and each thread one of its commits names with `Part of`. A commit that names no thread
+// is its branch's, and a development branch moved to a thread's branch sends that thread.
+function threadsSent(folder: string, upstream: string, from: string, tip: string): Landing['threads'] {
+  const name = from === 'HEAD' ? (git(folder, 'branch', '--show-current') ?? '') : from.replace(/^refs\/heads\//, '')
+  const holding = (git(folder, 'for-each-ref', `--points-at=${tip}`, '--format=%(refname:short)', 'refs/heads/th_*') ?? '').split('\n')
+  const branch = [name, ...holding].find((candidate) => THREAD_BRANCH.test(candidate))
+  const commits = commitsIn(folder, `${upstream}..${tip}`)
+  const owners = commits.map((commit) => ({ commit, threads: threadsOf(commit.body).length > 0 ? threadsOf(commit.body) : branch ? [branch] : [] }))
+  if (branch === undefined && owners.some(({ threads }) => threads.length === 0)) return []
+  const ids = [...new Set(owners.flatMap(({ threads }) => threads))]
+  return ids.map((thread) => ({ thread, commits: owners.filter(({ threads }) => threads.includes(thread)).map(({ commit }) => commit) }))
 }
 
 export function commitsIn(folder: string, range: string, ...options: string[]): readonly Commit[] {

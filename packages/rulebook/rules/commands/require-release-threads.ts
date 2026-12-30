@@ -4,9 +4,9 @@ import { absolutePath } from '../../lib/shell.ts'
 import { releaseLack } from '../../lib/verdicts.ts'
 
 export default defineRule({
-  description: 'Publish a version only from a release thread at build or verify that lists every finished thread it ships.',
+  description: 'Publish a version only when each commit it adds names a finished thread, and a release at build or verify only whole.',
   message: 'This releases a version of {{ project }}. {{ lack }}',
-  fix: 'cmod board tasks create {{ project }} "<Release <version>, the triage lines, then Ships: with each finished thread>" --label stage=triage --label priority=<urgent|high|medium|low>, then label it stage=build and publish. A release ships the development branch whole, so finish an open thread\'s commit there, or take it out with git revert <the unfinished commit>. A commit names its thread as `Part of @<thread id>`, or is linked in the first post.',
+  fix: 'A commit names its thread as `Part of @<thread id>`. Finish each thread the version holds, or take its commit out with git revert <the commit>. A bugfix that may not wait for an open release goes out from a patch branch: git switch -c release-<version> <the last version\'s tag>, then git cherry-pick <the bugfix commit>.',
   files: ['@command'],
   create(context) {
     return {
