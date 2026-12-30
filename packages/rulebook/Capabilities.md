@@ -14,7 +14,8 @@
 - An agent can have a move to design refused when its thread never passed shape.
 - An agent can have a push to the development branch refused unless it comes from a thread's branch whose orchestrator accepted the proof after its last commit.
 - A reviewer can send work back to build when its Proof falls short.
-- An orchestrator can move a release to build once every thread it ships is approved and finished.
+- An orchestrator can move a release to build once every thread labeled with its version is approved and finished.
+- An orchestrator can release a bug fix as soon as its thread is finished, from the development branch or as a patch onto the last release tag.
 - An agent can have a release refused when it ships work nobody finished checking.
 - An orchestrator can change how its project releases in its own repository, and have the release still checked.
 - An agent can have a Prompt refused when it is too long to survive compaction.
@@ -43,3 +44,4 @@
 - An agent can have a design or a build refused when nobody found the cause of its Problem.
 - An agent can write a thread, a person, or a time in any form the Board draws, and have every check read it as the Board does.
 - An agent can have a commit refused when it changes the Pipeline without a post where Jordan said yes.
+- An agent can label a thread with the planned release it goes out in.
