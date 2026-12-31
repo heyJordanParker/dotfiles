@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Review a whole project for what slows its agents down, such as fixes that needed more fixes, two ways to do one thing, and old code nobody removed, and bring the Architect each cause as a designed proposal. Use when the daily review of a project is due, and when the Architect asks for an architecture review.
+description: Review a whole project for what slows its agents down, such as fixes that needed more fixes, two ways to do one thing, and old code nobody removed, and bring the Architect each cause as a designed proposal. Use when the project manager flags repeated fixes or when the Architect asks for an architecture review.
 ---
 
 # Review a whole project
