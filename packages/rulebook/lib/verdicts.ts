@@ -1,26 +1,20 @@
 // Reads whether a Board thread may be built, and whether it may ship.
 
-import { APPROVED, byJordan, readOf, threadsAt, threadsLabeled } from './board.ts'
+import { readOf, threadsAt, threadsLabeled } from './board.ts'
 import type { Change, Post, Read, Thread } from './board.ts'
 import { askCmod } from './cmod.ts'
 import { commitsSinceLastVersion, onlyRaisesTheVersion } from './releases.ts'
 
-// Jordan reviews every design himself, so only his verdict or a reply of his after the last handover to review lets it build.
-// His first post asks for the work, and never reviews it.
+// Its orchestrator hands Jordan the designs he reviews, at stage=review, and builds the rest itself, @th_54ohntjnhv4n-ada0pj.
+// A thread handed to review builds only on his verdict or a reply of his after the last handover. His first post asks for
+// the work, and never reviews it.
 export function buildable(read: Read): boolean {
-  const handedAt = handoverOf(read)?.at ?? ''
+  const handover = handoverOf(read)
+  if (handover === undefined) return true
+  const handedAt = handover.at ?? ''
   const verdict = verdictOf(read)
   const accepted = verdict?.value === 'accepted' && verdict.by?.actor === 'person' && (verdict.at ?? '') > handedAt
   return accepted || answeredSince(read, handedAt, false)
-}
-
-// Jordan leaves some designs to their orchestrator, @th_fauzy6w7njzl-a3lfpj. The check can't tell which, so the orchestrator
-// names his post that leaves it, in the thread's first post, as a commit does.
-export async function leftToItsOwner(read: Read): Promise<boolean> {
-  const post = APPROVED.exec(read.message?.text ?? '')?.[1]
-  if (post === undefined) return false
-  const cited = await readOf(post)
-  return byJordan([cited?.message, ...(cited?.replies ?? [])].find((one) => one?.id === post))
 }
 
 // When the orchestrator accepted a thread's proof, or undefined while nobody did. A thread keeps an older verdict on its design,

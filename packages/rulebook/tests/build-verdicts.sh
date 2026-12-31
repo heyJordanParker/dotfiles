@@ -1,6 +1,7 @@
 #!/bin/zsh
-# A thread moves to build only once Jordan reviewed its latest design: his reply after its last handover to review, or his own verdict.
-# An agent's verdict, Jarvis's included, counts for nothing, #th_akrie4ovw6xd.
+# A thread handed to review moves to build only once Jordan reviewed its latest design: his reply after its last handover, or his
+# own verdict. An agent's verdict, Jarvis's included, counts for nothing, #th_akrie4ovw6xd. A thread never handed to review is its
+# orchestrator's to build, #th_54ohntjnhv4n-ada0pj.
 r() { (cd /tmp && rulebook check --command="$1" 2>&1) | grep -q require-accepted-verdicts-on-board-builds && echo refused || echo passed; }
 for thread in th_byokqh67xmol th_7qgfmba4nj4q th_tjel3u2ojqvt th_ea3v5vzsmhd2 th_wiwu4i4e445m th_jcln227zw3fc; do
   echo "stage=build on $thread: $(r "cmod board label $thread stage=build && cmod board tasks claim $thread --lease 1h")"
@@ -10,7 +11,7 @@ echo "stage=verify on th_byokqh67xmol: $(r 'cmod board label th_byokqh67xmol sta
 echo "unblock and stage=build on th_ea3v5vzsmhd2: $(r 'cmod board tasks unblock th_ea3v5vzsmhd2 && cmod board label th_ea3v5vzsmhd2 stage=build && cmod board tasks claim th_ea3v5vzsmhd2 --lease 1h')"
 echo "stage=build on th_rgrf4ulygkhi, which Jarvis filed and accepted before Jordan took the review: $(r 'cmod board label th_rgrf4ulygkhi stage=build')"
 
-# Threads on a Board of its own. A part split from a thread is a thread of its own, and builds only on its own review.
+# Threads on a Board of its own. A part split from a thread is a thread of its own, judged by its own stages.
 source "${0:A:h}/own-board.zsh"; name=splitcheck
 me() { CLAUDE_CODE_SESSION_ID=11111111-1111-4111-8111-111111111111 cmod board "$@"; }
 other() { CLAUDE_CODE_SESSION_ID=22222222-2222-4222-8222-222222222222 cmod board "$@"; }
@@ -58,14 +59,14 @@ self=$(new 'A design its owner accepted'); me label $self stage=review >/dev/nul
 echo "the owner builds on a verdict it gave itself: $(as $owner $self)"
 echo "a third agent builds on that verdict: $(as $third $self)"
 
-# A task made of an existing thread is judged as its label is, and a design Jordan left to its orchestrator builds on its citation, #th_ozukxr4emgoa.
+# A task made of an existing thread is judged as its label is, #th_ozukxr4emgoa. A line citing Jordan lets nothing through.
 create() { r "cmod board tasks create $1 --label stage=build --label priority=high --for $owner"; }
 answered=$(bare "A faster server$cause")
 echo "a task made of a thread Jordan answered: $(create $answered)"
-echo "a task made of a thread nobody reviewed: $(create $ux)"
+echo "a task made of a thread at review that he never answered: $(create $ux)"
+speedup=$(new 'A faster server')
+echo "a speedup its orchestrator owns, never handed to review: $(b $speedup)"
+echo "the same speedup made a task at build: $(create $speedup)"
 ruling=$(as_jordan reply "$(jq -nc --arg id $(jordan_posts $name 'Build what you graft') --arg text 'I do not need to approve anything that is not major.' '[$id, {text: $text}]')" | jq -r '.id // .message.id')
-graft=$(new "A graft"$'\n\n'"Approved: @$ruling")
-echo "a design that names Jordan's post leaving it to its orchestrator: $(b $graft)"
-echo "the same design made a task at build: $(create $graft)"
-agents=$(me reply $graft 'I approve it myself.' --json | jq -r '.id // .message.id')
-echo "a design that names an agent's post: $(b $(new "A graft"$'\n\n'"Approved: @$agents"))"
+cited=$(new "A graft"$'\n\n'"Approved: @$ruling"); me label $cited stage=review >/dev/null
+echo "a design at review that cites a post of Jordan's instead of his review: $(b $cited)"
