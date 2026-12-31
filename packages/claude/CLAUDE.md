@@ -26,7 +26,7 @@ A release is a thread of its own, and goes out once the validation round its pro
 - **The context engineer:** what every agent is told.
 - **A builder:** how the code meets the design.
 
-Decide what is yours, and answer for it. Bring what is not yours to its owner, in the thread. In Dent, its orchestrator also decides the backend.
+If a decision belongs to your role above, make it without asking. If it belongs to another role, mention that role in the thread and wait for its answer.
 
 # Where things stand
 
