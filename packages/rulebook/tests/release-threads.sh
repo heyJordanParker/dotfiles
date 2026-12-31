@@ -44,6 +44,14 @@ echo "a commit that names no thread: $(r 'cmod publish')"
 g revert --no-edit HEAD >/dev/null
 echo "the same, once that commit is reverted: $(r 'cmod publish')"
 
+merged=$(finished 'A design merged whole')
+g switch -qc design; change design; change design-2; g switch -q main
+g merge -q --no-ff design -m "Merge the design" -m "Part of @$merged"
+echo "unnamed commits that a merge naming a finished thread brought: $(r 'cmod publish')"
+g switch -q --detach HEAD~1; g branch -qf main HEAD; g switch -q main; g merge -q --no-ff design -m "Merge the design"
+echo "the same, when the merge names no thread: $(r 'cmod publish')"
+g switch -q --detach HEAD~1; g branch -qf main HEAD; g switch -q main
+
 change unfinished "Part of #$open"
 echo "main with an unfinished commit: $(r 'cmod publish')"
 [[ $(said 'cmod publish') == *"@$open, which is not complete"* ]] && echo "its refusal names the unfinished thread: yes" || echo "its refusal names the unfinished thread: no"

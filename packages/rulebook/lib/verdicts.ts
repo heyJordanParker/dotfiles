@@ -3,7 +3,7 @@
 import { readOf, threadsAt, threadsLabeled } from './board.ts'
 import type { Change, Post, Read, Thread } from './board.ts'
 import { askCmod } from './cmod.ts'
-import { commitsSinceLastVersion, onlyRaisesTheVersion } from './releases.ts'
+import { commitsSinceLastVersion, mergedBy, onlyRaisesTheVersion } from './releases.ts'
 
 // Its orchestrator hands Jordan the designs he reviews, at stage=review, and builds the rest itself, @th_54ohntjnhv4n-ada0pj.
 // A thread handed to review builds only on his verdict or a reply of his after the last handover. His first post asks for
@@ -84,10 +84,12 @@ export async function unfinishedOf(ships: readonly string[]): Promise<readonly (
 // A bugfix goes out at once. A release thread at build or verify goes out whole, so a version that holds one of its threads
 // waits for all of them, and a patch cherry-picked onto the last version's tag holds none.
 export async function releaseLack(project: string, folder: string, commit: string): Promise<string | undefined> {
-  const added = commitsSinceLastVersion(folder, commit).filter((one) => !onlyRaisesTheVersion(folder, one))
-  const loose = added.filter(({ subject, body }) => threadIdsIn(`${subject}\n${body}`).length === 0)
+  // A commit is named by its own message, or by the merge that brought it to the development branch.
+  const merged = mergedBy(folder, commit)
+  const added = commitsSinceLastVersion(folder, commit).filter((one) => !onlyRaisesTheVersion(folder, one)).map((one) => ({ ...one, threads: threadIdsIn(`${one.subject}\n${one.body}\n${merged.get(one.id) ?? ''}`) }))
+  const loose = added.filter(({ threads }) => threads.length === 0)
   if (loose.length > 0) return `It holds commits that name no thread: ${loose.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
-  const named = [...new Set(added.flatMap(({ subject, body }) => threadIdsIn(`${subject}\n${body}`)))]
+  const named = [...new Set(added.flatMap(({ threads }) => threads))]
   const release = await releaseThread(project)
   const members = release === undefined ? [] : await releaseMembers(release)
   const whole = members.some((member) => named.includes(member)) ? members : []

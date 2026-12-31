@@ -164,6 +164,22 @@ export function commitsSinceLastVersion(folder: string, commit: string): readonl
   return commits.filter(({ id }) => !undone.has(id))
 }
 
+// Each commit a merge on the development branch's own line brought since the last version, with that merge's message.
+export function mergedBy(folder: string, commit: string): ReadonlyMap<string, string> {
+  const last = lastVersion(folder)
+  const merged = new Map<string, string>()
+  if (!last) return merged
+  for (const merge of mergesIn(folder, `${last}..${commit}`)) {
+    for (const id of (git(folder, 'rev-list', `${merge.id}^1..${merge.id}^2`) ?? '').split('\n').filter(Boolean)) merged.set(id, `${merge.subject}\n${merge.body}`)
+  }
+  return merged
+}
+
+function mergesIn(folder: string, range: string): readonly Commit[] {
+  const log = git(folder, 'log', '--first-parent', '--merges', '--format=%H%x1f%aI%x1f%s%x1f%b%x1e', range) ?? ''
+  return log.split('\x1e').map((entry) => entry.trim().split('\x1f')).filter(([id]) => id).map(([id = '', writtenAt = '', subject = '', body = '']) => ({ id, writtenAt, subject, body }))
+}
+
 // A commit that changes no file raises the version in its message.
 export function onlyRaisesTheVersion(folder: string, commit: Commit): boolean {
   return filesOf(folder, commit).every((file) => VERSION_FILES.test(file))
