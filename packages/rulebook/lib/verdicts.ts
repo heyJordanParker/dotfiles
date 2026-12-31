@@ -1,6 +1,6 @@
 // Reads whether a Board thread may be built, and whether it may ship.
 
-import { readOf, threadsAt, threadsLabeled } from './board.ts'
+import { APPROVED, byJordan, readOf, threadsAt, threadsLabeled } from './board.ts'
 import type { Change, Post, Read, Thread } from './board.ts'
 import { askCmod } from './cmod.ts'
 import { commitsSinceLastVersion, onlyRaisesTheVersion } from './releases.ts'
@@ -12,6 +12,15 @@ export function buildable(read: Read): boolean {
   const verdict = verdictOf(read)
   const accepted = verdict?.value === 'accepted' && verdict.by?.actor === 'person' && (verdict.at ?? '') > handedAt
   return accepted || answeredSince(read, handedAt, false)
+}
+
+// Jordan leaves some designs to their orchestrator, @th_fauzy6w7njzl-a3lfpj. The check can't tell which, so the orchestrator
+// names his post that leaves it, in the thread's first post, as a commit does.
+export async function leftToItsOwner(read: Read): Promise<boolean> {
+  const post = APPROVED.exec(read.message?.text ?? '')?.[1]
+  if (post === undefined) return false
+  const cited = await readOf(post)
+  return byJordan([cited?.message, ...(cited?.replies ?? [])].find((one) => one?.id === post))
 }
 
 // When the orchestrator accepted a thread's proof, or undefined while nobody did. A thread keeps an older verdict on its design,

@@ -84,6 +84,13 @@ export function withVariables(word: string, line: string): string {
   return word.replace(/\$\{?(\w+)\}?/g, (name, variable: string) => new RegExp(`(?:^|[\\s;])${variable}="?([^\\s;"]+)`).exec(line)?.[1] ?? name)
 }
 
+// The line that names the post where Jordan said yes, in a commit message or in a thread's first post.
+export const APPROVED = /^Approved:\s*@?#?(th_[0-9a-z]+-[0-9a-z]+)\s*$/m
+
+export function byJordan(post: Post | undefined): boolean {
+  return post?.author?.kind === 'person' && post.by?.actor === 'person'
+}
+
 export function isThreadId(word: string): boolean {
   return /^#?(?:[0-9a-f]{8}-|th_)/.test(word)
 }

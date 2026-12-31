@@ -57,3 +57,15 @@ echo "its owner sends it back: $(as $owner $checked)"
 self=$(new 'A design its owner accepted'); me label $self stage=review >/dev/null; me label $self verdict=accepted >/dev/null
 echo "the owner builds on a verdict it gave itself: $(as $owner $self)"
 echo "a third agent builds on that verdict: $(as $third $self)"
+
+# A task made of an existing thread is judged as its label is, and a design Jordan left to its orchestrator builds on its citation, #th_ozukxr4emgoa.
+create() { r "cmod board tasks create $1 --label stage=build --label priority=high --for $owner"; }
+answered=$(bare "A faster server$cause")
+echo "a task made of a thread Jordan answered: $(create $answered)"
+echo "a task made of a thread nobody reviewed: $(create $ux)"
+ruling=$(as_jordan reply "$(jq -nc --arg id $(jordan_posts $name 'Build what you graft') --arg text 'I do not need to approve anything that is not major.' '[$id, {text: $text}]')" | jq -r '.id // .message.id')
+graft=$(new "A graft"$'\n\n'"Approved: @$ruling")
+echo "a design that names Jordan's post leaving it to its orchestrator: $(b $graft)"
+echo "the same design made a task at build: $(create $graft)"
+agents=$(me reply $graft 'I approve it myself.' --json | jq -r '.id // .message.id')
+echo "a design that names an agent's post: $(b $(new "A graft"$'\n\n'"Approved: @$agents"))"

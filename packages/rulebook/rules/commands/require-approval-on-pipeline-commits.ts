@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { defineRule } from '@cmodjs/rulebook'
 import type { Command } from '@cmodjs/rulebook'
-import { readOf } from '../../lib/board.ts'
+import { APPROVED, byJordan, readOf } from '../../lib/board.ts'
 import { commitMessages } from '../../lib/commit.ts'
 import { git } from '../../lib/git.ts'
 import { absolutePath } from '../../lib/shell.ts'
@@ -13,8 +13,6 @@ const SKILL_FILE = new RegExp(`^packages/(?:agents|claude)/skills/(?:${PIPELINE_
 const GLOBAL_CLAUDE = 'packages/claude/CLAUDE.md'
 
 const PIPELINE_SECTIONS = ['Pipeline', 'Who decides']
-
-const APPROVED = /^Approved:\s*@?#?(th_[0-9a-z]+-[0-9a-z]+)\s*$/m
 
 export default defineRule({
   description: 'Commit a change to the Pipeline only with a line naming the post where Jordan said yes.',
@@ -72,7 +70,7 @@ async function lackOf(messages: readonly string[], changed: readonly string[]): 
   if (read === undefined) return `${what} The Board did not answer for ${post}, so nobody can see that Jordan said yes.`
   const found = [read.message, ...(read.replies ?? [])].find((one) => one?.id === post)
   if (found === undefined) return `${what} The Board has no post ${post}.`
-  if (found.author?.kind === 'person' && found.by?.actor === 'person') return undefined
+  if (byJordan(found)) return undefined
   return `${what} ${post} is by ${found.author?.name ?? 'somebody else'}, not Jordan. Name the post where he said yes.`
 }
 
