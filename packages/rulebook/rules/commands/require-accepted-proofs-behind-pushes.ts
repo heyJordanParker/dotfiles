@@ -9,9 +9,9 @@ import { proofAcceptedAt } from '../../lib/verdicts.ts'
 const CHANGES_WHAT_IS_SENT: ReadonlySet<string> = new Set(['commit', 'merge', 'cherry-pick', 'revert', 'am', 'reset', 'switch', 'checkout'])
 
 export default defineRule({
-  description: "Push to the development branch only a thread's own branch, once its orchestrator accepted the proof after its last commit.",
+  description: 'Push to the development branch only commits owned by a thread whose orchestrator accepted the proof after its last commit.',
   message: '{{ lack }}',
-  fix: 'Build the thread as one commit on a branch named after it, push that branch, and hand the thread to your orchestrator as /build says. Once /check-proof accepts it, run git fetch origin && git rebase origin/{{ development }}, then the whole suite, then git push origin <thread id>:{{ development }} as a command of its own.',
+  fix: 'Build the thread as one commit with a "Part of @<thread id>" line on your worktree branch and hand the thread to your orchestrator as /build says. Once /check-proof accepts it, run git fetch origin && git rebase origin/{{ development }}, then the whole suite, then git push origin HEAD:{{ development }} as a command of its own.',
   files: ['@command'],
   create(context) {
     const earlier: string[] = []
@@ -31,7 +31,7 @@ export default defineRule({
 
 async function lackOf({ development, sendsNothing, stopsAsking, threads }: Landing): Promise<string | undefined> {
   if (sendsNothing) return undefined
-  if (threads.length === 0) return `This sends commits to ${development} that no thread owns: a thread's branch is named after it, such as th_abc123, and a commit names its thread with a "Part of @<thread id>" line.`
+  if (threads.length === 0) return `This sends commits to ${development} that no thread owns: include a "Part of @<thread id>" line in the commit message.`
   for (const { thread, commits } of threads) {
     const acceptedAt = await proofAcceptedAt(await readOf(thread))
     if (acceptedAt === undefined) return `@${thread} has no accepted proof. Its orchestrator sets verdict=accepted on it at stage=verify, once /check-proof holds.`

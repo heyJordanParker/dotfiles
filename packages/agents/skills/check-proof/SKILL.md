@@ -11,7 +11,7 @@ The builder checked its work with /prove, and answers for it. You are the safety
 Does it show, after the last change, that the Architect or the User now has what was asked for? A proof that leaves out a part of the request goes back.
 Never: a claim accepted with nothing shown.
 
-## 2. Use the work on the thread's branch once as the User, at the point you doubt, or where a fault would hurt most
+## 2. Use the work in the builder's worktree once as the User, at the point you doubt, or where a fault would hurt most
 
 IF the design changes what a User sees or does:
 ### Check every line of its UX on the work

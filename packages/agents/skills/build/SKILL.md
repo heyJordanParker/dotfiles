@@ -1,14 +1,14 @@
 ---
 name: build
-description: Build one accepted design on its thread's branch, prove it, and bring it to the development branch once it is accepted. Use when a thread at stage=build is assigned to you.
+description: Build one accepted design on your worktree's branch, prove it, and bring it to the development branch once it is accepted. Use when a thread at stage=build is assigned to you.
 ---
 
 # Build
 
 The accepted design says what the User gets. How the code does it is yours.
 
-## 1. Read the design, the thread, and the Module files, claim the thread, and start its branch
-`git fetch origin && git switch -C <thread id> origin/<development branch>`, in your own worktree.
+## 1. Read the design, the thread, and the Module files, claim the thread, and start from the latest development branch
+`git fetch origin && git switch -C <worktree-name> origin/<development branch>`, in your own worktree.
 
 IF something in the design can't be built, or would cost the User something it doesn't name:
 ### Post that to the orchestrator, and take your next thread
@@ -31,8 +31,8 @@ That is the old path, its data, its tests, and its words in the docs.
 ## 5. Prove it with /prove, after your last change, the way the User uses it
 The whole test suite passes, and is no slower than before.
 
-## 6. Commit once with /commit on the thread's branch, and push that branch
-The commit takes the `(not built)` mark off each line it makes true. A fix before the accept goes into the same commit with `git commit --amend`, and `git push --force-with-lease origin <thread id>` brings it there, so the thread stays one commit.
+## 6. Commit once with /commit on your worktree's branch
+The commit takes the `(not built)` mark off each line it makes true and includes `Part of @<thread id>`. A fix before the accept goes into the same commit with `git commit --amend`, so the thread stays one commit.
 
 ## 7. Hand it over in the thread
 Say what the User can do now, what shows it, and the commit.
@@ -45,5 +45,5 @@ Example: "The export test failed twice by chance. I ran the whole suite three ti
 ### Label the thread `stage=verify`, assign it to the orchestrator, and take the next one
 
 ## 8. Once /check-proof accepts it, bring it to the development branch
-Run `git fetch origin && git rebase origin/<development branch>` on its branch, then the whole suite, then `git push origin <thread id>:<development branch>` as a command of its own. When that push is refused because the development branch moved, rebase again. Then complete the thread.
+Run `git fetch origin && git rebase origin/<development branch>` on your branch, then the whole suite, then `git push origin HEAD:<development branch>` as a command of its own. When that push is refused because the development branch moved, rebase again. Then complete the thread.
 Never: a commit after the accept, which sends the thread through /check-proof again.

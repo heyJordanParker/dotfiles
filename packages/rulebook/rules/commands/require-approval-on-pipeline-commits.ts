@@ -6,7 +6,7 @@ import { commitMessages } from '../../lib/commit.ts'
 import { git } from '../../lib/git.ts'
 import { absolutePath } from '../../lib/shell.ts'
 
-const PIPELINE_SKILLS = ['triage', 'root-cause-analysis', 'write-design', 'review-design', 'present', 'build', 'check-proof', 'board']
+const PIPELINE_SKILLS = ['triage', 'shaping', 'root-cause-analysis', 'write-design', 'prototype', 'present', 'build', 'check-proof', 'board']
 
 const SKILL_FILE = new RegExp(`^packages/(?:agents|claude)/skills/(?:${PIPELINE_SKILLS.join('|')})/`)
 
