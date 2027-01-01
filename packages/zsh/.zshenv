@@ -32,6 +32,8 @@ export HOMEBREW_NO_ENV_HINTS=1
 # npm auth lives untracked so `npm login` never writes into the dotfiles tree
 export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NPM_CONFIG_FUND=false
+# agent-browser keeps a headless Chrome for an hour after its last command by default
+export AGENT_BROWSER_IDLE_TIMEOUT_MS=300000
 export PATH="$HOME/.local/bin:$HOME/.claude/local:$HOME/bin:$BUN_INSTALL/bin:$GOPATH/bin:$HOME/.cargo/bin:$HOME/.antigravity/antigravity/bin:$HOME/.lando/bin:$HOMEBREW_PREFIX/opt/ruby/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/local/bin:${PATH:-/usr/bin:/bin:/usr/sbin:/sbin}"
 
 # Claude Code leaves the input of some agent commands open, and no agent can type into it, so a command that reads it would never end.
