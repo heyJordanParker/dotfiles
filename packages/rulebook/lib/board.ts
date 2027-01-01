@@ -20,6 +20,7 @@ export type Thread = Post & {
   readonly title?: string
   readonly labels?: Readonly<Record<string, string>>
   readonly task?: { readonly state?: string; readonly for?: string | null; readonly claim?: { readonly actor?: string } | null } | null
+  readonly closed?: { readonly as?: string } | null
 }
 
 export type Read = { readonly message?: Thread; readonly replies?: readonly Post[]; readonly labelChanges?: readonly Change[] }

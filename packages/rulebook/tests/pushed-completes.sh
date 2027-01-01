@@ -23,4 +23,8 @@ g switch -q main
 git clone -q $ROOT/origin.git $ROOT/copy; git -C $ROOT/copy fetch -q $REPO main
 git -C $ROOT/copy -c user.name=t -c user.email=t@t cherry-pick -x $own >/dev/null; git -C $ROOT/copy push -q origin main; g fetch -q
 echo "its own commit pushed as a copy: $(r $MINE)"
+REWORKED=th_cccccccccccc
+g switch -q -c $REWORKED origin/main; change rework.ts; g switch -q --detach origin/main
+echo y >> $REPO/rework.ts; g add -A; g commit -qm "fix: rework.ts"; g push -q origin HEAD:main; g fetch -q
+echo "its branch's commit pushed reworked after a rebase: $(r $REWORKED)"
 rm -rf $ROOT

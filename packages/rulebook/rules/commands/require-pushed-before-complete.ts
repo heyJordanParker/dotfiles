@@ -23,14 +23,16 @@ export default defineRule({
   },
 })
 
-// A thread's commits are those on its own branch and those that name it with `Part of`. Agents share a folder, so a commit that names no thread on another branch is somebody else's. `--cherry-pick` leaves out a commit that was pushed as a copy.
+// A thread's commits are those on its own branch and those that name it with `Part of`. Agents share a folder, so a commit that names no thread on another branch is somebody else's. `--cherry-pick` leaves out a commit that was pushed as a copy, and a commit whose subject the development branch holds was pushed reworked, as a rebase leaves the old copy on a stale branch.
 function unpushedOf(thread: string, folder: string): readonly string[] {
   if (git(folder, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/HEAD') === undefined) return []
   const id = isThread(thread) ? thread : git(folder, 'branch', '--show-current')?.trim() ?? ''
   if (!isThread(id)) return []
   const named = commitsIn(folder, 'refs/remotes/origin/HEAD...HEAD', '--cherry-pick', '--right-only').filter(({ body }) => threadsOf(body).includes(id))
-  const branch = git(folder, 'rev-parse', '--verify', '--quiet', `refs/heads/${id}`) === undefined ? [] : commitsIn(folder, `refs/remotes/origin/HEAD...refs/heads/${id}`, '--cherry-pick', '--right-only')
-  const subjects = new Map([...named, ...branch].map(({ id: commit, subject }) => [commit, `"${subject}"`]))
+  const hasBranch = git(folder, 'rev-parse', '--verify', '--quiet', `refs/heads/${id}`) !== undefined
+  const branch = hasBranch ? commitsIn(folder, `refs/remotes/origin/HEAD...refs/heads/${id}`, '--cherry-pick', '--right-only') : []
+  const landed = new Set(hasBranch ? commitsIn(folder, `refs/heads/${id}..refs/remotes/origin/HEAD`).map(({ subject }) => subject) : [])
+  const subjects = new Map([...named, ...branch].filter(({ subject }) => !landed.has(subject)).map(({ id: commit, subject }) => [commit, `"${subject}"`]))
   return [...subjects.values()]
 }
 

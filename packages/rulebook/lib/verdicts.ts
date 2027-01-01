@@ -50,10 +50,10 @@ export async function releaseMembers(read: Read): Promise<readonly string[]> {
 }
 
 // What keeps a thread out of a release, or undefined when it can ship. Its build already waited for Jordan's review where it
-// had a design, and a bug fix needs none, so a completed thread ships.
+// had a design, and a bug fix needs none, so a completed thread ships: a task completed, or a plain post closed as completed.
 async function lackOf(id: string): Promise<string | undefined> {
-  const read = await readOf(id)
-  return read?.message?.task?.state === 'completed' ? undefined : 'is not complete'
+  const thread = (await readOf(id))?.message
+  return thread?.task?.state === 'completed' || thread?.closed?.as === 'completed' ? undefined : 'is not complete'
 }
 
 // Jordan has the last word, so his answer after a rejection lifts it.
