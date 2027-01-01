@@ -6,7 +6,7 @@ description: Shape a piece of work before anything is designed, as Shape Up does
 # Shaping
 
 - Precedent: Ryan Singer's shaping skills, from Shape Up, with agents in every seat a person holds in them.
-- The orchestrator shapes alone, and nothing here waits for the Architect. Agents take the first option they think of, so every option gets a fair sketch, and only the fit check picks.
+- The project's architect shapes alone, and nothing here waits for the Architect. Agents take the first option they think of, so every option gets a fair sketch, and only the fit check picks.
 - Requirements, boundaries, and shapes change each other in any order.
 - `CURRENT` is the reserved shape name for the system as it is.
 

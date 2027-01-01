@@ -45,8 +45,8 @@ Then ask what the Architect would say to it, from what he said to the ones befor
 
 ## 6. Get it reviewed
 
-### Bring every design to the Architect as a Proposal with /present
-He reviews each design himself, and nothing of it is built before his yes. Move the thread to `review` with /board, then work in everything his answer names.
+### Bring designs that change Capabilities, UX, major Architecture, or a language/specimen to the Architect as a Proposal with /present
+Nothing of those is built before his yes. Move the thread to `review` with /board, then work in everything his answer names. Move internal functional improvements, non-UX bugfixes, and UX threads whose prototype he already approved straight to `build`.
 
 IF he accepts it:
 ### Hand it to a builder

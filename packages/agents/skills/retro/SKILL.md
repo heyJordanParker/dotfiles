@@ -12,7 +12,8 @@ description: Find out what went wrong in how the recent work of a project ran, d
 ## 1. Read what happened
 
 - **The sessions:** `cmod sessions list --since <time> --json`, then `cmod sessions read messages <id> --json` for each.
-- **The threads:** `cmod board read <channel>`, with their stages, owners, and due times.
+- **The threads:** `cmod board read <channel>`, with their stages, owners, and due times, plus `cmod board tasks <channel> --state canceled --json` to audit canceled work and its reasons.
+- **Daily all-projects run (from `parkerlabs`):** run across every channel and running session across devices (`cmod sessions list --every-project --running` and `cmod telemetry sum --since 24h --by agent --by session --every-device`), compare `/flow-numbers` against the last report in the retro thread, report whether each finding from the last report is fixed now, and reply in the retro thread.
 - **The earlier actions:** the newest `docs/agents/<YYYYMMDD>-retro/report.md`.
 - **What changed meanwhile:** `git log` of the instructions and checks, and the CI runs with `gh run list`.
 
