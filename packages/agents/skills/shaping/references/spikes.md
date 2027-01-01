@@ -1,6 +1,6 @@
 # Spike an unknown
 
-A spike learns how something works and which steps a part needs. The orchestrator reads what it found, and then clears the part's flag or changes the shape.
+A spike learns how something works and which steps a part needs. The project's architect reads what it found, and then clears the part's flag or changes the shape.
 
 ## 1. Write one `spike-<topic>.md` per unknown, beside `shaping.md`
 

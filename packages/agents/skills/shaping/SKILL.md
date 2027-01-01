@@ -128,7 +128,7 @@ One design holds it, built by one builder in one commit, also when it is ambitio
 IF one part blocks other agents or has to come first, is critical while the rest is not, is reviewed differently, or needs a prototype while the rest is settled:
 ### File that part as a thread of its own with /triage
 It takes its Rs and its part of the shape, and its own labels and task, and runs every step after this one in its own thread.
-A change to what a User sees or does by more than a label is such a part: the Architect picks it from a prototype at the end, while he reviews the rest by its design first. Its thread holds only what he picks, and is built last. The system work, the whole frontend included, stays here, so only his pick waits on him.
+A change to what a User sees or does by more than a label is such a part: a builder shows the Architect its prototype, and once he picks one, the thread goes to build with no design review. Its thread holds only what he picks. The system work, the whole frontend included, stays here, so only his pick waits on him.
 
 ## 10. Keep the documents current
 

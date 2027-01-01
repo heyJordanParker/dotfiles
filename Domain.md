@@ -58,7 +58,7 @@ _Avoid_: SOP, workflow
 
 **Task**: The work the Agent does to reach a verifiable result, one step toward the Goal.
 
-**Shaping**: The Orchestrator's discovery before the design: the requirements, boundaries, and competing shapes of the deliverable, settled by a fit check.
+**Shaping**: The project architect's discovery before the design: the requirements, boundaries, and competing shapes of the deliverable, settled by a fit check.
 
 **Affordance**: A thing the Agent may act on. UI Affordances are what the User sees and uses. Code Affordances are the files, APIs, and database changes behind them.
 

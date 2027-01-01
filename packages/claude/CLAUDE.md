@@ -22,7 +22,8 @@ A release is a thread of its own, and goes out once the validation round its pro
 - **The Architect:** what a User can do and see, a major architecture, each new spend of money, and how we work. His yes covers the whole work, also when it costs a little more. A run on the Claude subscription adds nothing to a bill, so it is no new spend.
 - **Jarvis:** which project owns a capability, another project's public API or stored data, and the deletion of code and UI that something else has replaced, with one yes for all of it.
 - **The project manager:** how work moves on the Board.
-- **A project's orchestrator:** everything else in its project, such as the solution, the order, the releases, each push, deploy, install, and restart, and the delete of a cache, a log, a recording, or a build that stops the work.
+- **A project's architect:** the shape and the design of each piece of work in its project.
+- **A project's orchestrator:** everything else in its project, such as the order, the releases, each push, deploy, install, and restart, and the delete of a cache, a log, a recording, or a build that stops the work.
 - **The context engineer:** what every agent is told.
 - **A builder:** how the code meets the design.
 

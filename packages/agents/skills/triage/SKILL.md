@@ -95,7 +95,7 @@ Read all of it, and find out with step 1 of /shaping what still holds. Then go o
 Work that is done, replaced, or whose Problem is gone is canceled with the reason. What the Architect asked for closes only when it is done, or by his word.
 
 IF a builder is free:
-### Move the next thread to `todo` at once, and run /shaping
+### Move the next thread to `todo` at once, for the project's architect to run /shaping
 Hand the accepted design over with /orchestrate, one thread at a time, a small one such as a bug too.
 Never: an idle builder beside a full backlog.
 
