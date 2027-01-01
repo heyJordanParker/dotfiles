@@ -40,8 +40,8 @@ The Rule loads when you open one. Show each System whole: all its Capabilities, 
 ### Check the design against R, line by line
 Then ask what the Architect would say to it, from what he said to the ones before. Change the design until you would build it yourself without asking.
 
-### Commit it to the branch of its thread
-`~/.claude/skills/write-design/scripts/commit-design.sh <thread id> <design.md>` prints the link for the thread's first post.
+### Commit `design.md` to `designs/<slug>`
+`~/.claude/skills/write-design/scripts/commit-design.sh docs/designs/<slug>/design.md` commits `design.md` alone and prints the link for the thread's first post.
 
 ## 6. Get it reviewed
 

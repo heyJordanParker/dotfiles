@@ -1,6 +1,6 @@
 # Shaping documents
 
-Each stands in `docs/designs/<name>/`, beside the `design.md` it leads to.
+Each stands in the Scratchpad (the thread's temp folder today, Infinity's scratchpad once it ships), never inside `docs/designs/<slug>/` and never committed to git.
 
 ## 1. Capture the source in `frame.md`
 

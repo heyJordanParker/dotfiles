@@ -11,7 +11,7 @@ file, and only `## Ways` holds the solutions that lost. For an Architectural Goa
 working on the codebase is the User.
 
 ### Solve every open Problem before writing the design
-Research it and find its Solution. Then check the design against the thread: every failure somebody hit is gone, every Capability it asks for is there, and the five questions below hold. When those three are true, the design is finished. A design under review lives on the branch `designs/<thread id>`, as /write-design says, and is committed here with the Builder's work once it is accepted.
+Research it and find its Solution. Then check the design against the thread: every failure somebody hit is gone, every Capability it asks for is there, and the five questions below hold. When those three are true, the design is finished. A design under review lives on the branch `designs/<slug>`, as /write-design says, and is committed here with the Builder's work once it is accepted.
 
 ### Answer the Architect's five questions on every change, under the drawing in `## Architecture`
 Each answer is checked against the code and the Precedent's own docs. An answer that finds a hack changes the design before the design goes to review.
@@ -110,6 +110,13 @@ Template:
 
   ## Revisions
   <one line per revision, the newest first: what it changed, and what was refused in the one before>
+
+### Name the design folder with a short human-readable slug, and keep transient files out of git
+Place each design at `docs/designs/<slug>/design.md`, where `<slug>` is a 2 to 5 word kebab-case noun phrase naming the capability or system (under 60 characters).
+Example: `docs/designs/infinity-plugins/design.md`, `docs/designs/php-sharp-rulebook/design.md`.
+Never: raw Board thread IDs (`th_...`), session IDs, commit hashes, date prefixes, or full sentences in design folder names, design branch names (`designs/<slug>`), headings, or links the Architect sees.
+
+`design.md` is the only committed design file. `frame.md`, `shaping.md`, spikes, and working notes are transient: keep them in the Scratchpad, never commit them under `docs/designs/`, and never link them (or `/tmp/` paths) from `design.md`.
 
 ### Name everything by what stands in the repository
 The thread links the design, so the design holds no id of a Board thread, a session, or an agent. Name other work by its file, and a person or an agent by name.

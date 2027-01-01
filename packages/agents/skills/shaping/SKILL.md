@@ -10,7 +10,7 @@ description: Shape a piece of work before anything is designed, as Shape Up does
 - Requirements, boundaries, and shapes change each other in any order.
 - `CURRENT` is the reserved shape name for the system as it is.
 
-The documents stand in `docs/designs/<name>/`. Writing one → [documents.md](references/documents.md)
+Transient shaping documents (`frame.md`, `shaping.md`, spikes) live in the Scratchpad (the thread's temp folder today, Infinity's scratchpad once it ships), never inside `docs/designs/`. Writing one → [documents.md](references/documents.md)
 
 ## 1. Frame the source
 
@@ -133,12 +133,12 @@ A change to what a User sees or does by more than a label is such a part: a buil
 ## 10. Keep the documents current
 
 ### Update every document a change touches, in the same turn
-The frame, `shaping.md`, the spikes, and the design say the same. Show every R, every part and sub-part, and every alternative, and put 🟡 on each table cell that changed since the last commit.
+The frame, `shaping.md`, the spikes, and the design say the same. Show every R, every part and sub-part, and every alternative, and put 🟡 on each table cell that changed since the last pass.
 
 ## 11. Hand the shape to /write-design
 
-### Commit the documents to the thread's branch, and label the thread `stage=design`
-`~/.claude/skills/write-design/scripts/commit-design.sh <thread id> docs/designs/<name>/shaping.md` commits every document in that folder, and prints a link for the thread.
+### Label the thread `stage=design` and hand the picked shape to /write-design
+Transient shaping files stay in the Scratchpad and are never committed to git.
 
 IF an architect of the project writes its designs:
 ### Assign the thread to them, as /board says

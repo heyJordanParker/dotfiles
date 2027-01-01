@@ -20,10 +20,27 @@ const OLD_MODULE = ['Capabilities', 'Precedent', 'API changes', 'Depends on']
 const UNPLANNED = '2026-12-25T20:00:00Z'
 
 const OUTSIDE_ID = /\bth_[0-9a-z]{12}\b|\bag_[0-9a-z]{12}\b|@[0-9a-f]{8}\b|\b(?=\d*[a-f])[0-9a-f]{8}-[0-9a-z]{3,4}\b(?!-)|\b(?:session|agent)\b[^\n]*\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/i
+const DATE_PREFIX = /^(?:\d{4}-\d{2}-\d{2}|\d{8})(?:[-_]|$)/
+const TRANSIENT_LINK = /\]\((?:[^)]*\/)?(?:shaping|frame)\.md(?:[#?][^)]*)?\)|\]\([^)]*\/tmp\/[^)]*\)/i
 
 type Section = { readonly name: string; readonly lines: string[]; readonly parts: Section[] }
 
 export function designProblem(text: string, file: string): string | undefined {
+  const filename = basename(file)
+  if (filename === 'shaping.md' || filename === 'frame.md') {
+    return `Transient shaping file (${filename}) stays in the Scratchpad and is never committed under docs/designs/.`
+  }
+  const slug = basename(dirname(file))
+  if (OUTSIDE_ID.test(slug) || DATE_PREFIX.test(slug)) {
+    return `The design folder "${slug}" holds a raw ID or date prefix. Use a short human-readable kebab-case slug (2 to 5 words).`
+  }
+  if (slug.length > 60 && !isHeld(file)) {
+    return `The design folder "${slug}" is ${slug.length} characters (limit 60). Use a short 2 to 5 word kebab-case slug.`
+  }
+  const transient = TRANSIENT_LINK.exec(text)?.[0]
+  if (transient !== undefined) {
+    return `It links a transient file (${transient}). A committed design.md is self-contained and never links shaping.md, frame.md, or /tmp/.`
+  }
   const sections = sectionsOf(text)
   if (isOldShape(sections) && isHeldBefore(RESHAPED, file)) return undefined
   const isPlanned = sections.some(({ name }) => name === 'Plan')
