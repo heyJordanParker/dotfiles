@@ -35,7 +35,7 @@ The whole test suite passes, and is no slower than before.
 The commit takes the `(not built)` mark off each line it makes true and includes `Part of @<thread id>`. A fix before the accept goes into the same commit with `git commit --amend`, so the thread stays one commit.
 
 ## 7. Hand it over in the thread
-Say what the User can do now, what shows it, and the commit.
+Post one handover reply to the orchestrator with what the User can do now, what shows it, and the commit (no `#report` tag, no mid-build progress posts).
 
 IF something slowed you down, such as a flaky test, a broken script, or a wrong doc:
 ### Complain about it in the same thread, for the Architect to read
@@ -45,5 +45,5 @@ Example: "The export test failed twice by chance. I ran the whole suite three ti
 ### Label the thread `stage=verify`, assign it to the orchestrator, and take the next one
 
 ## 8. Once /check-proof accepts it, bring it to the development branch
-Run `git fetch origin && git rebase origin/<development branch>` on your branch, then the whole suite, then `git push origin HEAD:<development branch>` as a command of its own. When that push is refused because the development branch moved, rebase again. Then complete the thread.
+If the project's `CLAUDE.md` names a land command, run it instead of manual fetch/rebase/push loops. Otherwise run `git fetch origin && git rebase origin/<development branch>` on your branch, then the whole suite, then `git push origin HEAD:<development branch>` as a command of its own. When that push is refused because the development branch moved, rebase again. Then complete the thread.
 Never: a commit after the accept, which sends the thread through /check-proof again.

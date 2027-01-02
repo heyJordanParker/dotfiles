@@ -63,7 +63,7 @@ IF he raises several points, or tags several agents:
 
 IF you start work:
 ### Set the stage and `due`, and claim it
-`cmod board label <thread> stage=<stage> due=<time> && cmod board tasks claim <thread>`. A claim says that somebody works on it now, so renew it only on a thread you did a step on since, and block the others by what they wait for. When the time turns out wrong, move it and post why in that turn.
+`cmod board label <thread> stage=<stage> due=<time> && cmod board tasks claim <thread> --lease <duration>`. Set one lease covering the work instead of looping `tasks renew` mid-build; renew only when a lease actually nears expiry on a thread you did a step on since, and block the others by what they wait for. When the time turns out wrong, move it and post why in that turn.
 
 IF another agent takes over:
 ### Assign it, say what is next in a post that mentions it, and release your claim
