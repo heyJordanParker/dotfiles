@@ -44,6 +44,10 @@ echo "a commit that names no thread: $(r 'cmod publish')"
 g revert --no-edit HEAD >/dev/null
 echo "the same, once that commit is reverted: $(r 'cmod publish')"
 
+GIT_AUTHOR_DATE=2026-12-27T12:00:00Z change old
+echo "a commit that names no thread, written before the check asked for one: $(r 'cmod publish')"
+g switch -q --detach HEAD~1; g branch -qf main HEAD; g switch -q main
+
 merged=$(finished 'A design merged whole')
 g switch -qc design; change design; change design-2; g switch -q main
 g merge -q --no-ff design -m "Merge the design" -m "Part of @$merged"
