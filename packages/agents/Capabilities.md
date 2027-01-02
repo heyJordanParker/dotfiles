@@ -47,6 +47,8 @@
 - A person can read a whole report in one post.
 - A person can see in a report how a system fits together.
 - A person can play each thing that happens in a drawing.
+- A person can see each file and API a change touches in one annotated tree.
+- A person can read the API, the callers, and the history of any file in a tree.
 - An agent can find which of its instructions caused a mistake.
 - An agent can follow a Prompt without knowing the correction behind it.
 - An agent can follow a step without opening the other Skills it names.

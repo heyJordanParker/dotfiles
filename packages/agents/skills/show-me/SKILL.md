@@ -1,6 +1,6 @@
 ---
 name: show-me
-description: Draw an architecture as a page the Architect can explore, with its Systems, what each one owns, its public API, and what a change adds and removes. Use for every post and design about more than one System, and for states, a flow, numbers, or a screen.
+description: Draw an architecture as a page the Architect can explore, with its Systems, what each one owns, its public API, and what a change adds and removes, or files and their APIs as an annotated tree. Use for every post and design about more than one System, for where files, folders, and APIs stand or move, and for states, a flow, numbers, or a screen.
 ---
 
 # Draw an architecture
@@ -9,6 +9,9 @@ description: Draw an architecture as a page the Architect can explore, with its 
 - The page draws itself from data. You write the data, and never HTML, CSS, or a color.
 - **Overview** is the map: the change among the Systems around it. A press on a System goes inside it. **Steps** goes close to one System, with what it keeps, its whole API, and why it changes. **Simulation** walks through one thing that happens. Each stands as Today and as Proposed, in one layout, so he sees what changes when he switches.
 - Up to twelve Systems stand open on one map. With more, each one that has others inside is closed, and its map opens with a press.
+
+IF it is files and folders, the APIs inside them, or both, also when a change adds, moves, renames, or removes them:
+### Draw them as an annotated tree, as [tree.md](references/tree.md) says
 
 IF it is a flow, a sequence, or what a User meets on the way through a Capability:
 ### Draw it as a `mermaid` flowchart, top to bottom, with what each arrow does written on it

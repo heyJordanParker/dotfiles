@@ -1,0 +1,175 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Each hue takes its lightness from the page's background, so it reads in any theme, light or dark. */
+:root{--lit:clamp(.5,(.6 - l)*1000,.8);--add:oklch(from var(--background,#fff) var(--lit) .16 150);--gone:oklch(from var(--background,#fff) clamp(.52,(.6 - l)*1000,.72) .18 25);--tint:13%;
+--rail:color-mix(in srgb,var(--muted-foreground) 40%,transparent);--soft:color-mix(in srgb,var(--foreground) 72%,var(--background));--row:1.25rem;--step:1rem;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:28rem;max-width:72rem;padding:.75rem;font:.8125rem/1.125rem ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--background);color:var(--foreground);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+button:focus-visible{outline:2px solid var(--ring,var(--primary));outline-offset:1px;border-radius:3px}
+[data-d=added]{--c:var(--add)}[data-d=removed]{--c:var(--gone)}
+.bar,.key{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .875rem}
+.bar{margin-bottom:.5rem}.key{font-size:.75rem;color:var(--muted-foreground);margin:0 0 .5rem;font-variant-numeric:tabular-nums}
+.key>span{display:flex;gap:.75rem;white-space:nowrap}.key span span{color:var(--c,inherit)}.key i{font-style:normal;color:var(--foreground)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.seg button{color:var(--muted-foreground);padding:.1875rem .625rem}.seg button[aria-pressed=true]{background:var(--muted);color:var(--foreground);font-weight:600}
+.all{margin-left:auto;font-size:.75rem;color:var(--muted-foreground)}@media(hover:hover){.all:hover{color:var(--foreground)}}
+.tree{display:grid;grid-template-columns:fit-content(67%) minmax(0,1fr)}
+.row{display:grid;grid-template-columns:subgrid;grid-column:1/-1;position:relative}
+.cell{display:flex;min-width:0;min-height:var(--row);padding-right:.75rem;font:.75rem/var(--row) var(--mono)}
+.rail{flex:none;width:var(--step);position:relative}
+.rail::before{content:"";position:absolute;left:.3125rem;top:0;bottom:0;border-left:1px solid transparent}
+.rail.v::before,.rail.t::before{border-color:var(--rail)}.rail.l::before{border-color:var(--rail);bottom:auto;height:calc(var(--row)/2)}
+.rail.t::after,.rail.l::after{content:"";position:absolute;left:.3125rem;right:.1875rem;top:calc(var(--row)/2);border-top:1px solid var(--rail)}
+.name{align-self:flex-start;min-width:0;overflow-wrap:break-word;padding-left:1ch;text-indent:-1ch}.name.api{font-size:.6875rem;padding-left:2ch;text-indent:-2ch}
+.dir{font-weight:600}.whole{white-space:nowrap}.api .fn{font-weight:600}
+.note .to{padding-left:0}.old{font-size:.6875rem;font-weight:400}.note .old{font-family:var(--mono);letter-spacing:-.01em}.to{color:var(--muted-foreground);padding:0 .3125rem}
+del,ins{text-decoration:none;border-radius:2px}del+ins{margin-left:.25rem}
+del{color:var(--gone);background:color-mix(in srgb,var(--gone) 20%,transparent)}ins{color:var(--add);background:color-mix(in srgb,var(--add) 20%,transparent)}
+.in{margin-left:.5rem;font-size:.6875rem;font-weight:400;color:var(--muted-foreground);white-space:nowrap}.old,.to,.in{line-height:1}
+.note{color:var(--soft);min-width:0;padding:0 .375rem;line-height:var(--row);text-wrap:pretty}
+code{font:.75rem/0 var(--mono)}
+/* What stays as it is steps back, so that the change stands out. */
+.diffs .row:not([data-d]) :is(.name,.note){color:var(--muted-foreground)}.diffs .row:not([data-d]) .dir{color:var(--soft)}
+.diffs .row:is([data-d=added],[data-d=removed]){background:color-mix(in srgb,var(--c) var(--tint),transparent)}.diffs .row:is([data-d=added],[data-d=removed]) .name{color:var(--c)}
+.row.on::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--foreground) 7%,transparent);pointer-events:none}
+/* Two columns: today on the left and proposed on the right, as a split diff. */
+.tree[data-layout=two].diffs{grid-template-columns:fit-content(42%) fit-content(58%) minmax(0,1fr)}
+.two .cell.was{padding-left:.375rem;border-right:1px solid var(--border)}
+.head{font-size:.75rem;color:var(--muted-foreground);line-height:var(--row)}.head>*{padding-left:.375rem}
+.diffs[data-layout=two] .row[data-d]{background:none}
+.two .void{background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--muted-foreground) 14%,transparent) 4px 5px)}
+.two:is([data-d=removed],[data-d=moved],[data-d=changed][data-own]) .was,.two[data-d=removed] .note{background:color-mix(in srgb,var(--gone) var(--tint),transparent)}
+.two:is([data-d=added],[data-d=moved],[data-d=changed][data-own]) :is(.now,.note){background:color-mix(in srgb,var(--add) var(--tint),transparent)}
+@media(max-width:760px){.apis .two .note{display:none}.tree[data-layout=two].apis{grid-template-columns:fit-content(46%) minmax(0,1fr)}}
+.card{position:absolute;z-index:9;width:min(27rem,calc(100vw - 1.5rem));padding:.625rem .75rem .6875rem;border-radius:9px;background:var(--popover,var(--card));color:var(--popover-foreground,var(--foreground));box-shadow:0 0 0 1px var(--border),0 2px 6px #0003,0 12px 32px #0005;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.card .n,.top i{color:var(--muted-foreground);font-style:normal;font-variant-numeric:tabular-nums}.sig{padding-left:2ch;text-indent:-2ch;color:var(--soft)}.sig[data-d]{color:var(--c)}.sig[data-d=changed]{color:inherit}.top{display:flex;flex-wrap:wrap;gap:0 .625rem;color:var(--muted-foreground);font:.6875rem/1.0625rem var(--mono)}
+.site{font:.6875rem/1.0625rem var(--mono);overflow-wrap:anywhere;margin-top:.1875rem}.site span{display:block;color:var(--muted-foreground)}.site code{font:inherit;display:block}
+.top .more{flex-basis:100%}.more{color:var(--muted-foreground);font:.75rem/1.0625rem ui-sans-serif,system-ui;text-decoration:underline;text-underline-offset:3px;margin-top:.1875rem}@media(hover:hover){.more:hover{color:var(--foreground)}}.top>div:not([hidden]){display:contents}.card dd b{font-weight:600}.sum{font:.75rem/1.0625rem ui-sans-serif,system-ui}
+.card>:last-child{margin-bottom:0}.card p{margin:0 0 .3125rem;color:var(--soft);text-wrap:pretty}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1875rem .75rem;margin:0;font-size:.75rem;line-height:1.0625rem}
+.card dt{color:var(--muted-foreground)}.card dd{margin:0;overflow-wrap:anywhere}.card dd.m{font:.6875rem/1.0625rem var(--mono)}
+.card dt.gap:not(:first-child),.card dd.gap:not(:nth-child(2)){margin-top:.375rem}.card p+dl{margin-top:.5rem}
+@media(max-width:480px){:root{--step:.75rem}.cell{font-size:.6875rem;padding-right:.625rem}.name.api{font-size:.625rem}.old{font-size:.625rem}.note{font-size:.75rem;line-height:1.0625rem;padding-block:.09375rem}.note code{font-size:.6875rem}.tree{grid-template-columns:fit-content(64%) minmax(0,1fr)}#layout{display:none!important}}
+</style>
+<div class="bar"><div class="seg" id="views"></div><div class="seg" id="layout"></div><button class="all" id="all"></button></div>
+<div class="key" id="key"></div>
+<div class="tree" id="tree"></div>
+<script type="module">
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),text=x=>esc(x).replace(/`([^`]+)`/g,'<code>$1</code>');
+const KINDS=['added','changed','moved','removed'],WORD={added:'added',removed:'removed',moved:'moved',changed:'changed'};
+// A path is its folders and files, then '#' before each API inside them: "Time/Instant.sharp#Instant parse(string text)".
+const parts=p=>{const[f,...a]=p.split('#');return[...(f.match(/[^/]+\/?/g)??[]),...a.map(x=>'#'+x)]},shown=p=>p.replace(/#/g,' › ').replace(/^ › /,''),fileOf=p=>p.includes('#')?p.slice(0,p.lastIndexOf('#')):p;
+// Agents write the proposed tree, and each entry's path of today follows from it.
+const ALL=[],BY={};
+(function read(L,up){for(const n of L){n.up=up;n.api=up.api||up.name!==undefined&&!up.name.endsWith('/');n.path=up.path+(n.api?'#':'')+n.name;
+  const was=[n.was??[]].flat(),own=!!n.diff;if(['added','removed'].includes(up.diff))n.diff??=up.diff;
+  n.old=n.diff==='added'?[]:was.length?was.map(w=>n.api&&!w.includes('#')?(up.old[0]??up.path)+'#'+w:w):(up.old??[]).map(o=>o+(n.api?'#':'')+n.name);
+  if(was.length)n.diff??='changed';n.own=own||was.length>0;n.moved=n.diff==='moved';ALL.push(n);BY[n.path]=n;read(n.children??=[],n);
+  // A file counts as changed when an API inside it changes, as it does in git.
+  if(!n.diff&&!n.name.endsWith('/')&&n.children.some(c=>c.diff))n.diff='changed'}})(D.tree,{path:'',old:[''],name:D.root});
+// An API that moves leaves a line where it was, which says where it goes.
+for(const n of [...ALL])if(n.api&&n.moved){const o=n.old[0],from=BY[fileOf(o)];if(from&&from!==n.up){from.children.push({name:o.slice(o.lastIndexOf('#')+1),path:o+'>',api:true,diff:'removed',own:true,ghost:n,old:[o],children:[],why:n.why,call:n.call,facts:n.facts});from.diff??='changed'}}
+const hasDiff=ALL.some(n=>n.diff);
+const size=L=>L.reduce((s,n)=>s+1+size(n.children),0);
+function fold(L){const out=[];for(let i=0;i<L.length;){let j=i;while(j<L.length&&L[j].diff==='removed'&&!L[j].children.length&&!L[j].api&&(j===i||!L[j].note))j++;
+  if(j-i>3){const g=L.slice(i,j);out.push({name:g.slice(0,3).map(n=>n.name).join(' ')+' +'+(g.length-3),path:g[0].path+'*',diff:'removed',own:true,note:g[0].note,why:g[0].why,children:g.map(n=>({...n,note:undefined})),group:true,old:[]});i=j}
+  else{out.push(...L.slice(i,Math.max(j,i+1)));i=Math.max(j,i+1)}}return out.map(n=>n.group?n:{...n,children:fold(n.children)})}
+function past(){const root={children:[]};
+  for(const n of ALL)for(const o of n.old){if(!n.api&&!n.was&&n.diff!=='removed'&&o!==n.path&&!D.today?.[o])continue;let at=root,p='';
+    for(const s of parts(o)){p+=s;let k=at.children.find(c=>c.path===p);if(!k)at.children.push(k={name:s.replace('#',''),api:s[0]==='#',path:p,note:D.today?.[p],children:[],old:[p]});at=k}
+    at.src=n;at.why=n.why;at.call=n.call;at.diff=n.diff==='added'?undefined:n.diff;at.own=n.own;if(n.was)at.to=n.path;if(n.diff==='removed'||!n.was||n.api)at.note??=n.diff==='changed'?undefined:n.note}
+  const join=n=>{n.children=n.children.map(join);const c=n.children[0];return n.children.length===1&&!n.src&&!n.note&&!c.api?{...c,name:n.name+c.name}:n};
+  return fold(root.children.map(join))}
+const cut=L=>L.filter(n=>n.diff!=='removed'&&!n.ghost).map(n=>({...n,children:cut(n.children)}));
+const TREE={before:past(),diff:fold(D.tree),after:cut(D.tree)};
+const stirs=n=>n.diff&&n.diff!=='added'||n.children.some(c=>c.diff&&c.diff!=='added'||stirs(c)),LONG=size(TREE.diff)>30,shutAtFirst=n=>n.group||n.shut||n.src?.shut||LONG&&hasDiff&&!stirs(n);
+const KEY='show-me-tree:'+D.root+':'+(D.name??''),S={view:hasDiff?'diff':'after',open:{},layout:'one'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch{}
+const okey=(n,v)=>(v==='before'?'<':'')+n.path,isOpen=(n,v=S.view)=>S.open[okey(n,v)]??!shutAtFirst(n),flip=(n,v=S.view)=>{S.open[okey(n,v)]=!isOpen(n,v)};
+function rows(v){const out=[{n:{name:D.root,path:'',note:v==='before'?D.today?.['']:D.note,why:v==='before'?'':D.why,children:TREE[v],root:true,old:['']},rails:[]}];
+  (function walk(L,rails){L.forEach((n,i)=>{const last=i===L.length-1;out.push({n,rails:[...rails,last?'l':'t']});if(n.children.length&&isOpen(n,v))walk(n.children,[...rails,last?'':'v'])})})(TREE[v],[]);return out}
+// The words that go and the words that come, from today's signature to the proposed one.
+const SIG=/^(.*?)(\s*)(\w+)(<[^()<>]*>)?(\(.*)$/s;
+function words(a,b){const x=SIG.exec(a),y=SIG.exec(b);if(!x||!y)return tokens(a,b);return[...tokens(x[1],y[1]),['',y[2]],...(x[3]===y[3]?[['fn',x[3]]]:[['del',x[3]],['ins',y[3]]]),...tokens((x[4]??'')+x[5],(y[4]??'')+y[5])]}
+// One clean piece for one edit: what both lines start and end with is set aside first.
+function edit(a,b){const X=a.match(/\w+|\s+|[^\w\s]/g)??[],Y=b.match(/\w+|\s+|[^\w\s]/g)??[];let i=0,j=0;while(i<X.length&&i<Y.length&&X[i]===Y[i])i++;while(j<X.length-i&&j<Y.length-i&&X.at(-1-j)===Y.at(-1-j))j++;
+  const R=[['',X.slice(0,i).join('')],...tokens(X.slice(i,X.length-j).join(''),Y.slice(i,Y.length-j).join('')),['',j?X.slice(-j).join(''):'']].filter(x=>x[1]);
+  for(let k=1;k<R.length;k++)if(R[k][0]==='ins'&&R[k-1][0]===''&&R[k][1].at(-1)==='.'&&R[k-1][1].at(-1)==='.'){R[k][1]='.'+R[k][1].slice(0,-1);R[k-1][1]=R[k-1][1].slice(0,-1);if(R[k+1]?.[0]==='')R[k+1][1]='.'+R[k+1][1];else R.splice(k+1,0,['','.'])}return R}
+function tokens(a,b){const A=a.match(/\w+|\s+|[^\w\s]/g)??[],B=b.match(/\w+|\s+|[^\w\s]/g)??[],T=Array.from({length:A.length+1},()=>Array(B.length+1).fill(0));
+  for(let i=A.length-1;i>=0;i--)for(let j=B.length-1;j>=0;j--)T[i][j]=A[i]===B[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  const R=[],add=(k,x)=>R.at(-1)?.[0]===k?R.at(-1)[1]+=x:R.push([k,x]);let i=0,j=0;while(i<A.length||j<B.length){if(i<A.length&&j<B.length&&A[i]===B[j])add('',A[i]),i++,j++;else if(i<A.length&&(j>=B.length||T[i+1][j]>=T[i][j+1]))add('del',A[i++]);else add('ins',B[j++])}return R}
+const paint=(R,skip)=>R.filter(([k])=>k!==skip).map(([k,x])=>k==='fn'?`<span class="fn">${esc(x)}</span>`:k?`<${k}>${esc(x)}</${k}>`:esc(x)).join('');
+const last=p=>p.slice(p.lastIndexOf('#')+1),sigOld=n=>last(n.old[0]??''),soft=p=>esc(p).replace(/\//g,'/<wbr>');
+const sig=n=>n.diff==='changed'&&n.own||n.moved?words(sigOld(n),n.name):words(n.name,n.name);
+const tally=L=>{const C={};(function f(L){for(const n of L){if(n.diff&&n.own!==false&&!n.ghost)C[n.diff]=(C[n.diff]??0)+1;f(n.children)}})(L);return C};
+const unit=(x,w)=>x.toLocaleString('en')+' '+w+(x===1?'':'s');
+// A closed line says how many lines it hides, always with the word for them.
+const chips=n=>{const all=size(n.children),C=!hasDiff||S.view!=='diff'?0:['added','removed'].includes(n.diff)?all:Object.values(tally(n.children)).reduce((x,y)=>x+y,0);return C?unit(C,'change'):unit(all,n.children.every(c=>c.api)?'API':'file')};
+function nameHtml(n,v,side){if(n.root)return esc(n.name);if(n.group)return isOpen(n,v)?n.children.length+' removed':esc(n.name);
+  if(side==='was')return n.moved?(n.api?`<del class="old">${soft(shown(fileOf(n.old[0])))}</del> `+paint(words(sigOld(n),n.name),'ins'):n.old.map(o=>soft(o)).join('<br>')):n.api?paint(sig(n),'ins'):esc(n.name);
+  if(side==='now')return n.api?paint(sig(n),'del'):esc(n.name);
+  if(v==='before')return(n.api?paint(words(n.name,n.name)):soft(n.name))+(n.to&&n.diff==='moved'?`<wbr><span class="to">→</span><ins class="old">${soft(shown(n.api?fileOf(n.to):n.to))}</ins>`:'');
+  if(v==='diff'&&n.ghost)return paint(words(n.name,n.name));
+  if(v==='diff'&&n.moved)return`${n.old.map(o=>`<del class="old">${soft(shown(n.api?fileOf(o):o))}</del>`).join('<br>')}<wbr>${n.api?`<span class="to">→</span><wbr>${sigOld(n)===n.name?`<ins>${paint(words(n.name,n.name))}</ins>`:paint(sig(n))}`:`<span class="whole"><span class="to">→</span><ins>${esc(n.name)}</ins></span>`}`;
+  return n.api?paint(v==='diff'?sig(n):words(n.name,n.name)):esc(n.name)}
+const away=n=>`<span class="to">→</span><ins class="old">${soft(shown(fileOf(n.ghost.path)))}</ins>`,noteOf=n=>n.ghost?away(n):text(n.note);
+const btn=(n,v,side)=>{const kids=n.children.length&&!n.root,open=kids&&isOpen(n,v);return`<button class="name${n.api?' api':n.name.endsWith('/')||n.group?' dir':''}${n.api&&n.children.length||n.root?' dir':''}" data-row="${esc(n.path)}"${kids?` aria-expanded="${open}"`:''}>${nameHtml(n,v,side)}${kids&&!open&&!n.group?`<span class="in">${chips(n)}</span>`:''}</button>`};
+const railsOf=r=>r.rails.map(k=>`<i class="rail ${k}"></i>`).join('')+'';
+function rowHtml(r,v){const n=r.n,d=v!=='after'&&n.diff,attrs=`${d?` data-d="${d}"`:''}${n.own?' data-own':''} data-at="${esc(n.path)}"`,open=n.children.length&&(n.root||isOpen(n,v)),mark='';
+  if(v==='diff'&&S.layout==='two'&&innerWidth>480){const was=n.diff!=='added',now=n.diff!=='removed'&&!n.ghost;
+    const stays=!n.moved||n.old.length===1&&n.old[0]===(n.up?.path??'')+parts(n.old[0]).at(-1),left=n.ghost||n.group||n.root||stays&&!n.api&&n.moved?esc(n.moved&&!n.ghost?parts(n.old[0]).at(-1):n.group&&isOpen(n,v)?n.children.length+' removed':n.name):nameHtml(n,v,'was');
+    return`<div class="row two${n.ghost?' ghost':''}"${attrs}><div class="cell was${was?'':' void'}">${was?(stays||n.ghost?railsOf(r):'')+(now?`<span class="name${n.api?' api':n.name.endsWith('/')?' dir':''}">${left}</span>`:btn(n,v,n.ghost||n.group?undefined:'was')):''}</div><div class="cell now${now||n.ghost?'':' void'}">${mark}${now?railsOf(r)+btn(n,v,'now'):n.ghost?`<span class="name">${away(n)}</span>`:''}</div><div class="note">${n.ghost?'':noteOf(n)}</div></div>`}
+  return`<div class="row${n.ghost?' ghost':''}"${attrs}><div class="cell">${mark}${railsOf(r)}${btn(n,v)}</div><div class="note">${noteOf(n)}</div></div>`}
+const api=ALL.filter(n=>n.api);
+function draw(){const v=S.view,T=$('tree');hide();
+  $('views').hidden=!hasDiff;$('views').innerHTML=[['before','Today'],['diff','Diff'],['after','Proposed']].map(([k,t])=>`<button data-view="${k}" aria-pressed="${v===k}">${t}</button>`).join('');
+  const count=(L,t)=>{const C={};for(const n of L)if(n.diff&&(n.own||n.diff==='changed')&&!(n.diff==='added'&&!n.api&&n.up?.diff==='added'&&!n.own))C[n.diff]=(C[n.diff]??0)+1;const K=KINDS.filter(k=>C[k]&&(v!=='before'||k!=='added'));return K.length?`<span>${t?`<i>${t}</i>`:''}${K.map(k=>`<span data-d="${k}"><span>${C[k]} ${WORD[k]}</span></span>`).join('')}</span>`:''};
+  const files=ALL.filter(n=>!n.api),both=api.length&&files.length;$('key').hidden=!hasDiff||v==='after';$('key').innerHTML=count(files,both&&'Files')+count(api,both&&'APIs');
+  const dirs=folders();$('all').hidden=!dirs.length;$('all').textContent=dirs.every(n=>isOpen(n))?'Collapse all':'Expand all';
+  T.className='tree'+(hasDiff&&v!=='after'?' diffs':'')+(api.length?' apis':'');T.dataset.layout=v==='diff'&&innerWidth>480?S.layout:'one';
+  T.innerHTML=(T.dataset.layout==='two'?'<div class="row head"><span>Today</span><span style="">Proposed</span></div>':'')+rows(v).map(r=>rowHtml(r,v)).join('');
+  $('layout').hidden=!hasDiff||v!=='diff';$('layout').innerHTML=[['one','Unified'],['two','Split']].map(([x,w])=>`<button data-set="layout" data-to="${x}" aria-pressed="${S.layout===x}">${w}</button>`).join('')}
+const folders=()=>{const r=[];(function f(L){for(const n of L)if(n.children.length){r.push(n);f(n.children)}})(TREE[S.view]);return r};
+const find=p=>{let r;(function f(L){for(const n of L){if(n.path===p)r=n;f(n.children)}})(TREE[S.view]);return r};
+// A card adds to its line and repeats nothing of it. A line with nothing to add opens no card.
+let card,wait,pinned;
+function hide(){clearTimeout(wait);card?.remove();card=null;pinned=null;document.querySelector('.row.on')?.classList.remove('on')}
+function show(row){const p=row.dataset.at;hide();const n=p===''?null:find(p);if(!n)return;
+  const v=S.view,g=n.ghost??n.src??n,d=n.diff,f=g.facts??{},R=[],files=f.files!=null;
+  // Diff has both sides on the line. Today and Proposed have one, so the card has the other.
+  if(g.old.length&&['changed','moved'].includes(g.diff)&&g.own&&v!=='diff'){const now=v==='after',same=last(g.old[0])===g.name;
+    if(g.moved&&now)R.push(['Today',g.old.map(o=>soft(shown(g.api?fileOf(o):o))).join('<br>'),'m']);if(g.api&&!same)R.push([now?'Today':'Proposed',paint(words(now?last(g.old[0]):g.name,now?last(g.old[0]):g.name)),'m'])}
+  const whole=x=>`<span class="whole">${esc(x)}</span>`,more=(L,w)=>L.length>3?L.slice(0,3).join('')+`<div hidden>${L.slice(3).join('')}</div><button class="more" data-more>Show all ${w}</button>`:L.join('');
+  if(n.why||g.breaking!=null)R.push(['Change',`${g.breaking!=null&&g.old.length?`<b>${g.breaking?'Breaking.':'Compatible.'}</b> `:''}${text(n.why)}`,'gap']);
+  if(n.group)R.push(['Contents',n.children.map(c=>whole(c.name)).join(', '),'m gap']);
+  // A file or a class always shows its whole API.
+  const A=(f.api??n.children.filter(c=>c.api).map(c=>({name:c.name,diff:c.diff,was:c.diff==='changed'&&c.was?last(c.old[0]):undefined}))).filter(x=>!(v==='before'&&x.diff==='added')&&!(v==='after'&&x.diff==='removed')).map(x=>v==='diff'?x:{name:v==='before'?x.was??x.name:x.name});
+  if(A.length&&!n.group)R.push([f.label??'Public API',A.every(x=>!x.diff&&!x.name.includes('('))&&A.length>3?A.map(x=>esc(x.name).replace(/ /g,'&nbsp;')).join(', '):A.map(x=>`<div class="sig"${x.diff&&hasDiff?` data-d="${x.diff}"`:''}>${paint(x.was?words(x.was,x.name):words(x.name,x.name))}</div>`).join(''),'m gap']);
+  const C=f.contents??[],folder=files&&C.length;if(C.length)R.push(['Contents',`<div class="sum">${unit(f.files,'file')}${f.lines?.[1]!=null?', '+unit(f.lines[1],'line'):''}</div>`+C.slice(0,16).map(whole).join(', ')+(C.length>16?`<span hidden>, ${C.slice(16,160).map(whole).join(', ')}${C.length>160?', …':''}</span> <button class="more" data-more>Show all ${C.length}</button>`:''),'m gap']);
+  const q=f.refs,K=tally(n.children),KK=n.api||A.length||n.group?[]:KINDS.filter(k=>K[k]);if(KK.length&&v==='diff')R.push(['Changes',KK.map(k=>`${K[k]} ${WORD[k]}`).join(', '),'gap']);
+  if(q?.sites)R.push(['Callers',q.uses?`${unit(q.uses,'call')} in ${unit(q.files,'file')}${v!=='before'&&q.edits?`, ${q.edits===q.uses?'all':q.edits} changed`:''}${more(q.sites.map(([p,was,now])=>`<div class="site"><span>${esc(p)}</span><code>${(now&&v!=='before'?paint(edit(was,now)):esc(was)).replace(/[.(](?![^<]*>)/g,'$&<wbr>')}</code></div>`),unit(q.files,'file'))}`:'None','gap']);
+  else if(q)R.push(['References',q.uses?`${q.uses.toLocaleString('en')} in ${unit(q.files,'file')}${q.top?.length>1?`<div class="top">${more(q.top.map(([p,k])=>`<span>${esc(p)} <i>${k.toLocaleString('en')}</i></span>`),unit(q.files,'file'))}</div>`:''}`:'None','gap']);
+  const Z=[];if(!folder&&f.lines?.some(x=>x!=null)){const[x,y]=f.lines;if(files)Z.push(unit(f.files,'file'));Z.push(x!=null&&y!=null&&x!==y?`${x.toLocaleString('en')} → ${unit(y,'line')}`:unit(y??x,'line'))}else if(files&&!folder)Z.push(unit(f.files,'file'));
+  if(f.commits)Z.push(unit(f.commits,'commit'),`last on ${f.last}`);if(Z.length)R.push(['Stats',Z.join(', '),'gap']);
+  const note=S.layout==='two'&&v==='diff'&&innerWidth<=760&&api.length&&n.note,T=[note,f.doc].filter(Boolean);if(!T.length&&!R.length)return;row.classList.add('on');
+  card=document.createElement('div');card.className='card';card.innerHTML=T.map(t=>`<p>${text(t)}</p>`).join('')+(R.length?`<dl>${R.map(([a,b,c])=>`<dt class="${c.includes('gap')?'gap':''}">${a}</dt><dd class="${c}">${b}</dd>`).join('')}</dl>`:'');
+  document.body.append(card);place(row)}
+// The card stands above its line, so the pointer can go on down the tree, and below it when there is more room.
+function place(row){card.style.maxHeight='';const r=row.getBoundingClientRect(),N=row.querySelector('.note')?.getBoundingClientRect(),H=card.scrollHeight,floor=Math.min(innerHeight,document.documentElement.getBoundingClientRect().bottom),up=r.top-7,down=floor-r.bottom-7,above=card.dataset.above?card.dataset.above==='1':H<=up||up>down;
+  card.dataset.above=above?1:0;card.style.maxHeight=Math.max(160,above?up:down)+'px';card.style.left=Math.min(innerWidth-card.offsetWidth-12,Math.max(12,N?.width?N.left:r.left+r.width*.4))+scrollX+'px';card.style.top=(above?Math.max(4,r.top-card.offsetHeight-3):r.bottom+3)+scrollY+'px'}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||pinned)return;const r=e.target.closest?.('.row[data-at]');clearTimeout(wait);if(r&&r.classList.contains('on')||e.target.closest?.('.card'))return;wait=setTimeout(()=>r?show(r):hide(),r?(card?60:140):200)});
+document.documentElement.addEventListener('pointerleave',()=>{if(!pinned)hide()});
+document.addEventListener('focusin',e=>{const r=e.target.closest?.('.row[data-at]');if(r&&e.target.matches(':focus-visible'))show(r)});
+document.addEventListener('click',e=>{const b=e.target.closest('button'),r=e.target.closest('.row[data-at]');
+  if(b?.dataset.more!==undefined){b.previousElementSibling.hidden=false;b.remove();place(document.querySelector('.row.on'));return}
+  if(b){const{view,set,to,row}=b.dataset,n=row&&find(row);
+    if(view)S.view=view;else if(set)S[set]=to;else if(b.id==='all'){const L=folders(),o=L.every(n=>isOpen(n));for(const n of L)if(isOpen(n)===o)flip(n)}else if(n?.children.length)flip(n);else if(r){const same=pinned===r;hide();if(!same){show(r);pinned=r}return}
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}draw();
+    const at=view?`[data-view="${view}"]`:set?`[data-set="${set}"][data-to="${to}"]`:row!==undefined?`[data-row="${CSS.escape(row)}"]`:'#all',x=document.querySelector(at);x?.focus({preventScroll:true});return}
+  if(r){const same=pinned===r;hide();if(!same){show(r);pinned=r}}else if(!e.target.closest('.card'))hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')return hide();const b=document.activeElement?.closest?.('[data-row]');if(!b)return;const L=[...document.querySelectorAll('[data-row]')],i=L.indexOf(b),o=b.getAttribute('aria-expanded');
+  if(e.key==='ArrowDown')L[i+1]?.focus();else if(e.key==='ArrowUp')L[i-1]?.focus();else if(e.key==='ArrowRight'&&o==='false'||e.key==='ArrowLeft'&&o==='true')b.click();else return;e.preventDefault()});
+draw();
+</script>
