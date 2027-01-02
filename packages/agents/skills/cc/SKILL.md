@@ -63,4 +63,4 @@ Read the whole file and every other one on the subject first. A second line on o
 
 ## Then try it
 
-You can't judge it by reading. /improve-instructions runs it on real situations before anyone gets it.
+You can't judge it by reading. The Context engineer reruns it on real situations before anyone gets it.

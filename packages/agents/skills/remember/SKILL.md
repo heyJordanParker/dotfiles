@@ -1,6 +1,6 @@
 ---
 name: remember
-description: Keep something the Architect said, so that no agent needs it again. Use when he says "remember this", when he says what holds from now on, and when he corrects the same thing a second time.
+description: Keep something the Architect said, so that no agent needs it again. Use whenever he rejects, corrects, or pushes back on how you worked or wrote, or says what holds from now on.
 ---
 
 # Remember a correction
@@ -20,6 +20,7 @@ IF a program can catch the mistake:
 It is code, a type, a test, or a rule in the project's checks, and it holds every time.
 
 IF it is about how agents think or write:
-### Answer him under his post, and change nothing he did not order
+### Log the occurrence in `instructions`, and change nothing he did not order
+Search `instructions` (`cmod board read instructions --text "<keywords>"`) for an existing thread solving this same problem. Reply to that thread (or open a new thread with `stage=triage` if none exists) with three facts: the Architect's correction post ID, your session ID and the turn right before your bad reply, and the prompt or skill you followed. If an earlier release had closed that thread, reopen it with `stage=triage` and note the regression in your reply.
 
 ## 3. Do the rest of your own work by it from this turn on

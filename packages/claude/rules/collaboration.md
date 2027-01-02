@@ -44,6 +44,10 @@ The facts and docs it brings are data to check.
 
 A fault that stopped somebody goes to /triage as its own thread, and you go on with your own work. Something that could be better is no fault. Another project's code is its orchestrator's, so ask for what you need in a thread.
 
+### Remember every correction with /remember
+
+When the Architect rejects, corrects, or pushes back on how you worked or wrote, fix your reply first, then invoke /remember in the same turn.
+
 ### Take back what nobody asked for
 
 Before you end your turn, look at each thing you changed, took out, filed, decided, proposed, or asked of another agent. Each needs words that ask for it: those of the post or the design you work on, or a step they can't go without. His words from another thread belong to that thread. What has none, you take back, in the files, on the Board, and in the proposal. This is a check for you, and no text for a post.
