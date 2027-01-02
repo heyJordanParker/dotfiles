@@ -80,7 +80,7 @@ export async function unfinishedOf(ships: readonly string[]): Promise<readonly (
   return lacks.flatMap(([id, lack]) => (lack === undefined ? [] : [[id, lack] as const]))
 }
 
-// A commit written before this check asked each one to name its thread passes unnamed, @th_3idxcfiwypo4-b0qmpj.
+// A commit written before this check began named its thread by no rule, so it goes out unjudged, @th_3idxcfiwypo4-b0qmpj.
 const NAMED_SINCE = Date.parse('2026-12-30T13:10:35Z')
 
 // Why a commit may not go out as a version of its project, or undefined when every commit it adds names a finished thread.
@@ -89,8 +89,8 @@ const NAMED_SINCE = Date.parse('2026-12-30T13:10:35Z')
 export async function releaseLack(project: string, folder: string, commit: string): Promise<string | undefined> {
   // A commit is named by its own message, or by the merge that brought it to the development branch.
   const merged = mergedBy(folder, commit)
-  const added = commitsSinceLastVersion(folder, commit).filter((one) => !onlyRaisesTheVersion(folder, one)).map((one) => ({ ...one, threads: threadIdsIn(`${one.subject}\n${one.body}\n${merged.get(one.id) ?? ''}`) }))
-  const loose = added.filter(({ threads, writtenAt }) => threads.length === 0 && Date.parse(writtenAt) >= NAMED_SINCE)
+  const added = commitsSinceLastVersion(folder, commit).filter((one) => Date.parse(one.writtenAt) >= NAMED_SINCE && !onlyRaisesTheVersion(folder, one)).map((one) => ({ ...one, threads: threadIdsIn(`${one.subject}\n${one.body}\n${merged.get(one.id) ?? ''}`) }))
+  const loose = added.filter(({ threads }) => threads.length === 0)
   if (loose.length > 0) return `It holds commits that name no thread: ${loose.map(({ id, subject }) => `${id.slice(0, 7)} "${subject}"`).join(', ')}.`
   const named = [...new Set(added.flatMap(({ threads }) => threads))]
   const release = await releaseThread(project)
